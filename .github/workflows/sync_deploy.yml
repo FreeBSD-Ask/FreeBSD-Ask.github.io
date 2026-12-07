@@ -36,7 +36,7 @@ jobs:
       - name: 检查是否有更改
         id: check_changes
         run: |
-          echo "changes_made=$(git diff --quiet || echo true)" >> $GITHUB_ENV && echo "changes_made=$(git diff --quiet || echo true)" >> $GITHUB_OUTPUT
+          echo "changes_made=$(git diff --quiet --ignore-submodules=dirty || echo true)" >> $GITHUB_ENV && echo "changes_made=$(git diff --quiet --ignore-submodules=dirty || echo true)" >> $GITHUB_OUTPUT
           # 同时设置设置环境变量和输出变量，两个不一样
           # 创建或更新环境变量的步骤无法访问新值，但在作业中的所有后续步骤均可访问。<https://docs.github.com/zh/enterprise-cloud@latest/actions/using-workflows/workflow-commands-for-github-actions#setting-an-environment-variable>
       - name: 提交更改
@@ -47,6 +47,10 @@ jobs:
           printf '%s\n' "$changes_made"
           echo "-----------------------------------------"
           git add .
+          if git diff --cached --quiet; then
+            echo "没有需要提交的变更"
+            exit 0
+          fi
           git commit -m "sync FreeBSD-Ask"
           git push
           
