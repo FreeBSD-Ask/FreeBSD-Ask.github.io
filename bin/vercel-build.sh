@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Vercel 构建入口：安装 Zola/Bun，转换全部文档，再生成静态站与搜索索引。
+# Vercel 构建入口：安装 Bun、Zola 与 Pagefind，转换全部文档，再生成静态站与搜索索引。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$PWD/.local/bin:$HOME/.bun/bin:$PATH"
@@ -9,10 +9,10 @@ if ! command -v bun >/dev/null 2>&1; then
   export PATH="$HOME/.bun/bin:$PATH"
 fi
 
-# Vercel 的镜像可能自带旧版 Zola（本机实测 0.13.0，只认 config.toml）。
-# 旧版的 --version 输出走 stderr，必须合并后再判断；下载用静态链接的 musl
-# 包（gnu 包在 Vercel 镜像里缺 /lib64/libm.so.6），安装后改用绝对路径校验，
-# 避免 bash 缓存了 /usr/local/bin/zola。
+# Zola 0.23.6 必须自己装：Vercel 的 Zola 预设只会下载
+# x86_64-unknown-linux-gnu 包，而它的构建镜像 glibc 太旧，0.21 起就跑不起来。
+# 下载静态链接的 musl 包，安装后改用绝对路径校验，避免 bash 缓存了
+# /usr/local/bin/zola；旧版的 --version 输出走 stderr，需要合并后再判断。
 zola_version=""
 if command -v zola >/dev/null 2>&1; then
   zola_version="$(zola --version 2>&1 | awk '{print $2}')"
@@ -29,9 +29,10 @@ if [ "$zola_version" != "0.23.6" ]; then
   exit 1
 fi
 
-bun install
+# 生成的站点不再带 package.json，Pagefind 用官方独立二进制。
+bash bin/install-pagefind.sh
+
 bun run bin/build.ts
 
 cd demo
-bun install
-bun run build
+sh build.sh

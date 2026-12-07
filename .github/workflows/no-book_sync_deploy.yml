@@ -90,6 +90,8 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
+      - name: Install Pagefind
+        run: bash bin/install-pagefind.sh
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
@@ -100,8 +102,6 @@ jobs:
         run: |
           URL="$BASE_URL"
           echo "url=${URL/http:\/\//https:\/\/}" >> "$GITHUB_OUTPUT"
-      - name: Install dependencies
-        run: bun install
       - name: Build the multi-document site
         env:
           BASE_URL: ${{ steps.base.outputs.url }}
@@ -111,9 +111,7 @@ jobs:
         run: zola check --skip-external-links
       - name: Build the static site
         working-directory: demo
-        run: |
-          bun install
-          bun run build
+        run: sh build.sh
       - name: Show Usage
         run: |
           du -sh demo/public

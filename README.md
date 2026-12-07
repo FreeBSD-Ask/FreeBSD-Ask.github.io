@@ -29,7 +29,8 @@ GitBook <===> 各文档 GitHub 仓库（sources/*）
 - `themes/zola-vitepress-theme/`：Zola 主题子模块，提供转换器、样式与搜索。
 - `docs.json`：参与聚合的文档清单（`slug`、目录、标题、仓库、静态资源模式）。
 - `bin/build.ts`：按清单逐本转换，合并 `content/<slug>/`、`static/<slug>/`，生成每本书独立的侧栏与全站首页。
-- `bin/vercel-build.sh`：Vercel 构建入口，安装 Zola/Bun 后执行转换、Zola 构建与 Pagefind 索引。
+- `bin/vercel-build.sh`：Vercel 构建入口，安装 Bun、Zola 0.23.6（musl）与 Pagefind 1.6.0（独立二进制）后执行转换、Zola 构建与搜索索引。生成的 `demo/` 自带 `build.sh`，不需要 Node.js/npm/bun 参与站点构建。
+- Vercel 的 Zola 预设只会下载 glibc 版 Zola，在它的构建镜像上跑不了 0.23.6，因此 `vercel.json` 固定 `framework: null`，由脚本自行安装 musl 包。
 - Google Analytics 由主题预设 `presets/freebsd.json` 提供（加载脚本 `G-GKTJ5MJJ58`、配置 `G-31WQ8W3FF6`），多文档构建会写入聚合站根 `zola.toml`。
 
 ## 收录文档
@@ -56,14 +57,12 @@ GitBook <===> 各文档 GitHub 仓库（sources/*）
 
 ## 本地构建
 
-要求 Zola 0.23.6 与 Bun。子模块未初始化时，`bin/build.ts` 会自动浅克隆清单中的仓库。
+要求 Zola 0.23.6、Bun 与 Pagefind 1.6.0（独立二进制，放进 `PATH` 即可）。子模块未初始化时，`bin/build.ts` 会自动浅克隆清单中的仓库。
 
 ```sh
-bun install
 bun run bin/build.ts
 cd demo
-bun install
-bun run build
+sh build.sh
 ```
 
 构建产物在 `demo/public/`。本地预览：
