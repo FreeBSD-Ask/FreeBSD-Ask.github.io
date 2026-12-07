@@ -30,6 +30,7 @@ GitBook <===> 各文档 GitHub 仓库（sources/*）
 - `docs.json`：参与聚合的文档清单（`slug`、目录、标题、仓库、静态资源模式）。
 - `bin/build.ts`：按清单逐本转换，合并 `content/<slug>/`、`static/<slug>/`，生成每本书独立的侧栏与全站首页。
 - `bin/vercel-build.sh`：Vercel 构建入口，安装 Zola/Bun 后执行转换、Zola 构建与 Pagefind 索引。
+- Google Analytics 由主题预设 `presets/freebsd.json` 提供（加载脚本 `G-GKTJ5MJJ58`、配置 `G-31WQ8W3FF6`），多文档构建会写入聚合站根 `zola.toml`。
 
 ## 收录文档
 
