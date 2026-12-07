@@ -1,4 +1,7 @@
 {
+  "buildCommand": "bash bin/vercel-build.sh",
+  "outputDirectory": "demo/public",
+  "framework": null,
   "cleanUrls": true,
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "trailingSlash": true
 }

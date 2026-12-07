@@ -1,0 +1,69 @@
+#!/usr/bin/env bun
+/**
+ * 把 docs.json 列出的全部文档转换、合并为一个 Zola 站点。
+ *
+ * 源目录与主题来自子模块；如果目录为空（例如托管平台没有初始化子模块），
+ * 会先浅克隆对应仓库。生成 demo/ 后由调用方执行 Zola 构建与 Pagefind。
+ */
+import fs from "node:fs";
+import path from "node:path";
+
+const root = path.resolve(import.meta.dir, "..");
+const docs = JSON.parse(fs.readFileSync(path.join(root, "docs.json"), "utf8"));
+const themeDir = path.join(root, "themes", "zola-vitepress-theme");
+
+function ensureRepo(rel: string, repo: string, marker: string) {
+  const dir = path.join(root, rel);
+  if (fs.existsSync(path.join(dir, marker))) return;
+  if (fs.existsSync(dir)) {
+    const entries = fs.readdirSync(dir);
+    if (entries.length) {
+      throw new Error(`${rel} exists but does not contain ${marker}`);
+    }
+    fs.rmdirSync(dir);
+  }
+  fs.mkdirSync(path.dirname(dir), { recursive: true });
+  console.log(`==> cloning ${repo} into ${rel}`);
+  const proc = Bun.spawnSync(
+    ["git", "clone", "--depth", "1", `https://github.com/${repo}.git`, dir],
+    { stdio: "inherit" },
+  );
+  if (proc.exitCode !== 0) {
+    throw new Error(`cloning ${repo} failed`);
+  }
+}
+
+ensureRepo("themes/zola-vitepress-theme", "FreeBSD-Ask/zola-vitepress-theme", "theme.toml");
+for (const doc of docs) {
+  ensureRepo(path.join("sources", doc.dir), doc.repo, "SUMMARY.md");
+}
+
+const host =
+  process.env.BASE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "https://doc.bsdcn.org");
+
+const proc = Bun.spawn(
+  [
+    "bun",
+    "run",
+    path.join(themeDir, "bin", "build-multidoc-demo.ts"),
+    "--config",
+    "docs.json",
+    "--sources",
+    "sources",
+    "--output",
+    "demo",
+    "--base-url",
+    host,
+    "--theme-path",
+    themeDir,
+  ],
+  { cwd: root, stdout: "inherit", stderr: "inherit" },
+);
+if ((await proc.exited) !== 0) {
+  process.exit(1);
+}

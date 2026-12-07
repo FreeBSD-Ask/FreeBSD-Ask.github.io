@@ -1,4 +1,89 @@
-[submodule "docs"]
-	path = docs
-	url = https://github.com/FreeBSD-Ask/FreeBSD-Ask
+[submodule "sources/book"]
+	path = sources/book
+	url = https://github.com/FreeBSD-Ask/FreeBSD-Ask.git
+	branch = main
+
+[submodule "sources/handbook"]
+	path = sources/handbook
+	url = https://github.com/FreeBSD-Ask/Handbook.git
+	branch = main
+
+[submodule "sources/journal"]
+	path = sources/journal
+	url = https://github.com/FreeBSD-Ask/freebsd-journal-cn.git
+	branch = main
+
+[submodule "sources/porter-handbook"]
+	path = sources/porter-handbook
+	url = https://github.com/FreeBSD-Ask/porter-handbook.git
+	branch = main
+
+[submodule "sources/Translated-articles"]
+	path = sources/Translated-articles
+	url = https://github.com/FreeBSD-Ask/Translated-articles.git
+	branch = main
+
+[submodule "sources/FreeBSD-Status-Report-CN"]
+	path = sources/FreeBSD-Status-Report-CN
+	url = https://github.com/FreeBSD-Ask/FreeBSD-Status-Report-CN.git
+	branch = main
+
+[submodule "sources/FreeBSD-relnotes-CN"]
+	path = sources/FreeBSD-relnotes-CN
+	url = https://github.com/FreeBSD-Ask/FreeBSD-relnotes-CN.git
+	branch = main
+
+[submodule "sources/openzfs-docs-cn"]
+	path = sources/openzfs-docs-cn
+	url = https://github.com/FreeBSD-Ask/openzfs-docs-cn.git
+	branch = main
+
+[submodule "sources/openbsdhandbook"]
+	path = sources/openbsdhandbook
+	url = https://github.com/FreeBSD-Ask/openbsdhandbook.git
+	branch = main
+
+[submodule "sources/books-arch-handbook"]
+	path = sources/books-arch-handbook
+	url = https://github.com/FreeBSD-Ask/books-arch-handbook.git
+	branch = main
+
+[submodule "sources/FAQ-12.x-13.x"]
+	path = sources/FAQ-12.x-13.x
+	url = https://github.com/FreeBSD-Ask/FAQ-12.x-13.x.git
+	branch = main
+
+[submodule "sources/UEFI-Book"]
+	path = sources/UEFI-Book
+	url = https://github.com/FreeBSD-Ask/UEFI-Book.git
+	branch = main
+
+[submodule "sources/LifeWithUnix"]
+	path = sources/LifeWithUnix
+	url = https://github.com/FreeBSD-Ask/LifeWithUnix.git
+	branch = main
+
+[submodule "sources/4.3BSD"]
+	path = sources/4.3BSD
+	url = https://github.com/FreeBSD-Ask/4.3BSD.git
+	branch = main
+
+[submodule "sources/design-44bsd"]
+	path = sources/design-44bsd
+	url = https://github.com/FreeBSD-Ask/design-44bsd.git
+	branch = main
+
+[submodule "sources/unix-haters"]
+	path = sources/unix-haters
+	url = https://github.com/FreeBSD-Ask/unix-haters.git
+	branch = main
+
+[submodule "sources/A-Quarter-Century-of-UNIX-zh"]
+	path = sources/A-Quarter-Century-of-UNIX-zh
+	url = https://github.com/FreeBSD-Ask/A-Quarter-Century-of-UNIX-zh.git
+	branch = master
+
+[submodule "themes/zola-vitepress-theme"]
+	path = themes/zola-vitepress-theme
+	url = https://github.com/FreeBSD-Ask/zola-vitepress-theme.git
 	branch = main

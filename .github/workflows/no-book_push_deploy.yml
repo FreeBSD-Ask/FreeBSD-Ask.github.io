@@ -1,13 +1,15 @@
 name: 🔗 无电子书-手动部署 GitPage
 
-on: 
+on:
   workflow_dispatch:
-  
-# 设置 GITHUB_TOKEN 的权限，以允许部署到 GitHub Pages
+
+# 发布由 Vercel 的 Git 集成完成；CI 只负责同步子模块与构建验证。
 permissions:
   contents: write
-  pages: write
-  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   # 构建工作
@@ -16,64 +18,50 @@ jobs:
     steps:
       - name: Show the timezone
         run: |
-           date 
-           uname -r
-           free -hg
-           pwd
+          date
+          uname -r
+          free -hg
+          pwd
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0 # lastUpdated 需要
-          submodules: 'true'    
-           
+          submodules: recursive
+      - name: Install Zola
+        uses: taiki-e/install-action@v2
+        with:
+          tool: zola@0.23.6
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v6
-      - name: 生成首页
-        run:  cp -a docs/README.md docs/index.md      
-      - name: Install dependencies
-        run:  bun install 
-      - name: Install dependencies
-        run:  |
-          echo "-----------------------------"
-          pwd 
-          echo "-----------------------------"
-          ls -al
-          echo "-----------------------------"
-          ls -al docs/
-          echo "-----------------------------"
-      - name: Build with VitePress
-        run:  bun --bun run docs:build
-
-      - name: upload-pages-artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: docs/.vitepress/dist
-      - name: Show Usage 
+      - name: Resolve base URL
+        id: base
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
-         du -h ${{ runner.temp }}/artifact.tar
-         echo "-----------------------------"
-         du -sh docs/.vitepress/dist
-         echo "-----------------------------"
-         du -sh docs
-         echo "-----------------------------"
-         date
+          URL="$BASE_URL"
+          echo "url=${URL/http:\/\//https:\/\/}" >> "$GITHUB_OUTPUT"
+      - name: Install dependencies
+        run: bun install
+      - name: Build the multi-document site
+        env:
+          BASE_URL: ${{ steps.base.outputs.url }}
+        run: bun run bin/build.ts
+      - name: Check internal links
+        working-directory: demo
+        run: zola check --skip-external-links
+      - name: Build the static site
+        working-directory: demo
+        run: |
+          bun install
+          bun run build
+      - name: Show Usage
+        run: |
+          du -sh demo/public
+          du -sh sources
+          date
 
-        
   # 部署工作
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    needs: build
-    runs-on: ubuntu-latest
-    name: Deploy
-    steps:
-      - name: Show the timezone
-        run: |
-           date
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5

@@ -1,0 +1,114 @@
+[
+  {
+    "slug": "book",
+    "dir": "book",
+    "title": "FreeBSD 从入门到跑路",
+    "repo": "FreeBSD-Ask/FreeBSD-Ask"
+  },
+  {
+    "slug": "handbook",
+    "dir": "handbook",
+    "title": "FreeBSD 中文手册",
+    "repo": "FreeBSD-Ask/Handbook"
+  },
+  {
+    "slug": "journal",
+    "dir": "journal",
+    "title": "FreeBSD 期刊",
+    "repo": "FreeBSD-Ask/freebsd-journal-cn",
+    "assets": "referenced"
+  },
+  {
+    "slug": "porter",
+    "dir": "porter-handbook",
+    "title": "FreeBSD Port 开发者手册",
+    "repo": "FreeBSD-Ask/porter-handbook"
+  },
+  {
+    "slug": "articles",
+    "dir": "Translated-articles",
+    "title": "FreeBSD 中文翻译文章",
+    "repo": "FreeBSD-Ask/Translated-articles",
+    "assets": "referenced"
+  },
+  {
+    "slug": "status",
+    "dir": "FreeBSD-Status-Report-CN",
+    "title": "FreeBSD 状态报告",
+    "repo": "FreeBSD-Ask/FreeBSD-Status-Report-CN",
+    "assets": "referenced"
+  },
+  {
+    "slug": "relnotes",
+    "dir": "FreeBSD-relnotes-CN",
+    "title": "FreeBSD 中文发行说明",
+    "repo": "FreeBSD-Ask/FreeBSD-relnotes-CN",
+    "assets": "referenced"
+  },
+  {
+    "slug": "openzfs",
+    "dir": "openzfs-docs-cn",
+    "title": "OpenZFS 中文文档",
+    "repo": "FreeBSD-Ask/openzfs-docs-cn",
+    "assets": "referenced"
+  },
+  {
+    "slug": "openbsd",
+    "dir": "openbsdhandbook",
+    "title": "OpenBSD 手册",
+    "repo": "FreeBSD-Ask/openbsdhandbook"
+  },
+  {
+    "slug": "arch",
+    "dir": "books-arch-handbook",
+    "title": "FreeBSD 架构手册",
+    "repo": "FreeBSD-Ask/books-arch-handbook"
+  },
+  {
+    "slug": "faq",
+    "dir": "FAQ-12.x-13.x",
+    "title": "FreeBSD 12.x/13.x FAQ",
+    "repo": "FreeBSD-Ask/FAQ-12.x-13.x"
+  },
+  {
+    "slug": "uefi",
+    "dir": "UEFI-Book",
+    "title": "UEFI/BIOS 注解",
+    "repo": "FreeBSD-Ask/UEFI-Book",
+    "assets": "referenced"
+  },
+  {
+    "slug": "lifewithunix",
+    "dir": "LifeWithUnix",
+    "title": "UNIX 生活：写给每个人的指南",
+    "repo": "FreeBSD-Ask/LifeWithUnix",
+    "assets": "referenced"
+  },
+  {
+    "slug": "bsd43",
+    "dir": "4.3BSD",
+    "title": "4.3BSD UNIX 操作系统设计与实现",
+    "repo": "FreeBSD-Ask/4.3BSD",
+    "assets": "referenced"
+  },
+  {
+    "slug": "bsd44",
+    "dir": "design-44bsd",
+    "title": "4.4BSD 操作系统设计与实现",
+    "repo": "FreeBSD-Ask/design-44bsd"
+  },
+  {
+    "slug": "unix-haters",
+    "dir": "unix-haters",
+    "title": "Unix 痛恨者手册",
+    "repo": "FreeBSD-Ask/unix-haters",
+    "assets": "referenced"
+  },
+  {
+    "slug": "quarter",
+    "dir": "A-Quarter-Century-of-UNIX-zh",
+    "title": "UNIX 四分之一世纪",
+    "repo": "FreeBSD-Ask/A-Quarter-Century-of-UNIX-zh",
+    "assets": "referenced"
+  }
+]
