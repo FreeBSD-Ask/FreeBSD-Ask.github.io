@@ -2,7 +2,6 @@
   "private": true,
   "type": "module",
   "license": "BSD-2-Clause",
-  "packageManager": "bun@1.4.5",
   "devDependencies": {
     "pagefind": "^1.6.0"
   },
