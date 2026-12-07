@@ -1,6 +1,8 @@
 {
   "private": true,
   "scripts": {
-    "build": "bash build.sh"
+    "build": "bash build.sh",
+    "docs:build": "bash build.sh",
+    "docs:dev": "echo 'run bun run bin/build.ts and zola serve in demo/'"
   }
 }
