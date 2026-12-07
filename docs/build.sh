@@ -9,17 +9,19 @@ if ! command -v bun >/dev/null 2>&1; then
   export PATH="$HOME/.bun/bin:$PATH"
 fi
 
-# Vercel 的镜像可能自带旧版 Zola（只认 config.toml），不能只看命令是否存在。
+# Vercel 的镜像可能自带旧版 Zola（本机实测 0.13.0，只认 config.toml）。
+# 旧版的 --version 输出走 stderr，必须合并后再判断；安装后改用绝对路径校验，
+# 避免 bash 缓存了 /usr/local/bin/zola。
 zola_version=""
 if command -v zola >/dev/null 2>&1; then
-  zola_version="$(zola --version 2>/dev/null | awk '{print $2}')"
+  zola_version="$(zola --version 2>&1 | awk '{print $2}')"
 fi
 if [ "$zola_version" != "0.23.6" ]; then
   mkdir -p .local/bin
   curl -fsSL \
     https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz \
     | tar -xz -C .local/bin
-  zola_version="$(zola --version 2>/dev/null | awk '{print $2}')"
+  zola_version="$(.local/bin/zola --version 2>&1 | awk '{print $2}')"
 fi
 if [ "$zola_version" != "0.23.6" ]; then
   echo "zola 0.23.6 is required, got: ${zola_version:-missing}" >&2
