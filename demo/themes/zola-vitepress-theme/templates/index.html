@@ -1,4 +1,0 @@
-{% extends "base.html" %}
-{% block title %}{% if section.title and section.title != config.title %}{{ section.title }} | {% endif %}{{ config.title }}{% endblock %}
-{% block description %}{% if section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}{% endblock %}
-{% block page %}{% set layout = section.extra | get(key="layout", default="") %}{% if layout == "home" or section.extra | get(key="hero", default=false) %}{% include "partials/home.html" %}{% else %}{% set doc = section %}{% include "partials/document.html" %}{% endif %}{% endblock %}

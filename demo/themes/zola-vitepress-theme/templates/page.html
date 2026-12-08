@@ -1,4 +1,0 @@
-{% extends "base.html" %}
-{% block title %}{% if page.title and page.title != config.title %}{{ page.title }} | {% endif %}{{ config.title }}{% endblock %}
-{% block description %}{% if page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}{% endblock %}
-{% block page %}{% set doc = page %}{% include "partials/document.html" %}{% endblock %}

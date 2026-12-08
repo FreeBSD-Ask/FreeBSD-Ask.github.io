@@ -1,8 +1,0 @@
-site: public
-exclude_selectors:
-  - "a.header-anchor"
-  - ".VPSidebar"
-  - ".VPDocAside"
-  - ".VPLocalNav"
-  - ".VPDocFooter"
-  - ".VPNav"

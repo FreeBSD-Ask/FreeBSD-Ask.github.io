@@ -1,9 +1,0 @@
-+++
-title = "2023-0102 构建 FreEBSD Web 服务器"
-template = "section.html"
-render = false
-sort_by = "weight"
-weight = 19
-[extra]
-nav_key = "2023-0102/_index"
-+++

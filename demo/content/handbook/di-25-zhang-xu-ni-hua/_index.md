@@ -1,9 +1,0 @@
-+++
-title = "第 25 章 虚拟化"
-template = "section.html"
-render = false
-sort_by = "weight"
-weight = 26
-[extra]
-nav_key = "di-25-zhang-xu-ni-hua/_index"
-+++

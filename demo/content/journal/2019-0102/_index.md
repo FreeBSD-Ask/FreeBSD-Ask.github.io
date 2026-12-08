@@ -1,9 +1,0 @@
-+++
-title = "2019-0102 FreeBSD 入门"
-template = "section.html"
-render = false
-sort_by = "weight"
-weight = 43
-[extra]
-nav_key = "2019-0102/_index"
-+++

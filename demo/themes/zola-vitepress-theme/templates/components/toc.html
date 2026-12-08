@@ -1,6 +1,0 @@
-{# Page outline items. `outline_level` narrows the range (the reference site's
-   `themeConfig.outline.level`): "deep" is h2–h6, a number is one level, an
-   array is [min, max]. The page title h1 is skipped. #}
-{% component toc.items(items: array, min: integer = 2, max: integer = 6) %}
-{% for h in items %}{% if h.level >= min and h.level <= max %}<li><a class="outline-link" href="#{{ h.id }}" title="{{ h.title }}"><bdi>{{ h.title }}</bdi></a>{% if h.children %}<ul class="VPDocOutlineItem nested">{{<toc.items items={h.children} min={min} max={max} />}}</ul>{% endif %}</li>{% else %}{% if h.children %}{{<toc.items items={h.children} min={min} max={max} />}}{% endif %}{% endif %}{% endfor %}
-{% endcomponent %}
