@@ -78,10 +78,12 @@ zola serve
 
 只有一个工作流 `sync_deploy.yml`，它负责子模块同步、站点生成与提交：
 
-- **触发条件**：`main` 上任何影响站点生成的改动（`docs.json`、`bin/`、`static/`、`sources/`、`themes/`）、每天 01:30 UTC 的定时任务，以及手动 `workflow_dispatch`。`sources/`、`themes/` 的路径过滤同时覆盖子模块指针变化。
-- **执行内容**：`git submodule update --remote` 把主题与 17 份文档更新到上游最新提交，用 Bun 重新生成 `demo/`；`zola check` 与 `sh build.sh` 都通过后，才把 `demo/` 与子模块指针提交回 `main`。工作流自己提交的“更新生成的 Zola 站点”会被 `if` 条件跳过，不会形成循环。
-- **发布**：Vercel 项目的生产分支就是 `main`，`vercel.json` 只下载 Zola 0.23.6 的 musl 二进制，`buildCommand` 执行 `zola build` 并下载 Pagefind 1.6.0 生成索引——构建阶段不安装 Bun/Node.js。Bun 只出现在本工作流里。
-- **首次部署**：本工作流在 `main` 上任何生成输入变化时都会运行，因此合并后它会立即生成并提交 `demo/`；之后的 Vercel 构建就有完整的站点源文件。
+- **触发条件**：`main` 上任何影响站点生成的改动（`docs.json`、`vercel.json`、`bin/`、`static/`、`sources/`、`themes/`）、每天 01:30 UTC 的定时任务，以及手动 `workflow_dispatch`。`sources/`、`themes/` 的路径过滤同时覆盖子模块指针变化。
+- **执行内容**：`git submodule update --remote` 把主题与 17 份文档更新到上游最新提交，用 Bun 重新生成 `demo/`；`zola check` 与 `sh build.sh` 都通过后，才把站点源码（不含 `public/`）与 `vercel.json` 推送到 `zola-site`。部署分支每次用单个提交覆盖，提交信息记录本次使用的主题与各文档的提交号；回滚走 Vercel 的 Deployments 列表。
+- **发布**：Vercel 项目的生产分支是 `zola-site`，`vercel.json` 只下载 Zola 0.23.6 的 musl 二进制，`buildCommand` 执行 `zola build` 并下载 Pagefind 1.6.0 生成索引——构建阶段不安装 Bun/Node.js。Bun 只出现在本工作流里。
+- **凭据隔离**：checkout 设为 `persist-credentials: false`，构建步骤拿不到写入令牌；只有最后的发布步骤通过环境变量使用 `GITHUB_TOKEN`。
+- **子模块指针不在 `main` 回写**：`main` 始终由 `git submodule update --remote` 取最新上游，避免出现“部署内容与 `main` 记录不一致”。
+- **在 PR 分支手动触发**：只做构建验证，不推送部署分支。并发组按分支区分，验证运行不会顶掉 `main` 上等待中的部署。
 - **不再构建 PDF/EPUB**：电子书的生成与发布不属于本仓库 CI 的职责。
 - **不使用 GitHub Pages**：聚合站约 1.1 GB，超过 GitHub Pages 的 1 GB 上限。
 

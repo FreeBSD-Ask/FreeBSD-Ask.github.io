@@ -4,8 +4,9 @@ on:
   push:
     branches: [main]
     paths:
-      # 站点生成的全部输入：文档清单、转换脚本、站点壳资源、主题与各文档子模块。
+      # 站点生成与部署的全部输入。
       - docs.json
+      - vercel.json
       - bin/**
       - static/**
       - sources/**
@@ -18,14 +19,14 @@ on:
 
 # 发布由 Vercel 的 Git 集成完成：生产分支是 zola-site，Vercel 按 vercel.json 只用
 # musl 版 Zola 与 Pagefind 构建 demo/，不安装 Bun/Node.js。
-# 本工作流负责把子模块更新到最新、重新生成 demo/，校验通过后推到 zola-site；
-# 子模块指针的小改动同步回 main，方便追溯实际部署的是哪些版本。
+# 本工作流把主题与全部文档更到上游最新，重新生成 demo/，校验通过后推到 zola-site。
 # 聚合站约 1.1 GB，超过 GitHub Pages 的 1 GB 上限，因此不使用 Pages。
 permissions:
   contents: write
 
+# 按分支分组：在 PR 分支上手动触发的验证运行不会顶掉 main 上等待中的部署运行。
 concurrency:
-  group: generated-site
+  group: generated-site-${{ github.ref }}
   cancel-in-progress: false
 
 env:
@@ -33,10 +34,6 @@ env:
 
 jobs:
   build:
-    # 本工作流提交的“sync FreeBSD-Ask”会再次触发 push 事件，跳过以避免循环。
-    if: >-
-      github.event_name != 'push'
-      || !contains(github.event.head_commit.message, 'sync FreeBSD-Ask')
     runs-on: ubuntu-latest
     steps:
       - name: Show the timezone
@@ -48,8 +45,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          # 不写死 ref：push 与手动触发都检出触发分支，定时任务本身就在默认分支上。
-          # 这样在 PR 分支手动触发时，构建验证用的是分支自己的脚本。
+          # 构建阶段不保留写入凭据：接下来会运行分支里的转换器与主题模板，
+          # 只有最后的发布步骤才拿到令牌。
+          persist-credentials: false
           fetch-depth: 0 # 转换器用 git 提交时间生成“最后更新于”
           submodules: recursive
       - name: Update submodules
@@ -100,46 +98,48 @@ jobs:
           date
       - name: Publish to the deploy branch
         # 校验与构建都通过之后才推送，避免未经验证的站点进入 Vercel。
-        # 仅在 main 上推送；在 PR 分支上手动触发时只做构建验证。
+        # 只在 main 上发布；在 PR 分支手动触发时只做构建验证。
         if: github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # 部署分支只放 demo/ 与 vercel.json。生成站点约 470 MB，保留历史会让
-          # 仓库迅速膨胀，因此每次用一个提交覆盖；回滚走 Vercel 的 Deployments。
+          # 部署分支只放站点源码与 vercel.json，不含 demo/public 构建产物。
           publish="$RUNNER_TEMP/publish"
           rm -rf "$publish"
           mkdir -p "$publish"
           cp -r demo "$publish/demo"
+          rm -rf "$publish/demo/public" "$publish/demo/.build"
           cp vercel.json "$publish/vercel.json"
 
           git -C "$publish" init -q -b "$DEPLOY_BRANCH"
+          # 临时仓库没有全局身份，必须显式配置，否则 commit 会被拒绝。
+          git -C "$publish" config user.name "github-actions[bot]"
+          git -C "$publish" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C "$publish" add -A
-          if git -C "$publish" diff --cached --quiet; then
-            echo "生成的站点没有变化"
-            exit 0
-          fi
-          git -C "$publish" commit -q -m "更新生成的 Zola 站点"
 
-          # 把提交对象取回主仓库再推送，复用 checkout 已配置的凭据。
-          git fetch -q "$publish" "$DEPLOY_BRANCH:refs/deploy/latest"
-          git push --force origin refs/deploy/latest:refs/heads/"$DEPLOY_BRANCH"
-      - name: Commit submodule pointers
-        # 记录本次部署实际使用的主题与文档版本；只有这 18 行，不会撑大 main。
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sources themes
-          if git diff --cached --quiet; then
-            echo "子模块指针没有变化"
+          # 与当前部署分支的树比较；内容完全一致时不推送，避免空构建。
+          previous=""
+          if git -C "$publish" fetch -q origin "$DEPLOY_BRANCH:refs/deploy/previous" 2>/dev/null; then
+            previous="refs/deploy/previous"
+          fi
+          if [ -n "$previous" ] && git -C "$publish" diff --cached --quiet "$previous"; then
+            echo "生成的站点与当前部署分支一致，跳过推送"
             exit 0
           fi
-          git commit -m "sync FreeBSD-Ask"
-          for attempt in 1 2 3; do
-            if git push; then
-              exit 0
-            fi
-            echo "push 被拒绝，第 ${attempt} 次重试前先 rebase"
-            git pull --rebase --autostash
-          done
-          echo "推送子模块指针失败" >&2
-          exit 1
+
+          # 把本次实际使用的主题与文档版本记进提交信息，便于追溯部署内容；
+          # 不把这些指针回写 main，避免部署与 main 记录不一致。
+          {
+            echo "更新生成的 Zola 站点"
+            echo
+            echo "主题: $(git -C themes/zola-vitepress-theme rev-parse HEAD)"
+            while read -r sha path; do
+              echo "${path}: ${sha}"
+            done < <(git submodule status | awk '{print $1, $2}')
+          } > "$publish/commit-message.txt"
+          git -C "$publish" commit -q -F "$publish/commit-message.txt"
+
+          # 只在发布步骤使用令牌；构建阶段已通过 persist-credentials: false 隔离。
+          git -C "$publish" push --force \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            "HEAD:${DEPLOY_BRANCH}"
