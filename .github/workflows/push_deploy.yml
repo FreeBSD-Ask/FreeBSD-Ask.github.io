@@ -3,9 +3,11 @@ name: 🔗 手动部署 GitPage
 on:
   workflow_dispatch:
 
-# 发布由 Vercel 的 Git 集成完成；CI 只负责同步子模块与构建验证。
+# 发布由 Vercel 的 Git 集成完成；本工作流手动构建并把聚合站发布到 GitHub Pages（docs.bsdcn.org）。
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages
@@ -98,5 +100,21 @@ jobs:
           du -sh demo/public
           du -sh sources
           date
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo/public
 
   # 部署工作
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
