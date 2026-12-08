@@ -33,5 +33,6 @@ bun install
 bun run bin/build.ts
 
 cd demo
-bun install
-bun run build
+# 生成站点只带 build.sh；Pagefind 二进制来自仓库根的 bun install。
+export PATH="$(cd .. && pwd)/node_modules/.bin:$PATH"
+sh build.sh
