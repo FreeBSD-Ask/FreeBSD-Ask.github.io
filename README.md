@@ -30,7 +30,7 @@ GitBook <===> 各文档 GitHub 仓库（sources/*）
 - `docs.json`：参与聚合的文档清单（`slug`、目录、标题、仓库、静态资源模式）。
 - `static/`：站点品牌资源（`logo.svg`、`favicon.ico`），构建时写入生成站点的 `static/` 根目录；各书稿仓库不再保存站点图标。
 - `bin/build.ts`：按清单逐本转换，合并 `content/<slug>/`、`static/<slug>/`，生成每本书独立的侧栏与全站首页。
-- `demo/`：生成的 Zola 站点源码（`content/`、`static/`、`zola.toml`、`toc.doc.*.json`、`build.sh`）。它不提交到 `main`，由工作流推送到 `zola-site` 部署分支；Vercel 只构建该分支，构建阶段不需要 Bun 或 Node.js。
+- `demo/`：生成的 Zola 站点源码（`content/`、`static/`、`zola.toml`、`toc.doc.*.json`、`build.sh`），由工作流在 `main` 上重新生成并提交；Vercel 直接构建它，构建阶段不需要 Bun 或 Node.js。
 - `vercel.json`：按 Zola 官方文档使用自备的 musl 二进制——Install Command 下载 Zola 0.23.6，Build Command 执行 `zola build` 并下载 Pagefind 1.6.0 生成索引；已开启 `cleanUrls` 与 `trailingSlash`。
 - Vercel 的 Zola 预设只会下载 glibc 版 Zola，在它的构建镜像上跑不了 0.23.6，因此固定 `framework: null`。
 - Google Analytics 由主题预设 `presets/freebsd.json` 提供（加载脚本 `G-GKTJ5MJJ58`、配置 `G-31WQ8W3FF6`），多文档构建会写入聚合站根 `zola.toml`。
@@ -76,11 +76,12 @@ zola serve
 
 ## CI 与发布
 
-只有一个工作流 `sync_deploy.yml`，它负责子模块同步与站点生成：
+只有一个工作流 `sync_deploy.yml`，它负责子模块同步、站点生成与提交：
 
-- **触发条件**：`main` 上任何影响站点生成的改动（`docs.json`、`bin/`、`static/`、`sources/`、`themes/`）、每天 01:30 UTC 的定时任务，以及手动 `workflow_dispatch`。`sources/`、`themes/` 的路径过滤也覆盖了子模块指针变化。
-- **执行内容**：`git submodule update --remote` 把主题与 17 份文档更新到上游最新提交，用 Bun 重新生成 `demo/`，`zola check` 与 `sh build.sh` 通过后，把 `demo/` 与 `vercel.json` 推送到 `zola-site` 部署分支。
-- **发布**：Vercel 项目的生产分支是 `zola-site`，`vercel.json` 只下载 Zola 0.23.6 的 musl 二进制，`buildCommand` 执行 `zola build` 并下载 Pagefind 1.6.0 生成索引——构建阶段不安装 Bun/Node.js。主仓库本身不被 Vercel 构建。
+- **触发条件**：`main` 上任何影响站点生成的改动（`docs.json`、`bin/`、`static/`、`sources/`、`themes/`）、每天 01:30 UTC 的定时任务，以及手动 `workflow_dispatch`。`sources/`、`themes/` 的路径过滤同时覆盖子模块指针变化。
+- **执行内容**：`git submodule update --remote` 把主题与 17 份文档更新到上游最新提交，用 Bun 重新生成 `demo/`；`zola check` 与 `sh build.sh` 都通过后，才把 `demo/` 与子模块指针提交回 `main`。工作流自己提交的“更新生成的 Zola 站点”会被 `if` 条件跳过，不会形成循环。
+- **发布**：Vercel 项目的生产分支就是 `main`，`vercel.json` 只下载 Zola 0.23.6 的 musl 二进制，`buildCommand` 执行 `zola build` 并下载 Pagefind 1.6.0 生成索引——构建阶段不安装 Bun/Node.js。Bun 只出现在本工作流里。
+- **首次部署**：本工作流在 `main` 上任何生成输入变化时都会运行，因此合并后它会立即生成并提交 `demo/`；之后的 Vercel 构建就有完整的站点源文件。
 - **不再构建 PDF/EPUB**：电子书的生成与发布不属于本仓库 CI 的职责。
 - **不使用 GitHub Pages**：聚合站约 1.1 GB，超过 GitHub Pages 的 1 GB 上限。
 

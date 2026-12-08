@@ -4,24 +4,22 @@ on:
   push:
     branches: [main]
     paths:
-      # 站点生成的全部输入：文档清单、转换脚本、主题子模块、各文档子模块。
+      # 站点生成的全部输入：文档清单、转换脚本、站点壳资源、主题与各文档子模块。
       - docs.json
-      - bin/build.ts
-      - bin/install-pagefind.sh
+      - bin/**
       - static/**
       - sources/**
       - themes/**
       - .github/workflows/sync_deploy.yml
   schedule:
-    # 每天 01:30 UTC 拉取子模块最新提交
+    # 每天 01:30 UTC 拉取子模块最新提交（上游文档/主题更新不会改本仓库指针）
     - cron: '30 1 * * *'
   workflow_dispatch:
 
-# 发布由 Vercel 的 Git 集成完成（生产分支 zola-site）。本工作流负责：
-#   1. 子模块（主题 + 各文档）更新到最新提交；
-#   2. 重新生成 demo/；
-#   3. 校验并构建；
-#   4. 把生成结果推到 zola-site 分支，Vercel 只对该分支执行 zola build。
+# 发布由 Vercel 的 Git 集成完成：生产分支是 zola-site，Vercel 按 vercel.json 只用
+# musl 版 Zola 与 Pagefind 构建 demo/，不安装 Bun/Node.js。
+# 本工作流负责把子模块更新到最新、重新生成 demo/，校验通过后推到 zola-site；
+# 子模块指针的小改动同步回 main，方便追溯实际部署的是哪些版本。
 # 聚合站约 1.1 GB，超过 GitHub Pages 的 1 GB 上限，因此不使用 Pages。
 permissions:
   contents: write
@@ -30,8 +28,15 @@ concurrency:
   group: generated-site
   cancel-in-progress: false
 
+env:
+  DEPLOY_BRANCH: zola-site
+
 jobs:
   build:
+    # 本工作流提交的“sync FreeBSD-Ask”会再次触发 push 事件，跳过以避免循环。
+    if: >-
+      github.event_name != 'push'
+      || !contains(github.event.head_commit.message, 'sync FreeBSD-Ask')
     runs-on: ubuntu-latest
     steps:
       - name: Show the timezone
@@ -43,11 +48,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          ref: main
           fetch-depth: 0 # 转换器用 git 提交时间生成“最后更新于”
           submodules: recursive
       - name: Update submodules
-        # 主题与各文档都在 sources/、themes/ 下，统一更新到上游最新提交，
-        # 让“任意文档或站点壳更新”都能反映到生成结果里。
+        # 主题与各文档都在 themes/、sources/ 下，统一更新到上游最新提交，
+        # 让任意文档或站点壳的更新都反映到生成结果里。
         run: git submodule update --init --recursive --remote
       - name: Add swap
         # 全量转换 17 份文档时内存压力较大，沿用原有 16G swap 配置。
@@ -67,7 +73,7 @@ jobs:
         env:
           BASE_URL: https://doc.bsdcn.org
         run: bun run bin/build.ts
-      - name: Vendor theme for the generated site
+      - name: Vendor theme for the deployed site
         run: |
           # 转换器在 demo/themes 下建的是指向子模块的符号链接；要提交进部署分支的
           # 版本必须是真实文件，因为 Vercel 检出时不会初始化子模块。
@@ -92,17 +98,12 @@ jobs:
           du -sh sources
           date
       - name: Publish to the deploy branch
-        # 校验与构建都通过后才推送，避免未经验证的站点进入 Vercel。
-        env:
-          DEPLOY_BRANCH: zola-site
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # 校验与构建都通过之后才推送，避免未经验证的站点进入 Vercel。
+        # 仅在 main 上推送；在 PR 分支上手动触发时只做构建验证。
+        if: github.ref == 'refs/heads/main'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          # 部署分支只放 demo/ 与 vercel.json，且每次用单个提交覆盖：
-          # 生成站点约 470 MB，保留历史会让仓库迅速膨胀。需要回滚时用
-          # Vercel 的 Deployments 列表回到旧部署即可。
+          # 部署分支只放 demo/ 与 vercel.json。生成站点约 470 MB，保留历史会让
+          # 仓库迅速膨胀，因此每次用一个提交覆盖；回滚走 Vercel 的 Deployments。
           publish="$RUNNER_TEMP/publish"
           rm -rf "$publish"
           mkdir -p "$publish"
@@ -111,8 +112,33 @@ jobs:
 
           git -C "$publish" init -q -b "$DEPLOY_BRANCH"
           git -C "$publish" add -A
+          if git -C "$publish" diff --cached --quiet; then
+            echo "生成的站点没有变化"
+            exit 0
+          fi
           git -C "$publish" commit -q -m "更新生成的 Zola 站点"
 
           # 把提交对象取回主仓库再推送，复用 checkout 已配置的凭据。
           git fetch -q "$publish" "$DEPLOY_BRANCH:refs/deploy/latest"
           git push --force origin refs/deploy/latest:refs/heads/"$DEPLOY_BRANCH"
+      - name: Commit submodule pointers
+        # 记录本次部署实际使用的主题与文档版本；只有这 18 行，不会撑大 main。
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources themes
+          if git diff --cached --quiet; then
+            echo "子模块指针没有变化"
+            exit 0
+          fi
+          git commit -m "sync FreeBSD-Ask"
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "push 被拒绝，第 ${attempt} 次重试前先 rebase"
+            git pull --rebase --autostash
+          done
+          echo "推送子模块指针失败" >&2
+          exit 1
