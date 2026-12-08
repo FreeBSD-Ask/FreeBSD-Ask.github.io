@@ -6,7 +6,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 version="1.6.0"
-installed="$(pagefind --version 2>/dev/null | awk '{print $2}')"
+# 命令不存在时 `pagefind --version` 返回 127，在 set -e 下会直接中断脚本；
+# 先判断是否存在，再取值。
+installed=""
+if command -v pagefind >/dev/null 2>&1; then
+  installed="$(pagefind --version 2>&1 | awk '{print $2}')"
+fi
 if [ "$installed" = "$version" ]; then
   exit 0
 fi
