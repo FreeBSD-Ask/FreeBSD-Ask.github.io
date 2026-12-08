@@ -4,10 +4,11 @@
 
 ### Linux ###
 *~
-# demo/ 的生成源码提交进仓库供 Vercel 构建，只忽略构建产物与临时目录。
+# demo/ 由工作流生成并提交，只忽略构建产物与临时目录。
 demo/public/
 demo/.build/
 demo/pagefind
+demo/commit-message.txt
 /zola
 .local/
 

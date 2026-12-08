@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       # 站点生成与部署的全部输入。
+      - .gitmodules
       - docs.json
       - vercel.json
       - bin/**
@@ -17,20 +18,17 @@ on:
     - cron: '30 1 * * *'
   workflow_dispatch:
 
-# 发布由 Vercel 的 Git 集成完成：生产分支是 zola-site，Vercel 按 vercel.json 只用
+# 发布由 Vercel 的 Git 集成完成：生产分支是 main，Vercel 按 vercel.json 只用
 # musl 版 Zola 与 Pagefind 构建 demo/，不安装 Bun/Node.js。
-# 本工作流把主题与全部文档更到上游最新，重新生成 demo/，校验通过后推到 zola-site。
+# 本工作流把主题与全部文档更到上游最新，重新生成 demo/ 并提交回 main。
 # 聚合站约 1.1 GB，超过 GitHub Pages 的 1 GB 上限，因此不使用 Pages。
 permissions:
-  contents: write
+  contents: read
 
-# 按分支分组：在 PR 分支上手动触发的验证运行不会顶掉 main 上等待中的部署运行。
+# 按分支分组：PR 分支上的验证运行不会顶掉 main 上等待中的发布运行。
 concurrency:
   group: generated-site-${{ github.ref }}
   cancel-in-progress: false
-
-env:
-  DEPLOY_BRANCH: zola-site
 
 jobs:
   build:
@@ -45,8 +43,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          # 构建阶段不保留写入凭据：接下来会运行分支里的转换器与主题模板，
-          # 只有最后的发布步骤才拿到令牌。
+          # 本作业运行子模块里的转换器与主题模板，不能持有写入凭据。
           persist-credentials: false
           fetch-depth: 0 # 转换器用 git 提交时间生成“最后更新于”
           submodules: recursive
@@ -72,9 +69,9 @@ jobs:
         env:
           BASE_URL: https://doc.bsdcn.org
         run: bun run bin/build.ts
-      - name: Vendor theme for the deployed site
+      - name: Vendor theme for the committed site
         run: |
-          # 转换器在 demo/themes 下建的是指向子模块的符号链接；要提交进部署分支的
+          # 转换器在 demo/themes 下建的是指向子模块的符号链接；提交进仓库的
           # 版本必须是真实文件，因为 Vercel 检出时不会初始化子模块。
           rm -rf demo/themes/zola-vitepress-theme
           mkdir -p demo/themes/zola-vitepress-theme
@@ -96,50 +93,57 @@ jobs:
           du -sh demo/public
           du -sh sources
           date
-      - name: Publish to the deploy branch
-        # 校验与构建都通过之后才推送，避免未经验证的站点进入 Vercel。
-        # 只在 main 上发布；在 PR 分支手动触发时只做构建验证。
-        if: github.ref == 'refs/heads/main'
+      - name: Upload generated site
+        # 只上传站点源码，构建产物 public/ 与临时目录不进入制品。
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-site
+          path: |
+            demo/**
+            !demo/public/**
+            !demo/.build/**
+          retention-days: 1
+
+  publish:
+    # 发布在独立作业里完成：这里不检出子模块、不运行任何构建代码，
+    # 只取出刚生成的站点数据并提交，令牌不会暴露给构建流程。
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Download generated site
+        uses: actions/download-artifact@v4
+        with:
+          name: demo-site
+          path: demo
+      - name: Commit generated site
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # 部署分支只放站点源码与 vercel.json，不含 demo/public 构建产物。
-          publish="$RUNNER_TEMP/publish"
-          rm -rf "$publish"
-          mkdir -p "$publish"
-          cp -r demo "$publish/demo"
-          rm -rf "$publish/demo/public" "$publish/demo/.build"
-          cp vercel.json "$publish/vercel.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git -C "$publish" init -q -b "$DEPLOY_BRANCH"
-          # 临时仓库没有全局身份，必须显式配置，否则 commit 会被拒绝。
-          git -C "$publish" config user.name "github-actions[bot]"
-          git -C "$publish" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C "$publish" add -A
-
-          # 与当前部署分支的树比较；内容完全一致时不推送，避免空构建。
-          previous=""
-          if git -C "$publish" fetch -q origin "$DEPLOY_BRANCH:refs/deploy/previous" 2>/dev/null; then
-            previous="refs/deploy/previous"
-          fi
-          if [ -n "$previous" ] && git -C "$publish" diff --cached --quiet "$previous"; then
-            echo "生成的站点与当前部署分支一致，跳过推送"
+          # 跳过旧运行的重新发布：若这次运行的提交已不是 main 最新，
+          # 强推会覆盖更新的站点，因此直接退出。
+          git fetch -q origin main
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "此运行的提交已不是 main 最新，跳过发布"
             exit 0
           fi
 
-          # 把本次实际使用的主题与文档版本记进提交信息，便于追溯部署内容；
-          # 不把这些指针回写 main，避免部署与 main 记录不一致。
-          {
-            echo "更新生成的 Zola 站点"
-            echo
-            echo "主题: $(git -C themes/zola-vitepress-theme rev-parse HEAD)"
-            while read -r sha path; do
-              echo "${path}: ${sha}"
-            done < <(git submodule status | awk '{print $1, $2}')
-          } > "$publish/commit-message.txt"
-          git -C "$publish" commit -q -F "$publish/commit-message.txt"
-
-          # 只在发布步骤使用令牌；构建阶段已通过 persist-credentials: false 隔离。
-          git -C "$publish" push --force \
+          git add demo
+          if git diff --cached --quiet; then
+            echo "生成的站点没有变化"
+            exit 0
+          fi
+          git commit -m "更新生成的 Zola 站点"
+          git push \
             "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            "HEAD:${DEPLOY_BRANCH}"
+            HEAD:main
