@@ -1,0 +1,4 @@
+{# Inline badge: `{{<badge text="New" type="tip" />}}`. Types mirror the
+   default theme: tip, info, warning, danger. Only available when the page is
+   templated (not with `skip_content_templating = ["**/*.md"]`). #}
+{% component badge(text, type = "tip") %}<span class="VPBadge {{ type }}">{{ text }}</span>{% endcomponent %}

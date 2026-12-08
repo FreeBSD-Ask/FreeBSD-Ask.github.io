@@ -1,0 +1,17 @@
++++
+title = "Boot Option #7（启动选项 7）"
+template = "page.html"
+weight = 67
+date = 2026-07-23T02:19:47+08:00
+[extra]
+nav_key = "boot/boot-option-7"
+edit_path = "boot/boot-option-7.md"
+updated = "2026-07-23T02:19:47+08:00"
+prev = { title = "Boot Option #6（启动选项 6）", path = "@/uefi/boot/boot-option-6.md" }
+next = { title = "Boot Option #8（启动选项 8）", path = "@/uefi/boot/boot-option-8.md" }
++++
+# Boot Option #7（启动选项 7） {#boot-option-7-启动选项-7}
+
+本选项用于设置系统启动时的第七启动设备。当前六个启动设备均不可用时，系统将尝试从该设备启动。
+
+可用选项及说明同 Boot Option #1。

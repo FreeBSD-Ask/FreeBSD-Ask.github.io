@@ -1,0 +1,79 @@
+# 由 bin/build-multidoc-demo.ts 生成，请勿手工修改。
+base_url = "https://doc.bsdcn.org"
+title = "FreeBSD 中文文档"
+description = "FreeBSD 中文社区多文档演示"
+default_language = "zh-CN"
+theme = "zola-vitepress-theme"
+compile_sass = false
+minify_html = false
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["feed.xml"]
+feed_limit = 20
+hard_link_static = false
+skip_content_templating = ["**/*.md"]
+
+[slugify]
+paths = "safe"
+taxonomies = "on"
+anchors = "on"
+
+[markdown]
+smart_punctuation = false
+bottom_footnotes = true
+lazy_async_image = false
+github_alerts = true
+insert_anchor_links = "right"
+external_links_target_blank = true
+external_links_no_referrer = true
+external_links_external = false
+
+[markdown.highlighting]
+style = "inline"
+light_theme = "github-light"
+dark_theme = "github-dark"
+error_on_missing_language = false
+add_color_scheme = false
+data_attr_position = "pre"
+
+[link_checker]
+internal_level = "error"
+
+[extra]
+site_title = "FreeBSD 中文社区"
+logo = "logo.svg"
+logo_width = 24
+logo_height = 24
+favicon = "favicon.ico"
+feed_url = "https://doc.bsdcn.org/feed.rss"
+outline_level = "deep"
+pagefind = true
+math = true
+lightbox = true
+copy_code = true
+analytics_google = "G-31WQ8W3FF6"
+analytics_google_loader = "G-GKTJ5MJJ58"
+nav = [
+  { text = "FreeBSD 从入门到跑路", link = "@/book/_index.md" },
+  { text = "FreeBSD 中文手册", link = "@/handbook/_index.md" },
+  { text = "FreeBSD 期刊", link = "@/journal/_index.md" },
+  { text = "FreeBSD Port 开发者手册", link = "@/porter/_index.md" },
+  { text = "FreeBSD 中文翻译文章", link = "@/articles/_index.md" },
+  { text = "FreeBSD 状态报告", link = "@/status/_index.md" },
+  { text = "FreeBSD 中文发行说明", link = "@/relnotes/_index.md" },
+  { text = "OpenZFS 中文文档", link = "@/openzfs/_index.md" },
+  { text = "OpenBSD 手册", link = "@/openbsd/_index.md" },
+  { text = "FreeBSD 架构手册", link = "@/arch/_index.md" },
+  { text = "FreeBSD 12.x/13.x FAQ", link = "@/faq/_index.md" },
+  { text = "UEFI/BIOS 注解", link = "@/uefi/_index.md" },
+  { text = "UNIX 生活：写给每个人的指南", link = "@/lifewithunix/_index.md" },
+  { text = "4.3BSD UNIX 操作系统设计与实现", link = "@/bsd43/_index.md" },
+  { text = "4.4BSD 操作系统设计与实现", link = "@/bsd44/_index.md" },
+  { text = "Unix 痛恨者手册", link = "@/unix-haters/_index.md" },
+  { text = "UNIX 四分之一世纪", link = "@/quarter/_index.md" },
+  { text = "FreeBSD 中文社区", link = "https://bsdcn.org" },
+  { text = "视频教程Ⅰ", link = "https://www.bilibili.com/video/BV1Qji2YLEgS/" },
+]
+social_links = [
+  { icon = "rss", link = "/feed.rss", label = "RSS" }
+]

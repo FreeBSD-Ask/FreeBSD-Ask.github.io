@@ -1,0 +1,38 @@
+// Inline badges (VPBadge). Types: tip, info, warning, danger.
+
+.VPBadge {
+  display: inline-block;
+  margin-inline-start: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  padding: 0 0.625rem;
+  line-height: 1.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.VPBadge.tip {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-soft);
+}
+
+.VPBadge.info {
+  border-color: var(--vp-c-indigo-1, var(--vp-c-brand-1));
+  color: var(--vp-c-indigo-1, var(--vp-c-brand-1));
+  background-color: var(--vp-c-indigo-soft, var(--vp-c-brand-soft));
+}
+
+.VPBadge.warning {
+  border-color: var(--vp-c-yellow-1, #b7791f);
+  color: var(--vp-c-yellow-1, #b7791f);
+  background-color: var(--vp-c-yellow-soft, rgba(183, 121, 31, 0.14));
+}
+
+.VPBadge.danger {
+  border-color: var(--vp-c-red-1, #c53030);
+  color: var(--vp-c-red-1, #c53030);
+  background-color: var(--vp-c-red-soft, rgba(197, 48, 48, 0.14));
+}

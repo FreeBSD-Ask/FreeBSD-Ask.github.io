@@ -1,0 +1,24 @@
++++
+title = "操作指南"
+sort_by = "weight"
+template = "section.html"
+weight = 0
+[extra]
+nav_key = "miscellaneous/howto/README"
+edit_path = "miscellaneous/howto/README.md"
+updated = "2026-07-04T00:39:11+08:00"
+prev = { title = "OpenBSD 速查表", path = "@/openbsd/miscellaneous/openbsd-cheatsheet.md" }
+next = { title = "安装 Z shell（zsh）", path = "@/openbsd/miscellaneous/howto/zsh.md" }
++++
+# 操作指南 {#操作指南}
+
+操作指南针对常见的 OpenBSD 任务给出聚焦步骤。每篇指南偏重直接可用命令、最少前置假设，并附可按本地策略调整的配置示例。
+
+## 可用指南 {#可用指南}
+
+- [搭建简易路由器与防火墙](@/openbsd/miscellaneous/howto/router-firewall.md)
+  ——配置路由、NAT、DHCP 与本地 DNS 缓存。
+- [安装 Z shell](@/openbsd/miscellaneous/howto/zsh.md)
+  ——为用户账号安装并配置 `zsh`。
+- [部署 WordPress](@/openbsd/miscellaneous/howto/wordpress.md)
+  ——用 httpd、PHP-FPM 与 MariaDB 部署 WordPress。

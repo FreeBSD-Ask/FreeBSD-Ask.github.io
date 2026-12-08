@@ -1,0 +1,33 @@
++++
+title = "zvolwait(1)"
+template = "page.html"
+weight = 88
+date = 2026-11-25T10:24:39+08:00
+[extra]
+nav_key = "man/1/zvol_wait.1"
+edit_path = "man/1/zvol_wait.1.md"
+updated = "2026-11-25T10:24:39+08:00"
+prev = { title = "ztest(1)", path = "@/openzfs/man/1/ztest.1.md" }
+next = { title = "spl(4)", path = "@/openzfs/man/4/spl.4.md" }
++++
+# zvol_wait(1) {#zvolwait-1}
+
+## 名称 {#名称}
+
+`zvol_wait` — 等待 ZFS 卷的链接在 `/dev` 中出现
+
+## 概述 {#概述}
+
+```sh,label=sh
+zvol_wait
+```
+
+## 说明 {#说明}
+
+当导入某 ZFS 池时，其内部的卷会作为块设备出现。随着它们的注册，udev(7) 会异步地在 `/dev/zvol` 下使用卷名创建符号链接。`zvol_wait` 会等待上述全部的符号链接创建完成后再退出。
+
+## 参考文献 {#参考文献}
+
+udev(7)
+
+2021 年 5 月 27 日  Debian

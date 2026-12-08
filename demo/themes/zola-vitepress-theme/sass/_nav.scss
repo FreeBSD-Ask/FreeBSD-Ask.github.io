@@ -1,0 +1,1131 @@
+// Navigation: bar, search button slot, flyouts (languages, `⋯`), appearance
+// switch, social links, hamburger and the mobile nav screen.
+//
+// Ported from the reference site's default theme, scoped component styles
+// (MIT): navigation bar and title, menus, flyouts, translations, appearance
+// switch, social links, extra menu, hamburger and mobile screen.
+//
+// The upstream components scope those rules to the component's own template
+// plus the root of child components, via `[data-v-…]` attributes. The same
+// reach is expressed here with the component's root class and child
+// combinators, so a rule can never leak onto a same-named class nested
+// deeper — `.VPNavBar .container` would also hit the hamburger's
+// `span.container`, for instance.
+
+// VPNav ---------------------------------------------------------------------
+
+.VPNav {
+  position: relative;
+  top: var(--vp-layout-top-height, 0px);
+  inset-inline-start: 0;
+  z-index: var(--vp-z-index-nav);
+  width: 100%;
+  pointer-events: none;
+}
+
+@media (min-width: 60rem) {
+  .VPNav {
+    position: fixed;
+  }
+}
+
+// VPNavBar ------------------------------------------------------------------
+
+.VPNavBar {
+  position: relative;
+  z-index: 1;
+  height: var(--vp-nav-height);
+  pointer-events: none;
+  white-space: nowrap;
+  // inline-start edge of the background surface and divider — on doc pages the
+  // sidebar column paints its own surface up to this offset
+  --vp-nav-col-offset: 0px;
+}
+
+// the single background surface — every state change below is color-only,
+// so nothing ever moves
+.VPNavBar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline: var(--vp-nav-col-offset) 0;
+  z-index: -1;
+  background-color: var(--vp-nav-bg-color);
+  -webkit-backdrop-filter: var(--vp-nav-backdrop-filter);
+  backdrop-filter: var(--vp-nav-backdrop-filter);
+  transition: background-color 0.25s;
+}
+
+// below 60rem the bar scrolls with the page, so home stays transparent
+.VPNavBar.home::before {
+  background-color: transparent;
+}
+
+@media (min-width: 60rem) {
+  .VPNavBar.home::before {
+    background-color: var(--vp-nav-bg-color);
+  }
+
+  .VPNavBar.home.top::before {
+    background-color: var(--vp-nav-home-bg-color);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .VPNavBar.has-sidebar {
+    --vp-nav-col-offset: var(--vp-sidebar-width);
+  }
+}
+
+@media (min-width: 90rem) {
+  .VPNavBar.has-sidebar {
+    --vp-nav-col-offset: calc(
+      (100% - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width)
+    );
+  }
+}
+
+.VPNavBar.screen-open::before {
+  transition: none;
+  background-color: var(--vp-nav-bg-color);
+}
+
+// between 60rem and 80rem the local nav is pinned right under the bar and
+// its surface extends up behind it, carrying the paint for both bars
+// (range syntax kept from the upstream component style; Sass passes it through)
+@media (60rem <= width < 80rem) {
+  .VPNavBar.has-local-nav::before {
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.VPNavBar > .wrapper {
+  padding-block: 0;
+  padding-inline: 1.5rem 0.5rem;
+}
+
+@media (min-width: 48rem) {
+  .VPNavBar > .wrapper {
+    padding: 0 2rem;
+  }
+}
+
+.VPNavBar > .wrapper > .container {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: calc(var(--vp-layout-max-width) - 4rem);
+  height: var(--vp-nav-height);
+  pointer-events: none;
+}
+
+.VPNavBar > .wrapper > .container > .title,
+.VPNavBar > .wrapper > .container > .content {
+  pointer-events: none;
+}
+
+.VPNavBar > .wrapper > .container * {
+  pointer-events: auto;
+}
+
+.VPNavBar > .wrapper > .container > .title {
+  // below the overflow engine's range the title is the only shrinkable
+  // piece, truncating instead of running over search and the hamburger
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  // the overflow engine measures fixed occupancy around a rigid title
+  .VPNavBar > .wrapper > .container > .title {
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 60rem) {
+  // reserve the sidebar column only when it is present; otherwise the title
+  // keeps its natural width and search sits right next to it
+  .VPNavBar.has-sidebar > .wrapper > .container > .title {
+    min-width: calc(var(--vp-sidebar-width) - 2rem);
+    max-width: calc(var(--vp-sidebar-width) - 2rem);
+  }
+}
+
+.VPNavBar > .wrapper > .container > .content {
+  flex-grow: 1;
+  // below the engine's range the controls stay rigid and the title absorbs
+  // all the shrink
+  flex-shrink: 0;
+}
+
+@media (min-width: 48rem) {
+  // same specificity as the rule above so this one wins, as the scoped originals tie
+  .VPNavBar > .wrapper > .container > .content {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+}
+
+.VPNavBar .content-body {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: var(--vp-nav-height);
+}
+
+@media (min-width: 48rem) {
+  // keeps search on the title's side when there is no nav menu to grow
+  // into the middle; with a menu present its flex-grow wins and this
+  // margin resolves to zero
+  .VPNavBar .content-body > .search {
+    margin-inline-end: auto;
+  }
+}
+
+// collapsed into the `⋯` menu — kept mounted (hidden, out of the a11y tree
+// and tab order) so its natural width stays measurable
+.VPNavBar .content-body > .collapsed {
+  visibility: hidden;
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+// separators between whichever cluster units are currently in the bar
+.VPNavBar .content-body > :where(.menu, .translations, .appearance, .social-links) + :where(.translations, .appearance, .social-links)::before {
+  margin-inline: 0.5rem;
+  width: 1px;
+  height: 1.5rem;
+  background-color: var(--vp-c-divider);
+  content: "";
+}
+
+.VPNavBar .content-body > :where(.menu, .translations) + .appearance::before {
+  margin-inline-end: 1rem;
+}
+
+.VPNavBar .content-body > .appearance + .social-links::before {
+  margin-inline-start: 1rem;
+}
+
+.VPNavBar .content-body > .social-links {
+  margin-inline-end: -0.5rem;
+}
+
+.VPNavBar > .divider {
+  position: relative;
+  // above the background surface, below the bar's content — an open flyout
+  // panel overlaps the bar's bottom edge and must cover the rule
+  z-index: -1;
+  // own layer — Safari otherwise sorts the rule behind the sticky local
+  // nav's surface in their overlapping row (#5399)
+  transform: translateZ(0);
+  width: 100%;
+  height: 1px;
+  padding-inline-start: var(--vp-nav-col-offset);
+}
+
+// the sidebar-column segment of the bottom rule — inset from the column
+// edges so it lines up with the sidebar's own group dividers
+.VPNavBar.has-sidebar > .divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: calc(var(--vp-nav-col-offset) - var(--vp-sidebar-width) + 2rem);
+  width: calc(var(--vp-sidebar-width) - 4rem);
+  height: 1px;
+  background-color: var(--vp-c-divider);
+}
+
+.VPNavBar > .divider > .divider-line {
+  width: 100%;
+  height: 1px;
+  transition: background-color 0.25s;
+}
+
+.VPNavBar:not(.home) > .divider > .divider-line {
+  background-color: var(--vp-nav-divider-color);
+}
+
+@media (min-width: 60rem) {
+  .VPNavBar:not(.home.top) > .divider > .divider-line {
+    background-color: var(--vp-nav-divider-color);
+  }
+}
+
+.VPNavBar.screen-open > .divider > .divider-line {
+  background-color: var(--vp-c-divider);
+}
+
+// VPNavBarTitle -------------------------------------------------------------
+
+.VPNavBarTitle > .title {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--vp-nav-height);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  transition: opacity 0.25s;
+}
+
+// wherever the bar runs out of room, the title text gives way first
+.VPNavBarTitle > .title > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// The CJK body font is wider than the reference stack; on 320–360px screens
+// it would otherwise truncate "FreeBSD 中文社区" behind the search button.
+@media (max-width: 22.5rem) {
+  .VPNavBarTitle > .title {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .VPNavBarTitle > .title {
+    flex-shrink: 0;
+  }
+
+  // the sidebar column has a fixed width — truncate at the divider
+  // segment's edge (2rem inset from the column); the outer column box
+  // keeps its full reserved width
+  .VPNavBarTitle.has-sidebar {
+    max-width: calc(var(--vp-sidebar-width) - 4rem);
+  }
+}
+
+.VPNavBarTitle > .title > .logo {
+  flex: none;
+  margin-inline-end: 0.5rem;
+  height: var(--vp-nav-logo-height);
+}
+
+html:not(.dark) .VPImage.dark {
+  display: none;
+}
+
+html.dark .VPImage.light {
+  display: none;
+}
+
+// VPLink --------------------------------------------------------------------
+
+.vp-external-link-icon::after {
+  color: var(--vp-c-text-3);
+}
+
+// VPIcon --------------------------------------------------------------------
+
+.VPIcon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+}
+
+.VPIcon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+// VPNavMenu / VPNavMenuLink -------------------------------------------------
+
+.VPNavBarMenu {
+  position: relative;
+  display: none;
+  min-width: 0;
+}
+
+.VPNavBarMenu .list {
+  display: flex;
+  justify-content: flex-end;
+}
+
+// collapsed into the `⋯` menu — kept mounted (hidden, out of the a11y tree
+// and tab order) so its natural width stays measurable
+.VPNavBarMenu .list > li.collapsed {
+  visibility: hidden;
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+@media (min-width: 48rem) {
+  .VPNavBarMenu {
+    display: flex;
+    flex-grow: 1;
+    justify-content: flex-end;
+  }
+}
+
+.VPNavMenuLink {
+  color: var(--vp-c-text-1);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.25s;
+}
+
+.VPNavMenuLink:hover,
+.VPNavMenuLink.active {
+  color: var(--vp-c-brand-1);
+}
+
+.VPNavBarMenuLink {
+  display: flex;
+  align-items: center;
+  min-height: var(--vp-nav-height);
+  padding: 0 0.75rem;
+  line-height: 1.5;
+}
+
+.VPNavScreenMenuLink {
+  display: block;
+  border-bottom: 1px solid var(--vp-c-divider);
+  padding: 0.75rem 0 0.6875rem;
+  line-height: 1.7142857;
+  transition: border-color 0.25s, color 0.25s;
+}
+
+// VPFlyout (shared by the language switch and the `⋯` menu) -----------------
+
+.VPFlyout {
+  position: relative;
+}
+
+.VPFlyout:hover {
+  color: var(--vp-c-brand-1);
+  transition: color 0.25s;
+}
+
+.VPFlyout:hover .text {
+  color: var(--vp-c-text-2);
+}
+
+.VPFlyout:hover .icon {
+  fill: var(--vp-c-text-2);
+}
+
+.VPFlyout.active .text {
+  color: var(--vp-c-brand-1);
+}
+
+.VPFlyout.active:hover .text {
+  color: var(--vp-c-brand-2);
+}
+
+// closing is snappier than opening so a panel doesn't linger over the
+// neighboring flyout's panel while sweeping across the bar
+.VPFlyout .button[aria-expanded="false"] + .menu {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.1s, visibility 0.1s;
+}
+
+.VPFlyout .button[aria-expanded="true"] + .menu {
+  opacity: 1;
+  visibility: visible;
+}
+
+.VPFlyout .button {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  height: var(--vp-nav-height);
+  color: var(--vp-c-text-1);
+  transition: color 0.5s;
+}
+
+.VPFlyout .text {
+  display: flex;
+  align-items: center;
+  line-height: 1.5;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+  transition: color 0.25s;
+}
+
+.VPFlyout .option-icon {
+  font-size: 1rem;
+}
+
+.VPFlyout .text-icon {
+  margin-inline-start: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.VPFlyout .icon {
+  font-size: 1.25rem;
+  transition: fill 0.25s;
+}
+
+.VPFlyout .menu {
+  position: absolute;
+  top: calc(var(--vp-nav-height) / 2 + 1.25rem);
+  inset-inline-end: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0.25s;
+}
+
+// VPMenu / VPMenuLink -------------------------------------------------------
+
+.VPMenu {
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  min-width: 8rem;
+  border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg-elv);
+  box-shadow: var(--vp-shadow-3);
+  transition: background-color 0.5s;
+  max-height: calc(100vh - var(--vp-nav-height));
+  overflow-y: auto;
+}
+
+.VPMenu .group {
+  margin: 0 -0.75rem;
+  padding: 0 0.75rem 0.75rem;
+}
+
+.VPMenu .group + .group {
+  border-top: 1px solid var(--vp-c-divider);
+  padding: 0.6875rem 0.75rem 0.75rem;
+}
+
+.VPMenu .group:last-child {
+  padding-bottom: 0;
+}
+
+.VPMenu .group + .item {
+  border-top: 1px solid var(--vp-c-divider);
+  padding: 0.6875rem 1rem 0;
+}
+
+.VPMenu .item {
+  padding: 0 1rem;
+  white-space: nowrap;
+}
+
+.VPMenuLink > .link {
+  display: block;
+  border-radius: 0.375rem;
+  padding: 0 0.75rem;
+  line-height: 2.2857143;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+  text-align: start;
+  white-space: nowrap;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.VPMenuLink > .link:hover {
+  color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-default-soft);
+}
+
+.VPMenuLink > .link.active {
+  color: var(--vp-c-brand-1);
+}
+
+.VPNavScreen .VPMenuLink {
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+
+.VPNavScreen .VPMenuLink > .link {
+  display: block;
+  margin-inline-start: 0.75rem;
+  border-radius: 0;
+  padding: 0;
+  font-weight: 400;
+  white-space: normal;
+}
+
+.VPNavScreen .VPMenuLink > .link:hover {
+  background-color: transparent;
+}
+
+// VPMenuGroup (titled groups inside the `⋯` menu and the mobile accordion) ---
+
+.VPMenuGroup {
+  margin: 0.75rem -0.75rem 0;
+  border-top: 1px solid var(--vp-c-divider);
+  padding: 0.75rem 0.75rem 0;
+}
+
+.VPMenuGroup:first-child {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.VPMenuGroup + .VPMenuGroup {
+  margin-top: 0.75rem;
+}
+
+.VPMenuGroup > .title {
+  padding: 0 0.75rem;
+  line-height: 2.2857143;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+
+.VPMenuGroup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.VPMenuGroup .VPMenuGroup {
+  margin: 0;
+  border-top: 0;
+  padding: 0.5rem 0 0;
+}
+
+.VPMenuGroup .VPMenuGroup:first-child {
+  padding-top: 0;
+}
+
+.VPNavScreen .VPMenuGroup {
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+
+.VPNavScreen .VPMenuGroup > .title {
+  padding: 0;
+  line-height: 2.4615385;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: normal;
+}
+
+// VPNavScreenMenuGroup (mobile accordion for a nav group) -------------------
+
+.VPNavScreenMenuGroup {
+  border-bottom: 1px solid var(--vp-c-divider);
+  transition: border-color 0.5s;
+}
+
+.VPNavScreenMenuGroup.open {
+  padding-bottom: 0.625rem;
+}
+
+.VPNavScreenMenuGroup > .button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 0.75rem 0.6875rem;
+  padding-inline: 0 0.25rem;
+  width: 100%;
+  line-height: 1.7142857;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+  transition: color 0.25s;
+}
+
+.VPNavScreenMenuGroup.open > .button,
+.VPNavScreenMenuGroup.active > .button {
+  color: var(--vp-c-brand-1);
+}
+
+.VPNavScreenMenuGroup.open > .button > .button-icon {
+  transform: rotate(45deg);
+}
+
+.VPNavScreenMenuGroup > .button > .button-icon {
+  transition: transform 0.25s;
+}
+
+.VPNavScreenMenuGroup > .items[hidden] {
+  display: none;
+}
+
+.VPNavScreenMenuGroup .VPMenuGroup {
+  padding-top: 0.25rem;
+}
+
+.VPNavScreenMenuGroupLink {
+  display: block;
+  margin-inline-start: 0.75rem;
+  border-radius: 0;
+  padding: 0;
+  font-weight: 400;
+  white-space: normal;
+}
+
+// VPNavBarMenuGroup (desktop dropdown) --------------------------------------
+
+.VPNavBarMenuGroup .menu {
+  min-width: 12rem;
+}
+
+.VPNavBarMenuGroup .VPMenu > .items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// VPNavTranslations ---------------------------------------------------------
+// Three variants of the same list: the inline bar flyout, a titled group
+// inside the `⋯` menu and an accordion inside the nav screen.
+
+.VPNavBarTranslations {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .VPNavBarTranslations {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.VPNavBarTranslations .title {
+  padding-block: 0;
+  padding-inline: 0.75rem 1.5rem;
+  line-height: 2.2857143;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+// menu-group variant (inside the `⋯` menu) — matches the menu group titles
+.VPNavTranslations.group > .title {
+  padding: 0 0.75rem;
+  line-height: 2.2857143;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+}
+
+// accordion variant (inside the nav screen)
+.VPNavScreenTranslations .title {
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+}
+
+.VPNavScreenTranslations .icon {
+  font-size: 1rem;
+}
+
+.VPNavScreenTranslations .icon.lang {
+  margin-inline-end: 0.5rem;
+}
+
+.VPNavScreenTranslations .icon.chevron {
+  margin-inline-start: 0.25rem;
+  transition: transform 0.25s;
+}
+
+.VPNavScreenTranslations.open .icon.chevron {
+  transform: rotate(-90deg);
+}
+
+.VPNavScreenTranslations .list {
+  padding-block: 0.25rem 0;
+  padding-inline: 1.5rem 0;
+}
+
+.VPNavScreenTranslations .link {
+  line-height: 2.4615385;
+  font-size: 0.8125rem;
+  color: var(--vp-c-text-1);
+}
+
+// VPNavAppearance -----------------------------------------------------------
+
+.VPNavBarAppearance {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .VPNavBarAppearance {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.VPNavAppearance .text {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+}
+
+// labeled row inside the nav screen
+.VPNavScreenAppearance {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 0.5rem;
+  padding-block: 0.75rem;
+  padding-inline: 1rem 0.875rem;
+  background-color: var(--vp-c-bg-soft);
+}
+
+.VPNavScreenAppearance .text {
+  line-height: 2;
+}
+
+// labeled row inside the `⋯` menu
+.menu-appearance {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-width: 11rem;
+  padding: 0 0.75rem;
+}
+
+// matches the menu group titles
+.menu-appearance .text {
+  line-height: 2.2857143;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+// VPSwitch / VPSwitchAppearance ---------------------------------------------
+
+.VPSwitch {
+  position: relative;
+  border-radius: 0.6875rem;
+  display: block;
+  width: 2.5rem;
+  height: 1.375rem;
+  flex-shrink: 0;
+  border: 1px solid var(--vp-input-border-color);
+  background-color: var(--vp-input-switch-bg-color);
+  transition: border-color 0.25s !important;
+}
+
+.VPSwitch:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.VPSwitch .check {
+  position: absolute;
+  top: 1px;
+  inset-inline-start: 1px;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background-color: var(--vp-c-neutral-inverse);
+  box-shadow: var(--vp-shadow-1);
+  transition: transform 0.25s !important;
+}
+
+.VPSwitch .icon {
+  position: relative;
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.VPSwitch .icon [class^="vpi-"] {
+  position: absolute;
+  top: 0.1875rem;
+  inset-inline-start: 0.1875rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  color: var(--vp-c-text-2);
+}
+
+.dark .VPSwitch .icon [class^="vpi-"] {
+  color: var(--vp-c-text-1);
+  transition: opacity 0.25s !important;
+}
+
+.VPSwitchAppearance .sun {
+  opacity: 1;
+}
+
+.VPSwitchAppearance .moon {
+  opacity: 0;
+}
+
+.dark .VPSwitchAppearance .sun {
+  opacity: 0;
+}
+
+.dark .VPSwitchAppearance .moon {
+  opacity: 1;
+}
+
+.dark .VPSwitchAppearance .check {
+  transform: translateX(calc(1.125rem * var(--vp-direction-multiplier)));
+}
+
+// Social links --------------------------------------------------------------
+
+// VPSocialLinks' own `display:flex` must come first: both selectors have the
+// same specificity, so the bar-only `display:none` has to be declared after it
+// to keep the icon out of the 48rem-and-below navbar.
+.VPSocialLinks {
+  display: flex;
+  justify-content: center;
+}
+
+.VPNavBarSocialLinks {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .VPNavBarSocialLinks {
+    display: flex;
+    align-items: center;
+  }
+}
+
+// Reset styles from vp-doc if used in markdown
+.vp-doc .VPSocialLinks,
+.vp-doc .VPSocialLinks > li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.VPSocialLink {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--vp-c-text-2);
+  transition: color 0.5s;
+}
+
+.VPSocialLink:hover {
+  color: var(--vp-c-text-1);
+  transition: color 0.25s;
+}
+
+// keeps a nested custom svg centered instead of baseline-aligned
+.VPSocialLink > span {
+  display: flex;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.VPSocialLink svg {
+  fill: currentColor;
+}
+
+// VPNavBarExtra (the `⋯` flyout) --------------------------------------------
+
+.VPNavBarExtra {
+  display: none;
+  margin-inline-end: -0.75rem;
+}
+
+@media (min-width: 48rem) {
+  .VPNavBarExtra {
+    display: block;
+  }
+}
+
+.VPNavBarExtra .item.social-links {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+}
+
+.VPNavBarExtra .social-links-list {
+  margin: -0.25rem -0.5rem;
+}
+
+// VPNavBarHamburger ---------------------------------------------------------
+
+.VPNavBarHamburger {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  height: var(--vp-nav-height);
+}
+
+@media (min-width: 48rem) {
+  .VPNavBarHamburger {
+    display: none;
+  }
+}
+
+.VPNavBarHamburger .container {
+  position: relative;
+  width: 1rem;
+  height: 0.875rem;
+  overflow: hidden;
+  scale: var(--vp-direction-multiplier) 1;
+}
+
+.VPNavBarHamburger:hover .top {
+  top: 0;
+  transform: translateX(0.25rem);
+}
+
+.VPNavBarHamburger:hover .middle {
+  top: 0.375rem;
+  transform: translateX(0);
+}
+
+.VPNavBarHamburger:hover .bottom {
+  top: 0.75rem;
+  transform: translateX(0.5rem);
+}
+
+.VPNavBarHamburger.active .top {
+  top: 0.375rem;
+  transform: translateX(0) rotate(225deg);
+}
+
+.VPNavBarHamburger.active .middle {
+  top: 0.375rem;
+  transform: translateX(1rem);
+}
+
+.VPNavBarHamburger.active .bottom {
+  top: 0.375rem;
+  transform: translateX(0) rotate(135deg);
+}
+
+.VPNavBarHamburger.active:hover .top,
+.VPNavBarHamburger.active:hover .middle,
+.VPNavBarHamburger.active:hover .bottom {
+  background-color: var(--vp-c-text-2);
+  transition: top 0.25s, background-color 0.25s, transform 0.25s;
+}
+
+.VPNavBarHamburger .top,
+.VPNavBarHamburger .middle,
+.VPNavBarHamburger .bottom {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 1rem;
+  height: 0.125rem;
+  background-color: var(--vp-c-text-1);
+  transition: top 0.25s, background-color 0.5s, transform 0.25s;
+}
+
+.VPNavBarHamburger .top {
+  top: 0;
+  transform: translateX(0);
+}
+
+.VPNavBarHamburger .middle {
+  top: 0.375rem;
+  transform: translateX(0.5rem);
+}
+
+.VPNavBarHamburger .bottom {
+  top: 0.75rem;
+  transform: translateX(0.25rem);
+}
+
+// VPNavScreen ---------------------------------------------------------------
+
+.VPNavScreen {
+  position: fixed;
+  inset: 0;
+  padding: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 1px) 2rem 0;
+  width: 100%;
+  background-color: var(--vp-nav-screen-bg-color);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transition: background-color 0.25s;
+  pointer-events: auto;
+}
+
+// <Transition name="fade"> as played by static/js/theme.js
+.VPNavScreen.fade-enter-active,
+.VPNavScreen.fade-leave-active {
+  transition: opacity 0.25s;
+}
+
+.VPNavScreen.fade-enter-active .container,
+.VPNavScreen.fade-leave-active .container {
+  transition: transform 0.25s ease;
+}
+
+.VPNavScreen.fade-enter-from,
+.VPNavScreen.fade-leave-to {
+  opacity: 0;
+}
+
+.VPNavScreen.fade-enter-from .container,
+.VPNavScreen.fade-leave-to .container {
+  transform: translateY(-0.5rem);
+}
+
+@media (min-width: 48rem) {
+  .VPNavScreen {
+    display: none;
+  }
+}
+
+.VPNavScreen .container {
+  margin: 0 auto;
+  padding: 1.5rem 0 6rem;
+  max-width: 18rem;
+}
+
+.VPNavScreen .menu + .translations,
+.VPNavScreen .menu + .appearance,
+.VPNavScreen .translations + .appearance {
+  margin-top: 1.5rem;
+}
+
+.VPNavScreen .menu + .social-links,
+.VPNavScreen .appearance + .social-links {
+  margin-top: 1rem;
+}
+
+// VPSkipLink ----------------------------------------------------------------
+
+.VPSkipLink {
+  position: fixed;
+  top: 0.5rem;
+  inset-inline-start: 0.5rem;
+  padding: 0.5rem 1rem;
+  z-index: 999;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--vp-c-brand-1);
+  box-shadow: var(--vp-shadow-3);
+  background-color: var(--vp-c-bg);
+}
+
+.VPSkipLink:focus {
+  height: auto;
+  width: auto;
+  clip: auto;
+  clip-path: none;
+}
+
+@media (min-width: 80rem) {
+  .VPSkipLink {
+    top: 0.875rem;
+    inset-inline-start: 1rem;
+  }
+}

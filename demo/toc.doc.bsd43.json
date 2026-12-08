@@ -1,0 +1,1403 @@
+{
+  "groups": [
+    {
+      "title": "Table of contents",
+      "items": [
+        {
+          "title": "4.3BSD UNIX 操作系统设计与实现",
+          "children": [],
+          "keys": [
+            "bsd43/README"
+          ],
+          "path": "@/bsd43/_index.md",
+          "key": "bsd43/README"
+        },
+        {
+          "title": "献词",
+          "children": [],
+          "keys": [
+            "bsd43/qian-yan/xian-ci"
+          ],
+          "path": "@/bsd43/qian-yan/xian-ci.md",
+          "key": "bsd43/qian-yan/xian-ci"
+        },
+        {
+          "title": "前言",
+          "children": [],
+          "keys": [
+            "bsd43/qian-yan/xu-yan"
+          ],
+          "path": "@/bsd43/qian-yan/xu-yan.md",
+          "key": "bsd43/qian-yan/xu-yan"
+        },
+        {
+          "title": "第一部分 概览",
+          "children": [
+            {
+              "title": "1 历史和目标",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/1.-li-shi-he-mu-biao"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/1.-li-shi-he-mu-biao.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/1.-li-shi-he-mu-biao"
+            },
+            {
+              "title": "1.1 UNIX 系统的历史",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/1.1.-unix-xi-tong-de-li-shi"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/1.1.-unix-xi-tong-de-li-shi.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/1.1.-unix-xi-tong-de-li-shi"
+            },
+            {
+              "title": "1.2 BSD 与其他系统",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/1.2.-bsd-yu-qi-ta-xi-tong"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/1.2.-bsd-yu-qi-ta-xi-tong.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/1.2.-bsd-yu-qi-ta-xi-tong"
+            },
+            {
+              "title": "1.3 4BSD 的设计目标",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/1.3.-4bsd-de-she-ji-mu-biao"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/1.3.-4bsd-de-she-ji-mu-biao.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/1.3.-4bsd-de-she-ji-mu-biao"
+            },
+            {
+              "title": "1.4 发布工程",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/1.4.-fa-bu-gong-cheng"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/1.4.-fa-bu-gong-cheng.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/1.4.-fa-bu-gong-cheng"
+            },
+            {
+              "title": "2 4.3BSD 设计综述",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/2.-4.3bsd-she-ji-zong-shu"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/2.-4.3bsd-she-ji-zong-shu.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/2.-4.3bsd-she-ji-zong-shu"
+            },
+            {
+              "title": "2.1 UNIX 设施与内核",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/2.1.-unix-she-shi-yu-nei-he"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/2.1.-unix-she-shi-yu-nei-he.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/2.1.-unix-she-shi-yu-nei-he"
+            },
+            {
+              "title": "2.2 内核结构",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/2.2.-nei-he-jie-gou"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/2.2.-nei-he-jie-gou.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/2.2.-nei-he-jie-gou"
+            },
+            {
+              "title": "2.3 内核服务",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/2.3.-nei-he-fu-wu"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/2.3.-nei-he-fu-wu.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/2.3.-nei-he-fu-wu"
+            },
+            {
+              "title": "2.4 进程管理",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/2.4.-jin-cheng-guan-li"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/2.4.-jin-cheng-guan-li.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/2.4.-jin-cheng-guan-li"
+            },
+            {
+              "title": "2.5 存储管理",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/2.5.-cun-chu-guan-li"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/2.5.-cun-chu-guan-li.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/2.5.-cun-chu-guan-li"
+            },
+            {
+              "title": "2.6 I/O 系统",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/2.6.-io-xi-tong"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/2.6.-io-xi-tong.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/2.6.-io-xi-tong"
+            },
+            {
+              "title": "2.7 文件系统",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/2.7.-wen-jian-xi-tong"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/2.7.-wen-jian-xi-tong.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/2.7.-wen-jian-xi-tong"
+            },
+            {
+              "title": "2.8 设备",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/2.8.-she-bei"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/2.8.-she-bei.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/2.8.-she-bei"
+            },
+            {
+              "title": "2.9 终端",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/2.9.-zhong-duan"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/2.9.-zhong-duan.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/2.9.-zhong-duan"
+            },
+            {
+              "title": "2.10 进程间通信",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/2.10.-jin-cheng-jian-tong-xin"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/2.10.-jin-cheng-jian-tong-xin.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/2.10.-jin-cheng-jian-tong-xin"
+            },
+            {
+              "title": "2.11 网络通信",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/2.11.-wang-luo-tong-xin"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/2.11.-wang-luo-tong-xin.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/2.11.-wang-luo-tong-xin"
+            },
+            {
+              "title": "2.12 网络实现",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/2.12.-wang-luo-shi-xian"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/2.12.-wang-luo-shi-xian.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/2.12.-wang-luo-shi-xian"
+            },
+            {
+              "title": "2.13 系统运行",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/2.13.-xi-tong-yun-xing"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/2.13.-xi-tong-yun-xing.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/2.13.-xi-tong-yun-xing"
+            },
+            {
+              "title": "3 内核服务",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/3.-nei-he-fu-wu"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/3.-nei-he-fu-wu.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/3.-nei-he-fu-wu"
+            },
+            {
+              "title": "3.1 内核结构",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/3.1.-nei-he-jie-gou"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/3.1.-nei-he-jie-gou.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/3.1.-nei-he-jie-gou"
+            },
+            {
+              "title": "3.2 系统调用",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/3.2.-xi-tong-diao-yong"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/3.2.-xi-tong-diao-yong.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/3.2.-xi-tong-diao-yong"
+            },
+            {
+              "title": "3.3 陷阱与中断",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/3.3.-xian-jing-yu-zhong-duan"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/3.3.-xian-jing-yu-zhong-duan.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/3.3.-xian-jing-yu-zhong-duan"
+            },
+            {
+              "title": "3.4 时钟中断",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/3.4.-shi-zhong-zhong-duan"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/3.4.-shi-zhong-zhong-duan.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/3.4.-shi-zhong-zhong-duan"
+            },
+            {
+              "title": "3.5 计时",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/3.5.-ji-shi"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/3.5.-ji-shi.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/3.5.-ji-shi"
+            },
+            {
+              "title": "3.6 进程管理",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/3.6.-jin-cheng-guan-li"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/3.6.-jin-cheng-guan-li.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/3.6.-jin-cheng-guan-li"
+            },
+            {
+              "title": "3.7 用户与组标识符",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/3.7.-yong-hu-yu-zu-biao-shi-fu"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/3.7.-yong-hu-yu-zu-biao-shi-fu.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/3.7.-yong-hu-yu-zu-biao-shi-fu"
+            },
+            {
+              "title": "3.8 资源控制",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/3.8.-zi-yuan-kong-zhi"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/3.8.-zi-yuan-kong-zhi.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/3.8.-zi-yuan-kong-zhi"
+            },
+            {
+              "title": "3.9 系统运行",
+              "children": [],
+              "keys": [
+                "bsd43/di-yi-bu-fen-gai-lan/3.9.-xi-tong-yun-xing"
+              ],
+              "path": "@/bsd43/di-yi-bu-fen-gai-lan/3.9.-xi-tong-yun-xing.md",
+              "key": "bsd43/di-yi-bu-fen-gai-lan/3.9.-xi-tong-yun-xing"
+            }
+          ],
+          "keys": [
+            "bsd43/di-yi-bu-fen-gai-lan/1.-li-shi-he-mu-biao",
+            "bsd43/di-yi-bu-fen-gai-lan/1.1.-unix-xi-tong-de-li-shi",
+            "bsd43/di-yi-bu-fen-gai-lan/1.2.-bsd-yu-qi-ta-xi-tong",
+            "bsd43/di-yi-bu-fen-gai-lan/1.3.-4bsd-de-she-ji-mu-biao",
+            "bsd43/di-yi-bu-fen-gai-lan/1.4.-fa-bu-gong-cheng",
+            "bsd43/di-yi-bu-fen-gai-lan/2.-4.3bsd-she-ji-zong-shu",
+            "bsd43/di-yi-bu-fen-gai-lan/2.1.-unix-she-shi-yu-nei-he",
+            "bsd43/di-yi-bu-fen-gai-lan/2.2.-nei-he-jie-gou",
+            "bsd43/di-yi-bu-fen-gai-lan/2.3.-nei-he-fu-wu",
+            "bsd43/di-yi-bu-fen-gai-lan/2.4.-jin-cheng-guan-li",
+            "bsd43/di-yi-bu-fen-gai-lan/2.5.-cun-chu-guan-li",
+            "bsd43/di-yi-bu-fen-gai-lan/2.6.-io-xi-tong",
+            "bsd43/di-yi-bu-fen-gai-lan/2.7.-wen-jian-xi-tong",
+            "bsd43/di-yi-bu-fen-gai-lan/2.8.-she-bei",
+            "bsd43/di-yi-bu-fen-gai-lan/2.9.-zhong-duan",
+            "bsd43/di-yi-bu-fen-gai-lan/2.10.-jin-cheng-jian-tong-xin",
+            "bsd43/di-yi-bu-fen-gai-lan/2.11.-wang-luo-tong-xin",
+            "bsd43/di-yi-bu-fen-gai-lan/2.12.-wang-luo-shi-xian",
+            "bsd43/di-yi-bu-fen-gai-lan/2.13.-xi-tong-yun-xing",
+            "bsd43/di-yi-bu-fen-gai-lan/3.-nei-he-fu-wu",
+            "bsd43/di-yi-bu-fen-gai-lan/3.1.-nei-he-jie-gou",
+            "bsd43/di-yi-bu-fen-gai-lan/3.2.-xi-tong-diao-yong",
+            "bsd43/di-yi-bu-fen-gai-lan/3.3.-xian-jing-yu-zhong-duan",
+            "bsd43/di-yi-bu-fen-gai-lan/3.4.-shi-zhong-zhong-duan",
+            "bsd43/di-yi-bu-fen-gai-lan/3.5.-ji-shi",
+            "bsd43/di-yi-bu-fen-gai-lan/3.6.-jin-cheng-guan-li",
+            "bsd43/di-yi-bu-fen-gai-lan/3.7.-yong-hu-yu-zu-biao-shi-fu",
+            "bsd43/di-yi-bu-fen-gai-lan/3.8.-zi-yuan-kong-zhi",
+            "bsd43/di-yi-bu-fen-gai-lan/3.9.-xi-tong-yun-xing"
+          ]
+        },
+        {
+          "title": "第二部分 进程",
+          "children": [
+            {
+              "title": "4 进程管理",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/4.-jin-cheng-guan-li"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/4.-jin-cheng-guan-li.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/4.-jin-cheng-guan-li"
+            },
+            {
+              "title": "4.1 引言",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/4.1.-yin-yan"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/4.1.-yin-yan.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/4.1.-yin-yan"
+            },
+            {
+              "title": "4.2 进程状态",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/4.2.-jin-cheng-zhuang-tai"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/4.2.-jin-cheng-zhuang-tai.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/4.2.-jin-cheng-zhuang-tai"
+            },
+            {
+              "title": "4.3 上下文切换",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/4.3.-shang-xia-wen-qie-huan"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/4.3.-shang-xia-wen-qie-huan.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/4.3.-shang-xia-wen-qie-huan"
+            },
+            {
+              "title": "4.4 进程调度",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/4.4.-jin-cheng-diao-du"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/4.4.-jin-cheng-diao-du.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/4.4.-jin-cheng-diao-du"
+            },
+            {
+              "title": "4.5 进程创建",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/4.5.-jin-cheng-chuang-jian"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/4.5.-jin-cheng-chuang-jian.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/4.5.-jin-cheng-chuang-jian"
+            },
+            {
+              "title": "4.6 进程终止",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/4.6.-jin-cheng-zhong-zhi"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/4.6.-jin-cheng-zhong-zhi.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/4.6.-jin-cheng-zhong-zhi"
+            },
+            {
+              "title": "4.7 信号",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/4.7.-xin-hao"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/4.7.-xin-hao.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/4.7.-xin-hao"
+            },
+            {
+              "title": "4.8 进程调试",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/4.8.-jin-cheng-tiao-shi"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/4.8.-jin-cheng-tiao-shi.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/4.8.-jin-cheng-tiao-shi"
+            },
+            {
+              "title": "5 存储管理",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/5.-cun-chu-guan-li"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/5.-cun-chu-guan-li.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/5.-cun-chu-guan-li"
+            },
+            {
+              "title": "5.1 术语",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/5.1.-shu-yu"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/5.1.-shu-yu.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/5.1.-shu-yu"
+            },
+            {
+              "title": "5.2 4.3BSD 存储管理的演进",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/5.2.-4.3bsd-cun-chu-guan-li-de-yan-jin"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/5.2.-4.3bsd-cun-chu-guan-li-de-yan-jin.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/5.2.-4.3bsd-cun-chu-guan-li-de-yan-jin"
+            },
+            {
+              "title": "5.3 VAX 存储管理硬件",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/5.3.-vax-cun-chu-guan-li-ying-jian"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/5.3.-vax-cun-chu-guan-li-ying-jian.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/5.3.-vax-cun-chu-guan-li-ying-jian"
+            },
+            {
+              "title": "5.4 主存管理：核心映射表",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/5.4.-zhu-cun-guan-li-he-xin-ying-she-biao"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/5.4.-zhu-cun-guan-li-he-xin-ying-she-biao.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/5.4.-zhu-cun-guan-li-he-xin-ying-she-biao"
+            },
+            {
+              "title": "5.5 交换空间管理",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/5.5.-jiao-huan-kong-jian-guan-li"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/5.5.-jiao-huan-kong-jian-guan-li.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/5.5.-jiao-huan-kong-jian-guan-li"
+            },
+            {
+              "title": "5.6 每进程资源",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/5.6.-mei-jin-cheng-zi-yuan"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/5.6.-mei-jin-cheng-zi-yuan.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/5.6.-mei-jin-cheng-zi-yuan"
+            },
+            {
+              "title": "5.7 新进程的创建",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/5.7.-xin-jin-cheng-de-chuang-jian"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/5.7.-xin-jin-cheng-de-chuang-jian.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/5.7.-xin-jin-cheng-de-chuang-jian"
+            },
+            {
+              "title": "5.8 文件的执行",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/5.8.-wen-jian-de-zhi-xing"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/5.8.-wen-jian-de-zhi-xing.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/5.8.-wen-jian-de-zhi-xing"
+            },
+            {
+              "title": "5.9 更改进程大小",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/5.9.-geng-gai-jin-cheng-da-xiao"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/5.9.-geng-gai-jin-cheng-da-xiao.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/5.9.-geng-gai-jin-cheng-da-xiao"
+            },
+            {
+              "title": "5.10 进程的终止",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/5.10.-jin-cheng-de-zhong-zhi"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/5.10.-jin-cheng-de-zhong-zhi.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/5.10.-jin-cheng-de-zhong-zhi"
+            },
+            {
+              "title": "5.11 请求调页",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/5.11.-qing-qiu-diao-ye"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/5.11.-qing-qiu-diao-ye.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/5.11.-qing-qiu-diao-ye"
+            },
+            {
+              "title": "5.12 页面置换",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/5.12.-ye-mian-zhi-huan"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/5.12.-ye-mian-zhi-huan.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/5.12.-ye-mian-zhi-huan"
+            },
+            {
+              "title": "5.13 交换",
+              "children": [],
+              "keys": [
+                "bsd43/di-er-bu-fen-jin-cheng/5.13.-jiao-huan"
+              ],
+              "path": "@/bsd43/di-er-bu-fen-jin-cheng/5.13.-jiao-huan.md",
+              "key": "bsd43/di-er-bu-fen-jin-cheng/5.13.-jiao-huan"
+            }
+          ],
+          "keys": [
+            "bsd43/di-er-bu-fen-jin-cheng/4.-jin-cheng-guan-li",
+            "bsd43/di-er-bu-fen-jin-cheng/4.1.-yin-yan",
+            "bsd43/di-er-bu-fen-jin-cheng/4.2.-jin-cheng-zhuang-tai",
+            "bsd43/di-er-bu-fen-jin-cheng/4.3.-shang-xia-wen-qie-huan",
+            "bsd43/di-er-bu-fen-jin-cheng/4.4.-jin-cheng-diao-du",
+            "bsd43/di-er-bu-fen-jin-cheng/4.5.-jin-cheng-chuang-jian",
+            "bsd43/di-er-bu-fen-jin-cheng/4.6.-jin-cheng-zhong-zhi",
+            "bsd43/di-er-bu-fen-jin-cheng/4.7.-xin-hao",
+            "bsd43/di-er-bu-fen-jin-cheng/4.8.-jin-cheng-tiao-shi",
+            "bsd43/di-er-bu-fen-jin-cheng/5.-cun-chu-guan-li",
+            "bsd43/di-er-bu-fen-jin-cheng/5.1.-shu-yu",
+            "bsd43/di-er-bu-fen-jin-cheng/5.2.-4.3bsd-cun-chu-guan-li-de-yan-jin",
+            "bsd43/di-er-bu-fen-jin-cheng/5.3.-vax-cun-chu-guan-li-ying-jian",
+            "bsd43/di-er-bu-fen-jin-cheng/5.4.-zhu-cun-guan-li-he-xin-ying-she-biao",
+            "bsd43/di-er-bu-fen-jin-cheng/5.5.-jiao-huan-kong-jian-guan-li",
+            "bsd43/di-er-bu-fen-jin-cheng/5.6.-mei-jin-cheng-zi-yuan",
+            "bsd43/di-er-bu-fen-jin-cheng/5.7.-xin-jin-cheng-de-chuang-jian",
+            "bsd43/di-er-bu-fen-jin-cheng/5.8.-wen-jian-de-zhi-xing",
+            "bsd43/di-er-bu-fen-jin-cheng/5.9.-geng-gai-jin-cheng-da-xiao",
+            "bsd43/di-er-bu-fen-jin-cheng/5.10.-jin-cheng-de-zhong-zhi",
+            "bsd43/di-er-bu-fen-jin-cheng/5.11.-qing-qiu-diao-ye",
+            "bsd43/di-er-bu-fen-jin-cheng/5.12.-ye-mian-zhi-huan",
+            "bsd43/di-er-bu-fen-jin-cheng/5.13.-jiao-huan"
+          ]
+        },
+        {
+          "title": "第三部分 I/O 系统",
+          "children": [
+            {
+              "title": "6 I/O 系统概述",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.-io-xi-tong-gai-shu"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.-io-xi-tong-gai-shu.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.-io-xi-tong-gai-shu"
+            },
+            {
+              "title": "6.1 从用户到设备的 I/O 映射",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.1.-cong-yong-hu-dao-she-bei-de-io-ying-she"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.1.-cong-yong-hu-dao-she-bei-de-io-ying-she.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.1.-cong-yong-hu-dao-she-bei-de-io-ying-she"
+            },
+            {
+              "title": "6.2 描述符管理与服务",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.2.-miao-shu-fu-guan-li-yu-fu-wu"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.2.-miao-shu-fu-guan-li-yu-fu-wu.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.2.-miao-shu-fu-guan-li-yu-fu-wu"
+            },
+            {
+              "title": "7 文件系统",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.-wen-jian-xi-tong"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.-wen-jian-xi-tong.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.-wen-jian-xi-tong"
+            },
+            {
+              "title": "7.1 结构与概述",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.1.-jie-gou-yu-gai-shu"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.1.-jie-gou-yu-gai-shu.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.1.-jie-gou-yu-gai-shu"
+            },
+            {
+              "title": "7.2 内部文件系统概述",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.2.-nei-bu-wen-jian-xi-tong-gai-shu"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.2.-nei-bu-wen-jian-xi-tong-gai-shu.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.2.-nei-bu-wen-jian-xi-tong-gai-shu"
+            },
+            {
+              "title": "7.3 内部结构与重新设计",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.3.-nei-bu-jie-gou-yu-zhong-xin-she-ji"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.3.-nei-bu-jie-gou-yu-zhong-xin-she-ji.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.3.-nei-bu-jie-gou-yu-zhong-xin-she-ji"
+            },
+            {
+              "title": "7.4 文件系统数据结构",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.4.-wen-jian-xi-tong-shu-ju-jie-gou"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.4.-wen-jian-xi-tong-shu-ju-jie-gou.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.4.-wen-jian-xi-tong-shu-ju-jie-gou"
+            },
+            {
+              "title": "7.5 缓冲区管理",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.5.-huan-chong-qu-guan-li"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.5.-huan-chong-qu-guan-li.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.5.-huan-chong-qu-guan-li"
+            },
+            {
+              "title": "7.6 配额",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.6.-pei-e"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.6.-pei-e.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.6.-pei-e"
+            },
+            {
+              "title": "7.7 分配机制",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.7.-fen-pei-ji-zhi"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.7.-fen-pei-ji-zhi.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.7.-fen-pei-ji-zhi"
+            },
+            {
+              "title": "7.8 文件系统名字的转换",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.8.-wen-jian-xi-tong-ming-zi-de-zhuan-huan"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.8.-wen-jian-xi-tong-ming-zi-de-zhuan-huan.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.8.-wen-jian-xi-tong-ming-zi-de-zhuan-huan"
+            },
+            {
+              "title": "8 设备驱动",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.-she-bei-qu-dong"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.-she-bei-qu-dong.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.-she-bei-qu-dong"
+            },
+            {
+              "title": "8.1 概述",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.1.-gai-shu"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.1.-gai-shu.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.1.-gai-shu"
+            },
+            {
+              "title": "8.2 设备驱动",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.2.-she-bei-qu-dong"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.2.-she-bei-qu-dong.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.2.-she-bei-qu-dong"
+            },
+            {
+              "title": "8.3 块设备",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.3.-kuai-she-bei"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.3.-kuai-she-bei.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.3.-kuai-she-bei"
+            },
+            {
+              "title": "8.4 字符设备",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.4.-zi-fu-she-bei"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.4.-zi-fu-she-bei.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.4.-zi-fu-she-bei"
+            },
+            {
+              "title": "8.5 自动配置",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.5.-zi-dong-pei-zhi"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.5.-zi-dong-pei-zhi.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.5.-zi-dong-pei-zhi"
+            },
+            {
+              "title": "8.6 UNIBUS 设备",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.6.-unibus-she-bei"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.6.-unibus-she-bei.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.6.-unibus-she-bei"
+            },
+            {
+              "title": "8.7 MASSBUS 设备",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.7.-massbus-she-bei"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.7.-massbus-she-bei.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.7.-massbus-she-bei"
+            },
+            {
+              "title": "9 终端处理",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.-zhong-duan-chu-li"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.-zhong-duan-chu-li.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.-zhong-duan-chu-li"
+            },
+            {
+              "title": "9.1 终端处理模式",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.1.-zhong-duan-chu-li-mo-shi"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.1.-zhong-duan-chu-li-mo-shi.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.1.-zhong-duan-chu-li-mo-shi"
+            },
+            {
+              "title": "9.2 行规程",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.2.-hang-gui-cheng"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.2.-hang-gui-cheng.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.2.-hang-gui-cheng"
+            },
+            {
+              "title": "9.3 用户界面",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.3.-yong-hu-jie-mian"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.3.-yong-hu-jie-mian.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.3.-yong-hu-jie-mian"
+            },
+            {
+              "title": "9.4 tty 结构",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.4.-tty-jie-gou"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.4.-tty-jie-gou.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.4.-tty-jie-gou"
+            },
+            {
+              "title": "9.5 进程组与终端控制",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.5.-jin-cheng-zu-yu-zhong-duan-kong-zhi"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.5.-jin-cheng-zu-yu-zhong-duan-kong-zhi.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.5.-jin-cheng-zu-yu-zhong-duan-kong-zhi"
+            },
+            {
+              "title": "9.6 C-list",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.6.-c-list"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.6.-c-list.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.6.-c-list"
+            },
+            {
+              "title": "9.7 RS-232 与调制解调器控制",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.7.-rs-232-yu-tiao-zhi-jie-tiao-qi-kong-zhi"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.7.-rs-232-yu-tiao-zhi-jie-tiao-qi-kong-zhi.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.7.-rs-232-yu-tiao-zhi-jie-tiao-qi-kong-zhi"
+            },
+            {
+              "title": "9.8 终端操作",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.8.-zhong-duan-cao-zuo"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.8.-zhong-duan-cao-zuo.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.8.-zhong-duan-cao-zuo"
+            },
+            {
+              "title": "9.9 其他行规程",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.9.-qi-ta-hang-gui-cheng"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.9.-qi-ta-hang-gui-cheng.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.9.-qi-ta-hang-gui-cheng"
+            },
+            {
+              "title": "9.10 小结",
+              "children": [],
+              "keys": [
+                "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.10.-xiao-jie"
+              ],
+              "path": "@/bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.10.-xiao-jie.md",
+              "key": "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.10.-xiao-jie"
+            }
+          ],
+          "keys": [
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.-io-xi-tong-gai-shu",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.1.-cong-yong-hu-dao-she-bei-de-io-ying-she",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.2.-miao-shu-fu-guan-li-yu-fu-wu",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.-wen-jian-xi-tong",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.1.-jie-gou-yu-gai-shu",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.2.-nei-bu-wen-jian-xi-tong-gai-shu",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.3.-nei-bu-jie-gou-yu-zhong-xin-she-ji",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.4.-wen-jian-xi-tong-shu-ju-jie-gou",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.5.-huan-chong-qu-guan-li",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.6.-pei-e",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.7.-fen-pei-ji-zhi",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.8.-wen-jian-xi-tong-ming-zi-de-zhuan-huan",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.-she-bei-qu-dong",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.1.-gai-shu",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.2.-she-bei-qu-dong",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.3.-kuai-she-bei",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.4.-zi-fu-she-bei",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.5.-zi-dong-pei-zhi",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.6.-unibus-she-bei",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.7.-massbus-she-bei",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.-zhong-duan-chu-li",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.1.-zhong-duan-chu-li-mo-shi",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.2.-hang-gui-cheng",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.3.-yong-hu-jie-mian",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.4.-tty-jie-gou",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.5.-jin-cheng-zu-yu-zhong-duan-kong-zhi",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.6.-c-list",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.7.-rs-232-yu-tiao-zhi-jie-tiao-qi-kong-zhi",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.8.-zhong-duan-cao-zuo",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.9.-qi-ta-hang-gui-cheng",
+            "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.10.-xiao-jie"
+          ]
+        },
+        {
+          "title": "第四部分 进程间通信",
+          "children": [
+            {
+              "title": "10 进程间通信",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.-jin-cheng-jian-tong-xin"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.-jin-cheng-jian-tong-xin.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.-jin-cheng-jian-tong-xin"
+            },
+            {
+              "title": "10.1 进程间通信模型",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.1.-jin-cheng-jian-tong-xin-mo-xing"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.1.-jin-cheng-jian-tong-xin-mo-xing.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.1.-jin-cheng-jian-tong-xin-mo-xing"
+            },
+            {
+              "title": "10.2 实现结构与概述",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.2.-shi-xian-jie-gou-yu-gai-shu"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.2.-shi-xian-jie-gou-yu-gai-shu.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.2.-shi-xian-jie-gou-yu-gai-shu"
+            },
+            {
+              "title": "10.3 存储管理",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.3.-cun-chu-guan-li"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.3.-cun-chu-guan-li.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.3.-cun-chu-guan-li"
+            },
+            {
+              "title": "10.4 数据结构",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.4.-shu-ju-jie-gou"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.4.-shu-ju-jie-gou.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.4.-shu-ju-jie-gou"
+            },
+            {
+              "title": "10.5 连接建立",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.5.-lian-jie-jian-li"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.5.-lian-jie-jian-li.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.5.-lian-jie-jian-li"
+            },
+            {
+              "title": "10.6 数据传送",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.6.-shu-ju-chuan-song"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.6.-shu-ju-chuan-song.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.6.-shu-ju-chuan-song"
+            },
+            {
+              "title": "10.7 套接字关闭",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.7.-tao-jie-zi-guan-bi"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.7.-tao-jie-zi-guan-bi.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.7.-tao-jie-zi-guan-bi"
+            },
+            {
+              "title": "11 网络通信",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.-wang-luo-tong-xin"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.-wang-luo-tong-xin.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.-wang-luo-tong-xin"
+            },
+            {
+              "title": "11.1 内部结构",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.1.-nei-bu-jie-gou"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.1.-nei-bu-jie-gou.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.1.-nei-bu-jie-gou"
+            },
+            {
+              "title": "11.2 套接字-协议接口",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.2.-tao-jie-zi-xie-yi-jie-kou"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.2.-tao-jie-zi-xie-yi-jie-kou.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.2.-tao-jie-zi-xie-yi-jie-kou"
+            },
+            {
+              "title": "11.3 协议-协议接口",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.3.-xie-yi-xie-yi-jie-kou"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.3.-xie-yi-xie-yi-jie-kou.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.3.-xie-yi-xie-yi-jie-kou"
+            },
+            {
+              "title": "11.4 协议-网络接口接口",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.4.-xie-yi-wang-luo-jie-kou-jie-kou"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.4.-xie-yi-wang-luo-jie-kou-jie-kou.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.4.-xie-yi-wang-luo-jie-kou-jie-kou"
+            },
+            {
+              "title": "11.5 路由",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.5.-lu-you"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.5.-lu-you.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.5.-lu-you"
+            },
+            {
+              "title": "11.6 缓冲与拥塞控制",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.6.-huan-chong-yu-yong-sai-kong-zhi"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.6.-huan-chong-yu-yong-sai-kong-zhi.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.6.-huan-chong-yu-yong-sai-kong-zhi"
+            },
+            {
+              "title": "11.7 原始套接字",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.7.-yuan-shi-tao-jie-zi"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.7.-yuan-shi-tao-jie-zi.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.7.-yuan-shi-tao-jie-zi"
+            },
+            {
+              "title": "11.8 其他网络子系统话题",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.8.-qi-ta-wang-luo-zi-xi-tong-hua-ti"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.8.-qi-ta-wang-luo-zi-xi-tong-hua-ti.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.8.-qi-ta-wang-luo-zi-xi-tong-hua-ti"
+            },
+            {
+              "title": "12 网络协议",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.-wang-luo-xie-yi"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.-wang-luo-xie-yi.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.-wang-luo-xie-yi"
+            },
+            {
+              "title": "12.1 DARPA Internet 网络协议",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.1.-darpa-internet-wang-luo-xie-yi"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.1.-darpa-internet-wang-luo-xie-yi.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.1.-darpa-internet-wang-luo-xie-yi"
+            },
+            {
+              "title": "12.2 用户数据报协议（UDP）",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.2.-yong-hu-shu-ju-bao-xie-yi-udp"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.2.-yong-hu-shu-ju-bao-xie-yi-udp.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.2.-yong-hu-shu-ju-bao-xie-yi-udp"
+            },
+            {
+              "title": "12.3 网际协议（IP）",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.3.-wang-ji-xie-yi-ip"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.3.-wang-ji-xie-yi-ip.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.3.-wang-ji-xie-yi-ip"
+            },
+            {
+              "title": "12.4 传输控制协议（TCP）",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.4.-chuan-shu-kong-zhi-xie-yi-tcp"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.4.-chuan-shu-kong-zhi-xie-yi-tcp.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.4.-chuan-shu-kong-zhi-xie-yi-tcp"
+            },
+            {
+              "title": "12.5 TCP 算法",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.5.-tcp-suan-fa"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.5.-tcp-suan-fa.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.5.-tcp-suan-fa"
+            },
+            {
+              "title": "12.6 TCP 输入处理",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.6.-tcp-shu-ru-chu-li"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.6.-tcp-shu-ru-chu-li.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.6.-tcp-shu-ru-chu-li"
+            },
+            {
+              "title": "12.7 TCP 输出处理",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.7.-tcp-shu-chu-chu-li"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.7.-tcp-shu-chu-chu-li.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.7.-tcp-shu-chu-chu-li"
+            },
+            {
+              "title": "12.8 网际控制报文协议（ICMP）",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.8.-wang-ji-kong-zhi-bao-wen-xie-yi-icmp"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.8.-wang-ji-kong-zhi-bao-wen-xie-yi-icmp.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.8.-wang-ji-kong-zhi-bao-wen-xie-yi-icmp"
+            },
+            {
+              "title": "12.9 ARPANET 主机接口",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.9.-arpanet-zhu-ji-jie-kou"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.9.-arpanet-zhu-ji-jie-kou.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.9.-arpanet-zhu-ji-jie-kou"
+            },
+            {
+              "title": "12.10 施乐网络系统通信域（XNS）",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.10.-shi-le-wang-luo-xi-tong-tong-xin-yu"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.10.-shi-le-wang-luo-xi-tong-tong-xin-yu.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.10.-shi-le-wang-luo-xi-tong-tong-xin-yu"
+            },
+            {
+              "title": "12.11 小结",
+              "children": [],
+              "keys": [
+                "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.11.-xiao-jie"
+              ],
+              "path": "@/bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.11.-xiao-jie.md",
+              "key": "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.11.-xiao-jie"
+            }
+          ],
+          "keys": [
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.-jin-cheng-jian-tong-xin",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.1.-jin-cheng-jian-tong-xin-mo-xing",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.2.-shi-xian-jie-gou-yu-gai-shu",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.3.-cun-chu-guan-li",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.4.-shu-ju-jie-gou",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.5.-lian-jie-jian-li",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.6.-shu-ju-chuan-song",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.7.-tao-jie-zi-guan-bi",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.-wang-luo-tong-xin",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.1.-nei-bu-jie-gou",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.2.-tao-jie-zi-xie-yi-jie-kou",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.3.-xie-yi-xie-yi-jie-kou",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.4.-xie-yi-wang-luo-jie-kou-jie-kou",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.5.-lu-you",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.6.-huan-chong-yu-yong-sai-kong-zhi",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.7.-yuan-shi-tao-jie-zi",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.8.-qi-ta-wang-luo-zi-xi-tong-hua-ti",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.-wang-luo-xie-yi",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.1.-darpa-internet-wang-luo-xie-yi",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.2.-yong-hu-shu-ju-bao-xie-yi-udp",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.3.-wang-ji-xie-yi-ip",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.4.-chuan-shu-kong-zhi-xie-yi-tcp",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.5.-tcp-suan-fa",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.6.-tcp-shu-ru-chu-li",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.7.-tcp-shu-chu-chu-li",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.8.-wang-ji-kong-zhi-bao-wen-xie-yi-icmp",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.9.-arpanet-zhu-ji-jie-kou",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.10.-shi-le-wang-luo-xi-tong-tong-xin-yu",
+            "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.11.-xiao-jie"
+          ]
+        },
+        {
+          "title": "第五部分 系统运行",
+          "children": [
+            {
+              "title": "13 系统启动",
+              "children": [],
+              "keys": [
+                "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.-xi-tong-qi-dong"
+              ],
+              "path": "@/bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.-xi-tong-qi-dong.md",
+              "key": "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.-xi-tong-qi-dong"
+            },
+            {
+              "title": "13.1 概述",
+              "children": [],
+              "keys": [
+                "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.1.-gai-shu"
+              ],
+              "path": "@/bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.1.-gai-shu.md",
+              "key": "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.1.-gai-shu"
+            },
+            {
+              "title": "13.2 自举",
+              "children": [],
+              "keys": [
+                "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.2.-zi-ju"
+              ],
+              "path": "@/bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.2.-zi-ju.md",
+              "key": "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.2.-zi-ju"
+            },
+            {
+              "title": "13.3 内核初始化",
+              "children": [],
+              "keys": [
+                "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.3.-nei-he-chu-shi-hua"
+              ],
+              "path": "@/bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.3.-nei-he-chu-shi-hua.md",
+              "key": "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.3.-nei-he-chu-shi-hua"
+            },
+            {
+              "title": "13.4 用户级初始化",
+              "children": [],
+              "keys": [
+                "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.4.-yong-hu-ji-chu-shi-hua"
+              ],
+              "path": "@/bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.4.-yong-hu-ji-chu-shi-hua.md",
+              "key": "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.4.-yong-hu-ji-chu-shi-hua"
+            },
+            {
+              "title": "13.5 系统启动相关话题",
+              "children": [],
+              "keys": [
+                "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.5.-xi-tong-qi-dong-xiang-guan-hua-ti"
+              ],
+              "path": "@/bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.5.-xi-tong-qi-dong-xiang-guan-hua-ti.md",
+              "key": "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.5.-xi-tong-qi-dong-xiang-guan-hua-ti"
+            }
+          ],
+          "keys": [
+            "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.-xi-tong-qi-dong",
+            "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.1.-gai-shu",
+            "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.2.-zi-ju",
+            "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.3.-nei-he-chu-shi-hua",
+            "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.4.-yong-hu-ji-chu-shi-hua",
+            "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.5.-xi-tong-qi-dong-xiang-guan-hua-ti"
+          ]
+        },
+        {
+          "title": "附录",
+          "children": [
+            {
+              "title": "词汇表",
+              "children": [],
+              "keys": [
+                "bsd43/fu-lu/ci-hui-biao"
+              ],
+              "path": "@/bsd43/fu-lu/ci-hui-biao.md",
+              "key": "bsd43/fu-lu/ci-hui-biao"
+            },
+            {
+              "title": "术语索引",
+              "children": [],
+              "keys": [
+                "bsd43/fu-lu/shu-yu-suo-yin"
+              ],
+              "path": "@/bsd43/fu-lu/shu-yu-suo-yin.md",
+              "key": "bsd43/fu-lu/shu-yu-suo-yin"
+            }
+          ],
+          "keys": [
+            "bsd43/fu-lu/ci-hui-biao",
+            "bsd43/fu-lu/shu-yu-suo-yin"
+          ]
+        }
+      ],
+      "keys": [
+        "bsd43/README",
+        "bsd43/qian-yan/xian-ci",
+        "bsd43/qian-yan/xu-yan",
+        "bsd43/di-yi-bu-fen-gai-lan/1.-li-shi-he-mu-biao",
+        "bsd43/di-yi-bu-fen-gai-lan/1.1.-unix-xi-tong-de-li-shi",
+        "bsd43/di-yi-bu-fen-gai-lan/1.2.-bsd-yu-qi-ta-xi-tong",
+        "bsd43/di-yi-bu-fen-gai-lan/1.3.-4bsd-de-she-ji-mu-biao",
+        "bsd43/di-yi-bu-fen-gai-lan/1.4.-fa-bu-gong-cheng",
+        "bsd43/di-yi-bu-fen-gai-lan/2.-4.3bsd-she-ji-zong-shu",
+        "bsd43/di-yi-bu-fen-gai-lan/2.1.-unix-she-shi-yu-nei-he",
+        "bsd43/di-yi-bu-fen-gai-lan/2.2.-nei-he-jie-gou",
+        "bsd43/di-yi-bu-fen-gai-lan/2.3.-nei-he-fu-wu",
+        "bsd43/di-yi-bu-fen-gai-lan/2.4.-jin-cheng-guan-li",
+        "bsd43/di-yi-bu-fen-gai-lan/2.5.-cun-chu-guan-li",
+        "bsd43/di-yi-bu-fen-gai-lan/2.6.-io-xi-tong",
+        "bsd43/di-yi-bu-fen-gai-lan/2.7.-wen-jian-xi-tong",
+        "bsd43/di-yi-bu-fen-gai-lan/2.8.-she-bei",
+        "bsd43/di-yi-bu-fen-gai-lan/2.9.-zhong-duan",
+        "bsd43/di-yi-bu-fen-gai-lan/2.10.-jin-cheng-jian-tong-xin",
+        "bsd43/di-yi-bu-fen-gai-lan/2.11.-wang-luo-tong-xin",
+        "bsd43/di-yi-bu-fen-gai-lan/2.12.-wang-luo-shi-xian",
+        "bsd43/di-yi-bu-fen-gai-lan/2.13.-xi-tong-yun-xing",
+        "bsd43/di-yi-bu-fen-gai-lan/3.-nei-he-fu-wu",
+        "bsd43/di-yi-bu-fen-gai-lan/3.1.-nei-he-jie-gou",
+        "bsd43/di-yi-bu-fen-gai-lan/3.2.-xi-tong-diao-yong",
+        "bsd43/di-yi-bu-fen-gai-lan/3.3.-xian-jing-yu-zhong-duan",
+        "bsd43/di-yi-bu-fen-gai-lan/3.4.-shi-zhong-zhong-duan",
+        "bsd43/di-yi-bu-fen-gai-lan/3.5.-ji-shi",
+        "bsd43/di-yi-bu-fen-gai-lan/3.6.-jin-cheng-guan-li",
+        "bsd43/di-yi-bu-fen-gai-lan/3.7.-yong-hu-yu-zu-biao-shi-fu",
+        "bsd43/di-yi-bu-fen-gai-lan/3.8.-zi-yuan-kong-zhi",
+        "bsd43/di-yi-bu-fen-gai-lan/3.9.-xi-tong-yun-xing",
+        "bsd43/di-er-bu-fen-jin-cheng/4.-jin-cheng-guan-li",
+        "bsd43/di-er-bu-fen-jin-cheng/4.1.-yin-yan",
+        "bsd43/di-er-bu-fen-jin-cheng/4.2.-jin-cheng-zhuang-tai",
+        "bsd43/di-er-bu-fen-jin-cheng/4.3.-shang-xia-wen-qie-huan",
+        "bsd43/di-er-bu-fen-jin-cheng/4.4.-jin-cheng-diao-du",
+        "bsd43/di-er-bu-fen-jin-cheng/4.5.-jin-cheng-chuang-jian",
+        "bsd43/di-er-bu-fen-jin-cheng/4.6.-jin-cheng-zhong-zhi",
+        "bsd43/di-er-bu-fen-jin-cheng/4.7.-xin-hao",
+        "bsd43/di-er-bu-fen-jin-cheng/4.8.-jin-cheng-tiao-shi",
+        "bsd43/di-er-bu-fen-jin-cheng/5.-cun-chu-guan-li",
+        "bsd43/di-er-bu-fen-jin-cheng/5.1.-shu-yu",
+        "bsd43/di-er-bu-fen-jin-cheng/5.2.-4.3bsd-cun-chu-guan-li-de-yan-jin",
+        "bsd43/di-er-bu-fen-jin-cheng/5.3.-vax-cun-chu-guan-li-ying-jian",
+        "bsd43/di-er-bu-fen-jin-cheng/5.4.-zhu-cun-guan-li-he-xin-ying-she-biao",
+        "bsd43/di-er-bu-fen-jin-cheng/5.5.-jiao-huan-kong-jian-guan-li",
+        "bsd43/di-er-bu-fen-jin-cheng/5.6.-mei-jin-cheng-zi-yuan",
+        "bsd43/di-er-bu-fen-jin-cheng/5.7.-xin-jin-cheng-de-chuang-jian",
+        "bsd43/di-er-bu-fen-jin-cheng/5.8.-wen-jian-de-zhi-xing",
+        "bsd43/di-er-bu-fen-jin-cheng/5.9.-geng-gai-jin-cheng-da-xiao",
+        "bsd43/di-er-bu-fen-jin-cheng/5.10.-jin-cheng-de-zhong-zhi",
+        "bsd43/di-er-bu-fen-jin-cheng/5.11.-qing-qiu-diao-ye",
+        "bsd43/di-er-bu-fen-jin-cheng/5.12.-ye-mian-zhi-huan",
+        "bsd43/di-er-bu-fen-jin-cheng/5.13.-jiao-huan",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.-io-xi-tong-gai-shu",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.1.-cong-yong-hu-dao-she-bei-de-io-ying-she",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/6.2.-miao-shu-fu-guan-li-yu-fu-wu",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.-wen-jian-xi-tong",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.1.-jie-gou-yu-gai-shu",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.2.-nei-bu-wen-jian-xi-tong-gai-shu",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.3.-nei-bu-jie-gou-yu-zhong-xin-she-ji",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.4.-wen-jian-xi-tong-shu-ju-jie-gou",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.5.-huan-chong-qu-guan-li",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.6.-pei-e",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.7.-fen-pei-ji-zhi",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/7.8.-wen-jian-xi-tong-ming-zi-de-zhuan-huan",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.-she-bei-qu-dong",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.1.-gai-shu",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.2.-she-bei-qu-dong",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.3.-kuai-she-bei",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.4.-zi-fu-she-bei",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.5.-zi-dong-pei-zhi",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.6.-unibus-she-bei",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/8.7.-massbus-she-bei",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.-zhong-duan-chu-li",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.1.-zhong-duan-chu-li-mo-shi",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.2.-hang-gui-cheng",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.3.-yong-hu-jie-mian",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.4.-tty-jie-gou",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.5.-jin-cheng-zu-yu-zhong-duan-kong-zhi",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.6.-c-list",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.7.-rs-232-yu-tiao-zhi-jie-tiao-qi-kong-zhi",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.8.-zhong-duan-cao-zuo",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.9.-qi-ta-hang-gui-cheng",
+        "bsd43/di-san-bu-fen-shu-ru-shu-chu-xi-tong/9.10.-xiao-jie",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.-jin-cheng-jian-tong-xin",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.1.-jin-cheng-jian-tong-xin-mo-xing",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.2.-shi-xian-jie-gou-yu-gai-shu",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.3.-cun-chu-guan-li",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.4.-shu-ju-jie-gou",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.5.-lian-jie-jian-li",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.6.-shu-ju-chuan-song",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/10.7.-tao-jie-zi-guan-bi",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.-wang-luo-tong-xin",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.1.-nei-bu-jie-gou",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.2.-tao-jie-zi-xie-yi-jie-kou",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.3.-xie-yi-xie-yi-jie-kou",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.4.-xie-yi-wang-luo-jie-kou-jie-kou",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.5.-lu-you",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.6.-huan-chong-yu-yong-sai-kong-zhi",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.7.-yuan-shi-tao-jie-zi",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/11.8.-qi-ta-wang-luo-zi-xi-tong-hua-ti",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.-wang-luo-xie-yi",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.1.-darpa-internet-wang-luo-xie-yi",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.2.-yong-hu-shu-ju-bao-xie-yi-udp",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.3.-wang-ji-xie-yi-ip",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.4.-chuan-shu-kong-zhi-xie-yi-tcp",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.5.-tcp-suan-fa",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.6.-tcp-shu-ru-chu-li",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.7.-tcp-shu-chu-chu-li",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.8.-wang-ji-kong-zhi-bao-wen-xie-yi-icmp",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.9.-arpanet-zhu-ji-jie-kou",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.10.-shi-le-wang-luo-xi-tong-tong-xin-yu",
+        "bsd43/di-si-bu-fen-jin-cheng-jian-tong-xin/12.11.-xiao-jie",
+        "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.-xi-tong-qi-dong",
+        "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.1.-gai-shu",
+        "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.2.-zi-ju",
+        "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.3.-nei-he-chu-shi-hua",
+        "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.4.-yong-hu-ji-chu-shi-hua",
+        "bsd43/di-wu-bu-fen-xi-tong-yun-xing/13.5.-xi-tong-qi-dong-xiang-guan-hua-ti",
+        "bsd43/fu-lu/ci-hui-biao",
+        "bsd43/fu-lu/shu-yu-suo-yin"
+      ]
+    }
+  ]
+}

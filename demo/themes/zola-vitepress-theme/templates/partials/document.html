@@ -1,0 +1,69 @@
+{# Document page shell: nav + local nav + sidebar + VPContent/VPDoc.
+   `doc` is a Zola page or section (same fields). The caller sets it. #}
+{% set toc_localized = load_data(path="toc." ~ lang ~ ".json", required=false) %}
+{% set toc_data = toc_localized | default(value=false) %}
+{% if not toc_data %}{% set toc_data = load_data(path="toc.json", required=false) %}{% endif %}
+{% set root_section = get_section(path="_index.md", lang=lang, allow_missing=true) %}
+{% set has_sidebar = (toc_data and toc_data.groups) or (root_section and (root_section.pages or root_section.subsections)) %}
+{% set setting_page = page | default(value={}) %}
+{% set setting_section = section | default(value={}) %}
+{# outline_level keeps its TOML type: "deep", an integer, or [min, max].
+   The generic setting component returns strings, so resolve this one inline. #}
+{% set outline_level = config.extra.outline_level | default(value="deep") %}
+{% set outline_parent = setting_section %}
+{% if not outline_parent and setting_page and setting_page.ancestors is defined and setting_page.ancestors | length > 0 %}
+{% set ancestor_path = setting_page.ancestors | last %}
+{% set ancestor_path = ancestor_path | replace(from="." ~ lang ~ ".md", to=".md") %}
+{% set outline_parent = get_section(path=ancestor_path, metadata_only=true, lang=lang, allow_missing=true) %}
+{% endif %}
+{% if setting_page and setting_page.extra is defined and setting_page.extra.outline_level is defined %}
+{% set outline_level = setting_page.extra.outline_level %}
+{% elif outline_parent and outline_parent.extra is defined and outline_parent.extra.outline_level is defined %}
+{% set outline_level = outline_parent.extra.outline_level %}
+{% endif %}
+{% set outline_min = 2 %}
+{% set outline_max = 6 %}
+{% if outline_level is number %}
+{% set outline_min = outline_level %}
+{% set outline_max = outline_level %}
+{% elif outline_level is iterable and outline_level is not string %}
+{% set outline_min = outline_level[0] %}
+{% set outline_max = outline_level[1] %}
+{% elif outline_level == false %}
+{# `outline_level = false` disables the aside and the mobile outline button. #}
+{% set outline_min = 0 %}
+{% set outline_max = 0 %}
+{% endif %}
+{# Render the outline once; its presence also decides whether the aside and
+   the mobile outline button exist. A separate "has any heading" probe would
+   ignore `max` and render an empty outline for pages whose headings are all
+   outside the configured range. #}
+{% set outline_html %}{{<toc.items items={doc.toc} min={outline_min} max={outline_max} />}}{% endset %}
+{% set outline_html = outline_html | trim %}
+{% set has_outline = outline_html != "" %}
+{% set nav_key = doc.extra.nav_key | default(value=doc.relative_path) %}
+{% set doc_toc = doc.toc %}
+{% set doc_translations = doc.translations %}
+{% set page_name = "_" ~ doc.relative_path | replace(from=".md", to="") | replace(from=".", to="_") | replace(from="/", to="_") %}
+{% set doc_updated = doc.extra.updated | default(value="") %}
+{% include "partials/nav.html" %}
+{% include "partials/local-nav.html" %}
+{% include "partials/sidebar.html" %}
+<div class="VPContent{% if has_sidebar %} has-sidebar{% endif %}" id="VPContent">
+  <div class="VPDoc{% if has_sidebar %} has-sidebar{% endif %}{% if has_outline %} has-aside{% endif %}">
+    <div class="container">
+      {% if has_outline %}{% include "partials/aside.html" %}{% endif %}
+      <div class="content">
+        <div class="content-container">
+          <main class="main">
+            <div style="position:relative;" class="vp-doc {{ page_name }}">
+              <div data-pagefind-body="true"{% if doc_updated %} data-pagefind-meta="date:{{ doc_updated | date(format="%s") }}"{% endif %}>{{ doc.content | safe }}</div>
+            </div>
+          </main>
+          {% include "partials/doc-footer.html" %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% include "partials/footer.html" %}

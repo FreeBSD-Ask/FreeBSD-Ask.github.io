@@ -1,0 +1,21 @@
+{# Resolve a setting across scopes: page.extra -> nearest parent section.extra
+   -> config.extra -> caller fallback. The component is hermetic, so callers
+   pass the page/section maps explicitly. `metadata_only=true` keeps the
+   ancestor lookup cheap (only front matter/extra is needed). #}
+{% component setting(key: string, fallback: string = "", @config, @lang, @page = {}, @section = {}) %}
+{%- set setting_value = fallback -%}
+{%- set parent_section = section -%}
+{%- if not parent_section and page and page.ancestors is defined and page.ancestors | length > 0 -%}
+  {%- set ancestor_path = page.ancestors | last -%}
+  {%- set ancestor_path = ancestor_path | replace(from="." ~ lang ~ ".md", to=".md") -%}
+  {%- set parent_section = get_section(path=ancestor_path, metadata_only=true, lang=lang, allow_missing=true) -%}
+{%- endif -%}
+{%- if page and page.extra is defined and page.extra[key] is defined -%}
+  {%- set setting_value = page.extra[key] -%}
+{%- elif parent_section and parent_section.extra is defined and parent_section.extra[key] is defined -%}
+  {%- set setting_value = parent_section.extra[key] -%}
+{%- elif config.extra[key] is defined -%}
+  {%- set setting_value = config.extra[key] -%}
+{%- endif -%}
+{{- setting_value -}}
+{% endcomponent %}

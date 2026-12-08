@@ -1,0 +1,333 @@
+// Home layout: hero, feature grid and buttons (VPHero/VPFeatures/VPButton).
+// Kept in the same visual language as the document shell; only the pieces the
+// home template emits are implemented.
+
+.VPHome {
+  padding-bottom: 6rem;
+}
+
+.VPHero {
+  padding: 3rem 1.5rem 0;
+}
+
+@media (min-width: 40rem) {
+  .VPHero {
+    padding: 4rem 3rem 0;
+  }
+}
+
+@media (min-width: 60rem) {
+  .VPHero {
+    padding: 5rem 4rem 0;
+  }
+}
+
+.VPHero .container {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  max-width: 72rem;
+}
+
+@media (min-width: 60rem) {
+  .VPHero.has-image .container {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.VPHero .main {
+  position: relative;
+  z-index: 1;
+  order: 2;
+  flex-grow: 1;
+  max-width: 40rem;
+}
+
+@media (min-width: 60rem) {
+  .VPHero.has-image .main {
+    order: 1;
+    width: 50%;
+    max-width: none;
+    padding-right: 2rem;
+  }
+}
+
+.VPHero .heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+@media (min-width: 60rem) {
+  .VPHero.has-image .heading {
+    align-items: flex-start;
+    text-align: start;
+  }
+}
+
+.VPHero .name,
+.VPHero .text {
+  max-width: 24em;
+  line-height: 1.15;
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 40rem) {
+  .VPHero .name,
+  .VPHero .text {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .VPHero .name,
+  .VPHero .text {
+    font-size: 3.5rem;
+  }
+}
+
+.VPHero .clip {
+  background: linear-gradient(120deg, var(--vp-c-brand-1) 20%, var(--vp-c-brand-2) 60%, var(--vp-c-brand-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.VPHero .text {
+  color: var(--vp-c-text-2);
+}
+
+.VPHero .tagline {
+  max-width: 36rem;
+  padding-top: 0.75rem;
+  line-height: 1.6;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  text-align: center;
+}
+
+@media (min-width: 60rem) {
+  .VPHero.has-image .tagline {
+    text-align: start;
+  }
+}
+
+.VPHero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-top: 2rem;
+}
+
+@media (min-width: 60rem) {
+  .VPHero.has-image .actions {
+    justify-content: flex-start;
+  }
+}
+
+.VPButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 1.25rem;
+  padding: 0 1.25rem;
+  height: 2.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.VPButton.medium {
+  min-width: 8rem;
+}
+
+.VPButton.brand {
+  border-color: var(--vp-button-brand-border);
+  color: var(--vp-button-brand-text);
+  background-color: var(--vp-button-brand-bg);
+}
+
+.VPButton.brand:hover {
+  border-color: var(--vp-button-brand-hover-border);
+  color: var(--vp-button-brand-hover-text);
+  background-color: var(--vp-button-brand-hover-bg);
+}
+
+.VPButton.alt {
+  border-color: var(--vp-button-alt-border);
+  color: var(--vp-button-alt-text);
+  background-color: var(--vp-button-alt-bg);
+}
+
+.VPButton.alt:hover {
+  border-color: var(--vp-button-alt-hover-border);
+  color: var(--vp-button-alt-hover-text);
+  background-color: var(--vp-button-alt-hover-bg);
+}
+
+.VPHero .image {
+  order: 1;
+  margin: 0 auto;
+  max-width: 24rem;
+}
+
+@media (min-width: 60rem) {
+  .VPHero.has-image .image {
+    order: 2;
+    width: 50%;
+    max-width: none;
+  }
+}
+
+.VPHero .image-container {
+  position: relative;
+  padding: 1.5rem;
+}
+
+.VPHero .image-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--vp-c-brand-soft), transparent 70%);
+  filter: blur(2rem);
+  opacity: 0.7;
+}
+
+.VPHero .image-src {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+.VPFeatures {
+  position: relative;
+  padding: 3rem 1.5rem 0;
+}
+
+@media (min-width: 40rem) {
+  .VPFeatures {
+    padding: 3rem 3rem 0;
+  }
+}
+
+@media (min-width: 60rem) {
+  .VPFeatures {
+    padding: 4rem 4rem 0;
+  }
+}
+
+.VPFeatures .container {
+  margin: 0 auto;
+  max-width: 72rem;
+}
+
+.VPFeatures .items {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.VPFeatures .item {
+  padding: 0.5rem;
+  width: 100%;
+}
+
+@media (min-width: 40rem) {
+  .VPFeatures .item.grid-2,
+  .VPFeatures .item.grid-4,
+  .VPFeatures .item.grid-6 {
+    width: calc(100% / 2);
+  }
+}
+
+@media (min-width: 48rem) {
+  .VPFeatures .item.grid-2,
+  .VPFeatures .item.grid-4 {
+    width: calc(100% / 2);
+  }
+
+  .VPFeatures .item.grid-3,
+  .VPFeatures .item.grid-6 {
+    width: calc(100% / 3);
+  }
+}
+
+@media (min-width: 60rem) {
+  .VPFeatures .item.grid-4 {
+    width: calc(100% / 4);
+  }
+}
+
+.VPFeatures .box {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--vp-c-bg-soft);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  height: 100%;
+  background-color: var(--vp-c-bg-soft);
+  transition: border-color 0.25s, background-color 0.25s;
+}
+
+.VPFeatures .box.link:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.VPFeatures .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.5rem;
+  background-color: var(--vp-c-default-soft);
+}
+
+.VPFeatures .icon .vpi-simple-icons {
+  font-size: 1.5rem;
+}
+
+.VPFeatures .title {
+  padding-top: 1rem;
+  line-height: 1.5;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.VPFeatures .details {
+  flex-grow: 1;
+  padding-top: 0.5rem;
+  line-height: 1.6;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+}
+
+.VPFeatures .link-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-top: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+
+.VPFeatures .link-text:hover {
+  color: var(--vp-c-brand-2);
+}
+
+.VPFeatures .link-text-icon {
+  font-size: 0.875rem;
+}

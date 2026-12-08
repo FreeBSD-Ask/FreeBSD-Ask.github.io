@@ -1,0 +1,9 @@
++++
+title = "2017-0102 全球可访问的 FreeBSD"
+template = "section.html"
+render = false
+sort_by = "weight"
+weight = 55
+[extra]
+nav_key = "2017-0102/_index"
++++

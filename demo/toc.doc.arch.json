@@ -1,0 +1,1079 @@
+{
+  "groups": [
+    {
+      "title": "Table of contents",
+      "items": [
+        {
+          "title": "FreeBSD 架构手册",
+          "children": [],
+          "keys": [
+            "arch/README"
+          ],
+          "path": "@/arch/_index.md",
+          "key": "arch/README"
+        },
+        {
+          "title": "FreeBSD 架构手册",
+          "children": [],
+          "keys": [
+            "arch/freebsd-jia-gou-shou-ce"
+          ],
+          "path": "@/arch/freebsd-jia-gou-shou-ce.md",
+          "key": "arch/freebsd-jia-gou-shou-ce"
+        },
+        {
+          "title": "概述",
+          "children": [],
+          "keys": [
+            "arch/gai-shu"
+          ],
+          "path": "@/arch/gai-shu.md",
+          "key": "arch/gai-shu"
+        },
+        {
+          "title": "第一部分 内核",
+          "children": [],
+          "keys": [
+            "arch/di-yi-bu-fen-nei-he"
+          ],
+          "path": "@/arch/di-yi-bu-fen-nei-he.md",
+          "key": "arch/di-yi-bu-fen-nei-he"
+        },
+        {
+          "title": "第1章 引导和内核初始化",
+          "children": [
+            {
+              "title": "1.1. 内容提要",
+              "children": [],
+              "keys": [
+                "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.1.-nei-rong-ti-yao"
+              ],
+              "path": "@/arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.1.-nei-rong-ti-yao.md",
+              "key": "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.1.-nei-rong-ti-yao"
+            },
+            {
+              "title": "1.2. 概述",
+              "children": [],
+              "keys": [
+                "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.2.-gai-shu"
+              ],
+              "path": "@/arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.2.-gai-shu.md",
+              "key": "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.2.-gai-shu"
+            },
+            {
+              "title": "1.3. BIOS",
+              "children": [],
+              "keys": [
+                "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.3.-bios"
+              ],
+              "path": "@/arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.3.-bios.md",
+              "key": "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.3.-bios"
+            },
+            {
+              "title": "1.4. 主引导记录（boot0）",
+              "children": [],
+              "keys": [
+                "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.4.-zhu-yin-dao-ji-lu-boot0"
+              ],
+              "path": "@/arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.4.-zhu-yin-dao-ji-lu-boot0.md",
+              "key": "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.4.-zhu-yin-dao-ji-lu-boot0"
+            },
+            {
+              "title": "1.5. boot1 阶段",
+              "children": [],
+              "keys": [
+                "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.5.-boot1-jie-duan"
+              ],
+              "path": "@/arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.5.-boot1-jie-duan.md",
+              "key": "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.5.-boot1-jie-duan"
+            },
+            {
+              "title": "1.6. BTX 服务器",
+              "children": [],
+              "keys": [
+                "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.6.-btx-fu-wu-qi"
+              ],
+              "path": "@/arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.6.-btx-fu-wu-qi.md",
+              "key": "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.6.-btx-fu-wu-qi"
+            },
+            {
+              "title": "1.7. boot2 阶段",
+              "children": [],
+              "keys": [
+                "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.7.-boot2-jie-duan"
+              ],
+              "path": "@/arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.7.-boot2-jie-duan.md",
+              "key": "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.7.-boot2-jie-duan"
+            },
+            {
+              "title": "1.8. loader 阶段",
+              "children": [],
+              "keys": [
+                "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.8.-loader-jie-duan"
+              ],
+              "path": "@/arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.8.-loader-jie-duan.md",
+              "key": "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.8.-loader-jie-duan"
+            },
+            {
+              "title": "1.9. 内核初始化",
+              "children": [],
+              "keys": [
+                "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.9.-nei-he-chu-shi-hua"
+              ],
+              "path": "@/arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.9.-nei-he-chu-shi-hua.md",
+              "key": "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.9.-nei-he-chu-shi-hua"
+            }
+          ],
+          "keys": [
+            "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.1.-nei-rong-ti-yao",
+            "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.2.-gai-shu",
+            "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.3.-bios",
+            "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.4.-zhu-yin-dao-ji-lu-boot0",
+            "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.5.-boot1-jie-duan",
+            "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.6.-btx-fu-wu-qi",
+            "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.7.-boot2-jie-duan",
+            "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.8.-loader-jie-duan",
+            "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.9.-nei-he-chu-shi-hua"
+          ]
+        },
+        {
+          "title": "第2章 内核中的锁",
+          "children": [
+            {
+              "title": "2.1. 互斥锁",
+              "children": [],
+              "keys": [
+                "arch/di-2-zhang-nei-he-zhong-de-suo/2.1.-hu-chi-suo"
+              ],
+              "path": "@/arch/di-2-zhang-nei-he-zhong-de-suo/2.1.-hu-chi-suo.md",
+              "key": "arch/di-2-zhang-nei-he-zhong-de-suo/2.1.-hu-chi-suo"
+            },
+            {
+              "title": "2.2. 共享的互斥锁",
+              "children": [],
+              "keys": [
+                "arch/di-2-zhang-nei-he-zhong-de-suo/2.2.-gong-xiang-de-hu-chi-suo"
+              ],
+              "path": "@/arch/di-2-zhang-nei-he-zhong-de-suo/2.2.-gong-xiang-de-hu-chi-suo.md",
+              "key": "arch/di-2-zhang-nei-he-zhong-de-suo/2.2.-gong-xiang-de-hu-chi-suo"
+            },
+            {
+              "title": "2.3. 原子保护变量",
+              "children": [],
+              "keys": [
+                "arch/di-2-zhang-nei-he-zhong-de-suo/2.3.-yuan-zi-bao-hu-bian-liang"
+              ],
+              "path": "@/arch/di-2-zhang-nei-he-zhong-de-suo/2.3.-yuan-zi-bao-hu-bian-liang.md",
+              "key": "arch/di-2-zhang-nei-he-zhong-de-suo/2.3.-yuan-zi-bao-hu-bian-liang"
+            }
+          ],
+          "keys": [
+            "arch/di-2-zhang-nei-he-zhong-de-suo/2.1.-hu-chi-suo",
+            "arch/di-2-zhang-nei-he-zhong-de-suo/2.2.-gong-xiang-de-hu-chi-suo",
+            "arch/di-2-zhang-nei-he-zhong-de-suo/2.3.-yuan-zi-bao-hu-bian-liang"
+          ]
+        },
+        {
+          "title": "第3章 内核对象",
+          "children": [
+            {
+              "title": "3.1. 术语",
+              "children": [],
+              "keys": [
+                "arch/di-3-zhang-nei-he-dui-xiang/3.1.-shu-yu"
+              ],
+              "path": "@/arch/di-3-zhang-nei-he-dui-xiang/3.1.-shu-yu.md",
+              "key": "arch/di-3-zhang-nei-he-dui-xiang/3.1.-shu-yu"
+            },
+            {
+              "title": "3.2. Kobj 操作",
+              "children": [],
+              "keys": [
+                "arch/di-3-zhang-nei-he-dui-xiang/3.2.-kobj-cao-zuo"
+              ],
+              "path": "@/arch/di-3-zhang-nei-he-dui-xiang/3.2.-kobj-cao-zuo.md",
+              "key": "arch/di-3-zhang-nei-he-dui-xiang/3.2.-kobj-cao-zuo"
+            },
+            {
+              "title": "3.3. 使用 Kobj",
+              "children": [],
+              "keys": [
+                "arch/di-3-zhang-nei-he-dui-xiang/3.3.-shi-yong-kobj"
+              ],
+              "path": "@/arch/di-3-zhang-nei-he-dui-xiang/3.3.-shi-yong-kobj.md",
+              "key": "arch/di-3-zhang-nei-he-dui-xiang/3.3.-shi-yong-kobj"
+            }
+          ],
+          "keys": [
+            "arch/di-3-zhang-nei-he-dui-xiang/3.1.-shu-yu",
+            "arch/di-3-zhang-nei-he-dui-xiang/3.2.-kobj-cao-zuo",
+            "arch/di-3-zhang-nei-he-dui-xiang/3.3.-shi-yong-kobj"
+          ]
+        },
+        {
+          "title": "第4章 Jail 系统",
+          "children": [
+            {
+              "title": "4.1. 架构",
+              "children": [],
+              "keys": [
+                "arch/di-4-zhang-jail-xi-tong/4.1.-jia-gou"
+              ],
+              "path": "@/arch/di-4-zhang-jail-xi-tong/4.1.-jia-gou.md",
+              "key": "arch/di-4-zhang-jail-xi-tong/4.1.-jia-gou"
+            },
+            {
+              "title": "4.2. 限制条件",
+              "children": [],
+              "keys": [
+                "arch/di-4-zhang-jail-xi-tong/4.2.-xian-zhi-tiao-jian"
+              ],
+              "path": "@/arch/di-4-zhang-jail-xi-tong/4.2.-xian-zhi-tiao-jian.md",
+              "key": "arch/di-4-zhang-jail-xi-tong/4.2.-xian-zhi-tiao-jian"
+            }
+          ],
+          "keys": [
+            "arch/di-4-zhang-jail-xi-tong/4.1.-jia-gou",
+            "arch/di-4-zhang-jail-xi-tong/4.2.-xian-zhi-tiao-jian"
+          ]
+        },
+        {
+          "title": "第5章 SYSINIT 框架",
+          "children": [
+            {
+              "title": "5.1. 术语",
+              "children": [],
+              "keys": [
+                "arch/di-5-zhang-sysinit-kuang-jia/5.1.-shu-yu"
+              ],
+              "path": "@/arch/di-5-zhang-sysinit-kuang-jia/5.1.-shu-yu.md",
+              "key": "arch/di-5-zhang-sysinit-kuang-jia/5.1.-shu-yu"
+            },
+            {
+              "title": "5.2. SYSINIT 操作",
+              "children": [],
+              "keys": [
+                "arch/di-5-zhang-sysinit-kuang-jia/5.2.-sysinit-cao-zuo"
+              ],
+              "path": "@/arch/di-5-zhang-sysinit-kuang-jia/5.2.-sysinit-cao-zuo.md",
+              "key": "arch/di-5-zhang-sysinit-kuang-jia/5.2.-sysinit-cao-zuo"
+            },
+            {
+              "title": "5.3. 使用 SYSINIT",
+              "children": [],
+              "keys": [
+                "arch/di-5-zhang-sysinit-kuang-jia/5.3.-shi-yong-sysinit"
+              ],
+              "path": "@/arch/di-5-zhang-sysinit-kuang-jia/5.3.-shi-yong-sysinit.md",
+              "key": "arch/di-5-zhang-sysinit-kuang-jia/5.3.-shi-yong-sysinit"
+            }
+          ],
+          "keys": [
+            "arch/di-5-zhang-sysinit-kuang-jia/5.1.-shu-yu",
+            "arch/di-5-zhang-sysinit-kuang-jia/5.2.-sysinit-cao-zuo",
+            "arch/di-5-zhang-sysinit-kuang-jia/5.3.-shi-yong-sysinit"
+          ]
+        },
+        {
+          "title": "第6章 TrustedBSD MAC 框架",
+          "children": [
+            {
+              "title": "6.1. MAC 文件版权",
+              "children": [],
+              "keys": [
+                "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.1.-mac-wen-jian-ban-quan"
+              ],
+              "path": "@/arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.1.-mac-wen-jian-ban-quan.md",
+              "key": "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.1.-mac-wen-jian-ban-quan"
+            },
+            {
+              "title": "6.2. 内容提要",
+              "children": [],
+              "keys": [
+                "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.2.-nei-rong-ti-yao"
+              ],
+              "path": "@/arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.2.-nei-rong-ti-yao.md",
+              "key": "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.2.-nei-rong-ti-yao"
+            },
+            {
+              "title": "6.3. 简介",
+              "children": [],
+              "keys": [
+                "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.3.-jian-jie"
+              ],
+              "path": "@/arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.3.-jian-jie.md",
+              "key": "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.3.-jian-jie"
+            },
+            {
+              "title": "6.4. 策略背景",
+              "children": [],
+              "keys": [
+                "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.4.-ce-lve-bei-jing"
+              ],
+              "path": "@/arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.4.-ce-lve-bei-jing.md",
+              "key": "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.4.-ce-lve-bei-jing"
+            },
+            {
+              "title": "6.5. MAC 框架的内核结构",
+              "children": [],
+              "keys": [
+                "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.5.-mac-kuang-jia-de-nei-he-jie-gou"
+              ],
+              "path": "@/arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.5.-mac-kuang-jia-de-nei-he-jie-gou.md",
+              "key": "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.5.-mac-kuang-jia-de-nei-he-jie-gou"
+            },
+            {
+              "title": "6.6. MAC 策略架构",
+              "children": [],
+              "keys": [
+                "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.6.-mac-ce-lve-jia-gou"
+              ],
+              "path": "@/arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.6.-mac-ce-lve-jia-gou.md",
+              "key": "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.6.-mac-ce-lve-jia-gou"
+            },
+            {
+              "title": "6.7. MAC 策略入口函数参考",
+              "children": [],
+              "keys": [
+                "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.7.-mac-ce-lve-ru-kou-han-shu-can-kao"
+              ],
+              "path": "@/arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.7.-mac-ce-lve-ru-kou-han-shu-can-kao.md",
+              "key": "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.7.-mac-ce-lve-ru-kou-han-shu-can-kao"
+            },
+            {
+              "title": "6.8. 应用层体系架构",
+              "children": [],
+              "keys": [
+                "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.8.-ying-yong-ceng-ti-xi-jia-gou"
+              ],
+              "path": "@/arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.8.-ying-yong-ceng-ti-xi-jia-gou.md",
+              "key": "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.8.-ying-yong-ceng-ti-xi-jia-gou"
+            },
+            {
+              "title": "6.9. 总结",
+              "children": [],
+              "keys": [
+                "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.9.-zong-jie"
+              ],
+              "path": "@/arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.9.-zong-jie.md",
+              "key": "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.9.-zong-jie"
+            }
+          ],
+          "keys": [
+            "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.1.-mac-wen-jian-ban-quan",
+            "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.2.-nei-rong-ti-yao",
+            "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.3.-jian-jie",
+            "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.4.-ce-lve-bei-jing",
+            "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.5.-mac-kuang-jia-de-nei-he-jie-gou",
+            "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.6.-mac-ce-lve-jia-gou",
+            "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.7.-mac-ce-lve-ru-kou-han-shu-can-kao",
+            "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.8.-ying-yong-ceng-ti-xi-jia-gou",
+            "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.9.-zong-jie"
+          ]
+        },
+        {
+          "title": "第7章 虚拟内存系统",
+          "children": [
+            {
+              "title": "7.1. 物理内存的管理——vm\\page\\t",
+              "children": [],
+              "keys": [
+                "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.1.-wu-li-nei-cun-de-guan-li-vmpaget"
+              ],
+              "path": "@/arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.1.-wu-li-nei-cun-de-guan-li-vmpaget.md",
+              "key": "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.1.-wu-li-nei-cun-de-guan-li-vmpaget"
+            },
+            {
+              "title": "7.2. 统一缓冲区缓存——vm\\object\\t",
+              "children": [],
+              "keys": [
+                "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.2.-tong-yi-huan-chong-qu-huan-cun-vmobjectt"
+              ],
+              "path": "@/arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.2.-tong-yi-huan-chong-qu-huan-cun-vmobjectt.md",
+              "key": "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.2.-tong-yi-huan-chong-qu-huan-cun-vmobjectt"
+            },
+            {
+              "title": "7.3. 文件系统 I/O——buf 结构体",
+              "children": [],
+              "keys": [
+                "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.3.-wen-jian-xi-tong-iobuf-jie-gou-ti"
+              ],
+              "path": "@/arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.3.-wen-jian-xi-tong-iobuf-jie-gou-ti.md",
+              "key": "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.3.-wen-jian-xi-tong-iobuf-jie-gou-ti"
+            },
+            {
+              "title": "7.4. 映射页表——vm\\map\\t、vm\\entry\\t",
+              "children": [],
+              "keys": [
+                "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.4.-ying-she-ye-biao-vmmaptvmentryt"
+              ],
+              "path": "@/arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.4.-ying-she-ye-biao-vmmaptvmentryt.md",
+              "key": "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.4.-ying-she-ye-biao-vmmaptvmentryt"
+            },
+            {
+              "title": "7.5. KVM 内存映射",
+              "children": [],
+              "keys": [
+                "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.5.-kvm-nei-cun-ying-she"
+              ],
+              "path": "@/arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.5.-kvm-nei-cun-ying-she.md",
+              "key": "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.5.-kvm-nei-cun-ying-she"
+            },
+            {
+              "title": "7.6. 调试 FreeBSD 的虚拟内存系统",
+              "children": [],
+              "keys": [
+                "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.6.-tiao-shi-freebsd-de-xu-ni-nei-cun-xi-tong"
+              ],
+              "path": "@/arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.6.-tiao-shi-freebsd-de-xu-ni-nei-cun-xi-tong.md",
+              "key": "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.6.-tiao-shi-freebsd-de-xu-ni-nei-cun-xi-tong"
+            }
+          ],
+          "keys": [
+            "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.1.-wu-li-nei-cun-de-guan-li-vmpaget",
+            "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.2.-tong-yi-huan-chong-qu-huan-cun-vmobjectt",
+            "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.3.-wen-jian-xi-tong-iobuf-jie-gou-ti",
+            "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.4.-ying-she-ye-biao-vmmaptvmentryt",
+            "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.5.-kvm-nei-cun-ying-she",
+            "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.6.-tiao-shi-freebsd-de-xu-ni-nei-cun-xi-tong"
+          ]
+        },
+        {
+          "title": "第8章 SMPng 设计文档",
+          "children": [
+            {
+              "title": "8.1. 简介",
+              "children": [],
+              "keys": [
+                "arch/di-8-zhang-smpng-she-ji-wen-dang/8.1.-jian-jie"
+              ],
+              "path": "@/arch/di-8-zhang-smpng-she-ji-wen-dang/8.1.-jian-jie.md",
+              "key": "arch/di-8-zhang-smpng-she-ji-wen-dang/8.1.-jian-jie"
+            },
+            {
+              "title": "8.2. 基本工具与上锁的基础知识",
+              "children": [],
+              "keys": [
+                "arch/di-8-zhang-smpng-she-ji-wen-dang/8.2.-ji-ben-gong-ju-yu-shang-suo-de-ji-chu-zhi-shi"
+              ],
+              "path": "@/arch/di-8-zhang-smpng-she-ji-wen-dang/8.2.-ji-ben-gong-ju-yu-shang-suo-de-ji-chu-zhi-shi.md",
+              "key": "arch/di-8-zhang-smpng-she-ji-wen-dang/8.2.-ji-ben-gong-ju-yu-shang-suo-de-ji-chu-zhi-shi"
+            },
+            {
+              "title": "8.3. 一般架构和设计",
+              "children": [],
+              "keys": [
+                "arch/di-8-zhang-smpng-she-ji-wen-dang/8.3.-yi-ban-jia-gou-he-she-ji"
+              ],
+              "path": "@/arch/di-8-zhang-smpng-she-ji-wen-dang/8.3.-yi-ban-jia-gou-he-she-ji.md",
+              "key": "arch/di-8-zhang-smpng-she-ji-wen-dang/8.3.-yi-ban-jia-gou-he-she-ji"
+            },
+            {
+              "title": "8.4. 具体的锁定策略",
+              "children": [],
+              "keys": [
+                "arch/di-8-zhang-smpng-she-ji-wen-dang/8.4.-ju-ti-de-suo-ding-ce-lve"
+              ],
+              "path": "@/arch/di-8-zhang-smpng-she-ji-wen-dang/8.4.-ju-ti-de-suo-ding-ce-lve.md",
+              "key": "arch/di-8-zhang-smpng-she-ji-wen-dang/8.4.-ju-ti-de-suo-ding-ce-lve"
+            },
+            {
+              "title": "8.5. 实现说明",
+              "children": [],
+              "keys": [
+                "arch/di-8-zhang-smpng-she-ji-wen-dang/8.5.-shi-xian-shuo-ming"
+              ],
+              "path": "@/arch/di-8-zhang-smpng-she-ji-wen-dang/8.5.-shi-xian-shuo-ming.md",
+              "key": "arch/di-8-zhang-smpng-she-ji-wen-dang/8.5.-shi-xian-shuo-ming"
+            },
+            {
+              "title": "8.6. 其他话题",
+              "children": [],
+              "keys": [
+                "arch/di-8-zhang-smpng-she-ji-wen-dang/8.6.-qi-ta-hua-ti"
+              ],
+              "path": "@/arch/di-8-zhang-smpng-she-ji-wen-dang/8.6.-qi-ta-hua-ti.md",
+              "key": "arch/di-8-zhang-smpng-she-ji-wen-dang/8.6.-qi-ta-hua-ti"
+            },
+            {
+              "title": "第二部分 设备驱动程序",
+              "children": [],
+              "keys": [
+                "arch/di-er-bu-fen-she-bei-qu-dong-cheng-xu"
+              ],
+              "path": "@/arch/di-er-bu-fen-she-bei-qu-dong-cheng-xu.md",
+              "key": "arch/di-er-bu-fen-she-bei-qu-dong-cheng-xu"
+            }
+          ],
+          "keys": [
+            "arch/di-8-zhang-smpng-she-ji-wen-dang/8.1.-jian-jie",
+            "arch/di-8-zhang-smpng-she-ji-wen-dang/8.2.-ji-ben-gong-ju-yu-shang-suo-de-ji-chu-zhi-shi",
+            "arch/di-8-zhang-smpng-she-ji-wen-dang/8.3.-yi-ban-jia-gou-he-she-ji",
+            "arch/di-8-zhang-smpng-she-ji-wen-dang/8.4.-ju-ti-de-suo-ding-ce-lve",
+            "arch/di-8-zhang-smpng-she-ji-wen-dang/8.5.-shi-xian-shuo-ming",
+            "arch/di-8-zhang-smpng-she-ji-wen-dang/8.6.-qi-ta-hua-ti",
+            "arch/di-er-bu-fen-she-bei-qu-dong-cheng-xu"
+          ]
+        },
+        {
+          "title": "第9章 编写 FreeBSD 设备驱动",
+          "children": [
+            {
+              "title": "9.1. 简介",
+              "children": [],
+              "keys": [
+                "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.1.-jian-jie"
+              ],
+              "path": "@/arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.1.-jian-jie.md",
+              "key": "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.1.-jian-jie"
+            },
+            {
+              "title": "9.2. 动态内核链接器工具——KLD",
+              "children": [],
+              "keys": [
+                "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.2.-dong-tai-nei-he-lian-jie-qi-gong-ju-kld"
+              ],
+              "path": "@/arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.2.-dong-tai-nei-he-lian-jie-qi-gong-ju-kld.md",
+              "key": "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.2.-dong-tai-nei-he-lian-jie-qi-gong-ju-kld"
+            },
+            {
+              "title": "9.4. 字符设备",
+              "children": [],
+              "keys": [
+                "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.4.-zi-fu-she-bei"
+              ],
+              "path": "@/arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.4.-zi-fu-she-bei.md",
+              "key": "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.4.-zi-fu-she-bei"
+            },
+            {
+              "title": "9.4. 块状设备（已不复存在）",
+              "children": [],
+              "keys": [
+                "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.4.-kuai-zhuang-she-bei-yi-bu-fu-cun-zai"
+              ],
+              "path": "@/arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.4.-kuai-zhuang-she-bei-yi-bu-fu-cun-zai.md",
+              "key": "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.4.-kuai-zhuang-she-bei-yi-bu-fu-cun-zai"
+            },
+            {
+              "title": "9.5. 网络驱动程序",
+              "children": [],
+              "keys": [
+                "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.5.-wang-luo-qu-dong-cheng-xu"
+              ],
+              "path": "@/arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.5.-wang-luo-qu-dong-cheng-xu.md",
+              "key": "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.5.-wang-luo-qu-dong-cheng-xu"
+            }
+          ],
+          "keys": [
+            "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.1.-jian-jie",
+            "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.2.-dong-tai-nei-he-lian-jie-qi-gong-ju-kld",
+            "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.4.-zi-fu-she-bei",
+            "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.4.-kuai-zhuang-she-bei-yi-bu-fu-cun-zai",
+            "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.5.-wang-luo-qu-dong-cheng-xu"
+          ]
+        },
+        {
+          "title": "第10章 ISA 设备驱动程序",
+          "children": [
+            {
+              "title": "10.1. 内容提要",
+              "children": [],
+              "keys": [
+                "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.1.-nei-rong-ti-yao"
+              ],
+              "path": "@/arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.1.-nei-rong-ti-yao.md",
+              "key": "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.1.-nei-rong-ti-yao"
+            },
+            {
+              "title": "10.2. 基本信息",
+              "children": [],
+              "keys": [
+                "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.2.-ji-ben-xin-xi"
+              ],
+              "path": "@/arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.2.-ji-ben-xin-xi.md",
+              "key": "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.2.-ji-ben-xin-xi"
+            },
+            {
+              "title": "10.3. device\\t 指针",
+              "children": [],
+              "keys": [
+                "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.3.-devicet-zhi-zhen"
+              ],
+              "path": "@/arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.3.-devicet-zhi-zhen.md",
+              "key": "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.3.-devicet-zhi-zhen"
+            },
+            {
+              "title": "10.4. 配置文件和自动配置期间的识别和探测顺序",
+              "children": [],
+              "keys": [
+                "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.4.-pei-zhi-wen-jian-he-zi-dong-pei-zhi-qi-jian-de-shi-bie-he-tan-ce-shun-xu"
+              ],
+              "path": "@/arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.4.-pei-zhi-wen-jian-he-zi-dong-pei-zhi-qi-jian-de-shi-bie-he-tan-ce-shun-xu.md",
+              "key": "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.4.-pei-zhi-wen-jian-he-zi-dong-pei-zhi-qi-jian-de-shi-bie-he-tan-ce-shun-xu"
+            },
+            {
+              "title": "10.5. 资源",
+              "children": [],
+              "keys": [
+                "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.5.-zi-yuan"
+              ],
+              "path": "@/arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.5.-zi-yuan.md",
+              "key": "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.5.-zi-yuan"
+            },
+            {
+              "title": "10.6. 总线内存映射",
+              "children": [],
+              "keys": [
+                "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.6.-zong-xian-nei-cun-ying-she"
+              ],
+              "path": "@/arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.6.-zong-xian-nei-cun-ying-she.md",
+              "key": "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.6.-zong-xian-nei-cun-ying-she"
+            },
+            {
+              "title": "10.7. DMA",
+              "children": [],
+              "keys": [
+                "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.7.-dma"
+              ],
+              "path": "@/arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.7.-dma.md",
+              "key": "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.7.-dma"
+            },
+            {
+              "title": "10.8. xxx\\isa\\probe",
+              "children": [],
+              "keys": []
+            },
+            {
+              "title": "10.9. xxx\\isa\\attach",
+              "children": [],
+              "keys": []
+            },
+            {
+              "title": "10.10. xxx\\isa\\detach",
+              "children": [],
+              "keys": []
+            },
+            {
+              "title": "10.11. xxx\\isa\\shutdown",
+              "children": [],
+              "keys": []
+            },
+            {
+              "title": "10.12. xxx\\intr",
+              "children": [],
+              "keys": []
+            }
+          ],
+          "keys": [
+            "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.1.-nei-rong-ti-yao",
+            "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.2.-ji-ben-xin-xi",
+            "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.3.-devicet-zhi-zhen",
+            "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.4.-pei-zhi-wen-jian-he-zi-dong-pei-zhi-qi-jian-de-shi-bie-he-tan-ce-shun-xu",
+            "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.5.-zi-yuan",
+            "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.6.-zong-xian-nei-cun-ying-she",
+            "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.7.-dma"
+          ]
+        },
+        {
+          "title": "第11章 PCI 设备",
+          "children": [
+            {
+              "title": "11.1. 探测与连接",
+              "children": [],
+              "keys": [
+                "arch/di-11-zhang-pci-she-bei/11.1.-tan-ce-yu-lian-jie"
+              ],
+              "path": "@/arch/di-11-zhang-pci-she-bei/11.1.-tan-ce-yu-lian-jie.md",
+              "key": "arch/di-11-zhang-pci-she-bei/11.1.-tan-ce-yu-lian-jie"
+            },
+            {
+              "title": "11.2. 总线资源",
+              "children": [],
+              "keys": [
+                "arch/di-11-zhang-pci-she-bei/11.2.-zong-xian-zi-yuan"
+              ],
+              "path": "@/arch/di-11-zhang-pci-she-bei/11.2.-zong-xian-zi-yuan.md",
+              "key": "arch/di-11-zhang-pci-she-bei/11.2.-zong-xian-zi-yuan"
+            }
+          ],
+          "keys": [
+            "arch/di-11-zhang-pci-she-bei/11.1.-tan-ce-yu-lian-jie",
+            "arch/di-11-zhang-pci-she-bei/11.2.-zong-xian-zi-yuan"
+          ]
+        },
+        {
+          "title": "第12章 通用访问方法 SCSI 控制器",
+          "children": [
+            {
+              "title": "12.1. 内容提要",
+              "children": [],
+              "keys": [
+                "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.1.-nei-rong-ti-yao"
+              ],
+              "path": "@/arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.1.-nei-rong-ti-yao.md",
+              "key": "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.1.-nei-rong-ti-yao"
+            },
+            {
+              "title": "12.2. 通用基础架构",
+              "children": [],
+              "keys": [
+                "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.2.-tong-yong-ji-chu-jia-gou"
+              ],
+              "path": "@/arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.2.-tong-yong-ji-chu-jia-gou.md",
+              "key": "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.2.-tong-yong-ji-chu-jia-gou"
+            },
+            {
+              "title": "12.3. 全局和模板",
+              "children": [],
+              "keys": [
+                "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.3.-quan-ju-he-mo-ban"
+              ],
+              "path": "@/arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.3.-quan-ju-he-mo-ban.md",
+              "key": "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.3.-quan-ju-he-mo-ban"
+            },
+            {
+              "title": "12.4. 设备配置： xxx\\attach",
+              "children": [],
+              "keys": [
+                "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.4.-she-bei-pei-zhi-xxxattach"
+              ],
+              "path": "@/arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.4.-she-bei-pei-zhi-xxxattach.md",
+              "key": "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.4.-she-bei-pei-zhi-xxxattach"
+            },
+            {
+              "title": "12.5. 处理 CAM 信息：xxx\\action",
+              "children": [],
+              "keys": [
+                "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.5.-chu-li-cam-xin-xi-xxxaction"
+              ],
+              "path": "@/arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.5.-chu-li-cam-xin-xi-xxxaction.md",
+              "key": "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.5.-chu-li-cam-xin-xi-xxxaction"
+            },
+            {
+              "title": "12.6. 轮询 xxx\\poll",
+              "children": [],
+              "keys": [
+                "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.6.-lun-xun-xxxpoll"
+              ],
+              "path": "@/arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.6.-lun-xun-xxxpoll.md",
+              "key": "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.6.-lun-xun-xxxpoll"
+            },
+            {
+              "title": "12.7. 异步事件",
+              "children": [],
+              "keys": [
+                "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.7.-yi-bu-shi-jian"
+              ],
+              "path": "@/arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.7.-yi-bu-shi-jian.md",
+              "key": "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.7.-yi-bu-shi-jian"
+            },
+            {
+              "title": "12.8. 中断",
+              "children": [],
+              "keys": [
+                "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.8.-zhong-duan"
+              ],
+              "path": "@/arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.8.-zhong-duan.md",
+              "key": "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.8.-zhong-duan"
+            },
+            {
+              "title": "12.9. 错误总结",
+              "children": [],
+              "keys": [
+                "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.9.-cuo-wu-zong-jie"
+              ],
+              "path": "@/arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.9.-cuo-wu-zong-jie.md",
+              "key": "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.9.-cuo-wu-zong-jie"
+            },
+            {
+              "title": "12.10. 超时处理",
+              "children": [],
+              "keys": [
+                "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.10.-chao-shi-chu-li"
+              ],
+              "path": "@/arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.10.-chao-shi-chu-li.md",
+              "key": "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.10.-chao-shi-chu-li"
+            }
+          ],
+          "keys": [
+            "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.1.-nei-rong-ti-yao",
+            "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.2.-tong-yong-ji-chu-jia-gou",
+            "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.3.-quan-ju-he-mo-ban",
+            "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.4.-she-bei-pei-zhi-xxxattach",
+            "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.5.-chu-li-cam-xin-xi-xxxaction",
+            "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.6.-lun-xun-xxxpoll",
+            "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.7.-yi-bu-shi-jian",
+            "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.8.-zhong-duan",
+            "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.9.-cuo-wu-zong-jie",
+            "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.10.-chao-shi-chu-li"
+          ]
+        },
+        {
+          "title": "第13章 USB 设备",
+          "children": [
+            {
+              "title": "13.1. 简介",
+              "children": [],
+              "keys": [
+                "arch/di-13-zhang-usb-she-bei/13.1.-jian-jie"
+              ],
+              "path": "@/arch/di-13-zhang-usb-she-bei/13.1.-jian-jie.md",
+              "key": "arch/di-13-zhang-usb-she-bei/13.1.-jian-jie"
+            },
+            {
+              "title": "13.2. 主机控制器",
+              "children": [],
+              "keys": [
+                "arch/di-13-zhang-usb-she-bei/13.2.-zhu-ji-kong-zhi-qi"
+              ],
+              "path": "@/arch/di-13-zhang-usb-she-bei/13.2.-zhu-ji-kong-zhi-qi.md",
+              "key": "arch/di-13-zhang-usb-she-bei/13.2.-zhu-ji-kong-zhi-qi"
+            },
+            {
+              "title": "13.3. USB 设备信息",
+              "children": [],
+              "keys": [
+                "arch/di-13-zhang-usb-she-bei/13.3.-usb-she-bei-xin-xi"
+              ],
+              "path": "@/arch/di-13-zhang-usb-she-bei/13.3.-usb-she-bei-xin-xi.md",
+              "key": "arch/di-13-zhang-usb-she-bei/13.3.-usb-she-bei-xin-xi"
+            },
+            {
+              "title": "13.4. 设备的探测和连接",
+              "children": [],
+              "keys": [
+                "arch/di-13-zhang-usb-she-bei/13.4.-she-bei-de-tan-ce-he-lian-jie"
+              ],
+              "path": "@/arch/di-13-zhang-usb-she-bei/13.4.-she-bei-de-tan-ce-he-lian-jie.md",
+              "key": "arch/di-13-zhang-usb-she-bei/13.4.-she-bei-de-tan-ce-he-lian-jie"
+            },
+            {
+              "title": "13.5. USB 驱动程序协议信息",
+              "children": [],
+              "keys": [
+                "arch/di-13-zhang-usb-she-bei/13.5.-usb-qu-dong-cheng-xu-xie-yi-xin-xi"
+              ],
+              "path": "@/arch/di-13-zhang-usb-she-bei/13.5.-usb-qu-dong-cheng-xu-xie-yi-xin-xi.md",
+              "key": "arch/di-13-zhang-usb-she-bei/13.5.-usb-qu-dong-cheng-xu-xie-yi-xin-xi"
+            }
+          ],
+          "keys": [
+            "arch/di-13-zhang-usb-she-bei/13.1.-jian-jie",
+            "arch/di-13-zhang-usb-she-bei/13.2.-zhu-ji-kong-zhi-qi",
+            "arch/di-13-zhang-usb-she-bei/13.3.-usb-she-bei-xin-xi",
+            "arch/di-13-zhang-usb-she-bei/13.4.-she-bei-de-tan-ce-he-lian-jie",
+            "arch/di-13-zhang-usb-she-bei/13.5.-usb-qu-dong-cheng-xu-xie-yi-xin-xi"
+          ]
+        },
+        {
+          "title": "第14章 Newbus",
+          "children": [
+            {
+              "title": "14.1. 设备驱动程序",
+              "children": [],
+              "keys": [
+                "arch/di-14-zhang-newbus/14.1.-she-bei-qu-dong-cheng-xu"
+              ],
+              "path": "@/arch/di-14-zhang-newbus/14.1.-she-bei-qu-dong-cheng-xu.md",
+              "key": "arch/di-14-zhang-newbus/14.1.-she-bei-qu-dong-cheng-xu"
+            },
+            {
+              "title": "14.2. Newbus 概览",
+              "children": [],
+              "keys": [
+                "arch/di-14-zhang-newbus/14.2.-newbus-gai-lan"
+              ],
+              "path": "@/arch/di-14-zhang-newbus/14.2.-newbus-gai-lan.md",
+              "key": "arch/di-14-zhang-newbus/14.2.-newbus-gai-lan"
+            },
+            {
+              "title": "14.3. Newbus API",
+              "children": [],
+              "keys": [
+                "arch/di-14-zhang-newbus/14.3.-newbus-api"
+              ],
+              "path": "@/arch/di-14-zhang-newbus/14.3.-newbus-api.md",
+              "key": "arch/di-14-zhang-newbus/14.3.-newbus-api"
+            }
+          ],
+          "keys": [
+            "arch/di-14-zhang-newbus/14.1.-she-bei-qu-dong-cheng-xu",
+            "arch/di-14-zhang-newbus/14.2.-newbus-gai-lan",
+            "arch/di-14-zhang-newbus/14.3.-newbus-api"
+          ]
+        },
+        {
+          "title": "第15章 声音子系统",
+          "children": [
+            {
+              "title": "15.1. 简介",
+              "children": [],
+              "keys": [
+                "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.1.-jian-jie"
+              ],
+              "path": "@/arch/di-15-zhang-sheng-yin-zi-xi-tong/15.1.-jian-jie.md",
+              "key": "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.1.-jian-jie"
+            },
+            {
+              "title": "15.2. 文件",
+              "children": [],
+              "keys": [
+                "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.2.-wen-jian"
+              ],
+              "path": "@/arch/di-15-zhang-sheng-yin-zi-xi-tong/15.2.-wen-jian.md",
+              "key": "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.2.-wen-jian"
+            },
+            {
+              "title": "15.3. 探测、连接等",
+              "children": [],
+              "keys": [
+                "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.3.-tan-ce-lian-jie-deng"
+              ],
+              "path": "@/arch/di-15-zhang-sheng-yin-zi-xi-tong/15.3.-tan-ce-lian-jie-deng.md",
+              "key": "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.3.-tan-ce-lian-jie-deng"
+            },
+            {
+              "title": "15.4. 接口",
+              "children": [],
+              "keys": [
+                "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.4.-jie-kou"
+              ],
+              "path": "@/arch/di-15-zhang-sheng-yin-zi-xi-tong/15.4.-jie-kou.md",
+              "key": "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.4.-jie-kou"
+            }
+          ],
+          "keys": [
+            "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.1.-jian-jie",
+            "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.2.-wen-jian",
+            "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.3.-tan-ce-lian-jie-deng",
+            "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.4.-jie-kou"
+          ]
+        },
+        {
+          "title": "第16章 PC Card",
+          "children": [
+            {
+              "title": "16.1. 添加一个设备",
+              "children": [],
+              "keys": [
+                "arch/di-16-zhang-pc-card/16.1.-tian-jia-yi-ge-she-bei"
+              ],
+              "path": "@/arch/di-16-zhang-pc-card/16.1.-tian-jia-yi-ge-she-bei.md",
+              "key": "arch/di-16-zhang-pc-card/16.1.-tian-jia-yi-ge-she-bei"
+            },
+            {
+              "title": "第三部分 附录",
+              "children": [],
+              "keys": [
+                "arch/di-san-bu-fen-fu-lu"
+              ],
+              "path": "@/arch/di-san-bu-fen-fu-lu.md",
+              "key": "arch/di-san-bu-fen-fu-lu"
+            },
+            {
+              "title": "书目",
+              "children": [],
+              "keys": [
+                "arch/shu-mu"
+              ],
+              "path": "@/arch/shu-mu.md",
+              "key": "arch/shu-mu"
+            }
+          ],
+          "keys": [
+            "arch/di-16-zhang-pc-card/16.1.-tian-jia-yi-ge-she-bei",
+            "arch/di-san-bu-fen-fu-lu",
+            "arch/shu-mu"
+          ]
+        }
+      ],
+      "keys": [
+        "arch/README",
+        "arch/freebsd-jia-gou-shou-ce",
+        "arch/gai-shu",
+        "arch/di-yi-bu-fen-nei-he",
+        "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.1.-nei-rong-ti-yao",
+        "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.2.-gai-shu",
+        "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.3.-bios",
+        "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.4.-zhu-yin-dao-ji-lu-boot0",
+        "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.5.-boot1-jie-duan",
+        "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.6.-btx-fu-wu-qi",
+        "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.7.-boot2-jie-duan",
+        "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.8.-loader-jie-duan",
+        "arch/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua/1.9.-nei-he-chu-shi-hua",
+        "arch/di-2-zhang-nei-he-zhong-de-suo/2.1.-hu-chi-suo",
+        "arch/di-2-zhang-nei-he-zhong-de-suo/2.2.-gong-xiang-de-hu-chi-suo",
+        "arch/di-2-zhang-nei-he-zhong-de-suo/2.3.-yuan-zi-bao-hu-bian-liang",
+        "arch/di-3-zhang-nei-he-dui-xiang/3.1.-shu-yu",
+        "arch/di-3-zhang-nei-he-dui-xiang/3.2.-kobj-cao-zuo",
+        "arch/di-3-zhang-nei-he-dui-xiang/3.3.-shi-yong-kobj",
+        "arch/di-4-zhang-jail-xi-tong/4.1.-jia-gou",
+        "arch/di-4-zhang-jail-xi-tong/4.2.-xian-zhi-tiao-jian",
+        "arch/di-5-zhang-sysinit-kuang-jia/5.1.-shu-yu",
+        "arch/di-5-zhang-sysinit-kuang-jia/5.2.-sysinit-cao-zuo",
+        "arch/di-5-zhang-sysinit-kuang-jia/5.3.-shi-yong-sysinit",
+        "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.1.-mac-wen-jian-ban-quan",
+        "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.2.-nei-rong-ti-yao",
+        "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.3.-jian-jie",
+        "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.4.-ce-lve-bei-jing",
+        "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.5.-mac-kuang-jia-de-nei-he-jie-gou",
+        "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.6.-mac-ce-lve-jia-gou",
+        "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.7.-mac-ce-lve-ru-kou-han-shu-can-kao",
+        "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.8.-ying-yong-ceng-ti-xi-jia-gou",
+        "arch/di-6-zhang-trustedbsd-mac-kuang-jia/6.9.-zong-jie",
+        "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.1.-wu-li-nei-cun-de-guan-li-vmpaget",
+        "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.2.-tong-yi-huan-chong-qu-huan-cun-vmobjectt",
+        "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.3.-wen-jian-xi-tong-iobuf-jie-gou-ti",
+        "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.4.-ying-she-ye-biao-vmmaptvmentryt",
+        "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.5.-kvm-nei-cun-ying-she",
+        "arch/di-7-zhang-xu-ni-nei-cun-xi-tong/7.6.-tiao-shi-freebsd-de-xu-ni-nei-cun-xi-tong",
+        "arch/di-8-zhang-smpng-she-ji-wen-dang/8.1.-jian-jie",
+        "arch/di-8-zhang-smpng-she-ji-wen-dang/8.2.-ji-ben-gong-ju-yu-shang-suo-de-ji-chu-zhi-shi",
+        "arch/di-8-zhang-smpng-she-ji-wen-dang/8.3.-yi-ban-jia-gou-he-she-ji",
+        "arch/di-8-zhang-smpng-she-ji-wen-dang/8.4.-ju-ti-de-suo-ding-ce-lve",
+        "arch/di-8-zhang-smpng-she-ji-wen-dang/8.5.-shi-xian-shuo-ming",
+        "arch/di-8-zhang-smpng-she-ji-wen-dang/8.6.-qi-ta-hua-ti",
+        "arch/di-er-bu-fen-she-bei-qu-dong-cheng-xu",
+        "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.1.-jian-jie",
+        "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.2.-dong-tai-nei-he-lian-jie-qi-gong-ju-kld",
+        "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.4.-zi-fu-she-bei",
+        "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.4.-kuai-zhuang-she-bei-yi-bu-fu-cun-zai",
+        "arch/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong/9.5.-wang-luo-qu-dong-cheng-xu",
+        "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.1.-nei-rong-ti-yao",
+        "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.2.-ji-ben-xin-xi",
+        "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.3.-devicet-zhi-zhen",
+        "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.4.-pei-zhi-wen-jian-he-zi-dong-pei-zhi-qi-jian-de-shi-bie-he-tan-ce-shun-xu",
+        "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.5.-zi-yuan",
+        "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.6.-zong-xian-nei-cun-ying-she",
+        "arch/di-10-zhang-isa-she-bei-qu-dong-cheng-xu/10.7.-dma",
+        "arch/di-11-zhang-pci-she-bei/11.1.-tan-ce-yu-lian-jie",
+        "arch/di-11-zhang-pci-she-bei/11.2.-zong-xian-zi-yuan",
+        "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.1.-nei-rong-ti-yao",
+        "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.2.-tong-yong-ji-chu-jia-gou",
+        "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.3.-quan-ju-he-mo-ban",
+        "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.4.-she-bei-pei-zhi-xxxattach",
+        "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.5.-chu-li-cam-xin-xi-xxxaction",
+        "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.6.-lun-xun-xxxpoll",
+        "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.7.-yi-bu-shi-jian",
+        "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.8.-zhong-duan",
+        "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.9.-cuo-wu-zong-jie",
+        "arch/di-12-zhang-tong-yong-fang-wen-fang-fa-scsi-kong-zhi-qi/12.10.-chao-shi-chu-li",
+        "arch/di-13-zhang-usb-she-bei/13.1.-jian-jie",
+        "arch/di-13-zhang-usb-she-bei/13.2.-zhu-ji-kong-zhi-qi",
+        "arch/di-13-zhang-usb-she-bei/13.3.-usb-she-bei-xin-xi",
+        "arch/di-13-zhang-usb-she-bei/13.4.-she-bei-de-tan-ce-he-lian-jie",
+        "arch/di-13-zhang-usb-she-bei/13.5.-usb-qu-dong-cheng-xu-xie-yi-xin-xi",
+        "arch/di-14-zhang-newbus/14.1.-she-bei-qu-dong-cheng-xu",
+        "arch/di-14-zhang-newbus/14.2.-newbus-gai-lan",
+        "arch/di-14-zhang-newbus/14.3.-newbus-api",
+        "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.1.-jian-jie",
+        "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.2.-wen-jian",
+        "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.3.-tan-ce-lian-jie-deng",
+        "arch/di-15-zhang-sheng-yin-zi-xi-tong/15.4.-jie-kou",
+        "arch/di-16-zhang-pc-card/16.1.-tian-jia-yi-ge-she-bei",
+        "arch/di-san-bu-fen-fu-lu",
+        "arch/shu-mu"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{# Header: navigation bar plus mobile screen, following the reference site's
+   default-theme markup. `has_sidebar` / `has_outline` decide the
+   column-reservation classes and are set by the caller. Everything that the
+   overflow engine and the flyouts need is marked with data-* attributes for
+   static/js/theme.js. #}
+{% set nav_items = config.extra.nav | default(value=[]) %}
+{% set social_links = config.extra.social_links | default(value=[]) %}
+{% set show_has_sidebar = has_sidebar is defined and has_sidebar %}
+{% set show_has_outline = has_outline is defined and has_outline %}
+{% set raw_site_title = config.extra.site_title | default(value=config.title) %}
+{# `show_site_title = false` hides the text next to the logo. `site_title`
+   itself stays a string because Zola refuses to merge a string theme default
+   with a boolean site value. #}
+{% set site_title = raw_site_title %}
+{% set show_site_title = config.extra.show_site_title is not defined or config.extra.show_site_title %}
+{% set logo_light = config.extra.logo | default(value="") %}
+{% set logo_dark = config.extra.logo_dark | default(value="") %}
+{% set logo_alt = config.extra.logo_alt | default(value="") %}
+{% set logo_link = config.extra.logo_link | default(value="/") %}
+{% set logo_href %}{{<nav.href link={logo_link} />}}{% endset %}
+{% if not logo_href %}{% set logo_href = get_url(path="/") %}{% endif %}
+<header class="VPNav">
+  <div class="VPNavBar{% if show_has_sidebar %} has-sidebar{% endif %}{% if show_has_outline %} has-local-nav{% endif %} top" data-nav-bar>
+    <div class="wrapper">
+      <div class="container">
+        <div class="title">
+          <div class="VPNavBarTitle{% if show_has_sidebar %} has-sidebar{% endif %}">
+            <a class="title" href="{{ logo_href }}" title="{% if show_site_title %}{{ site_title }}{% else %}{{ config.title }}{% endif %}">
+              {% if logo_light %}<img class="VPImage logo light" src="{{ get_url(path=logo_light) }}" width="{{ config.extra.logo_width | default(value=24) }}" height="{{ config.extra.logo_height | default(value=24) }}" alt="{{ logo_alt }}">{% endif %}
+              {% if logo_dark %}<img class="VPImage logo dark" src="{{ get_url(path=logo_dark) }}" width="{{ config.extra.logo_width | default(value=24) }}" height="{{ config.extra.logo_height | default(value=24) }}" alt="{{ logo_alt }}">{% endif %}
+              {% if show_site_title %}<span dir="auto">{{ site_title }}</span>{% endif %}
+            </a>
+          </div>
+        </div>
+        <div class="content">
+          <div class="content-body" data-nav-content>
+            {% if config.extra.pagefind is not defined or config.extra.pagefind %}
+            <div class="blog-search search" data-pagefind-ignore="all">
+              <div class="nav-search-btn-wait" role="button" tabindex="0" aria-label="{{<t key="search_label" />}}" aria-haspopup="dialog" data-search-open>
+                <span><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M14.386 14.386l4.0877 4.0877-4.0877-4.0877c-2.9418 2.9419-7.7115 2.9419-10.6533 0-2.9419-2.9418-2.9419-7.7115 0-10.6533 2.9418-2.9419 7.7115-2.9419 10.6533 0 2.9419 2.9418 2.9419 7.7115 0 10.6533z" stroke="currentColor" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                <span class="search-tip">{{<t key="search_label" />}}</span>
+                <span class="metaKey" data-meta-key></span>
+              </div>
+            </div>
+            {% endif %}
+            {% if nav_items | length > 0 %}
+            <nav aria-label="{{<t key="nav_menu_label" />}}" class="VPNavMenu VPNavBarMenu menu">
+              <ul class="list">
+                {% for item in nav_items %}{{<nav.item item={item} place="bar" index={loop.index0} current_path={current_path} />}}{% endfor %}
+              </ul>
+            </nav>
+            {% endif %}
+            {{<lang.flyout translations={doc_translations} />}}
+            <div class="VPNavAppearance VPNavBarAppearance appearance" data-nav-cluster="appearance">{{<appearance.switch />}}</div>
+            {% if social_links | length > 0 %}{{<nav.social_list links={social_links} extra_class="VPNavSocialLinks VPNavBarSocialLinks social-links" cluster={true} />}}{% endif %}
+            <div class="VPFlyout VPNavBarExtra extra" data-nav-extra hidden>
+              <button type="button" class="button" aria-expanded="false" aria-controls="vp-nav-extra" aria-label="{{<t key="extra_menu_label" />}}" data-nav-extra-toggle><span class="vpi-ellipsis icon" aria-hidden="true"></span></button>
+              <div class="menu" id="vp-nav-extra" data-nav-extra-menu>
+                <div class="VPMenu">
+                  {% if nav_items | length > 0 %}<ul class="group overflow-items" data-nav-overflow-items hidden>{% for item in nav_items %}{{<nav.item item={item} place="menu" index={loop.index0} current_path={current_path} />}}{% endfor %}</ul>{% endif %}
+                  {{<lang.menu translations={doc_translations} />}}
+                  <div class="group" data-nav-overflow-appearance hidden>{{<appearance.row kind="menu-appearance" id="vp-nav-appearance" />}}</div>
+                  {% if social_links | length > 0 %}<div class="group" data-nav-overflow-social hidden><div class="item social-links">{{<nav.social_list links={social_links} extra_class="social-links-list" />}}</div></div>{% endif %}
+                </div>
+              </div>
+            </div>
+            <button type="button" class="VPNavBarHamburger hamburger" aria-label="{{<t key="menu_label" />}}" aria-expanded="false" aria-controls="VPNavScreen" data-nav-toggle><span class="container" aria-hidden="true"><span class="top"></span><span class="middle"></span><span class="bottom"></span></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="divider"><div class="divider-line"></div></div>
+  </div>
+  <div class="VPNavScreen" id="VPNavScreen" hidden>
+    <div class="container">
+      {% if nav_items | length > 0 %}
+      <nav aria-label="{{<t key="nav_menu_label" />}}" class="VPNavMenu VPNavScreenMenu menu">
+        <ul class="list">{% for item in nav_items %}{{<nav.item item={item} place="screen" index={loop.index0} current_path={current_path} />}}{% endfor %}</ul>
+      </nav>
+      {% endif %}
+      {{<lang.screen translations={doc_translations} />}}
+      {{<appearance.row kind="VPNavScreenAppearance appearance" id="vp-screen-appearance" />}}
+      {% if social_links | length > 0 %}{{<nav.social_list links={social_links} extra_class="VPNavSocialLinks VPNavScreenSocialLinks social-links" />}}{% endif %}
+    </div>
+  </div>
+</header>

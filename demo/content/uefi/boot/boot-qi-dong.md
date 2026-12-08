@@ -1,0 +1,17 @@
++++
+title = "Boot 启动"
+template = "page.html"
+weight = 50
+date = 2026-07-23T02:19:47+08:00
+[extra]
+nav_key = "boot/boot-qi-dong"
+edit_path = "boot/boot-qi-dong.md"
+updated = "2026-07-23T02:19:47+08:00"
+prev = { title = "Secure Boot（安全启动）", path = "@/uefi/security/secure-boot.md" }
+next = { title = "Setup Prompt Timeout（设置 Setup 提示超时时间）", path = "@/uefi/boot/setup-prompt-timeout.md" }
++++
+# Boot 启动 {#boot-启动}
+
+本节介绍 BIOS（基本输入输出系统，Basic Input/Output System）中与启动相关的设置选项，包括启动超时、启动设备顺序、USB（通用串行总线，Universal Serial Bus）支持等重要配置。
+
+![Boot 启动菜单](../../assets/image-20250726132126-uafgj13.png)

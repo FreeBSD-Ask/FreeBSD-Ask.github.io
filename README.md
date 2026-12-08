@@ -29,8 +29,9 @@ GitBook <===> 各文档 GitHub 仓库（sources/*）
 - `themes/zola-vitepress-theme/`：Zola 主题子模块，提供转换器、样式与搜索。
 - `docs.json`：参与聚合的文档清单（`slug`、目录、标题、仓库、静态资源模式）。
 - `bin/build.ts`：按清单逐本转换，合并 `content/<slug>/`、`static/<slug>/`，生成每本书独立的侧栏与全站首页。
-- `bin/vercel-build.sh`：Vercel 构建入口，安装 Bun、Zola 0.23.6（musl）与 Pagefind 1.6.0（独立二进制）后执行转换、Zola 构建与搜索索引。生成的 `demo/` 自带 `build.sh`，不需要 Node.js/npm/bun 参与站点构建。
-- Vercel 的 Zola 预设只会下载 glibc 版 Zola，在它的构建镜像上跑不了 0.23.6，因此 `vercel.json` 固定 `framework: null`，由脚本自行安装 musl 包。
+- `demo/`：提交进仓库的生成结果（`content/`、`static/`、`zola.toml`、`toc.doc.*.json`、`build.sh`）。Vercel 直接构建它，构建阶段不需要 Bun 或 Node.js。
+- `vercel.json`：按 Zola 官方文档使用自备的 musl 二进制——Install Command 下载 Zola 0.23.6，Build Command 执行 `zola build` 并下载 Pagefind 1.6.0 生成索引；已开启 `cleanUrls` 与 `trailingSlash`。
+- Vercel 的 Zola 预设只会下载 glibc 版 Zola，在它的构建镜像上跑不了 0.23.6，因此固定 `framework: null`。
 - Google Analytics 由主题预设 `presets/freebsd.json` 提供（加载脚本 `G-GKTJ5MJJ58`、配置 `G-31WQ8W3FF6`），多文档构建会写入聚合站根 `zola.toml`。
 
 ## 收录文档
@@ -74,9 +75,9 @@ zola serve
 
 ## CI 与发布
 
-`sync_deploy.yml`/`no-book_sync_deploy.yml` 定时更新子模块并提交，`push_deploy.yml`/`no-book_push_deploy.yml` 使用锁定版本手动构建；含电子书的两个工作流会额外生成主书的 PDF/EPUB。四个工作流都保留原有的同步与构建验证，发布交给 Vercel 的 Git 集成：推送到 `main` 后 Vercel 按 `vercel.json` 执行 `bin/vercel-build.sh`，生成并替换生产部署。
+`sync_deploy.yml`/`no-book_sync_deploy.yml` 定时更新子模块、重新生成 `demo/` 并提交，`push_deploy.yml`/`no-book_push_deploy.yml` 使用锁定版本手动构建；含电子书的两个工作流会额外生成主书的 PDF/EPUB。Vercel 的 Git 集成按 `vercel.json` 构建已提交的 `demo/`，构建阶段只使用 musl Zola 与 Pagefind，不安装 Bun/Node.js。
 
-全量站约 1.2 GB，超过 GitHub Pages 的 1 GB 站点限制，因此不再由 Actions 上传 Pages artifact。主题仓库自己的 Pages 只保留《FreeBSD 从入门到跑路》单书，用于主题测试。
+四个工作流还会把构建结果上传并发布到 GitHub Pages（docs.bsdcn.org）；主题仓库自己的 Pages 只保留《FreeBSD 从入门到跑路》单书，用于主题测试。
 
 ## 许可
 

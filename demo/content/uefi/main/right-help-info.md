@@ -1,0 +1,17 @@
++++
+title = "右侧帮助信息"
+template = "page.html"
+weight = 15
+date = 2026-07-23T02:19:47+08:00
+[extra]
+nav_key = "main/right-help-info"
+edit_path = "main/right-help-info.md"
+updated = "2026-07-23T02:19:47+08:00"
+prev = { title = "主页面内容", path = "@/uefi/main/main-page-content.md" }
+next = { title = "键盘帮助（底部右侧）", path = "@/uefi/main/keyboard-help.md" }
++++
+# 右侧帮助信息 {#右侧帮助信息}
+
+右侧帮助信息区域用于显示当前选中菜单项的详细说明，帮助用户理解各项功能的作用和配置方法。
+
+Choose the system default language（选择系统默认语言）

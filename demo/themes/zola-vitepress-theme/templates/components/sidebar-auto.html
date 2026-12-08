@@ -1,0 +1,88 @@
+{# Sidebar fallback for sites without a toc.json. It walks the Zola section
+   tree, so the theme is usable on any documentation site; the GitBook
+   converter's toc.json still wins when present (summary order, external
+   links, translated titles). Markup matches components/sidebar.html. #}
+
+{% component sidebar.auto_has(section_path: string, nav_key: string, @lang) %}
+{%- set section = get_section(path=section_path, lang=lang, allow_missing=true) -%}
+{%- if section -%}
+{%- for p in section.pages %}{% if p.relative_path == nav_key %}1{% endif %}{% endfor -%}
+{%- for s in section.subsections %}{{<sidebar.auto_has section_path={s} nav_key={nav_key} />}}{% endfor -%}
+{%- endif -%}
+{% endcomponent %}
+
+{% component sidebar.auto_page(page: map, depth: integer, nav_key: string) %}
+{%- set title = page.title | default(value=page.relative_path) -%}
+<div class="VPSidebarItem level-{{ depth }} collapsible is-link{% if page.relative_path == nav_key %} is-active{% endif %}">
+  <div class="item">
+    <div class="indicator"></div>
+    <a class="VPLink link link" href="{{ page.permalink | safe }}"{% if page.relative_path == nav_key %} aria-current="page"{% endif %}>
+      <p class="text"><bdi>{{ title }}</bdi></p>
+    </a>
+  </div>
+</div>
+{% endcomponent %}
+
+{% component sidebar.auto_section(section_path: string, depth: integer, nav_key: string, @config, @lang) %}
+{%- set section = get_section(path=section_path, lang=lang, allow_missing=true) -%}
+{%- if section -%}
+{%- set has_active = nav_key == section.relative_path -%}
+{%- if not has_active -%}
+{%- set active_marker %}{{<sidebar.auto_has section_path={section_path} nav_key={nav_key} />}}{% endset -%}
+{%- set has_active = active_marker | trim != "" -%}
+{%- endif -%}
+{%- set heading_tag = "h" ~ ([depth + 2, 6] | sort | first) -%}
+<div class="VPSidebarItem level-{{ depth }} collapsible{% if has_active %} has-active{% endif %}">
+  <div class="item">
+    <div class="indicator"></div>
+    <{{ heading_tag }} class="text"><bdi>{{ section.title | default(value=section.relative_path) }}</bdi></{{ heading_tag }}>
+    {% if section.pages or section.subsections %}<button type="button" class="caret" aria-label="{{<t key="toggle_section_label" />}}" aria-expanded="true"><span class="vpi-chevron-right caret-icon"></span></button>{% endif %}
+  </div>
+  {% if section.pages or section.subsections %}<ul class="items"><li>{{<sidebar.auto_items section={section} depth={depth + 1} nav_key={nav_key} />}}</li></ul>{% endif %}
+</div>
+{%- endif -%}
+{% endcomponent %}
+
+{% component sidebar.auto_items(section: map, depth: integer, nav_key: string, @config, @lang) %}
+{%- for page in section.pages %}{{<sidebar.auto_page page={page} depth={depth} nav_key={nav_key} />}}{% endfor -%}
+{%- for sub in section.subsections %}{{<sidebar.auto_section section_path={sub} depth={depth} nav_key={nav_key} />}}{% endfor -%}
+{% endcomponent %}
+
+{% component sidebar.auto_group(section_path: string, nav_key: string, @config, @lang) %}
+{%- set section = get_section(path=section_path, lang=lang, allow_missing=true) -%}
+{%- if section -%}
+{%- set has_active = nav_key == section.relative_path -%}
+{%- if not has_active -%}
+{%- set active_marker %}{{<sidebar.auto_has section_path={section_path} nav_key={nav_key} />}}{% endset -%}
+{%- set has_active = active_marker | trim != "" -%}
+{%- endif -%}
+<div class="group no-transition">
+  <section class="VPSidebarItem level-0 collapsible{% if has_active %} has-active{% endif %}">
+    <div class="item">
+      <div class="indicator"></div>
+      <h2 class="text"><bdi>{{ section.title | default(value=section.relative_path) }}</bdi></h2>
+      {% if section.pages or section.subsections %}<button type="button" class="caret" aria-label="{{<t key="toggle_section_label" />}}" aria-expanded="true"><span class="vpi-chevron-right caret-icon"></span></button>{% endif %}
+    </div>
+    {% if section.pages or section.subsections %}<ul class="items"><li>{{<sidebar.auto_items section={section} depth={1} nav_key={nav_key} />}}</li></ul>{% endif %}
+  </section>
+</div>
+{%- endif -%}
+{% endcomponent %}
+
+{% component sidebar.auto_root(root: map, nav_key: string, @config, @lang) %}
+{%- set_global root_has_active = false -%}
+{%- for p in root.pages %}{% if p.relative_path == nav_key %}{% set_global root_has_active = true %}{% endif %}{% endfor -%}
+{%- if root.pages %}
+<div class="group no-transition">
+  <section class="VPSidebarItem level-0 collapsible{% if root_has_active %} has-active{% endif %}">
+    <div class="item">
+      <div class="indicator"></div>
+      <h2 class="text"><bdi>{{ config.extra.sidebar_menu_label | default(value="目录") }}</bdi></h2>
+      <button type="button" class="caret" aria-label="{{<t key="toggle_section_label" />}}" aria-expanded="true"><span class="vpi-chevron-right caret-icon"></span></button>
+    </div>
+    <ul class="items"><li>{% for p in root.pages %}{{<sidebar.auto_page page={p} depth={1} nav_key={nav_key} />}}{% endfor %}</li></ul>
+  </section>
+</div>
+{%- endif %}
+{%- for s in root.subsections %}{{<sidebar.auto_group section_path={s} nav_key={nav_key} />}}{% endfor -%}
+{% endcomponent %}

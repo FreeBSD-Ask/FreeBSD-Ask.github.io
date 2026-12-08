@@ -1,0 +1,157 @@
+{# Resolve a configured link once, for the navbar and social links. `@/`
+   targets are language-aware and fall back to the default language when the
+   current language has no translation; a target missing in every language
+   resolves to an empty string so the caller can hide it. #}
+{% component nav.href(link: string, @config, @lang) -%}
+{%- set current_lang = lang | default(value=config.default_language) -%}
+{%- if not link -%}
+{%- elif link is matching(pat=`(?i)^(?:javascript|data|vbscript|file):`) -%}
+{%- elif link is matching(pat=`^[A-Za-z][A-Za-z0-9+.-]*:`) or link is starting_with(pat="//") -%}{{ link }}
+{%- elif link is starting_with(pat="@/") -%}
+{%- set parts = link | split(pat="#") -%}
+{%- set target = parts[0] | replace(from="@/", to="") -%}
+{%- set fragment = "" -%}
+{%- if parts | length > 1 -%}{%- set fragment = "#" ~ parts[1] -%}{%- endif -%}
+{%- if target is ending_with(pat=".md") -%}
+{%- if target is ending_with(pat="_index.md") -%}
+{%- set translated = get_section(path=target, lang=current_lang, allow_missing=true) -%}
+{%- if translated -%}{{ translated.permalink }}{{ fragment }}
+{%- else -%}
+{%- set fallback = get_section(path=target, lang=config.default_language, allow_missing=true) -%}
+{%- if fallback -%}{{ fallback.permalink }}{{ fragment }}{%- endif -%}
+{%- endif -%}
+{%- else -%}
+{%- set translated = get_page(path=target, lang=current_lang, allow_missing=true) -%}
+{%- if translated -%}{{ translated.permalink }}{{ fragment }}
+{%- else -%}
+{%- set fallback = get_page(path=target, lang=config.default_language, allow_missing=true) -%}
+{%- if fallback -%}{{ fallback.permalink }}{{ fragment }}{%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{%- else -%}{{ get_url(path=link) }}
+{%- endif -%}
+{%- else -%}{{ get_url(path=link) }}
+{%- endif -%}
+{%- endcomponent %}
+
+{# Social links. `icon` is either a name resolved through the precompiled
+   Simple Icons collection (see sass/vendor/_simple-icons.scss for the
+   available names) or an `{ svg = "<svg …>…</svg>" }` object rendered as-is
+   inside a VPIcon. #}
+{% component nav.icon(social: map) %}{% if social.icon is string %}<span class="vpi-simple-icons-{{ social.icon }}"></span>{% elif social.icon is map %}<span class="VPIcon">{{ social.icon.svg | safe }}</span>{% endif %}{% endcomponent %}
+
+{# `extra_class` carries the variant classes used by the bar and the `⋯`
+   menu, e.g. "VPNavSocialLinks VPNavBarSocialLinks" or "social-links-list". #}
+{% component nav.social_list(links: array, extra_class: string = "", cluster: bool = false, @config, @lang) %}<ul class="VPSocialLinks {{ extra_class }}"{% if cluster %} data-nav-cluster="socialLinks"{% endif %}>{% for social in links %}{% set href %}{{<nav.href link={social.link} />}}{% endset %}{% if href %}{% set external = social.link is matching(pat=`^[A-Za-z][A-Za-z0-9+.-]*:`) or social.link is starting_with(pat="//") %}<li><a class="VPSocialLink no-icon" href="{{ href | safe }}" aria-label="{% if social.label is defined %}{{ social.label }}{% elif social.icon is string %}{{ social.icon }}{% endif %}"{% if external %} target="_blank"{% endif %} rel="me noopener noreferrer">{{<nav.icon social={social} />}}</a></li>{% endif %}{% endfor %}</ul>{% endcomponent %}
+
+{# Localised text of one nav item. Group titles and links share this. #}
+{% component nav.label(item, @config, @lang) -%}
+{%- set label = item.text | default(value="") -%}
+{%- if item.texts is defined and item.texts[lang] is defined -%}{%- set label = item.texts[lang] -%}{%- endif -%}
+{{- label -}}
+{% endcomponent %}
+
+{# Marker component: emits `1` when the item (or one of its children) is
+   active. Callers capture the output and test `| trim`. This is the one place
+   where the `activeMatch` regex and the exact-path fallback are implemented. #}
+{% component nav.active(item, current_path, @config, @lang) -%}
+{%- if item.items is defined and item.items | length > 0 -%}
+  {%- if item.activeMatch is defined and item.activeMatch -%}
+    {%- if current_path and current_path is matching(pat=item.activeMatch) -%}1{%- endif -%}
+  {%- else -%}
+    {%- for child in item.items -%}{{<nav.active item={child} current_path={current_path} />}}{%- endfor -%}
+  {%- endif -%}
+{%- else -%}
+  {%- if item.activeMatch is defined and item.activeMatch -%}
+    {%- if current_path and current_path is matching(pat=item.activeMatch) -%}1{%- endif -%}
+  {%- else -%}
+    {%- set href %}{{<nav.href link={item.link} />}}{% endset -%}
+    {%- set external = item.link is matching(pat=`^[A-Za-z][A-Za-z0-9+.-]*:`) or item.link is starting_with(pat="//") -%}
+    {%- if not external and current_path and href -%}
+      {%- set target_path = (href | replace(from=config.base_url, to="") ~ "/") | replace(from="//", to="/") -%}
+      {%- set self_path = (current_path ~ "/") | replace(from="//", to="/") -%}
+      {%- if self_path == target_path -%}1{%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- endcomponent %}
+
+{# One link. `place` selects the wrapper and classes:
+   bar (top-level navbar), screen (mobile nav), menu (overflow `⋯` item),
+   submenu (child inside a dropdown/menu), screen-sub (child inside the
+   mobile accordion). #}
+{% component nav.link(item, place, current_path = "", index = 0, @config, @lang) %}
+{%- set href %}{{<nav.href link={item.link} />}}{% endset -%}
+{%- if href -%}
+{%- set external = item.link is matching(pat=`^[A-Za-z][A-Za-z0-9+.-]*:`) or item.link is starting_with(pat="//") -%}
+{%- set marker %}{{<nav.active item={item} current_path={current_path} />}}{% endset -%}
+{%- set active = marker | trim != "" -%}
+{%- set label %}{{<nav.label item={item} />}}{% endset -%}
+{%- set no_icon = item.noIcon | default(value=false) -%}
+{%- if place == "bar" -%}<li data-nav-item="{{ index }}">
+{%- elif place == "screen" -%}<li>
+{%- else -%}<li class="VPMenuLink"{% if place == "menu" %} data-overflow-index="{{ index }}"{% endif %}>
+{%- endif -%}
+<a class="VPLink link{% if external and not no_icon %} vp-external-link-icon{% endif %}{% if place == 'bar' %} VPNavMenuLink VPNavBarMenuLink{% elif place == 'screen' %} VPNavMenuLink VPNavScreenMenuLink{% elif place == 'screen-sub' %} VPNavScreenMenuGroupLink{% endif %}{% if active %} active{% endif %}" href="{{ href | safe }}"{% if active %} aria-current="page"{% endif %}{% if item.target is defined and item.target %} target="{{ item.target }}"{% elif external %} target="_blank"{% endif %}{% if item.rel is defined and item.rel %} rel="{{ item.rel }}"{% elif external %} rel="noopener noreferrer"{% endif %}><span dir="auto">{{ label }}</span></a></li>
+{%- endif -%}
+{% endcomponent %}
+
+{# Child list for a dropdown, accordion or overflow group. Nested groups get
+   a titled `VPMenuGroup`; one level is the common case. #}
+{% component nav.children(items, place, current_path = "", index = 0, @config, @lang) %}
+{%- for child in items -%}
+  {%- if child.items is defined and child.items | length > 0 -%}
+    {%- if place == "screen-sub" -%}
+      <li class="VPMenuGroup VPNavScreenMenuGroupSection"><p class="title">{{<nav.label item={child} />}}</p><ul>{{<nav.children items={child.items} place="screen-sub" current_path={current_path} />}}</ul></li>
+    {%- else -%}
+      <li class="VPMenuGroup"><p class="title">{{<nav.label item={child} />}}</p><ul>{{<nav.children items={child.items} place="submenu" current_path={current_path} />}}</ul></li>
+    {%- endif -%}
+  {%- else -%}
+    {{<nav.link item={child} place={place} current_path={current_path} index={index} />}}
+  {%- endif -%}
+{%- endfor -%}
+{% endcomponent %}
+
+{# Dropdown in the navbar (VPNavBarMenuGroup + VPFlyout). The existing flyout
+   script handles hover/click/Escape; the overflow engine treats the wrapping
+   `li[data-nav-item]` like any other nav item. #}
+{% component nav.group_bar(item, current_path = "", index = 0, @config, @lang) %}
+{%- set marker %}{{<nav.active item={item} current_path={current_path} />}}{% endset -%}
+{%- set active = marker | trim != "" -%}
+<li data-nav-item="{{ index }}"><div class="VPFlyout VPNavMenuGroup VPNavBarMenuGroup{% if active %} active{% endif %}">
+  <button type="button" class="button" aria-expanded="false" aria-controls="vp-nav-menu-{{ index }}" data-nav-group-toggle><span class="text"><span dir="auto">{{<nav.label item={item} />}}</span><span class="vpi-chevron-down text-icon" aria-hidden="true"></span></span></button>
+  <div class="menu" id="vp-nav-menu-{{ index }}">
+    <div class="VPMenu"><ul class="items">{{<nav.children items={item.items} place="submenu" current_path={current_path} />}}</ul></div>
+  </div>
+</div></li>
+{% endcomponent %}
+
+{# Accordion in the mobile nav screen (VPNavScreenMenuGroup). #}
+{% component nav.group_screen(item, current_path = "", index = 0, @config, @lang) %}
+{%- set marker %}{{<nav.active item={item} current_path={current_path} />}}{% endset -%}
+{%- set active = marker | trim != "" -%}
+<li><div class="VPNavMenuGroup VPNavScreenMenuGroup{% if active %} active{% endif %}" data-nav-screen-group>
+  <button type="button" class="button" aria-expanded="false" aria-controls="vp-nav-screen-menu-{{ index }}"><span class="button-text" dir="auto">{{<nav.label item={item} />}}</span><span class="vpi-plus button-icon" aria-hidden="true"></span></button>
+  <ul class="items" id="vp-nav-screen-menu-{{ index }}" hidden>{{<nav.children items={item.items} place="screen-sub" current_path={current_path} />}}</ul>
+</div></li>
+{% endcomponent %}
+
+{# Titled group inside the overflow `⋯` menu. #}
+{% component nav.group_menu(item, current_path = "", index = 0, @config, @lang) %}
+<li class="VPMenuGroup" data-overflow-index="{{ index }}">
+  <p class="title"><span dir="auto">{{<nav.label item={item} />}}</span></p>
+  <ul>{{<nav.children items={item.items} place="submenu" current_path={current_path} />}}</ul>
+</li>
+{% endcomponent %}
+
+{# One configured nav entry. Links and groups render three ways: in the bar,
+   in the mobile screen and in the overflow `⋯` flyout. #}
+{% component nav.item(item, place, current_path = "", index = 0, @config, @lang) %}
+{%- if item.items is defined and item.items | length > 0 -%}
+  {%- if place == "bar" -%}{{<nav.group_bar item={item} current_path={current_path} index={index} />}}
+  {%- elif place == "screen" -%}{{<nav.group_screen item={item} current_path={current_path} index={index} />}}
+  {%- else -%}{{<nav.group_menu item={item} current_path={current_path} index={index} />}}{%- endif -%}
+{%- else -%}
+  {{<nav.link item={item} place={place} current_path={current_path} index={index} />}}
+{%- endif -%}
+{% endcomponent %}

@@ -1,0 +1,16 @@
+{# Site footer (VPFooter). Document pages with a sidebar keep the doc footer;
+   `page.extra.footer = false` and the 404 page opt out. `message` and
+   `copyright` are plain text, autoescaped; use Markdown links in the page
+   content if HTML is needed. #}
+{% set footer = config.extra.footer | default(value=false) %}
+{% set footer_disabled = doc.extra.footer is defined and doc.extra.footer == false %}
+{% if footer and not footer_disabled and not (has_sidebar is defined and has_sidebar) and not (seo_is_404 is defined and seo_is_404) %}
+{% if footer.message is defined or footer.copyright is defined %}
+<footer class="VPFooter">
+  <div class="container">
+    {% if footer.message is defined and footer.message %}<p class="message">{{ footer.message }}</p>{% endif %}
+    {% if footer.copyright is defined and footer.copyright %}<p class="copyright">{{ footer.copyright }}</p>{% endif %}
+  </div>
+</footer>
+{% endif %}
+{% endif %}

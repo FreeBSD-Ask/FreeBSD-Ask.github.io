@@ -64,17 +64,23 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
-      - name: Resolve base URL
-        id: base
-        env:
-          BASE_URL: ${{ steps.pages.outputs.base_url }}
-        run: |
-          URL="$BASE_URL"
-          echo "url=${URL/http:\/\//https:\/\/}" >> "$GITHUB_OUTPUT"
       - name: Build the multi-document site
         env:
-          BASE_URL: ${{ steps.base.outputs.url }}
+          BASE_URL: https://doc.bsdcn.org
         run: bun run bin/build.ts
+      - name: Commit generated site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add demo
+          if git diff --cached --quiet; then
+            echo "demo/ 无变化"
+          else
+            git commit -m "更新生成的 Zola 站点"
+            git push
+          fi
+      - name: Use the Pages base URL
+        run: sed -i 's|https://doc.bsdcn.org|https://docs.bsdcn.org|g' demo/zola.toml
       - name: 生成 PDF 文档
         run: |
           pwd

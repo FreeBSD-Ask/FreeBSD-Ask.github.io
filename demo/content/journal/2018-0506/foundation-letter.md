@@ -1,0 +1,21 @@
++++
+title = "基金会来信"
+template = "page.html"
+weight = 431
+date = 2026-11-25T20:12:24+08:00
+[extra]
+nav_key = "2018-0506/foundation-letter"
+edit_path = "2018-0506/foundation-letter.md"
+updated = "2026-11-25T20:12:24+08:00"
+prev = { title = "活动日历", path = "@/journal/2018-0506/events-calendar.md" }
+next = { title = "FreeBSD 新面孔", path = "@/journal/2018-0506/new-faces-of-freebsd.md" }
++++
+# 基金会来信 {#基金会来信}
+
+## 致谢 {#致谢}
+
+你好，欢迎阅读 2018 年 5/6 月刊的 FreeBSD 期刊。
+
+不是通常的基金会更新，我们想花一分钟说声谢谢！
+
+2018 年 6 月 19 日是 FreeBSD 项目 25 周年纪念。没有你——FreeBSD 社区——我们无法达到这个历史性里程碑。从在 UC Berkeley 的微小起步，到如今被大公司和个人广泛使用、受人尊敬的开源操作系统，你对项目的热情和奉献是其长寿和增长的原因。我们希望你在 6 月 19 日和今年余下时间加入我们庆祝 FreeBSD。
