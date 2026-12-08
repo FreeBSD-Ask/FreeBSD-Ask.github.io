@@ -1,73 +1,38 @@
-name: 🔗 自动拉取-部署
+name: 🔗 同步文档并重新生成站点
 
 on:
   push:
+    branches: [main]
+    paths:
+      # 站点生成的全部输入：文档清单、转换脚本、主题子模块、各文档子模块。
+      - docs.json
+      - bin/build.ts
+      - bin/install-pagefind.sh
+      - static/**
+      - sources/**
+      - themes/**
+      - .github/workflows/sync_deploy.yml
   schedule:
-    - cron: '*/15 * * * *'
-  workflow_dispatch: 
-# 发布由 Vercel 的 Git 集成完成；CI 只负责同步子模块与构建验证。
+    # 每天 01:30 UTC 拉取子模块最新提交
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+
+# 发布由 Vercel 的 Git 集成完成（生产分支 zola-site）。本工作流负责：
+#   1. 子模块（主题 + 各文档）更新到最新提交；
+#   2. 重新生成 demo/；
+#   3. 校验并构建；
+#   4. 把生成结果推到 zola-site 分支，Vercel 只对该分支执行 zola build。
+# 聚合站约 1.1 GB，超过 GitHub Pages 的 1 GB 上限，因此不使用 Pages。
 permissions:
   contents: write
 
 concurrency:
-  group: pages
+  group: generated-site
   cancel-in-progress: false
-# 如果设置为 true 会造成提交成功但编译被取消且无法再次编译直至下一次提交，但是由于每次空提交都会定时启动，因此，必须为 false 
 
 jobs:
-  sync:
-    runs-on: ubuntu-latest
-    outputs:
-      changes_made: ${{ steps.check_changes.outputs.changes_made }}
-    steps:
-      - name: 检出代码
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-   
-      - name: 更新子模块到最新提交
-        run: |
-          git submodule update --init --recursive --remote
-      - name: 配置 git
-        run: |
-          git config --global user.name "ykla"
-          git config --global user.email "yklaxds@gmail.com"
-
-      - name: 检查是否有更改
-        id: check_changes
-        run: |
-          echo "changes_made=$(git diff --quiet --ignore-submodules=dirty || echo true)" >> $GITHUB_ENV && echo "changes_made=$(git diff --quiet --ignore-submodules=dirty || echo true)" >> $GITHUB_OUTPUT
-          # 同时设置设置环境变量和输出变量，两个不一样
-          # 创建或更新环境变量的步骤无法访问新值，但在作业中的所有后续步骤均可访问。<https://docs.github.com/zh/enterprise-cloud@latest/actions/using-workflows/workflow-commands-for-github-actions#setting-an-environment-variable>
-      - name: 提交更改
-        if: ${{ env.changes_made== 'true' }}
-        id: commit
-        run: |
-          echo "-----------------------------------------"
-          printf '%s\n' "$changes_made"
-          echo "-----------------------------------------"
-          git add .
-          if git diff --cached --quiet; then
-            echo "没有需要提交的变更"
-            exit 0
-          fi
-          git commit -m "sync FreeBSD-Ask"
-          git push
-          
-  nothing:
-    needs: sync
-    runs-on: ubuntu-latest
-    if: ${{ needs.sync.outputs.changes_made != 'true' }}
-    steps:
-      - name: 显示状态
-        run: |
-          echo "无事可做"
-          exit 0
-   
   build:
-    needs: sync
     runs-on: ubuntu-latest
-    if: ${{ needs.sync.outputs.changes_made == 'true' }}
     steps:
       - name: Show the timezone
         run: |
@@ -78,9 +43,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: main
-          fetch-depth: 0
+          fetch-depth: 0 # 转换器用 git 提交时间生成“最后更新于”
           submodules: recursive
+      - name: Update submodules
+        # 主题与各文档都在 sources/、themes/ 下，统一更新到上游最新提交，
+        # 让“任意文档或站点壳更新”都能反映到生成结果里。
+        run: git submodule update --init --recursive --remote
+      - name: Add swap
+        # 全量转换 17 份文档时内存压力较大，沿用原有 16G swap 配置。
+        uses: actionhippie/swap-space@v1
+        with:
+          size: 16G
       - name: Install Zola
         uses: taiki-e/install-action@v2
         with:
@@ -90,41 +63,14 @@ jobs:
           bun-version: latest
       - name: Install Pagefind
         run: bash bin/install-pagefind.sh
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v6
-      - name: Add swap
-        uses: actionhippie/swap-space@v1
-        with:
-          size: 16G
-      - name: 安装字体
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-wqy-microhei ttf-wqy-zenhei fonts-noto-core fonts-noto-cjk
-          pwd
-      - name: 检出 gitbook-pdf-export 工具
-        uses: actions/checkout@v7
-        with:
-          repository: FreeBSD-Ask/gitbook-pdf-export
-          path: pdf-generator
-      - name: 设置 Python 环境
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.15'
-          cache: 'pip'
-      - name: 安装 Python 依赖
-        run: |
-          sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 libpangocairo-1.0-0 fonts-wqy-microhei texlive-xetex texlive-lang-chinese
-          # 依赖清单由 pdf-generator 维护，避免漏装（如 python-docx）
-          pip install --only-binary :all: -r pdf-generator/requirements.txt
       - name: Build the multi-document site
         env:
           BASE_URL: https://doc.bsdcn.org
         run: bun run bin/build.ts
-      - name: Vendor theme for the committed site
+      - name: Vendor theme for the generated site
         run: |
-          # 转换器在 demo/themes 下建的是指向子模块的符号链接；提交给 Vercel 的
-          # 版本必须是真实文件，因为 Vercel 不会初始化子模块。
+          # 转换器在 demo/themes 下建的是指向子模块的符号链接；要提交进部署分支的
+          # 版本必须是真实文件，因为 Vercel 检出时不会初始化子模块。
           rm -rf demo/themes/zola-vitepress-theme
           mkdir -p demo/themes/zola-vitepress-theme
           cp -r themes/zola-vitepress-theme/theme.toml \
@@ -134,31 +80,6 @@ jobs:
                 themes/zola-vitepress-theme/LICENSE \
                 themes/zola-vitepress-theme/THIRD-PARTY-NOTICES.md \
                 demo/themes/zola-vitepress-theme/
-      - name: Commit generated site
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add demo
-          if git diff --cached --quiet; then
-            echo "demo/ 无变化"
-          else
-            git commit -m "更新生成的 Zola 站点"
-            git push
-          fi
-      - name: 生成 PDF 文档
-        run: |
-          pwd
-          cd pdf-generator
-          pwd
-          python mdconv.py ../sources/book
-          mv build/final.pdf build/bsdbook.pdf
-          mv build/final.epub build/bsdbook.epub
-          cp build/bsdbook.pdf ../demo/static
-          cp build/bsdbook.epub ../demo/static
-          git clone https://github.com/FreeBSD-Ask/zfs-snap
-          cp zfs-snap/zfs.sh ../demo/static
-        env:
-          PYTHONPATH: ${{ github.workspace }}/pdf-generator
       - name: Check internal links
         working-directory: demo
         run: zola check --skip-external-links
@@ -170,3 +91,28 @@ jobs:
           du -sh demo/public
           du -sh sources
           date
+      - name: Publish to the deploy branch
+        # 校验与构建都通过后才推送，避免未经验证的站点进入 Vercel。
+        env:
+          DEPLOY_BRANCH: zola-site
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # 部署分支只放 demo/ 与 vercel.json，且每次用单个提交覆盖：
+          # 生成站点约 470 MB，保留历史会让仓库迅速膨胀。需要回滚时用
+          # Vercel 的 Deployments 列表回到旧部署即可。
+          publish="$RUNNER_TEMP/publish"
+          rm -rf "$publish"
+          mkdir -p "$publish"
+          cp -r demo "$publish/demo"
+          cp vercel.json "$publish/vercel.json"
+
+          git -C "$publish" init -q -b "$DEPLOY_BRANCH"
+          git -C "$publish" add -A
+          git -C "$publish" commit -q -m "更新生成的 Zola 站点"
+
+          # 把提交对象取回主仓库再推送，复用 checkout 已配置的凭据。
+          git fetch -q "$publish" "$DEPLOY_BRANCH:refs/deploy/latest"
+          git push --force origin refs/deploy/latest:refs/heads/"$DEPLOY_BRANCH"

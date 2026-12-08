@@ -16,10 +16,23 @@ if [ "$installed" = "$version" ]; then
   exit 0
 fi
 
+# 下载设上限：连接与传输都要超时，并允许有限次重试，避免 GitHub Release
+# 连接停滞时把整个作业拖到超时。
+curl_args=(
+  -fsSL
+  --connect-timeout 15
+  --max-time 180
+  --retry 3
+  --retry-delay 5
+  --retry-connrefused
+)
+
 mkdir -p .local/bin
-curl -fsSL \
+curl "${curl_args[@]}" \
   "https://github.com/Pagefind/pagefind/releases/download/v${version}/pagefind-v${version}-x86_64-unknown-linux-musl.tar.gz" \
-  | tar -xz -C .local/bin
+  -o pagefind.tar.gz
+tar -xzf pagefind.tar.gz -C .local/bin
+rm -f pagefind.tar.gz
 installed="$(.local/bin/pagefind --version 2>&1 | awk '{print $2}')"
 if [ "$installed" != "$version" ]; then
   echo "pagefind ${version} install failed, got: ${installed:-missing}" >&2
