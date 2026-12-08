@@ -28,6 +28,7 @@ GitBook <===> 各文档 GitHub 仓库（sources/*）
 - `sources/<slug>/`：各文档仓库的 git 子模块，包含 `SUMMARY.md`。
 - `themes/zola-vitepress-theme/`：Zola 主题子模块，提供转换器、样式与搜索。
 - `docs.json`：参与聚合的文档清单（`slug`、目录、标题、仓库、静态资源模式）。
+- `static/`：站点品牌资源（`logo.svg`、`favicon.ico`），构建时写入生成站点的 `static/` 根目录；各书稿仓库不再保存站点图标。
 - `bin/build.ts`：按清单逐本转换，合并 `content/<slug>/`、`static/<slug>/`，生成每本书独立的侧栏与全站首页。
 - `bin/vercel-build.sh`：Vercel 构建入口，安装 Zola/Bun 后执行转换、Zola 构建与 Pagefind 索引。
 - Google Analytics 由主题预设 `presets/freebsd.json` 提供（加载脚本 `G-GKTJ5MJJ58`、配置 `G-31WQ8W3FF6`），多文档构建会写入聚合站根 `zola.toml`。

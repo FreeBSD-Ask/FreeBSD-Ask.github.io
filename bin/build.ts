@@ -67,3 +67,14 @@ const proc = Bun.spawn(
 if ((await proc.exited) !== 0) {
   process.exit(1);
 }
+
+// 站点品牌图标由本仓库 static/ 统一提供，各书稿不再各自保存。
+// build-multidoc-demo 生成 demo/ 之后、Zola 构建之前写入，
+// 供预设里的 /logo.svg 与 /favicon.ico 引用。
+const staticOut = path.join(root, "demo", "static");
+fs.mkdirSync(staticOut, { recursive: true });
+for (const name of ["logo.svg", "favicon.ico"]) {
+  const src = path.join(root, "static", name);
+  if (!fs.existsSync(src)) throw new Error(`missing site asset: static/${name}`);
+  fs.copyFileSync(src, path.join(staticOut, name));
+}
