@@ -48,7 +48,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: main
+          # 不写死 ref：push 与手动触发都检出触发分支，定时任务本身就在默认分支上。
+          # 这样在 PR 分支手动触发时，构建验证用的是分支自己的脚本。
           fetch-depth: 0 # 转换器用 git 提交时间生成“最后更新于”
           submodules: recursive
       - name: Update submodules
