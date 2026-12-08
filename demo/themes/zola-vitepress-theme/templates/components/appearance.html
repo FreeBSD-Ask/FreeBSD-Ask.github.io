@@ -4,5 +4,5 @@
 {% component appearance.switch(labelledby: string = "", @config, @lang) %}<button class="VPSwitch VPSwitchAppearance" type="button" role="switch" data-appearance-toggle data-light-title="{{<t key="light_mode_switch_title" />}}" data-dark-title="{{<t key="dark_mode_switch_title" />}}" title="{{<t key="dark_mode_switch_title" />}}" aria-label="{{<t key="dark_mode_switch_label" />}}" aria-checked="false"{% if labelledby %} aria-labelledby="{{ labelledby }}"{% endif %}><span class="check"><span class="icon"><span class="vpi-sun sun" aria-hidden="true"></span><span class="vpi-moon moon" aria-hidden="true"></span></span></span></button>{% endcomponent %}
 
 {# The labeled row of VPNavAppearance (`row`): `VPNavScreenAppearance` inside
-   the nav screen, `menu-appearance` inside the `⋯` flyout. #}
+   the nav screen. The bar uses the switch alone and never folds it away. #}
 {% component appearance.row(kind: string, id: string, @config, @lang) %}<div class="VPNavAppearance {{ kind }}" data-nav-cluster="appearance"><p id="{{ id }}" class="text">{{<t key="dark_mode_switch_label" />}}</p>{{<appearance.switch labelledby={id} />}}</div>{% endcomponent %}

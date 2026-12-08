@@ -59,8 +59,6 @@
                 <div class="VPMenu">
                   {% if nav_items | length > 0 %}<ul class="group overflow-items" data-nav-overflow-items hidden>{% for item in nav_items %}{{<nav.item item={item} place="menu" index={loop.index0} current_path={current_path} />}}{% endfor %}</ul>{% endif %}
                   {{<lang.menu translations={doc_translations} />}}
-                  <div class="group" data-nav-overflow-appearance hidden>{{<appearance.row kind="menu-appearance" id="vp-nav-appearance" />}}</div>
-                  {% if social_links | length > 0 %}<div class="group" data-nav-overflow-social hidden><div class="item social-links">{{<nav.social_list links={social_links} extra_class="social-links-list" />}}</div></div>{% endif %}
                 </div>
               </div>
             </div>

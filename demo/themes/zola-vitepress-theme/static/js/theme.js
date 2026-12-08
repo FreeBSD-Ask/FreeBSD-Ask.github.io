@@ -409,9 +409,10 @@
   /* ------------------------------------------------------------------------
    * Nav-bar priority+ overflow (port of composables/nav-overflow.ts)
    *
-   * Collapse order under space pressure: social links → appearance switch →
-   * translations → menu items right-to-left. Collapsed units move into the
-   * `⋯` flyout instead of being clipped. They stay mounted but hidden
+   * Collapse order under space pressure: translations → menu items
+   * right-to-left. The appearance switch and social links (RSS among them)
+   * are fixed bar utilities: their widths count as fixed occupancy and they
+   * never move into the `⋯` flyout. Collapsed units stay mounted but hidden
    * (visibility: hidden + absolute), so their natural widths stay measurable.
    * --------------------------------------------------------------------- */
 
@@ -425,7 +426,10 @@
       appearance: navContent.querySelector('[data-nav-cluster="appearance"]'),
       socialLinks: navContent.querySelector('[data-nav-cluster="socialLinks"]')
     };
-    var CLUSTER_ORDER = ['translations', 'appearance', 'socialLinks'];
+    // Only the language switch may collapse; appearance and social links are
+    // pinned to the bar.
+    var COLLAPSIBLE_CLUSTERS = ['translations'];
+    var PINNED_CLUSTERS = ['appearance', 'socialLinks'];
     var SLACK = 24;
     var EXTRA_WIDTH_ESTIMATE = 48;
 
@@ -433,21 +437,17 @@
     var extraMenu = navExtra.querySelector('[data-nav-extra-menu]');
     var overflowItems = navContent.ownerDocument.querySelector('[data-nav-overflow-items]');
     var overflowItemEls = Array.prototype.slice.call(navExtra.querySelectorAll('[data-overflow-index]'));
-    var overflowGroups = {
-      translations: navExtra.querySelector('[data-nav-overflow-translations]'),
-      appearance: navExtra.querySelector('[data-nav-overflow-appearance]'),
-      socialLinks: navExtra.querySelector('[data-nav-overflow-social]')
-    };
+    var overflowTranslations = navExtra.querySelector('[data-nav-overflow-translations]');
     var extraWidth = EXTRA_WIDTH_ESTIMATE;
 
     function allVisible() {
-      return { visibleItemCount: Infinity, translations: true, appearance: true, socialLinks: true };
+      return { visibleItemCount: Infinity, translations: true };
     }
 
     function computeNavFit(input) {
       var itemsTotal = input.itemWidths.reduce(function (sum, w) { return sum + w; }, 0);
-      var clusterTotal = (input.translations || 0) + (input.appearance || 0) + (input.socialLinks || 0);
-      if (itemsTotal + clusterTotal <= input.available) return allVisible();
+      var translationsWidth = input.translations || 0;
+      if (itemsTotal + translationsWidth <= input.available) return allVisible();
       var budget = input.available - input.extraWidth;
       if (itemsTotal > budget) {
         var used = 0;
@@ -457,45 +457,24 @@
           used += input.itemWidths[i];
           visibleItemCount++;
         }
-        return {
-          visibleItemCount: visibleItemCount,
-          translations: input.translations == null,
-          appearance: input.appearance == null,
-          socialLinks: input.socialLinks == null
-        };
+        // Once menu items overflow, the language switch joins them.
+        return { visibleItemCount: visibleItemCount, translations: input.translations == null };
       }
-      var result = allVisible();
-      var usedClusters = itemsTotal;
-      var dropRest = false;
-      CLUSTER_ORDER.forEach(function (unit) {
-        var width = input[unit];
-        if (width == null) return;
-        if (dropRest || usedClusters + width > budget) {
-          dropRest = true;
-          result[unit] = false;
-        } else {
-          usedClusters += width;
-        }
-      });
-      return result;
+      return { visibleItemCount: Infinity, translations: itemsTotal + translationsWidth <= budget };
     }
 
     function applyNavFit(result) {
-      var anything = result.visibleItemCount !== Infinity || !result.translations || !result.appearance || !result.socialLinks;
+      var anything = result.visibleItemCount !== Infinity || !result.translations;
       navItems.forEach(function (el, index) {
         el.classList.toggle('collapsed', index >= result.visibleItemCount);
       });
-      CLUSTER_ORDER.forEach(function (unit) {
-        if (clusterEls[unit]) clusterEls[unit].classList.toggle('collapsed', !result[unit]);
-      });
+      if (clusterEls.translations) clusterEls.translations.classList.toggle('collapsed', !result.translations);
       var firstOverflow = result.visibleItemCount === Infinity ? navItems.length : result.visibleItemCount;
       overflowItemEls.forEach(function (el, index) {
         el.hidden = index < firstOverflow;
       });
       if (overflowItems) overflowItems.hidden = firstOverflow >= navItems.length;
-      if (overflowGroups.translations) overflowGroups.translations.hidden = result.translations || !clusterEls.translations;
-      if (overflowGroups.appearance) overflowGroups.appearance.hidden = result.appearance;
-      if (overflowGroups.socialLinks) overflowGroups.socialLinks.hidden = result.socialLinks || !clusterEls.socialLinks;
+      if (overflowTranslations) overflowTranslations.hidden = result.translations || !clusterEls.translations;
       navExtra.hidden = !anything;
     }
 
@@ -524,16 +503,15 @@
           (parseFloat(style.marginLeft) || 0) +
           (parseFloat(style.marginRight) || 0);
       });
+      // Pinned clusters never collapse, so subtract their natural widths
+      // from the space the menu and the language switch can use.
+      PINNED_CLUSTERS.forEach(function (unit) {
+        if (clusterEls[unit]) fixed += measure(clusterEls[unit]);
+      });
       var itemWidths = navItems.map(function (el) { return measure(el); });
-      var clusterWidth = function (unit) {
-        var el = clusterEls[unit];
-        return el ? measure(el) : null;
-      };
       applyNavFit(computeNavFit({
         itemWidths: itemWidths,
-        translations: clusterWidth('translations'),
-        appearance: clusterWidth('appearance'),
-        socialLinks: clusterWidth('socialLinks'),
+        translations: clusterEls.translations ? measure(clusterEls.translations) : null,
         available: navContent.clientWidth - fixed - SLACK,
         extraWidth: extraWidth
       }));
@@ -553,7 +531,7 @@
     var navObserver = new ResizeObserver(scheduleNavOverflow);
     navObserver.observe(navContent);
     navItems.forEach(function (el) { navObserver.observe(el); });
-    CLUSTER_ORDER.forEach(function (unit) {
+    COLLAPSIBLE_CLUSTERS.concat(PINNED_CLUSTERS).forEach(function (unit) {
       if (clusterEls[unit]) navObserver.observe(clusterEls[unit]);
     });
     mq(BREAKPOINT_MD).addEventListener('change', scheduleNavOverflow);

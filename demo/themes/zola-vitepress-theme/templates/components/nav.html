@@ -40,8 +40,8 @@
    inside a VPIcon. #}
 {% component nav.icon(social: map) %}{% if social.icon is string %}<span class="vpi-simple-icons-{{ social.icon }}"></span>{% elif social.icon is map %}<span class="VPIcon">{{ social.icon.svg | safe }}</span>{% endif %}{% endcomponent %}
 
-{# `extra_class` carries the variant classes used by the bar and the `⋯`
-   menu, e.g. "VPNavSocialLinks VPNavBarSocialLinks" or "social-links-list". #}
+{# `extra_class` carries the variant classes used by the bar and the mobile
+   screen, e.g. "VPNavSocialLinks VPNavBarSocialLinks". #}
 {% component nav.social_list(links: array, extra_class: string = "", cluster: bool = false, @config, @lang) %}<ul class="VPSocialLinks {{ extra_class }}"{% if cluster %} data-nav-cluster="socialLinks"{% endif %}>{% for social in links %}{% set href %}{{<nav.href link={social.link} />}}{% endset %}{% if href %}{% set external = social.link is matching(pat=`^[A-Za-z][A-Za-z0-9+.-]*:`) or social.link is starting_with(pat="//") %}<li><a class="VPSocialLink no-icon" href="{{ href | safe }}" aria-label="{% if social.label is defined %}{{ social.label }}{% elif social.icon is string %}{{ social.icon }}{% endif %}"{% if external %} target="_blank"{% endif %} rel="me noopener noreferrer">{{<nav.icon social={social} />}}</a></li>{% endif %}{% endfor %}</ul>{% endcomponent %}
 
 {# Localised text of one nav item. Group titles and links share this. #}

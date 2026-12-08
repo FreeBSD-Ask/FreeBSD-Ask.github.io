@@ -2,11 +2,11 @@
 title = "贡献指南与开放任务"
 template = "page.html"
 weight = 3
-date = 2026-12-08T07:08:47+08:00
+date = 2026-12-08T11:07:06+08:00
 [extra]
 nav_key = "CONTRIBUTING"
 edit_path = "CONTRIBUTING.md"
-updated = "2026-12-08T07:08:47+08:00"
+updated = "2026-12-08T11:07:06+08:00"
 prev = { title = "编辑日志", path = "@/book/CHANGELOG.md" }
 next = { title = "目录", path = "@/book/mu-lu.md" }
 +++
@@ -162,7 +162,7 @@ $ git clone https://github.com/FreeBSD-Ask/FreeBSD-Ask
 
 本项目主要托管在 GitBook（即 `https://book.bsdcn.org`）；
 
-`https://docs.bsdcn.org` 由社区自行构建，docs 网站本身的贡献指南参见：FreeBSD 从入门到跑路 VitePress 镜像项目[EB/OL]. [2026-03-26]. <https://github.com/FreeBSD-Ask/FreeBSD-Ask.github.io/blob/main/README.md>。
+`https://docs.bsdcn.org` 由社区自行构建，docs 网站本身的贡献指南参见：FreeBSD 从入门到跑路 Zola 聚合站项目[EB/OL]. [2026-03-26]. <https://github.com/FreeBSD-Ask/FreeBSD-Ask.github.io/blob/main/README.md>。站点图标（logo.svg、favicon.ico）由该仓库的 static/ 目录提供，不在本书仓库中维护。
 
 > **技巧**
 >
@@ -183,8 +183,7 @@ $ git clone https://github.com/FreeBSD-Ask/FreeBSD-Ask
 │  README.md # 主页
 │  SECURITY.md # 用于合规，安全报告策略
 │  SUMMARY.md # 目录文件，同时用于生成左侧边栏
-│  favicon.ico # 站点图标
-│  logo.svg # 站点图标（矢量）
+│  book-logo.png # 电子书封面
 │
 ├─.gitbook # 图片目录
 │  └─assets # 图片

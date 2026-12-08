@@ -786,23 +786,6 @@ html.dark .VPImage.light {
   line-height: 2;
 }
 
-// labeled row inside the `⋯` menu
-.menu-appearance {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  min-width: 11rem;
-  padding: 0 0.75rem;
-}
-
-// matches the menu group titles
-.menu-appearance .text {
-  line-height: 2.2857143;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
 // VPSwitch / VPSwitchAppearance ---------------------------------------------
 
 .VPSwitch {
@@ -942,16 +925,6 @@ html.dark .VPImage.light {
   .VPNavBarExtra {
     display: block;
   }
-}
-
-.VPNavBarExtra .item.social-links {
-  display: flex;
-  align-items: center;
-  padding: 0 0.75rem;
-}
-
-.VPNavBarExtra .social-links-list {
-  margin: -0.25rem -0.5rem;
 }
 
 // VPNavBarHamburger ---------------------------------------------------------

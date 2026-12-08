@@ -2,11 +2,11 @@
 title = "致谢"
 template = "page.html"
 weight = 11
-date = 2026-12-02T16:04:37Z
+date = 2026-12-08T11:07:06+08:00
 [extra]
 nav_key = "qian-yan/zhi-xie"
 edit_path = "qian-yan/zhi-xie.md"
-updated = "2026-12-02T16:04:37Z"
+updated = "2026-12-08T11:07:06+08:00"
 prev = { title = "致读者：解放思想，回归本真，高扬人道主义，不走苦难哲学的邪路", path = "@/book/qian-yan/zhi-du-zhe-jie-fang-si-xiang-hui-gui-ben-zhen-gao-yang-ren-dao-zhu-yi-bu-zou-ku-nan-zhe-xue-de-xie-lu.md" }
 next = { title = "1.1 什么是 UNIX？", path = "@/book/di-1-zhang-freebsd-chu-jian/di-1.1-jie-shen-me-shi-unix.md" }
 +++
@@ -115,6 +115,6 @@ Ubuntu 吧前吧主 Simple 曾建议修改项目的章节文件名与许可协�
 
 本项目获得了 [GitBook 开源计划](https://www.gitbook.com/solutions/open-source) 的赞助，网站 `book.bsdcn.org` 即由其驱动。
 
-本项目的镜像网站 `docs.bsdcn.org` 基于 [VitePress](https://vitepress.dev/) 构建。
+本项目的镜像网站 `docs.bsdcn.org` 基于 [Zola](https://www.getzola.org/) 与 [zola-vitepress-theme](https://github.com/FreeBSD-Ask/zola-vitepress-theme) 主题构建。
 
 本项目的镜像网站 `doc.bsdcn.org` 已针对境内访问进行了优化。
