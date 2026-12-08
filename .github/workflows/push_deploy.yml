@@ -68,6 +68,19 @@ jobs:
         env:
           BASE_URL: https://doc.bsdcn.org
         run: bun run bin/build.ts
+      - name: Vendor theme for the committed site
+        run: |
+          # 转换器在 demo/themes 下建的是指向子模块的符号链接；提交给 Vercel 的
+          # 版本必须是真实文件，因为 Vercel 不会初始化子模块。
+          rm -rf demo/themes/zola-vitepress-theme
+          mkdir -p demo/themes/zola-vitepress-theme
+          cp -r themes/zola-vitepress-theme/theme.toml \
+                themes/zola-vitepress-theme/templates \
+                themes/zola-vitepress-theme/sass \
+                themes/zola-vitepress-theme/static \
+                themes/zola-vitepress-theme/LICENSE \
+                themes/zola-vitepress-theme/THIRD-PARTY-NOTICES.md \
+                demo/themes/zola-vitepress-theme/
       - name: Commit generated site
         run: |
           git config user.name "github-actions[bot]"
