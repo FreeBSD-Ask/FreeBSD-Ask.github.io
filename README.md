@@ -76,16 +76,16 @@ zola serve
 
 ## CI 与发布
 
-只有一个工作流 `sync_deploy.yml`，它负责子模块同步、站点生成与提交：
+只有一个工作流 `sync_deploy.yml`，它负责子模块同步、站点生成与发布：
 
 - **触发条件**：`main` 上任何影响站点生成的改动（`.gitmodules`、`docs.json`、`vercel.json`、`bin/`、`static/`、`sources/`、`themes/`）、每天 01:30 UTC 的定时任务，以及手动 `workflow_dispatch`。`sources/`、`themes/` 的路径过滤同时覆盖子模块指针变化。
-- **构建作业**：`git submodule update --remote` 把主题与 17 份文档更新到上游最新提交，用 Bun 重新生成 `demo/`；`zola check` 与 `sh build.sh` 都通过后，只把站点源码（不含 `public/`）作为制品上传。这个作业不持有写入凭据。
-- **发布作业**：独立作业，只下载制品并提交 `demo/` 回 `main`，令牌只在最后一次 `git push` 出现；不会运行子模块里的任何代码。若该运行的提交已不是 `main` 最新，则跳过，避免旧运行覆盖新站点。
-- **发布**：Vercel 项目的生产分支是 `main`，`vercel.json` 只下载 Zola 0.23.6 的 musl 二进制，`buildCommand` 执行 `zola build` 并下载 Pagefind 1.6.0 生成索引——构建阶段不安装 Bun/Node.js。Bun 只出现在构建作业里。
+- **构建作业**：`git submodule update --remote` 把主题与 17 份文档切到各自跟踪分支（`main`；上游只有 `master` 的仓库保留默认分支）的最新提交，用 Bun 重新生成 `demo/`；`zola check` 与 `sh build.sh` 都通过后，只把站点源码（不含 `public/`）作为制品上传。这个作业不持有写入凭据。
+- **发布作业**：独立作业，不检出子模块、不运行任何构建代码，只下载制品并把 `demo/`、`bin/`、`vercel.json` 推送到 `zola-site` 分支；令牌只在最后一次 `git push` 出现。部署分支每次用单个提交覆盖，提交说明记录本次使用的主题与各文档提交号。
+- **发布**：Vercel 项目的生产分支是 `zola-site`。该分支上的 `vercel.json` 通过 `bin/install-zola.sh` 下载 Zola 0.23.6 的 musl 二进制（校验 sha256），`bin/vercel-build.sh` 执行 `zola build` 并用 Pagefind 1.6.0 建索引——构建阶段不安装 Bun/Node.js。Bun 只出现在 GitHub Actions 的构建作业里。
 - **子模块指针不在 `main` 回写**：`main` 始终由 `git submodule update --remote` 取最新上游，避免“部署内容与 `main` 记录不一致”。
-- **在 PR 分支手动触发**：只跑构建作业，不做提交。并发组按分支区分，验证运行不会顶掉 `main` 上等待中的运行。
+- **在 PR 分支手动触发**：只跑构建作业，不发布。并发组按分支区分，验证运行不会顶掉 `main` 上等待中的运行。
 - **不再构建 PDF/EPUB**：电子书的生成与发布不属于本仓库 CI 的职责。
-- **不使用 GitHub Pages**：聚合站约 1.1 GB，超过 GitHub Pages 的 1 GB 上限。
+- **不使用 GitHub Pages**：聚合站约 1.1 GB，超过 GitHub Pages 的 1 GB 上限；`docs.bsdcn.org` 仍是旧 VitePress 站，正式站是 `doc.bsdcn.org`。
 
 ## 许可
 

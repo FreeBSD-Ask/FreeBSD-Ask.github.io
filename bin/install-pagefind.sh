@@ -6,6 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 version="1.6.0"
+# 校验和取自该版本发布资产的 digest（sha256），版本升级时同步更新。
+sha256="004d40c9a644c995dadc42b8031196c6f17e7a6dacf9a6c15c63286dd6ead5f2"
 # 命令不存在时 `pagefind --version` 返回 127，在 set -e 下会直接中断脚本；
 # 先判断是否存在，再取值。
 installed=""
@@ -31,6 +33,8 @@ mkdir -p .local/bin
 curl "${curl_args[@]}" \
   "https://github.com/Pagefind/pagefind/releases/download/v${version}/pagefind-v${version}-x86_64-unknown-linux-musl.tar.gz" \
   -o pagefind.tar.gz
+# 先校验再解压：固定版本的资产内容不应变化，校验失败说明下载被篡改或损坏。
+echo "${sha256}  pagefind.tar.gz" | sha256sum -c -
 tar -xzf pagefind.tar.gz -C .local/bin
 rm -f pagefind.tar.gz
 installed="$(.local/bin/pagefind --version 2>&1 | awk '{print $2}')"

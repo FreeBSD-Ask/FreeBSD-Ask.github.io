@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "curl -fsSL https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-musl.tar.gz | tar -xz",
-  "buildCommand": "cd demo && ../zola build && curl -fsSL https://github.com/Pagefind/pagefind/releases/download/v1.6.0/pagefind-v1.6.0-x86_64-unknown-linux-musl.tar.gz | tar -xz && ./pagefind --site public",
+  "installCommand": "bash bin/install-zola.sh",
+  "buildCommand": "bash bin/vercel-build.sh",
   "outputDirectory": "demo/public",
   "cleanUrls": true,
   "trailingSlash": true

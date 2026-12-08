@@ -18,9 +18,10 @@ on:
     - cron: '30 1 * * *'
   workflow_dispatch:
 
-# 发布由 Vercel 的 Git 集成完成：生产分支是 main，Vercel 按 vercel.json 只用
-# musl 版 Zola 与 Pagefind 构建 demo/，不安装 Bun/Node.js。
-# 本工作流把主题与全部文档更到上游最新，重新生成 demo/ 并提交回 main。
+# 发布由 Vercel 的 Git 集成完成：生产分支是 zola-site，Vercel 按该分支上的
+# vercel.json 只用 musl 版 Zola 与 Pagefind 构建 demo/，不安装 Bun/Node.js。
+# 本工作流把主题与全部文档更到上游最新，重新生成 demo/，校验通过后发布到
+# zola-site 分支；main 只保留书稿、配置与子模块指针。
 # 聚合站约 1.1 GB，超过 GitHub Pages 的 1 GB 上限，因此不使用 Pages。
 permissions:
   contents: read
@@ -29,6 +30,9 @@ permissions:
 concurrency:
   group: generated-site-${{ github.ref }}
   cancel-in-progress: false
+
+env:
+  DEPLOY_BRANCH: zola-site
 
 jobs:
   build:
@@ -48,9 +52,30 @@ jobs:
           fetch-depth: 0 # 转换器用 git 提交时间生成“最后更新于”
           submodules: recursive
       - name: Update submodules
-        # 主题与各文档都在 themes/、sources/ 下，统一更新到上游最新提交，
+        # 主题与各文档都在 themes/、sources/ 下，统一更新到各自跟踪分支的最新提交，
         # 让任意文档或站点壳的更新都反映到生成结果里。
-        run: git submodule update --init --recursive --remote
+        # --remote 会把子模块切到其跟踪分支（.gitmodules 里的 branch = main），
+        # 但 checkout 先检出的游离 HEAD 需要显式切回分支，避免子模块停在游离状态。
+        run: |
+          git submodule update --init --recursive --remote
+          git submodule foreach --recursive '
+            branch="$(git config -f "$toplevel/.gitmodules" "submodule.$name.branch" || echo main)"
+            # 上游未提供该分支时（个别仓库只有 master）退回默认分支，不强行切换。
+            if git rev-parse --verify --quiet "origin/$branch" >/dev/null; then
+              git checkout -q -B "$branch" "origin/$branch"
+            else
+              echo "$name: origin/$branch 不存在，保留上游默认分支"
+            fi
+          '
+          git submodule status
+      - name: Record source revisions
+        # 记录本次生成实际使用的主题与各文档提交，供部署提交说明使用。
+        run: |
+          {
+            echo "主题: $(git -C themes/zola-vitepress-theme rev-parse HEAD)"
+            git submodule status | awk '{print $2 ": " $1}'
+          } > "$RUNNER_TEMP/source-revisions.txt"
+          cat "$RUNNER_TEMP/source-revisions.txt"
       - name: Add swap
         # 全量转换 17 份文档时内存压力较大，沿用原有 16G swap 配置。
         uses: actionhippie/swap-space@v1
@@ -69,9 +94,9 @@ jobs:
         env:
           BASE_URL: https://doc.bsdcn.org
         run: bun run bin/build.ts
-      - name: Vendor theme for the committed site
+      - name: Vendor theme for the deployed site
         run: |
-          # 转换器在 demo/themes 下建的是指向子模块的符号链接；提交进仓库的
+          # 转换器在 demo/themes 下建的是指向子模块的符号链接；要提交进部署分支的
           # 版本必须是真实文件，因为 Vercel 检出时不会初始化子模块。
           rm -rf demo/themes/zola-vitepress-theme
           mkdir -p demo/themes/zola-vitepress-theme
@@ -94,7 +119,7 @@ jobs:
           du -sh sources
           date
       - name: Upload generated site
-        # 只上传站点源码，构建产物 public/ 与临时目录不进入制品。
+        # 只上传站点源码；public/ 与 .build/ 是构建产物，不进入部署分支。
         uses: actions/upload-artifact@v4
         with:
           name: demo-site
@@ -102,6 +127,12 @@ jobs:
             demo/**
             !demo/public/**
             !demo/.build/**
+          retention-days: 1
+      - name: Upload source revisions
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-revisions
+          path: ${{ runner.temp }}/source-revisions.txt
           retention-days: 1
 
   publish:
@@ -117,33 +148,55 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
-          fetch-depth: 0
       - name: Download generated site
         uses: actions/download-artifact@v4
         with:
           name: demo-site
           path: demo
-      - name: Commit generated site
+      - name: Download source revisions
+        uses: actions/download-artifact@v4
+        with:
+          name: source-revisions
+          path: source-revisions
+      - name: Publish to the deploy branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
-          # 跳过旧运行的重新发布：若这次运行的提交已不是 main 最新，
-          # 强推会覆盖更新的站点，因此直接退出。
-          git fetch -q origin main
-          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
-            echo "此运行的提交已不是 main 最新，跳过发布"
+          # 部署分支只放站点源码、构建脚本与 vercel.json。单提交覆盖，避免
+          # 470 MB 的历史让仓库膨胀；回滚走 Vercel 的 Deployments 列表。
+          publish="$RUNNER_TEMP/publish"
+          rm -rf "$publish"
+          mkdir -p "$publish/bin"
+          cp -r demo "$publish/demo"
+          rm -rf "$publish/demo/public" "$publish/demo/.build"
+          cp bin/install-zola.sh bin/install-pagefind.sh bin/vercel-build.sh "$publish/bin/"
+          cp vercel.json "$publish/vercel.json"
+
+          git -C "$publish" init -q -b "$DEPLOY_BRANCH"
+          git -C "$publish" config user.name "github-actions[bot]"
+          git -C "$publish" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$publish" add -A
+
+          # 与当前部署分支的树比较；内容完全一致时不推送，避免空构建。
+          has_previous=false
+          if git ls-remote --exit-code --heads "$remote" "$DEPLOY_BRANCH" >/dev/null 2>&1; then
+            git -C "$publish" fetch -q "$remote" "$DEPLOY_BRANCH:refs/deploy/previous"
+            has_previous=true
+          fi
+          if $has_previous && git -C "$publish" diff --cached --quiet refs/deploy/previous; then
+            echo "生成的站点与当前部署分支一致，跳过推送"
             exit 0
           fi
 
-          git add demo
-          if git diff --cached --quiet; then
-            echo "生成的站点没有变化"
-            exit 0
-          fi
-          git commit -m "更新生成的 Zola 站点"
-          git push \
-            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            HEAD:main
+          # 提交说明记录本次使用的主题与各文档提交，便于追溯部署内容。
+          {
+            echo "更新生成的 Zola 站点"
+            echo
+            cat source-revisions/source-revisions.txt
+          } > "$publish/commit-message.txt"
+          git -C "$publish" commit -q -F "$publish/commit-message.txt"
+
+          # 只在发布步骤使用令牌；构建阶段拿不到写入凭据。
+          git -C "$publish" push --force "$remote" "HEAD:${DEPLOY_BRANCH}"
