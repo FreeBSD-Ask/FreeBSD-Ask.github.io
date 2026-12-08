@@ -28,6 +28,7 @@ GitBook <===> 各文档 GitHub 仓库（sources/*）
 - `sources/<slug>/`：各文档仓库的 git 子模块，包含 `SUMMARY.md`。
 - `themes/zola-vitepress-theme/`：Zola 主题子模块，提供转换器、样式与搜索。
 - `docs.json`：参与聚合的文档清单（`slug`、目录、标题、仓库、静态资源模式）。
+- `static/`：站点品牌资源（`logo.svg`、`favicon.ico`），构建时写入生成站点的 `static/` 根目录；各书稿仓库不再保存站点图标。
 - `bin/build.ts`：按清单逐本转换，合并 `content/<slug>/`、`static/<slug>/`，生成每本书独立的侧栏与全站首页。
 - `demo/`：提交进仓库的生成结果（`content/`、`static/`、`zola.toml`、`toc.doc.*.json`、`build.sh`）。Vercel 直接构建它，构建阶段不需要 Bun 或 Node.js。
 - `vercel.json`：按 Zola 官方文档使用自备的 musl 二进制——Install Command 下载 Zola 0.23.6，Build Command 执行 `zola build` 并下载 Pagefind 1.6.0 生成索引；已开启 `cleanUrls` 与 `trailingSlash`。
