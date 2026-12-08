@@ -4,8 +4,11 @@
    resolves to an empty string so the caller can hide it. #}
 {% component nav.href(link: string, @config, @lang) -%}
 {%- set current_lang = lang | default(value=config.default_language) -%}
+{# Browsers strip ASCII whitespace/control characters from URLs, so check the
+   scheme after removing them: "java\tscript:" still executes. #}
+{%- set probe = link | default(value="") | regex_replace(pattern="[\\s\\x00-\\x1f]+", rep="") -%}
 {%- if not link -%}
-{%- elif link is matching(pat=`(?i)^(?:javascript|data|vbscript|file):`) -%}
+{%- elif probe is matching(pat=`(?i)^(?:javascript|data|vbscript|file):`) -%}
 {%- elif link is matching(pat=`^[A-Za-z][A-Za-z0-9+.-]*:`) or link is starting_with(pat="//") -%}{{ link }}
 {%- elif link is starting_with(pat="@/") -%}
 {%- set parts = link | split(pat="#") -%}

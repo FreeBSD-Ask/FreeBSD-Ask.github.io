@@ -11,7 +11,8 @@
 {% set edit_href = "" %}
 {% if config.extra.edit_link_pattern and edit_path %}
 {% set edit_href = config.extra.edit_link_pattern | replace(from=':path', to=edit_path) %}
-{% if edit_href is matching(pat=`(?i)^(?:javascript|data|vbscript|file):`) %}{% set edit_href = "" %}{% endif %}
+{% set edit_probe = edit_href | regex_replace(pattern="[\\s\\x00-\\x1f]+", rep="") %}
+{% if edit_href is matching(pat=`(?i)^(?:javascript|data|vbscript|file):`) or edit_probe is matching(pat=`(?i)^(?:javascript|data|vbscript|file):`) %}{% set edit_href = "" %}{% endif %}
 {% endif %}
 {% if edit_href or updated or prev or next %}
 <footer class="VPDocFooter">

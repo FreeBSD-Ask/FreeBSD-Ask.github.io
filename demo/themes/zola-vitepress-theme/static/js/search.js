@@ -137,22 +137,29 @@
       .replace(/"/g, '&quot;');
   }
 
-  /* Pagefind's excerpt is HTML with <mark> tags. Keep only those tags and
-     strip every attribute, so an unexpected index value cannot inject
-     elements or event handlers through innerHTML. */
+  /* Pagefind's excerpt is HTML with <mark> tags. Walk the parsed tree and
+     rebuild only escaped text plus attribute-free <mark> wrappers instead of
+     serialising the DOM back through innerHTML: an unexpected index value must
+     not be able to inject elements or event handlers (including mutation-XSS
+     forms that survive a parse/serialise round trip). */
   function sanitizeExcerpt(value) {
     var template = document.createElement('template');
     template.innerHTML = String(value || '');
-    Array.prototype.forEach.call(template.content.querySelectorAll('*'), function (el) {
-      if (el.tagName === 'MARK') {
-        while (el.attributes.length) el.removeAttribute(el.attributes[0].name);
-      } else {
-        var parent = el.parentNode;
-        while (el.firstChild) parent.insertBefore(el.firstChild, el);
-        parent.removeChild(el);
+    var out = '';
+    function walk(node, inMark) {
+      if (node.nodeType === 3) {
+        var text = escapeHtml(node.nodeValue);
+        out += inMark ? '<mark>' + text + '</mark>' : text;
+        return;
       }
-    });
-    return template.innerHTML;
+      if (node.nodeType !== 1 && node.nodeType !== 11) return;
+      var mark = inMark || (node.nodeType === 1 && node.tagName === 'MARK');
+      for (var child = node.firstChild; child; child = child.nextSibling) {
+        walk(child, mark);
+      }
+    }
+    walk(template.content, false);
+    return out;
   }
 
   function safeRoute(value) {

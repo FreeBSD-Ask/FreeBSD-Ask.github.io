@@ -19,6 +19,8 @@
   {% set public_feed = config.extra.feed_url | default(value="") %}
   {# `feed_url` names the host-level alias of the default-language feed (for
      example /feed.rss). Other languages advertise the feed Zola generates. #}
+  {% set feed_probe = public_feed | regex_replace(pattern="[\\s\\x00-\\x1f]+", rep="") %}
+  {% if public_feed and feed_probe is matching(pat=`(?i)^(?:javascript|data|vbscript|file):`) %}{% set public_feed = "" %}{% endif %}
   {% if public_feed and page_lang == config.default_language %}
   {% set feed_path = public_feed | split(pat="?") | first %}
   <link rel="alternate" type="{% if feed_path is ending_with(pat='.json') %}application/feed+json{% elif feed_path is ending_with(pat='atom.xml') or feed_path is ending_with(pat='.atom') %}application/atom+xml{% else %}application/rss+xml{% endif %}" title="{{ config.title }}" href="{{ public_feed | safe }}">

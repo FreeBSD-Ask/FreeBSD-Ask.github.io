@@ -22,14 +22,18 @@
   </div>
   {% if has_children %}<ul class="items"><li>{{<sidebar.items items={item.children} depth={depth + 1} nav_key={nav_key} />}}</li></ul>{% endif %}
 </div>
-{% elif is_external %}<div class="VPSidebarItem level-{{ depth }} collapsible is-link">
+{% elif is_external %}
+{% set external_href %}{{<nav.href link={item.href} />}}{% endset %}
+{% if external_href | trim %}
+<div class="VPSidebarItem level-{{ depth }} collapsible is-link">
   <div class="item">
     <div class="indicator"></div>
-    <a class="VPLink link link vp-external-link-icon" href="{{ item.href | safe }}" target="_blank" rel="noopener noreferrer">
+    <a class="VPLink link link vp-external-link-icon" href="{{ external_href | trim | safe }}" target="_blank" rel="noopener noreferrer">
       <p class="text"><bdi>{{ title }}</bdi></p>
     </a>
   </div>
 </div>
+{% endif %}
 {% else %}<section class="VPSidebarItem level-{{ depth }} collapsible{% if has_active %} has-active{% endif %}{% if is_collapsed %} collapsed{% endif %}">
   <div class="item">
     <div class="indicator"></div>

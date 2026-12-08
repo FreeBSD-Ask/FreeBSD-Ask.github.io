@@ -10,7 +10,8 @@
 {% set current_path = "" %}
 {% set nf = config.extra.not_found | default(value={}) %}
 {% set nf_link = nf.link | default(value="") %}
-{% if nf_link is matching(pat=`(?i)^(?:javascript|data|vbscript|file):`) %}{% set nf_link = "" %}{% endif %}
+{% set nf_link_probe = nf_link | regex_replace(pattern="[\\s\\x00-\\x1f]+", rep="") %}
+{% if nf_link_probe is matching(pat=`(?i)^(?:javascript|data|vbscript|file):`) %}{% set nf_link = "" %}{% endif %}
 {% include "partials/nav.html" %}
 <div class="VPContent" id="VPContent">
   <div class="NotFound">
