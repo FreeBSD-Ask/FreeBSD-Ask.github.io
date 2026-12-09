@@ -7,8 +7,11 @@
   <link rel="canonical" href="https://doc.bsdcn.org/">
   <meta http-equiv="refresh" content="0; url=https://doc.bsdcn.org/">
   <script>
-    // 旧书签指向 docs.bsdcn.org/<路径>，迁移后仍保留同一路径。
-    location.replace('https://doc.bsdcn.org' + location.pathname + location.search + location.hash);
+    // 旧站根路径就是《FreeBSD 从入门到跑路》，聚合站的同一本书位于 /book/ 下，
+    // 因此旧书签 /di-2-zhang-…/ 迁移后是 /book/di-2-zhang-…/。
+    var path = location.pathname;
+    var target = path.indexOf('/book/') === 0 ? path : '/book' + path;
+    location.replace('https://doc.bsdcn.org' + target + location.search + location.hash);
   </script>
 </head>
 <body>
