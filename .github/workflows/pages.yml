@@ -1,0 +1,55 @@
+name: 📄 发布跳转页到 GitHub Pages
+
+# docs.bsdcn.org 根路径不再构建文档：聚合站约 1.6 GB，超过 GitHub Pages 的
+# 1 GB 上限，正式站点由 Vercel 的 doc.bsdcn.org 提供。这里只发布一个极小的
+# 跳转页，保留旧书签的深链接并兼容自定义域名。
+on:
+  push:
+    branches: [main]
+    paths:
+      - pages/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Assemble the redirect site
+        run: |
+          mkdir -p _site
+          cp pages/index.html pages/404.html _site/
+          echo "docs.bsdcn.org" > _site/CNAME
+
+      - name: Configure Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

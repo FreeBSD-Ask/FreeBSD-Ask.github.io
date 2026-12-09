@@ -77,10 +77,21 @@ jobs:
           } > "$RUNNER_TEMP/source-revisions.txt"
           cat "$RUNNER_TEMP/source-revisions.txt"
       - name: Add swap
-        # 全量转换 17 份文档时内存压力较大，沿用原有 16G swap 配置。
-        uses: actionhippie/swap-space@0cffa893f224708cfb6b011690d8ba819d69c10f # v1
-        with:
-          size: 16G
+        # 全量转换 17 份文档时内存压力较大。GitHub 托管的 ubuntu-latest 现在
+        # 自带 zram swap，第三方 action 会把它当成 swapfile 删掉再在 devtmpfs
+        # 上 fallocate 16G，直接报 “No space left on device”。这里只用 shell：
+        # 已有 swap 就复用，完全没有时才在磁盘上建 /swapfile。
+        run: |
+          if [ -n "$(swapon --show=NAME --noheadings)" ]; then
+            echo "已有 swap，跳过创建"
+            swapon --show
+            exit 0
+          fi
+          sudo fallocate -l 16G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          swapon --show
       - name: Install Zola
         uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
         with:
