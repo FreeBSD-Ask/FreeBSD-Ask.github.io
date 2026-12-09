@@ -45,7 +45,7 @@ jobs:
           free -hg
           pwd
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           # 本作业运行子模块里的转换器与主题模板，不能持有写入凭据。
           persist-credentials: false
@@ -78,14 +78,14 @@ jobs:
           cat "$RUNNER_TEMP/source-revisions.txt"
       - name: Add swap
         # 全量转换 17 份文档时内存压力较大，沿用原有 16G swap 配置。
-        uses: actionhippie/swap-space@v1
+        uses: actionhippie/swap-space@0cffa893f224708cfb6b011690d8ba819d69c10f # v1
         with:
           size: 16G
       - name: Install Zola
-        uses: taiki-e/install-action@v2
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
         with:
           tool: zola@0.23.6
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: latest
       - name: Install Pagefind
@@ -120,7 +120,7 @@ jobs:
           date
       - name: Upload generated site
         # 只上传站点源码；public/ 与 .build/ 是构建产物，不进入部署分支。
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: demo-site
           path: |
@@ -129,7 +129,7 @@ jobs:
             !demo/.build/**
           retention-days: 1
       - name: Upload source revisions
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: source-revisions
           path: ${{ runner.temp }}/source-revisions.txt
@@ -145,16 +145,16 @@ jobs:
       contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       - name: Download generated site
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: demo-site
           path: demo
       - name: Download source revisions
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: source-revisions
           path: source-revisions
