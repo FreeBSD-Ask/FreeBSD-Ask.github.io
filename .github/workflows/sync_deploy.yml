@@ -1,73 +1,42 @@
-name: 🔗 自动拉取-部署
+name: 🔗 同步文档并重新生成站点
 
 on:
   push:
+    branches: [main]
+    paths:
+      # 站点生成与部署的全部输入。
+      - .gitmodules
+      - docs.json
+      - vercel.json
+      - bin/**
+      - static/**
+      - sources/**
+      - themes/**
+      - .github/workflows/sync_deploy.yml
   schedule:
-    - cron: '*/15 * * * *'
-  workflow_dispatch: 
-# 发布由 Vercel 的 Git 集成完成；CI 只负责同步子模块与构建验证。
-permissions:
-  contents: write
+    # 每天 01:30 UTC 拉取子模块最新提交（上游文档/主题更新不会改本仓库指针）
+    - cron: '30 1 * * *'
+  workflow_dispatch:
 
+# 发布由 Vercel 的 Git 集成完成：生产分支是 zola-site，Vercel 按该分支上的
+# vercel.json 只用 musl 版 Zola 与 Pagefind 构建 demo/，不安装 Bun/Node.js。
+# 本工作流把主题与全部文档更到上游最新，重新生成 demo/，校验通过后发布到
+# zola-site 分支；main 只保留书稿、配置与子模块指针。
+# 聚合站约 1.1 GB，超过 GitHub Pages 的 1 GB 上限，因此不使用 Pages。
+permissions:
+  contents: read
+
+# 按分支分组：PR 分支上的验证运行不会顶掉 main 上等待中的发布运行。
 concurrency:
-  group: pages
+  group: generated-site-${{ github.ref }}
   cancel-in-progress: false
-# 如果设置为 true 会造成提交成功但编译被取消且无法再次编译直至下一次提交，但是由于每次空提交都会定时启动，因此，必须为 false 
+
+env:
+  DEPLOY_BRANCH: zola-site
 
 jobs:
-  sync:
-    runs-on: ubuntu-latest
-    outputs:
-      changes_made: ${{ steps.check_changes.outputs.changes_made }}
-    steps:
-      - name: 检出代码
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-   
-      - name: 更新子模块到最新提交
-        run: |
-          git submodule update --init --recursive --remote
-      - name: 配置 git
-        run: |
-          git config --global user.name "ykla"
-          git config --global user.email "yklaxds@gmail.com"
-
-      - name: 检查是否有更改
-        id: check_changes
-        run: |
-          echo "changes_made=$(git diff --quiet --ignore-submodules=dirty || echo true)" >> $GITHUB_ENV && echo "changes_made=$(git diff --quiet --ignore-submodules=dirty || echo true)" >> $GITHUB_OUTPUT
-          # 同时设置设置环境变量和输出变量，两个不一样
-          # 创建或更新环境变量的步骤无法访问新值，但在作业中的所有后续步骤均可访问。<https://docs.github.com/zh/enterprise-cloud@latest/actions/using-workflows/workflow-commands-for-github-actions#setting-an-environment-variable>
-      - name: 提交更改
-        if: ${{ env.changes_made== 'true' }}
-        id: commit
-        run: |
-          echo "-----------------------------------------"
-          printf '%s\n' "$changes_made"
-          echo "-----------------------------------------"
-          git add .
-          if git diff --cached --quiet; then
-            echo "没有需要提交的变更"
-            exit 0
-          fi
-          git commit -m "sync FreeBSD-Ask"
-          git push
-          
-  nothing:
-    needs: sync
-    runs-on: ubuntu-latest
-    if: ${{ needs.sync.outputs.changes_made != 'true' }}
-    steps:
-      - name: 显示状态
-        run: |
-          echo "无事可做"
-          exit 0
-   
   build:
-    needs: sync
     runs-on: ubuntu-latest
-    if: ${{ needs.sync.outputs.changes_made == 'true' }}
     steps:
       - name: Show the timezone
         run: |
@@ -76,83 +45,158 @@ jobs:
           free -hg
           pwd
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: main
-          fetch-depth: 0
+          # 本作业运行子模块里的转换器与主题模板，不能持有写入凭据。
+          persist-credentials: false
+          fetch-depth: 0 # 转换器用 git 提交时间生成“最后更新于”
           submodules: recursive
-      - name: Install Zola
-        uses: taiki-e/install-action@v2
-        with:
-          tool: zola@0.23.6
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v6
-      - name: Resolve base URL
-        id: base
-        env:
-          BASE_URL: ${{ steps.pages.outputs.base_url }}
+      - name: Update submodules
+        # 主题与各文档都在 themes/、sources/ 下，统一更新到各自跟踪分支的最新提交，
+        # 让任意文档或站点壳的更新都反映到生成结果里。
+        # --remote 会把子模块切到其跟踪分支（.gitmodules 里的 branch = main），
+        # 但 checkout 先检出的游离 HEAD 需要显式切回分支，避免子模块停在游离状态。
         run: |
-          URL="$BASE_URL"
-          echo "url=${URL/http:\/\//https:\/\/}" >> "$GITHUB_OUTPUT"
+          git submodule update --init --recursive --remote
+          git submodule foreach --recursive '
+            branch="$(git config -f "$toplevel/.gitmodules" "submodule.$name.branch" || echo main)"
+            # 上游未提供该分支时（个别仓库只有 master）退回默认分支，不强行切换。
+            if git rev-parse --verify --quiet "origin/$branch" >/dev/null; then
+              git checkout -q -B "$branch" "origin/$branch"
+            else
+              echo "$name: origin/$branch 不存在，保留上游默认分支"
+            fi
+          '
+          git submodule status
+      - name: Record source revisions
+        # 记录本次生成实际使用的主题与各文档提交，供部署提交说明使用。
+        run: |
+          {
+            echo "主题: $(git -C themes/zola-vitepress-theme rev-parse HEAD)"
+            git submodule status | awk '{print $2 ": " $1}'
+          } > "$RUNNER_TEMP/source-revisions.txt"
+          cat "$RUNNER_TEMP/source-revisions.txt"
       - name: Add swap
-        uses: actionhippie/swap-space@v1
+        # 全量转换 17 份文档时内存压力较大，沿用原有 16G swap 配置。
+        uses: actionhippie/swap-space@0cffa893f224708cfb6b011690d8ba819d69c10f # v1
         with:
           size: 16G
-      - name: 安装字体
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-wqy-microhei ttf-wqy-zenhei fonts-noto-core fonts-noto-cjk
-          pwd
-      - name: 检出 gitbook-pdf-export 工具
-        uses: actions/checkout@v7
+      - name: Install Zola
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
         with:
-          repository: FreeBSD-Ask/gitbook-pdf-export
-          path: pdf-generator
-      - name: 设置 Python 环境
-        uses: actions/setup-python@v7
+          tool: zola@0.23.6
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          python-version: '3.15'
-          cache: 'pip'
-      - name: 安装 Python 依赖
-        run: |
-          sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 libpangocairo-1.0-0 fonts-wqy-microhei texlive-xetex texlive-lang-chinese
-          # 依赖清单由 pdf-generator 维护，避免漏装（如 python-docx）
-          pip install --only-binary :all: -r pdf-generator/requirements.txt
-      - name: Install dependencies
-        run: bun install
+          bun-version: latest
+      - name: Install Pagefind
+        run: bash bin/install-pagefind.sh
       - name: Build the multi-document site
         env:
-          BASE_URL: ${{ steps.base.outputs.url }}
+          BASE_URL: https://doc.bsdcn.org
         run: bun run bin/build.ts
-      - name: 生成 PDF 文档
+      - name: Vendor theme for the deployed site
         run: |
-          pwd
-          cd pdf-generator
-          pwd
-          python mdconv.py ../sources/book
-          mv build/final.pdf build/bsdbook.pdf
-          mv build/final.epub build/bsdbook.epub
-          cp build/bsdbook.pdf ../demo/static
-          cp build/bsdbook.epub ../demo/static
-          git clone https://github.com/FreeBSD-Ask/zfs-snap
-          cp zfs-snap/zfs.sh ../demo/static
-        env:
-          PYTHONPATH: ${{ github.workspace }}/pdf-generator
+          # 转换器在 demo/themes 下建的是指向子模块的符号链接；要提交进部署分支的
+          # 版本必须是真实文件，因为 Vercel 检出时不会初始化子模块。
+          rm -rf demo/themes/zola-vitepress-theme
+          mkdir -p demo/themes/zola-vitepress-theme
+          cp -r themes/zola-vitepress-theme/theme.toml \
+                themes/zola-vitepress-theme/templates \
+                themes/zola-vitepress-theme/sass \
+                themes/zola-vitepress-theme/static \
+                themes/zola-vitepress-theme/LICENSE \
+                themes/zola-vitepress-theme/THIRD-PARTY-NOTICES.md \
+                demo/themes/zola-vitepress-theme/
       - name: Check internal links
         working-directory: demo
         run: zola check --skip-external-links
       - name: Build the static site
         working-directory: demo
-        run: |
-          # 生成站点只带 build.sh；Pagefind 二进制来自仓库根的 bun install。
-          export PATH="$GITHUB_WORKSPACE/node_modules/.bin:$PATH"
-          sh build.sh
+        run: sh build.sh
       - name: Show Usage
         run: |
           du -sh demo/public
           du -sh sources
           date
+      - name: Upload generated site
+        # 只上传站点源码；public/ 与 .build/ 是构建产物，不进入部署分支。
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: demo-site
+          path: |
+            demo/**
+            !demo/public/**
+            !demo/.build/**
+          retention-days: 1
+      - name: Upload source revisions
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: source-revisions
+          path: ${{ runner.temp }}/source-revisions.txt
+          retention-days: 1
+
+  publish:
+    # 发布在独立作业里完成：这里不检出子模块、不运行任何构建代码，
+    # 只取出刚生成的站点数据并提交，令牌不会暴露给构建流程。
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Download generated site
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: demo-site
+          path: demo
+      - name: Download source revisions
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: source-revisions
+          path: source-revisions
+      - name: Publish to the deploy branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+          # 部署分支只放站点源码、构建脚本与 vercel.json。单提交覆盖，避免
+          # 470 MB 的历史让仓库膨胀；回滚走 Vercel 的 Deployments 列表。
+          publish="$RUNNER_TEMP/publish"
+          rm -rf "$publish"
+          mkdir -p "$publish/bin"
+          cp -r demo "$publish/demo"
+          rm -rf "$publish/demo/public" "$publish/demo/.build"
+          cp bin/install-zola.sh bin/install-pagefind.sh bin/vercel-build.sh "$publish/bin/"
+          cp vercel.json "$publish/vercel.json"
+
+          git -C "$publish" init -q -b "$DEPLOY_BRANCH"
+          git -C "$publish" config user.name "github-actions[bot]"
+          git -C "$publish" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$publish" add -A
+
+          # 与当前部署分支的树比较；内容完全一致时不推送，避免空构建。
+          has_previous=false
+          if git ls-remote --exit-code --heads "$remote" "$DEPLOY_BRANCH" >/dev/null 2>&1; then
+            git -C "$publish" fetch -q "$remote" "$DEPLOY_BRANCH:refs/deploy/previous"
+            has_previous=true
+          fi
+          if $has_previous && git -C "$publish" diff --cached --quiet refs/deploy/previous; then
+            echo "生成的站点与当前部署分支一致，跳过推送"
+            exit 0
+          fi
+
+          # 提交说明记录本次使用的主题与各文档提交，便于追溯部署内容。
+          {
+            echo "更新生成的 Zola 站点"
+            echo
+            cat source-revisions/source-revisions.txt
+          } > "$publish/commit-message.txt"
+          git -C "$publish" commit -q -F "$publish/commit-message.txt"
+
+          # 只在发布步骤使用令牌；构建阶段拿不到写入凭据。
+          git -C "$publish" push --force "$remote" "HEAD:${DEPLOY_BRANCH}"

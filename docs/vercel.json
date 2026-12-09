@@ -1,7 +1,0 @@
-{
-  "buildCommand": "bash build.sh",
-  "installCommand": "echo skip-install",
-  "outputDirectory": "demo/public",
-  "cleanUrls": true,
-  "trailingSlash": true
-}

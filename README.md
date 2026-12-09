@@ -30,7 +30,9 @@ GitBook <===> 各文档 GitHub 仓库（sources/*）
 - `docs.json`：参与聚合的文档清单（`slug`、目录、标题、仓库、静态资源模式）。
 - `static/`：站点品牌资源（`logo.svg`、`favicon.ico`），构建时写入生成站点的 `static/` 根目录；各书稿仓库不再保存站点图标。
 - `bin/build.ts`：按清单逐本转换，合并 `content/<slug>/`、`static/<slug>/`，生成每本书独立的侧栏与全站首页。
-- `bin/vercel-build.sh`：Vercel 构建入口，安装 Zola/Bun 后执行转换、Zola 构建与 Pagefind 索引。
+- `demo/`：生成的 Zola 站点源码（`content/`、`static/`、`zola.toml`、`toc.doc.*.json`、`build.sh`），由工作流在 `main` 上重新生成并提交；Vercel 直接构建它，构建阶段不需要 Bun 或 Node.js。
+- `vercel.json`：按 Zola 官方文档使用自备的 musl 二进制——Install Command 下载 Zola 0.23.6，Build Command 执行 `zola build` 并下载 Pagefind 1.6.0 生成索引；已开启 `cleanUrls` 与 `trailingSlash`。
+- Vercel 的 Zola 预设只会下载 glibc 版 Zola，在它的构建镜像上跑不了 0.23.6，因此固定 `framework: null`。
 - Google Analytics 由主题预设 `presets/freebsd.json` 提供（加载脚本 `G-GKTJ5MJJ58`、配置 `G-31WQ8W3FF6`），多文档构建会写入聚合站根 `zola.toml`。
 
 ## 收录文档
@@ -57,14 +59,12 @@ GitBook <===> 各文档 GitHub 仓库（sources/*）
 
 ## 本地构建
 
-要求 Zola 0.23.6 与 Bun。子模块未初始化时，`bin/build.ts` 会自动浅克隆清单中的仓库。
+要求 Zola 0.23.6、Bun 与 Pagefind 1.6.0（独立二进制，放进 `PATH` 即可）。子模块未初始化时，`bin/build.ts` 会自动浅克隆清单中的仓库。
 
 ```sh
-bun install
 bun run bin/build.ts
 cd demo
-bun install
-bun run build
+sh build.sh
 ```
 
 构建产物在 `demo/public/`。本地预览：
@@ -76,9 +76,16 @@ zola serve
 
 ## CI 与发布
 
-`sync_deploy.yml`/`no-book_sync_deploy.yml` 定时更新子模块并提交，`push_deploy.yml`/`no-book_push_deploy.yml` 使用锁定版本手动构建；含电子书的两个工作流会额外生成主书的 PDF/EPUB。四个工作流都保留原有的同步与构建验证，发布交给 Vercel 的 Git 集成：推送到 `main` 后 Vercel 按 `vercel.json` 执行 `bin/vercel-build.sh`，生成并替换生产部署。
+只有一个工作流 `sync_deploy.yml`，它负责子模块同步、站点生成与发布：
 
-全量站约 1.2 GB，超过 GitHub Pages 的 1 GB 站点限制，因此不再由 Actions 上传 Pages artifact。主题仓库自己的 Pages 只保留《FreeBSD 从入门到跑路》单书，用于主题测试。
+- **触发条件**：`main` 上任何影响站点生成的改动（`.gitmodules`、`docs.json`、`vercel.json`、`bin/`、`static/`、`sources/`、`themes/`）、每天 01:30 UTC 的定时任务，以及手动 `workflow_dispatch`。`sources/`、`themes/` 的路径过滤同时覆盖子模块指针变化。
+- **构建作业**：`git submodule update --remote` 把主题与 17 份文档切到各自跟踪分支（`main`；上游只有 `master` 的仓库保留默认分支）的最新提交，用 Bun 重新生成 `demo/`；`zola check` 与 `sh build.sh` 都通过后，只把站点源码（不含 `public/`）作为制品上传。这个作业不持有写入凭据。
+- **发布作业**：独立作业，不检出子模块、不运行任何构建代码，只下载制品并把 `demo/`、`bin/`、`vercel.json` 推送到 `zola-site` 分支；令牌只在最后一次 `git push` 出现。部署分支每次用单个提交覆盖，提交说明记录本次使用的主题与各文档提交号。
+- **发布**：Vercel 项目的生产分支是 `zola-site`。该分支上的 `vercel.json` 通过 `bin/install-zola.sh` 下载 Zola 0.23.6 的 musl 二进制（校验 sha256），`bin/vercel-build.sh` 执行 `zola build` 并用 Pagefind 1.6.0 建索引——构建阶段不安装 Bun/Node.js。Bun 只出现在 GitHub Actions 的构建作业里。
+- **子模块指针不在 `main` 回写**：`main` 始终由 `git submodule update --remote` 取最新上游，避免“部署内容与 `main` 记录不一致”。
+- **在 PR 分支手动触发**：只跑构建作业，不发布。并发组按分支区分，验证运行不会顶掉 `main` 上等待中的运行。
+- **不再构建 PDF/EPUB**：电子书的生成与发布不属于本仓库 CI 的职责。
+- **不使用 GitHub Pages**：聚合站约 1.1 GB，超过 GitHub Pages 的 1 GB 上限；`docs.bsdcn.org` 仍是旧 VitePress 站，正式站是 `doc.bsdcn.org`。
 
 ## 许可
 
