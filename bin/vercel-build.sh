@@ -10,6 +10,12 @@ bash bin/install-pagefind.sh
 cd demo
 ../zola build
 
+# Zola 只加载 .xml 扩展名的 feed 模板，而站点保留了历史的 /feed.rss
+# 地址（导航与 <link rel="alternate"> 都指向它），这里补一份同名副本。
+if [ -f public/feed.xml ]; then
+  cp public/feed.xml public/feed.rss
+fi
+
 if [ -f ../.local/bin/pagefind ]; then
   ../.local/bin/pagefind --site public
 else
