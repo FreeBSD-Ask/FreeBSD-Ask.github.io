@@ -1,0 +1,67 @@
+# 站点级主题配置。
+#
+# 主题仓库（themes/zola-vitepress-theme）只提供通用的多文档构建器；
+# 站点标题、描述、导航、统计与首页正文等 FreeBSD 中文社区专属信息
+# 全部在本文件维护。主题仓库不包含任何站点值，换主题或换站点壳时
+# 只需改这里。
+#
+# 构建器把它写成生成站点 demo/zola.toml 的 [extra]，文档列表由
+# docs.json 自动追加到首页的 {{docs}} 处。
+
+title = "FreeBSD 中文文档"
+description = "FreeBSD 中文社区维护的中文文档"
+site_title = "FreeBSD 中文社区"
+default_language = "zh-CN"
+
+# 站点图标由 static/ 提供，构建时写入生成站点的 static/ 根目录。
+logo = "logo.svg"
+logo_width = 24
+logo_height = 24
+favicon = "favicon.ico"
+
+# Google Analytics：加载脚本与配置两个值只在本文件维护，
+# README、主题仓库与其他文档不再重复记录具体值。
+analytics_google = "G-31WQ8W3FF6"
+analytics_google_loader = "G-GKTJ5MJJ58"
+
+# 首页正文（Markdown）。{{docs}} 会替换成 docs.json 里的文档列表。
+home = """
+# FreeBSD 中文文档
+
+🎉 欢迎来到 BSD（Berkeley Software Distribution，伯克利软件发行版）的世界！
+
+FreeBSD 赓续了计算机系统研究小组（Computer Systems Research Group, CSRG）的未竟事业；它是真正自由（Liberty）的操作系统，在这波谲云诡的世界中仍然坚守 BSD UNIX 哲学——恪守古老的法则，追寻真正的自由。
+
+这里汇总 FreeBSD 中文社区维护的中文文档：
+
+{{docs}}
+
+每本书都有独立的目录树；顶部导航可以在文档之间切换，搜索框会检索全部文档。
+
+## 关于 FreeBSD 中文社区
+
+FreeBSD 中文社区（Chinese FreeBSD Community，CFC）由志愿者共同维护，负责中文文档的翻译、整理与站点运营。欢迎通过以下方式联系我们：
+
+- 社区网站：<https://bsdcn.org>
+- 文档站：<https://book.bsdcn.org>
+- GitHub：<https://github.com/FreeBSD-Ask>
+- 微信公众号：bsdcn2018
+- QQ 群：[787969044](https://qm.qq.com/q/cX5mpJ36gg)
+- 微信群：受微信平台限制，需先加入 QQ 群，再联系群主获取入群二维码。
+- Discord：<https://discord.gg/j7VhWrhp3e>（需代理）
+- Telegram 群组：<https://t.me/oh_my_BSD>（需代理）
+"""
+
+# 文档列表之后追加的顶部导航项。
+[[nav_extra]]
+text = "FreeBSD 中文社区"
+link = "https://bsdcn.org"
+
+[[nav_extra]]
+text = "视频教程Ⅰ"
+link = "https://www.bilibili.com/video/BV1Qji2YLEgS/"
+
+[[social_links]]
+icon = "rss"
+link = "/feed.rss"
+label = "RSS"

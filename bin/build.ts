@@ -53,6 +53,8 @@ const proc = Bun.spawn(
     path.join(themeDir, "bin", "build-multidoc-demo.ts"),
     "--config",
     "docs.json",
+    "--site-config",
+    "theme.toml",
     "--sources",
     "sources",
     "--output",
@@ -70,7 +72,7 @@ if ((await proc.exited) !== 0) {
 
 // 站点品牌图标由本仓库 static/ 统一提供，各书稿不再各自保存。
 // build-multidoc-demo 生成 demo/ 之后、Zola 构建之前写入，
-// 供预设里的 /logo.svg 与 /favicon.ico 引用。
+// 供 theme.toml 里的 /logo.svg 与 /favicon.ico 引用。
 const staticOut = path.join(root, "demo", "static");
 fs.mkdirSync(staticOut, { recursive: true });
 for (const name of ["logo.svg", "favicon.ico"]) {
