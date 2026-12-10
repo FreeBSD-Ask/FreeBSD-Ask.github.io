@@ -19,10 +19,11 @@ logo_width = 24
 logo_height = 24
 favicon = "favicon.ico"
 
-# Google Analytics：加载脚本与配置两个值只在本文件维护，
-# README、主题仓库与其他文档不再重复记录具体值。
+# Google Analytics：只在本文件维护一个测量 ID。
+# 加载脚本（gtag/js?id=）与 gtag('config') 必须指向同一个属性，否则脚本
+# 拉下来却把数据发往一个未注册的 ID，既浪费请求也没统计。留空 loader 时
+# 模板会用 analytics_google 兜底，这里不再单独配置。
 analytics_google = "G-31WQ8W3FF6"
-analytics_google_loader = "G-GKTJ5MJJ58"
 
 # 首页正文（Markdown）。书目由顶栏“文档”菜单和侧栏负责，这里不再列举。
 home = """
