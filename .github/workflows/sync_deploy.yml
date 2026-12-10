@@ -94,12 +94,12 @@ jobs:
           sudo swapon /swapfile
           swapon --show
       - name: Install Zola
-        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
+        uses: taiki-e/install-action@ddbdb3c12fbe943b2930a6348dda5ca57d70454f # v2.90.18
         with:
           tool: zola@0.23.6
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          bun-version: latest
+          bun-version: 1.4.5
       - name: Install Pagefind
         run: bash bin/install-pagefind.sh
       - name: Build the multi-document site
@@ -162,11 +162,17 @@ jobs:
           persist-credentials: false
       - name: Download generated site
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        env:
+          # 下载动作的打包依赖仍调用已弃用的 Buffer()，每次下载都会打印 DEP0005。
+          # v8.0.2 是最新版且上游 issue #484 未修复，这里只关掉这一条弃用提示。
+          NODE_OPTIONS: --disable-warning=DEP0005
         with:
           name: demo-site
           path: demo
       - name: Download source revisions
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        env:
+          NODE_OPTIONS: --disable-warning=DEP0005
         with:
           name: source-revisions
           path: source-revisions
