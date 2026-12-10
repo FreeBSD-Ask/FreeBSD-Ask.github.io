@@ -9,7 +9,7 @@
 # 收进顶栏的“文档”点击菜单，首页不再重复列举书目。
 
 title = "FreeBSD 中文文档"
-description = "FreeBSD 中文社区维护的中文文档"
+description = "FreeBSD 中文社区文档团队维护的文档"
 site_title = "FreeBSD 中文社区"
 default_language = "zh-CN"
 
@@ -32,11 +32,11 @@ home = """
 
 FreeBSD 赓续了计算机系统研究小组（Computer Systems Research Group, CSRG）的未竟事业；它是真正自由（Liberty）的操作系统，在这波谲云诡的世界中仍然坚守 BSD UNIX 哲学——恪守古老的法则，追寻真正的自由。
 
-这里汇总 FreeBSD 中文社区维护的中文文档，覆盖安装、配置、系统管理、内核与开发等主题。每本书都有独立的目录树，顶部“文档”菜单可以在书目之间切换，搜索框会检索全部文档。
+这里汇总了 FreeBSD 中文社区文档团队维护的中文文档，涵盖安装、配置、系统管理、内核与开发等主题。每本书都有独立的目录树，通过顶部“文档”菜单在书目之间切换，搜索框可检索全部文档。
 
 ## 关于 FreeBSD 中文社区
 
-FreeBSD 中文社区（Chinese FreeBSD Community，CFC）由志愿者共同维护，负责中文文档的翻译、整理与站点运营。欢迎通过以下方式联系我们：
+FreeBSD 中文社区（Chinese FreeBSD Community，CFC）由志愿者共同维护，中文社区文档团队负责文档的翻译、整理与站点运营。欢迎通过以下方式联系我们：
 
 - 社区网站：<https://bsdcn.org>
 - 文档站：<https://book.bsdcn.org>
