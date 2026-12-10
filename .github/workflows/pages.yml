@@ -24,6 +24,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: 统一新仓库默认分支名
+        # actions/checkout 内部会执行裸 git init，未配置时 Git 会打印
+        # “Using 'master' as the name for the initial branch” 提示。
+        run: git config --global init.defaultBranch main
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
