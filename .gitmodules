@@ -63,11 +63,6 @@
 	url = https://github.com/FreeBSD-Ask/4.3BSD.git
 	branch = main
 
-[submodule "sources/design-44bsd"]
-	path = sources/design-44bsd
-	url = https://github.com/FreeBSD-Ask/design-44bsd.git
-	branch = main
-
 [submodule "sources/unix-haters"]
 	path = sources/unix-haters
 	url = https://github.com/FreeBSD-Ask/unix-haters.git
