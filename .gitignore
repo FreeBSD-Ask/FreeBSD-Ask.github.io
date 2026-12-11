@@ -225,3 +225,9 @@ $RECYCLE.BIN/
 # .pnp.*
 
 # End of https://www.toptal.com/developers/gitignore/api/windows,linux,node,yarn,vue,vuejs
+
+# SHA-256 对象格式的文档仓库无法作为子模块记录在 SHA-1 超级工程里。
+# dev-model 与 fdp-primer 不登记 gitlink，源码目录仅是本地克隆缓存；
+# bin/build.ts 在目录缺失时按 docs.json 的 repo 自动浅克隆，CI 同样如此。
+sources/dev-model/
+sources/fdp-primer/

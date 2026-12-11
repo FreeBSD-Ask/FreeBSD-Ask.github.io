@@ -82,7 +82,7 @@ jobs:
           } > "$RUNNER_TEMP/source-revisions.txt"
           cat "$RUNNER_TEMP/source-revisions.txt"
       - name: Add swap
-        # 全量转换 17 份文档时内存压力较大。GitHub 托管的 ubuntu-latest 现在
+        # 全量转换 18 份文档时内存压力较大。GitHub 托管的 ubuntu-latest 现在
         # 自带 zram swap，第三方 action 会把它当成 swapfile 删掉再在 devtmpfs
         # 上 fallocate 16G，直接报 “No space left on device”。这里只用 shell：
         # 已有 swap 就复用，完全没有时才在磁盘上建 /swapfile。

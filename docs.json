@@ -65,10 +65,18 @@
     "repo": "FreeBSD-Ask/books-arch-handbook"
   },
   {
-    "slug": "faq",
-    "dir": "FAQ-12.x-13.x",
-    "title": "FreeBSD 12.x/13.x FAQ",
-    "repo": "FreeBSD-Ask/FAQ-12.x-13.x"
+    "slug": "dev-model",
+    "dir": "dev-model",
+    "title": "FreeBSD 项目模型：开发模式",
+    "repo": "FreeBSD-Ask/dev-model",
+    "assets": "referenced"
+  },
+  {
+    "slug": "fdp-primer",
+    "dir": "fdp-primer",
+    "title": "FreeBSD 文档项目新贡献者入门",
+    "repo": "FreeBSD-Ask/fdp-primer",
+    "assets": "referenced"
   },
   {
     "slug": "uefi",

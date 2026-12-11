@@ -48,11 +48,6 @@
 	url = https://github.com/FreeBSD-Ask/books-arch-handbook.git
 	branch = main
 
-[submodule "sources/FAQ-12.x-13.x"]
-	path = sources/FAQ-12.x-13.x
-	url = https://github.com/FreeBSD-Ask/FAQ-12.x-13.x.git
-	branch = main
-
 [submodule "sources/UEFI-Book"]
 	path = sources/UEFI-Book
 	url = https://github.com/FreeBSD-Ask/UEFI-Book.git

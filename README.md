@@ -19,7 +19,7 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 | ---- | ---- |
 | `docs.json` | 参与聚合的文档清单（`slug`、目录、标题、仓库、静态资源模式） |
 | `theme.toml` | 站点级主题配置：标题、描述、导航、社交链接、站点图标、统计与首页正文 |
-| `sources/<slug>/` | 各文档仓库的 git 子模块，包含 `SUMMARY.md` |
+| `sources/<dir>/` | 各文档仓库的源码：SHA-1 仓库登记为 git 子模块；SHA-256 仓库无法用 gitlink 记录，由构建器按 `docs.json` 自动浅克隆 |
 | `themes/zola-vitepress-theme/` | 主题子模块：转换器、Zola 模板、Sass 与 Pagefind 搜索 |
 | `static/` | 站点品牌资源（`logo.svg`、`favicon.ico`），构建时复制进生成站点的 `static/` |
 | `bin/build.ts` | 按 `docs.json` 逐本调用主题的转换器，合并内容并生成 `demo/` |
@@ -32,7 +32,7 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 
 ## 收录的文档
 
-当前收录 17 个中文文档：
+当前收录 18 个中文文档：
 
 - FreeBSD 从入门到跑路
 - FreeBSD 中文手册
@@ -44,7 +44,8 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 - OpenZFS 中文文档
 - OpenBSD 手册
 - FreeBSD 架构手册
-- FreeBSD 12.x/13.x FAQ
+- FreeBSD 项目模型：开发模式
+- FreeBSD 文档项目新贡献者入门
 - UEFI/BIOS 注解
 - UNIX 生活：写给每个人的指南
 - 4.3BSD UNIX 操作系统设计与实现
@@ -52,7 +53,7 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 - Unix 痛恨者手册
 - UNIX 四分之一世纪
 
-新增文档：在 `docs.json` 里登记 `slug`、`dir`、`title` 与 `repo`，把仓库添加为 `sources/<dir>` 子模块，然后推送即可触发重建。
+新增文档：在 `docs.json` 里登记 `slug`、`dir`、`title` 与 `repo`，然后推送即可触发重建。SHA-1 仓库建议同时添加为 `sources/<dir>` 子模块；SHA-256 对象格式的仓库（如 `dev-model`、`fdp-primer`）无法作为子模块记录在 SHA-1 超级工程里，`bin/build.ts` 与 CI 会在构建时按 `docs.json` 的 `repo` 自动浅克隆。
 
 ## 本地构建
 
