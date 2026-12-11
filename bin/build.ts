@@ -26,7 +26,9 @@ function ensureRepo(rel: string, repo: string, marker: string) {
   console.log(`==> cloning ${repo} into ${rel}`);
   const proc = Bun.spawnSync(
     ["git", "clone", "--depth", "1", `https://github.com/${repo}.git`, dir],
-    { stdio: "inherit" },
+    // Bun.spawnSync 的 stdio 只接受数组（Bun.spawn 才接受 "inherit"）。
+    // 主题与书稿通常已作为子模块检出，这个分支只在源码目录缺失时执行。
+    { stdio: ["inherit", "inherit", "inherit"] },
   );
   if (proc.exitCode !== 0) {
     throw new Error(`cloning ${repo} failed`);
