@@ -4,11 +4,10 @@
 
 ### Linux ###
 *~
-# demo/ 由工作流生成并提交，只忽略构建产物与临时目录。
-demo/public/
-demo/.build/
-demo/pagefind
-demo/commit-message.txt
+# demo/ 是 bin/build.ts 的生成目录（content、static、zola.toml 全部由
+# docs.json 与 theme.toml 推导）。它从不入库：入库后每本书的每一次改动都
+# 会以几千个生成文件的形式出现在 diff 里，且与源书稿产生两份真相。
+demo/
 /zola
 .local/
 

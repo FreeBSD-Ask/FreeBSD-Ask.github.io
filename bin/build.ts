@@ -34,7 +34,20 @@ function ensureRepo(rel: string, repo: string, marker: string) {
 }
 
 ensureRepo("themes/zola-vitepress-theme", "FreeBSD-Ask/zola-vitepress-theme", "theme.toml");
+const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const DIR_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*(?:\/[A-Za-z0-9][A-Za-z0-9._-]*)*$/;
 for (const doc of docs) {
+  // docs.json is repository configuration, but keep the clone URL and the
+  // checkout path constrained: `owner/repo` only, and no `.`/`..` segments.
+  if (!REPO_RE.test(String(doc.repo))) {
+    throw new Error(`docs.json: unsafe repository name: ${doc.repo}`);
+  }
+  if (
+    !DIR_RE.test(String(doc.dir)) ||
+    String(doc.dir).split("/").some((part: string) => part === "." || part === "..")
+  ) {
+    throw new Error(`docs.json: unsafe directory: ${doc.dir}`);
+  }
   ensureRepo(path.join("sources", doc.dir), doc.repo, "SUMMARY.md");
 }
 
