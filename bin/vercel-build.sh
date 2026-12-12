@@ -16,8 +16,11 @@ if [ -f public/feed.xml ]; then
   cp public/feed.xml public/feed.rss
 fi
 
-if [ -f ../.local/bin/pagefind ]; then
+# 中文分词依赖 pagefind_extended；标准版会把整段汉字当成一个词。
+if [ -x ../.local/bin/pagefind_extended ]; then
+  ../.local/bin/pagefind_extended --site public
+elif [ -f ../.local/bin/pagefind ]; then
   ../.local/bin/pagefind --site public
 else
-  pagefind --site public
+  pagefind_extended --site public 2>/dev/null || pagefind --site public
 fi
