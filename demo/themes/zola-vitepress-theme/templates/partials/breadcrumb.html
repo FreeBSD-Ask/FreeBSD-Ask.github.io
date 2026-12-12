@@ -1,0 +1,46 @@
+{#- 正文上方的面包屑：只列 `doc` 的祖先分节，不列当前页。`doc` 可能是
+   page 也可能是 section，两者的 ancestors 都是“索引分节 → 父分节”的路径
+   数组，且不含当前内容本身，所以分节页同样适用。路径带当前语言后缀
+   （`_index.<lang>.md`）时先归一化成默认语言的文件名，再按 lang 取译文；
+   取不到或没有标题的分节跳过。
+
+   站点根分节（`_index.md`）不进入面包屑：多书聚合站的根是导航首页，参考站
+   的书内面包屑只从书名开始。两种情况需要补回一层：
+   - 书首页（分节页，且不是站点根）：面包屑显示这本书自己的标题；
+   - 单书站点里直接挂在根下的页面：祖先是根分节，显示根分节（即书名）。
+   聚合站首页没有祖先可用，整个 partial 输出为空，不留空的 nav。
+
+   累积要跨循环迭代，所以用 set_global；include 内的赋值只在本 partial 内
+   有效，不会泄漏给 document.html。 -#}
+{% set_global breadcrumb_ancestors = [] -%}
+{% set_global breadcrumb_root = false -%}
+{% for raw_path in doc.ancestors -%}
+{% set section_path = raw_path | replace(from="." ~ lang ~ ".md", to=".md") -%}
+{% set ancestor = get_section(path=section_path, lang=lang, allow_missing=true, metadata_only=true) -%}
+{% if ancestor and ancestor.title -%}
+{% if section_path == "_index.md" -%}
+{% set_global breadcrumb_root = ancestor -%}
+{% else -%}
+{% set_global breadcrumb_ancestors = [...breadcrumb_ancestors, ancestor] -%}
+{% endif -%}
+{% endif -%}
+{% endfor -%}
+{% set doc_path = doc.relative_path | replace(from="." ~ lang ~ ".md", to=".md") -%}
+{% if breadcrumb_ancestors | length == 0 -%}
+{% if doc_path != "_index.md" and doc.title -%}
+{# 书首页：祖先只有站点根，补上当前分节本身。 #}
+{% set_global breadcrumb_ancestors = [doc] -%}
+{% elif page is defined and breadcrumb_root -%}
+{# 单书站点：页面直接挂在根下，根分节就是书名。 #}
+{% set_global breadcrumb_ancestors = [breadcrumb_root] -%}
+{% endif -%}
+{% endif -%}
+{%- if breadcrumb_ancestors | length > 0 %}
+<nav class="VPDocBreadcrumb" aria-label="{{<t key="breadcrumb_label" />}}">
+  <ol>
+    {% for ancestor in breadcrumb_ancestors %}
+    <li><a href="{{ ancestor.permalink }}"><bdi>{{ ancestor.title }}</bdi></a></li>
+    {% endfor %}
+  </ol>
+</nav>
+{%- endif -%}

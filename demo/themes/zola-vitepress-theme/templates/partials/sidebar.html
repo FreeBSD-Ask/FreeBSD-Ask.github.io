@@ -1,0 +1,66 @@
+{# Sidebar fed by the toc data file resolved in `partials/document.html`
+   (`toc`, `has_toc`, `root_section`, `has_auto`, `has_sidebar`, `nav_key`,
+   `nav_key_bare` all come from the including page shell; this partial must not
+   load data again, or the two lookups can disagree).
+
+   Without toc data, the section tree of `_index.md` is used instead, so a
+   plain Zola documentation site gets a sidebar without running the converter. #}
+{% if has_sidebar %}
+{% set sidebar_logo_light = config.extra.logo | default(value="") %}
+{% set sidebar_logo_dark = config.extra.logo_dark | default(value="") %}
+{% set sidebar_logo_alt = config.extra.logo_alt | default(value="") %}
+{% set sidebar_site_title = config.extra.site_title | default(value="") %}
+{% if not sidebar_site_title %}{% set sidebar_site_title = config.title %}{% endif %}
+{% set sidebar_show_title = config.extra.show_site_title is not defined or config.extra.show_site_title %}
+{% set sidebar_logo_link = config.extra.logo_link | default(value="/") %}
+{% set sidebar_logo_href %}{{<nav.href link={sidebar_logo_link} />}}{% endset %}
+{% if not sidebar_logo_href %}{% set sidebar_logo_href = get_url(path="/") %}{% endif %}
+<aside class="VPSidebar" data-sidebar>
+  <div class="curtain"></div>
+  {% if sidebar_logo_light or sidebar_logo_dark or sidebar_show_title %}
+  <div class="VPSidebarHeader">
+    <a class="title" href="{{ sidebar_logo_href | trim | safe }}">
+      {% if sidebar_logo_light and sidebar_logo_dark %}
+      <img class="logo light" src="{{ get_url(path=sidebar_logo_light) }}" width="32" height="32" alt="{{ sidebar_logo_alt }}">
+      <img class="logo dark" src="{{ get_url(path=sidebar_logo_dark) }}" width="32" height="32" alt="{{ sidebar_logo_alt }}">
+      {% elif sidebar_logo_light %}
+      <img class="logo" src="{{ get_url(path=sidebar_logo_light) }}" width="32" height="32" alt="{{ sidebar_logo_alt }}">
+      {% elif sidebar_logo_dark %}
+      <img class="logo" src="{{ get_url(path=sidebar_logo_dark) }}" width="32" height="32" alt="{{ sidebar_logo_alt }}">
+      {% endif %}
+      {% if sidebar_show_title %}<span>{{ sidebar_site_title }}</span>{% endif %}
+    </a>
+  </div>
+  {% endif %}
+  <nav class="nav" id="VPSidebarNav" aria-labelledby="sidebar-aria-label" tabindex="-1">
+    <span class="visually-hidden" id="sidebar-aria-label">{{<t key="sidebar_nav_label" />}}</span>
+    {# 多书站点的侧栏顶部标出当前文档标题，否则读者只看得到一堆章节，
+       不知道自己在哪本书里。`toc.title` 由构建器按 docs.json 写入；
+       单书站点没有该字段时不渲染。链接走 nav.href，危险协议自动丢弃。 #}
+    {% if has_toc %}
+    {% set sidebar_doc_title = toc.title | default(value="") %}
+    {% set sidebar_doc_home = toc.home | default(value="") %}
+    {% if not sidebar_doc_home and nav_key_bare %}
+    {% set sidebar_doc_home = "@/" ~ (nav_key_bare | split(pat="/") | first) ~ "/_index.md" %}
+    {% endif %}
+    {% set sidebar_doc_href = "" %}
+    {% set sidebar_doc_key = "" %}
+    {% if sidebar_doc_title %}
+    {# 书名行的地址解析后交给下面的目录组件：toc.groups 往往把同一本书的标题项
+       再列一遍（如根组首项“FreeBSD 从入门到跑路”→ `@/book/_index.md`），组件据此
+       跳过重复项。两边都经 nav.href 解析成地址再比较；书名行因目标页不存在而
+       不渲染时地址为空，目录条目照常保留。 #}
+    {% set sidebar_doc_href %}{{<nav.href link={sidebar_doc_home} />}}{% endset %}
+    {% set sidebar_doc_href = sidebar_doc_href | trim %}
+    {# 比较用的键另存一份：`get_url` 给出的地址没有末尾斜杠（`home` 写成
+       `/book` 时得到 `…/book`），而 `_index.md` 解析出的 permalink 有
+       （`…/book/`），两者其实是同一页。渲染书名行仍用原地址，不改写站点
+       给出的链接。 #}
+    {% set sidebar_doc_key = sidebar_doc_href | trim_end(pat="/") %}
+    {% if sidebar_doc_href %}<a class="VPSidebarDocTitle" href="{{ sidebar_doc_href | safe }}"><bdi>{{ sidebar_doc_title }}</bdi></a>{% endif %}
+    {% endif %}
+    {% endif %}
+    {% if has_toc %}{% for group in toc.groups %}{{<sidebar.group group={group} nav_key={nav_key} nav_key_bare={nav_key_bare} doc_home={sidebar_doc_key} doc_title={sidebar_doc_title} />}}{% endfor %}{% else %}{{<sidebar.auto_root root={root_section} nav_key={nav_key} nav_key_bare={nav_key_bare} />}}{% endif %}
+  </nav>
+</aside>
+{% endif %}

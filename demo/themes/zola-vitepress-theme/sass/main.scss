@@ -1,0 +1,25 @@
+// zola-vitepress-theme entry point; Zola compiles it to public/main.css.
+//
+// The cascade mirrors the reference site's default theme: theme defaults →
+// component styles → search UI → Zola adapters → site overrides (custom.css).
+// vendor/ holds upstream stylesheets with neutralised comments.
+
+@use "vendor/vars";
+@use "vendor/base";
+@use "vendor/icons";
+@use "vendor/simple-icons";
+@use "vendor/utils";
+@use "vendor/vp-code";
+@use "vendor/vp-doc";
+@use "nav";
+@use "section-nav";
+@use "sidebar";
+@use "localnav";
+@use "doc";
+@use "footer";
+@use "home";
+@use "badge";
+@use "vendor/search";
+@use "zola";
+@use "custom";
+@use "appearance-menu";

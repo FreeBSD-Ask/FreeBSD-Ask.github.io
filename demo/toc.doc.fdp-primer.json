@@ -1,0 +1,1127 @@
+{
+  "groups": [
+    {
+      "title": "Table of contents",
+      "items": [
+        {
+          "title": "FreeBSD 文档项目新贡献者入门",
+          "children": [],
+          "keys": [
+            "fdp-primer/README"
+          ],
+          "path": "@/fdp-primer/_index.md",
+          "key": "fdp-primer/README"
+        },
+        {
+          "title": "编辑日志",
+          "children": [],
+          "keys": [
+            "fdp-primer/CHANGELOG"
+          ],
+          "path": "@/fdp-primer/CHANGELOG.md",
+          "key": "fdp-primer/CHANGELOG"
+        },
+        {
+          "title": "译者说明",
+          "children": [],
+          "keys": [
+            "fdp-primer/yi-zhe-shuo-ming"
+          ],
+          "path": "@/fdp-primer/yi-zhe-shuo-ming.md",
+          "key": "fdp-primer/yi-zhe-shuo-ming"
+        },
+        {
+          "title": "FreeBSD 文档项目新贡献者入门",
+          "children": [],
+          "keys": [
+            "fdp-primer/freebsd-wen-dang-xiang-mu-xin-gong-xian-zhe-ru-men"
+          ],
+          "path": "@/fdp-primer/freebsd-wen-dang-xiang-mu-xin-gong-xian-zhe-ru-men.md",
+          "key": "fdp-primer/freebsd-wen-dang-xiang-mu-xin-gong-xian-zhe-ru-men"
+        },
+        {
+          "title": "目录",
+          "children": [],
+          "keys": [
+            "fdp-primer/mu-lu"
+          ],
+          "path": "@/fdp-primer/mu-lu.md",
+          "key": "fdp-primer/mu-lu"
+        },
+        {
+          "title": "概述",
+          "children": [],
+          "keys": [
+            "fdp-primer/gai-shu"
+          ],
+          "path": "@/fdp-primer/gai-shu.md",
+          "key": "fdp-primer/gai-shu"
+        },
+        {
+          "title": "前言",
+          "children": [
+            {
+              "title": "Shell 提示符",
+              "children": [],
+              "keys": [
+                "fdp-primer/qian-yan/shell-ti-shi-fu"
+              ],
+              "path": "@/fdp-primer/qian-yan/shell-ti-shi-fu.md",
+              "key": "fdp-primer/qian-yan/shell-ti-shi-fu"
+            },
+            {
+              "title": "排版约定",
+              "children": [],
+              "keys": [
+                "fdp-primer/qian-yan/pai-ban-yue-ding"
+              ],
+              "path": "@/fdp-primer/qian-yan/pai-ban-yue-ding.md",
+              "key": "fdp-primer/qian-yan/pai-ban-yue-ding"
+            },
+            {
+              "title": "注释、技巧、重要信息、警告与示例",
+              "children": [],
+              "keys": [
+                "fdp-primer/qian-yan/zhu-shi-ji-qiao-zhong-yao-xin-xi-jing-gao-yu-shi-li"
+              ],
+              "path": "@/fdp-primer/qian-yan/zhu-shi-ji-qiao-zhong-yao-xin-xi-jing-gao-yu-shi-li.md",
+              "key": "fdp-primer/qian-yan/zhu-shi-ji-qiao-zhong-yao-xin-xi-jing-gao-yu-shi-li"
+            },
+            {
+              "title": "致谢",
+              "children": [],
+              "keys": [
+                "fdp-primer/qian-yan/zhi-xie"
+              ],
+              "path": "@/fdp-primer/qian-yan/zhi-xie.md",
+              "key": "fdp-primer/qian-yan/zhi-xie"
+            }
+          ],
+          "keys": [
+            "fdp-primer/qian-yan/shell-ti-shi-fu",
+            "fdp-primer/qian-yan/pai-ban-yue-ding",
+            "fdp-primer/qian-yan/zhu-shi-ji-qiao-zhong-yao-xin-xi-jing-gao-yu-shi-li",
+            "fdp-primer/qian-yan/zhi-xie"
+          ]
+        },
+        {
+          "title": "第 1 章 概述",
+          "children": [
+            {
+              "title": "1.1.文档在 FreeBSD 生态系统中的地位",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-1-zhang-gai-shu/1.1.-freebsd-sheng-tai-xi-tong-zhong-de-wen-dang"
+              ],
+              "path": "@/fdp-primer/di-1-zhang-gai-shu/1.1.-freebsd-sheng-tai-xi-tong-zhong-de-wen-dang.md",
+              "key": "fdp-primer/di-1-zhang-gai-shu/1.1.-freebsd-sheng-tai-xi-tong-zhong-de-wen-dang"
+            },
+            {
+              "title": "1.2.快速开始",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-1-zhang-gai-shu/1.2.-kuai-su-kai-shi"
+              ],
+              "path": "@/fdp-primer/di-1-zhang-gai-shu/1.2.-kuai-su-kai-shi.md",
+              "key": "fdp-primer/di-1-zhang-gai-shu/1.2.-kuai-su-kai-shi"
+            },
+            {
+              "title": "1.3.FreeBSD 文档集",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-1-zhang-gai-shu/1.3.-freebsd-wen-dang-ji"
+              ],
+              "path": "@/fdp-primer/di-1-zhang-gai-shu/1.3.-freebsd-wen-dang-ji.md",
+              "key": "fdp-primer/di-1-zhang-gai-shu/1.3.-freebsd-wen-dang-ji"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-1-zhang-gai-shu/1.1.-freebsd-sheng-tai-xi-tong-zhong-de-wen-dang",
+            "fdp-primer/di-1-zhang-gai-shu/1.2.-kuai-su-kai-shi",
+            "fdp-primer/di-1-zhang-gai-shu/1.3.-freebsd-wen-dang-ji"
+          ]
+        },
+        {
+          "title": "第 2 章 工具",
+          "children": [
+            {
+              "title": "2.1.必备工具",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-2-zhang-gong-ju/2.1.-bi-bei-gong-ju"
+              ],
+              "path": "@/fdp-primer/di-2-zhang-gong-ju/2.1.-bi-bei-gong-ju.md",
+              "key": "fdp-primer/di-2-zhang-gong-ju/2.1.-bi-bei-gong-ju"
+            },
+            {
+              "title": "2.2.可选工具",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-2-zhang-gong-ju/2.2.-ke-xuan-gong-ju"
+              ],
+              "path": "@/fdp-primer/di-2-zhang-gong-ju/2.2.-ke-xuan-gong-ju.md",
+              "key": "fdp-primer/di-2-zhang-gong-ju/2.2.-ke-xuan-gong-ju"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-2-zhang-gong-ju/2.1.-bi-bei-gong-ju",
+            "fdp-primer/di-2-zhang-gong-ju/2.2.-ke-xuan-gong-ju"
+          ]
+        },
+        {
+          "title": "第 3 章 工作副本",
+          "children": [
+            {
+              "title": "3.1.文档与手册页",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.1.-wen-dang-yu-shou-ce-ye"
+              ],
+              "path": "@/fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.1.-wen-dang-yu-shou-ce-ye.md",
+              "key": "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.1.-wen-dang-yu-shou-ce-ye"
+            },
+            {
+              "title": "3.2.选择目录",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.2.-xuan-ze-mu-lu"
+              ],
+              "path": "@/fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.2.-xuan-ze-mu-lu.md",
+              "key": "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.2.-xuan-ze-mu-lu"
+            },
+            {
+              "title": "3.3.检出副本",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.3.-jian-chu-fu-ben"
+              ],
+              "path": "@/fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.3.-jian-chu-fu-ben.md",
+              "key": "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.3.-jian-chu-fu-ben"
+            },
+            {
+              "title": "3.4.更新工作副本",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.4.-geng-xin-gong-zuo-fu-ben"
+              ],
+              "path": "@/fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.4.-geng-xin-gong-zuo-fu-ben.md",
+              "key": "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.4.-geng-xin-gong-zuo-fu-ben"
+            },
+            {
+              "title": "3.5.还原更改",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.5.-huan-yuan-geng-gai"
+              ],
+              "path": "@/fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.5.-huan-yuan-geng-gai.md",
+              "key": "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.5.-huan-yuan-geng-gai"
+            },
+            {
+              "title": "3.6.提交更改",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.6.-ti-jiao-geng-gai"
+              ],
+              "path": "@/fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.6.-ti-jiao-geng-gai.md",
+              "key": "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.6.-ti-jiao-geng-gai"
+            },
+            {
+              "title": "3.7.Git 参考",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.7.-git-can-kao"
+              ],
+              "path": "@/fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.7.-git-can-kao.md",
+              "key": "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.7.-git-can-kao"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.1.-wen-dang-yu-shou-ce-ye",
+            "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.2.-xuan-ze-mu-lu",
+            "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.3.-jian-chu-fu-ben",
+            "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.4.-geng-xin-gong-zuo-fu-ben",
+            "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.5.-huan-yuan-geng-gai",
+            "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.6.-ti-jiao-geng-gai",
+            "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.7.-git-can-kao"
+          ]
+        },
+        {
+          "title": "第 4 章 文档目录结构",
+          "children": [
+            {
+              "title": "4.1.顶层目录 doc/",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.1.-ding-ceng-mu-lu-doc"
+              ],
+              "path": "@/fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.1.-ding-ceng-mu-lu-doc.md",
+              "key": "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.1.-ding-ceng-mu-lu-doc"
+            },
+            {
+              "title": "4.2.各目录",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.2.-ge-mu-lu"
+              ],
+              "path": "@/fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.2.-ge-mu-lu.md",
+              "key": "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.2.-ge-mu-lu"
+            },
+            {
+              "title": "4.3.特定文档的信息",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.3.-te-ding-wen-dang-de-xin-xi"
+              ],
+              "path": "@/fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.3.-te-ding-wen-dang-de-xin-xi.md",
+              "key": "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.3.-te-ding-wen-dang-de-xin-xi"
+            },
+            {
+              "title": "4.4.书籍：books/",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.4.-shu-ji-books"
+              ],
+              "path": "@/fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.4.-shu-ji-books.md",
+              "key": "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.4.-shu-ji-books"
+            },
+            {
+              "title": "4.5.文章：articles/",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.5.-wen-zhang-articles"
+              ],
+              "path": "@/fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.5.-wen-zhang-articles.md",
+              "key": "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.5.-wen-zhang-articles"
+            },
+            {
+              "title": "4.6.管理贡献者名单",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.6.-guan-li-gong-xian-zhe-ming-dan"
+              ],
+              "path": "@/fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.6.-guan-li-gong-xian-zhe-ming-dan.md",
+              "key": "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.6.-guan-li-gong-xian-zhe-ming-dan"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.1.-ding-ceng-mu-lu-doc",
+            "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.2.-ge-mu-lu",
+            "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.3.-te-ding-wen-dang-de-xin-xi",
+            "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.4.-shu-ji-books",
+            "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.5.-wen-zhang-articles",
+            "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.6.-guan-li-gong-xian-zhe-ming-dan"
+          ]
+        },
+        {
+          "title": "第 5 章 FreeBSD 文档构建过程",
+          "children": [
+            {
+              "title": "5.1.将 AsciiDoc 渲染为输出",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.1.-jiang-asciidoc-xuan-ran-wei-shu-chu"
+              ],
+              "path": "@/fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.1.-jiang-asciidoc-xuan-ran-wei-shu-chu.md",
+              "key": "fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.1.-jiang-asciidoc-xuan-ran-wei-shu-chu"
+            },
+            {
+              "title": "5.2.FreeBSD 文档构建工具集",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.2.-freebsd-wen-dang-gou-jian-gong-ju-ji"
+              ],
+              "path": "@/fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.2.-freebsd-wen-dang-gou-jian-gong-ju-ji.md",
+              "key": "fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.2.-freebsd-wen-dang-gou-jian-gong-ju-ji"
+            },
+            {
+              "title": "5.3.理解文档树中的 Makefile",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.3.-li-jie-wen-dang-shu-zhong-de-makefile"
+              ],
+              "path": "@/fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.3.-li-jie-wen-dang-shu-zhong-de-makefile.md",
+              "key": "fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.3.-li-jie-wen-dang-shu-zhong-de-makefile"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.1.-jiang-asciidoc-xuan-ran-wei-shu-chu",
+            "fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.2.-freebsd-wen-dang-gou-jian-gong-ju-ji",
+            "fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.3.-li-jie-wen-dang-shu-zhong-de-makefile"
+          ]
+        },
+        {
+          "title": "第 6 章 Asciidoctor 入门",
+          "children": [
+            {
+              "title": "6.1.概述",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.1.-gai-shu"
+              ],
+              "path": "@/fdp-primer/di-6-zhang-asciidoctor-ru-men/6.1.-gai-shu.md",
+              "key": "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.1.-gai-shu"
+            },
+            {
+              "title": "6.2.标题",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.2.-biao-ti"
+              ],
+              "path": "@/fdp-primer/di-6-zhang-asciidoctor-ru-men/6.2.-biao-ti.md",
+              "key": "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.2.-biao-ti"
+            },
+            {
+              "title": "6.3.段落",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.3.-duan-luo"
+              ],
+              "path": "@/fdp-primer/di-6-zhang-asciidoctor-ru-men/6.3.-duan-luo.md",
+              "key": "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.3.-duan-luo"
+            },
+            {
+              "title": "6.4.列表",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.4.-lie-biao"
+              ],
+              "path": "@/fdp-primer/di-6-zhang-asciidoctor-ru-men/6.4.-lie-biao.md",
+              "key": "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.4.-lie-biao"
+            },
+            {
+              "title": "6.5.链接",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.5.-lian-jie"
+              ],
+              "path": "@/fdp-primer/di-6-zhang-asciidoctor-ru-men/6.5.-lian-jie.md",
+              "key": "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.5.-lian-jie"
+            },
+            {
+              "title": "6.6.图片与图标",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.6.-tu-pian-yu-tu-biao"
+              ],
+              "path": "@/fdp-primer/di-6-zhang-asciidoctor-ru-men/6.6.-tu-pian-yu-tu-biao.md",
+              "key": "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.6.-tu-pian-yu-tu-biao"
+            },
+            {
+              "title": "6.7.小结",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.7.-xiao-jie"
+              ],
+              "path": "@/fdp-primer/di-6-zhang-asciidoctor-ru-men/6.7.-xiao-jie.md",
+              "key": "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.7.-xiao-jie"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.1.-gai-shu",
+            "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.2.-biao-ti",
+            "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.3.-duan-luo",
+            "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.4.-lie-biao",
+            "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.5.-lian-jie",
+            "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.6.-tu-pian-yu-tu-biao",
+            "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.7.-xiao-jie"
+          ]
+        },
+        {
+          "title": "第 7 章 罗塞塔石碑",
+          "children": [
+            {
+              "title": "7.1.DocBook 与 AsciiDoc 的对比",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-7-zhang-luo-sai-ta-shi-bei/7.1.-docbook-yu-asciidoc-de-dui-bi"
+              ],
+              "path": "@/fdp-primer/di-7-zhang-luo-sai-ta-shi-bei/7.1.-docbook-yu-asciidoc-de-dui-bi.md",
+              "key": "fdp-primer/di-7-zhang-luo-sai-ta-shi-bei/7.1.-docbook-yu-asciidoc-de-dui-bi"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-7-zhang-luo-sai-ta-shi-bei/7.1.-docbook-yu-asciidoc-de-dui-bi"
+          ]
+        },
+        {
+          "title": "第 8 章 翻译",
+          "children": [
+            {
+              "title": "8.1.i18n 和 l10n 是什么意思？",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-8-zhang-fan-yi/8.1.-i18n-he-l10n-shi-shi-mo-yi-si"
+              ],
+              "path": "@/fdp-primer/di-8-zhang-fan-yi/8.1.-i18n-he-l10n-shi-shi-mo-yi-si.md",
+              "key": "fdp-primer/di-8-zhang-fan-yi/8.1.-i18n-he-l10n-shi-shi-mo-yi-si"
+            },
+            {
+              "title": "8.2.有面向译者的邮件列表吗？",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-8-zhang-fan-yi/8.2.-you-mian-xiang-yi-zhe-de-you-jian-lie-biao-ma"
+              ],
+              "path": "@/fdp-primer/di-8-zhang-fan-yi/8.2.-you-mian-xiang-yi-zhe-de-you-jian-lie-biao-ma.md",
+              "key": "fdp-primer/di-8-zhang-fan-yi/8.2.-you-mian-xiang-yi-zhe-de-you-jian-lie-biao-ma"
+            },
+            {
+              "title": "8.3.还需要更多译者吗？",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-8-zhang-fan-yi/8.3.-hai-xu-yao-geng-duo-yi-zhe-ma"
+              ],
+              "path": "@/fdp-primer/di-8-zhang-fan-yi/8.3.-hai-xu-yao-geng-duo-yi-zhe-ma.md",
+              "key": "fdp-primer/di-8-zhang-fan-yi/8.3.-hai-xu-yao-geng-duo-yi-zhe-ma"
+            },
+            {
+              "title": "8.4.我需要掌握哪些语言？",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-8-zhang-fan-yi/8.4.-wo-xu-yao-zhang-wo-na-xie-yu-yan"
+              ],
+              "path": "@/fdp-primer/di-8-zhang-fan-yi/8.4.-wo-xu-yao-zhang-wo-na-xie-yu-yan.md",
+              "key": "fdp-primer/di-8-zhang-fan-yi/8.4.-wo-xu-yao-zhang-wo-na-xie-yu-yan"
+            },
+            {
+              "title": "8.5.我需要掌握哪些软件？",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-8-zhang-fan-yi/8.5.-wo-xu-yao-zhang-wo-na-xie-ruan-jian"
+              ],
+              "path": "@/fdp-primer/di-8-zhang-fan-yi/8.5.-wo-xu-yao-zhang-wo-na-xie-ruan-jian.md",
+              "key": "fdp-primer/di-8-zhang-fan-yi/8.5.-wo-xu-yao-zhang-wo-na-xie-ruan-jian"
+            },
+            {
+              "title": "8.6.如何了解还有谁在翻译同一语言？",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-8-zhang-fan-yi/8.6.-ru-he-liao-jie-hai-you-shui-zai-fan-yi-tong-yi-yu-yan"
+              ],
+              "path": "@/fdp-primer/di-8-zhang-fan-yi/8.6.-ru-he-liao-jie-hai-you-shui-zai-fan-yi-tong-yi-yu-yan.md",
+              "key": "fdp-primer/di-8-zhang-fan-yi/8.6.-ru-he-liao-jie-hai-you-shui-zai-fan-yi-tong-yi-yu-yan"
+            },
+            {
+              "title": "8.7.没有其他人翻译我的语言，我该怎么办？",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-8-zhang-fan-yi/8.7.-mei-you-qi-ta-ren-fan-yi-wo-de-yu-yan-wo-gai-zen-me-ban"
+              ],
+              "path": "@/fdp-primer/di-8-zhang-fan-yi/8.7.-mei-you-qi-ta-ren-fan-yi-wo-de-yu-yan-wo-gai-zen-me-ban.md",
+              "key": "fdp-primer/di-8-zhang-fan-yi/8.7.-mei-you-qi-ta-ren-fan-yi-wo-de-yu-yan-wo-gai-zen-me-ban"
+            },
+            {
+              "title": "8.8.我已经翻译了一些文档，应该发送到哪里？",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-8-zhang-fan-yi/8.8.-yi-fan-yi-wen-dang-ying-fa-song-dao-na-li"
+              ],
+              "path": "@/fdp-primer/di-8-zhang-fan-yi/8.8.-yi-fan-yi-wen-dang-ying-fa-song-dao-na-li.md",
+              "key": "fdp-primer/di-8-zhang-fan-yi/8.8.-yi-fan-yi-wen-dang-ying-fa-song-dao-na-li"
+            },
+            {
+              "title": "8.9.我是唯一翻译该语言的人，如何提交我的译文？",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-8-zhang-fan-yi/8.9.-ru-he-ti-jiao-wo-de-yi-wen"
+              ],
+              "path": "@/fdp-primer/di-8-zhang-fan-yi/8.9.-ru-he-ti-jiao-wo-de-yi-wen.md",
+              "key": "fdp-primer/di-8-zhang-fan-yi/8.9.-ru-he-ti-jiao-wo-de-yi-wen"
+            },
+            {
+              "title": "8.10.译文中可以加入特定语言或国家的文字吗？",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-8-zhang-fan-yi/8.10.-yi-wen-zhong-ke-fou-jia-ru-te-ding-yu-yan-huo-guo-jia-wen-zi"
+              ],
+              "path": "@/fdp-primer/di-8-zhang-fan-yi/8.10.-yi-wen-zhong-ke-fou-jia-ru-te-ding-yu-yan-huo-guo-jia-wen-zi.md",
+              "key": "fdp-primer/di-8-zhang-fan-yi/8.10.-yi-wen-zhong-ke-fou-jia-ru-te-ding-yu-yan-huo-guo-jia-wen-zi"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-8-zhang-fan-yi/8.1.-i18n-he-l10n-shi-shi-mo-yi-si",
+            "fdp-primer/di-8-zhang-fan-yi/8.2.-you-mian-xiang-yi-zhe-de-you-jian-lie-biao-ma",
+            "fdp-primer/di-8-zhang-fan-yi/8.3.-hai-xu-yao-geng-duo-yi-zhe-ma",
+            "fdp-primer/di-8-zhang-fan-yi/8.4.-wo-xu-yao-zhang-wo-na-xie-yu-yan",
+            "fdp-primer/di-8-zhang-fan-yi/8.5.-wo-xu-yao-zhang-wo-na-xie-ruan-jian",
+            "fdp-primer/di-8-zhang-fan-yi/8.6.-ru-he-liao-jie-hai-you-shui-zai-fan-yi-tong-yi-yu-yan",
+            "fdp-primer/di-8-zhang-fan-yi/8.7.-mei-you-qi-ta-ren-fan-yi-wo-de-yu-yan-wo-gai-zen-me-ban",
+            "fdp-primer/di-8-zhang-fan-yi/8.8.-yi-fan-yi-wen-dang-ying-fa-song-dao-na-li",
+            "fdp-primer/di-8-zhang-fan-yi/8.9.-ru-he-ti-jiao-wo-de-yi-wen",
+            "fdp-primer/di-8-zhang-fan-yi/8.10.-yi-wen-zhong-ke-fou-jia-ru-te-ding-yu-yan-huo-guo-jia-wen-zi"
+          ]
+        },
+        {
+          "title": "第 9 章 PO 翻译",
+          "children": [
+            {
+              "title": "9.1.简介",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-9-zhang-po-fan-yi/9.1.-jian-jie"
+              ],
+              "path": "@/fdp-primer/di-9-zhang-po-fan-yi/9.1.-jian-jie.md",
+              "key": "fdp-primer/di-9-zhang-po-fan-yi/9.1.-jian-jie"
+            },
+            {
+              "title": "9.2.快速开始",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-9-zhang-po-fan-yi/9.2.-kuai-su-kai-shi"
+              ],
+              "path": "@/fdp-primer/di-9-zhang-po-fan-yi/9.2.-kuai-su-kai-shi.md",
+              "key": "fdp-primer/di-9-zhang-po-fan-yi/9.2.-kuai-su-kai-shi"
+            },
+            {
+              "title": "9.3.创建新翻译",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-9-zhang-po-fan-yi/9.3.-chuang-jian-xin-fan-yi"
+              ],
+              "path": "@/fdp-primer/di-9-zhang-po-fan-yi/9.3.-chuang-jian-xin-fan-yi.md",
+              "key": "fdp-primer/di-9-zhang-po-fan-yi/9.3.-chuang-jian-xin-fan-yi"
+            },
+            {
+              "title": "9.4.翻译",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-9-zhang-po-fan-yi/9.4.-fan-yi"
+              ],
+              "path": "@/fdp-primer/di-9-zhang-po-fan-yi/9.4.-fan-yi.md",
+              "key": "fdp-primer/di-9-zhang-po-fan-yi/9.4.-fan-yi"
+            },
+            {
+              "title": "9.5.译者技巧",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-9-zhang-po-fan-yi/9.5.-yi-zhe-ji-qiao"
+              ],
+              "path": "@/fdp-primer/di-9-zhang-po-fan-yi/9.5.-yi-zhe-ji-qiao.md",
+              "key": "fdp-primer/di-9-zhang-po-fan-yi/9.5.-yi-zhe-ji-qiao"
+            },
+            {
+              "title": "9.6.构建译文文档",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-9-zhang-po-fan-yi/9.6.-gou-jian-yi-wen-wen-dang"
+              ],
+              "path": "@/fdp-primer/di-9-zhang-po-fan-yi/9.6.-gou-jian-yi-wen-wen-dang.md",
+              "key": "fdp-primer/di-9-zhang-po-fan-yi/9.6.-gou-jian-yi-wen-wen-dang"
+            },
+            {
+              "title": "9.7.提交新翻译",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-9-zhang-po-fan-yi/9.7.-ti-jiao-xin-fan-yi"
+              ],
+              "path": "@/fdp-primer/di-9-zhang-po-fan-yi/9.7.-ti-jiao-xin-fan-yi.md",
+              "key": "fdp-primer/di-9-zhang-po-fan-yi/9.7.-ti-jiao-xin-fan-yi"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-9-zhang-po-fan-yi/9.1.-jian-jie",
+            "fdp-primer/di-9-zhang-po-fan-yi/9.2.-kuai-su-kai-shi",
+            "fdp-primer/di-9-zhang-po-fan-yi/9.3.-chuang-jian-xin-fan-yi",
+            "fdp-primer/di-9-zhang-po-fan-yi/9.4.-fan-yi",
+            "fdp-primer/di-9-zhang-po-fan-yi/9.5.-yi-zhe-ji-qiao",
+            "fdp-primer/di-9-zhang-po-fan-yi/9.6.-gou-jian-yi-wen-wen-dang",
+            "fdp-primer/di-9-zhang-po-fan-yi/9.7.-ti-jiao-xin-fan-yi"
+          ]
+        },
+        {
+          "title": "第 10 章 Weblate 翻译",
+          "children": [
+            {
+              "title": "10.1.简介",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-10-zhang-weblate-fan-yi/10.1.-jian-jie"
+              ],
+              "path": "@/fdp-primer/di-10-zhang-weblate-fan-yi/10.1.-jian-jie.md",
+              "key": "fdp-primer/di-10-zhang-weblate-fan-yi/10.1.-jian-jie"
+            },
+            {
+              "title": "10.2.如何成为 FreeBSD 译者",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-10-zhang-weblate-fan-yi/10.2.-ru-he-cheng-wei-freebsd-yi-zhe"
+              ],
+              "path": "@/fdp-primer/di-10-zhang-weblate-fan-yi/10.2.-ru-he-cheng-wei-freebsd-yi-zhe.md",
+              "key": "fdp-primer/di-10-zhang-weblate-fan-yi/10.2.-ru-he-cheng-wei-freebsd-yi-zhe"
+            },
+            {
+              "title": "10.3.自我介绍",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-10-zhang-weblate-fan-yi/10.3.-zi-wo-jie-shao"
+              ],
+              "path": "@/fdp-primer/di-10-zhang-weblate-fan-yi/10.3.-zi-wo-jie-shao.md",
+              "key": "fdp-primer/di-10-zhang-weblate-fan-yi/10.3.-zi-wo-jie-shao"
+            },
+            {
+              "title": "10.4.登录 Weblate",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-10-zhang-weblate-fan-yi/10.4.-deng-lu-weblate"
+              ],
+              "path": "@/fdp-primer/di-10-zhang-weblate-fan-yi/10.4.-deng-lu-weblate.md",
+              "key": "fdp-primer/di-10-zhang-weblate-fan-yi/10.4.-deng-lu-weblate"
+            },
+            {
+              "title": "10.5.找到并加入语言团队",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-10-zhang-weblate-fan-yi/10.5.-zhao-dao-bing-jia-ru-yu-yan-tuan-dui"
+              ],
+              "path": "@/fdp-primer/di-10-zhang-weblate-fan-yi/10.5.-zhao-dao-bing-jia-ru-yu-yan-tuan-dui.md",
+              "key": "fdp-primer/di-10-zhang-weblate-fan-yi/10.5.-zhao-dao-bing-jia-ru-yu-yan-tuan-dui"
+            },
+            {
+              "title": "10.6.在 Weblate 上在线翻译",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-10-zhang-weblate-fan-yi/10.6.-zai-weblate-shang-zai-xian-fan-yi"
+              ],
+              "path": "@/fdp-primer/di-10-zhang-weblate-fan-yi/10.6.-zai-weblate-shang-zai-xian-fan-yi.md",
+              "key": "fdp-primer/di-10-zhang-weblate-fan-yi/10.6.-zai-weblate-shang-zai-xian-fan-yi"
+            },
+            {
+              "title": "10.7.离线翻译",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-10-zhang-weblate-fan-yi/10.7.-li-xian-fan-yi"
+              ],
+              "path": "@/fdp-primer/di-10-zhang-weblate-fan-yi/10.7.-li-xian-fan-yi.md",
+              "key": "fdp-primer/di-10-zhang-weblate-fan-yi/10.7.-li-xian-fan-yi"
+            },
+            {
+              "title": "10.8.基于自动建议的翻译",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-10-zhang-weblate-fan-yi/10.8.-ji-yu-zi-dong-jian-yi-de-fan-yi"
+              ],
+              "path": "@/fdp-primer/di-10-zhang-weblate-fan-yi/10.8.-ji-yu-zi-dong-jian-yi-de-fan-yi.md",
+              "key": "fdp-primer/di-10-zhang-weblate-fan-yi/10.8.-ji-yu-zi-dong-jian-yi-de-fan-yi"
+            },
+            {
+              "title": "10.9.校对与 Weblate 质量检查",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-10-zhang-weblate-fan-yi/10.9.-jiao-dui-yu-weblate-zhi-liang-jian-cha"
+              ],
+              "path": "@/fdp-primer/di-10-zhang-weblate-fan-yi/10.9.-jiao-dui-yu-weblate-zhi-liang-jian-cha.md",
+              "key": "fdp-primer/di-10-zhang-weblate-fan-yi/10.9.-jiao-dui-yu-weblate-zhi-liang-jian-cha"
+            },
+            {
+              "title": "10.10.构建译文文档",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-10-zhang-weblate-fan-yi/10.10.-gou-jian-yi-wen-wen-dang"
+              ],
+              "path": "@/fdp-primer/di-10-zhang-weblate-fan-yi/10.10.-gou-jian-yi-wen-wen-dang.md",
+              "key": "fdp-primer/di-10-zhang-weblate-fan-yi/10.10.-gou-jian-yi-wen-wen-dang"
+            },
+            {
+              "title": "10.11.提交翻译",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-10-zhang-weblate-fan-yi/10.11.-ti-jiao-fan-yi"
+              ],
+              "path": "@/fdp-primer/di-10-zhang-weblate-fan-yi/10.11.-ti-jiao-fan-yi.md",
+              "key": "fdp-primer/di-10-zhang-weblate-fan-yi/10.11.-ti-jiao-fan-yi"
+            },
+            {
+              "title": "10.12.常见问题",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-10-zhang-weblate-fan-yi/10.12.-chang-jian-wen-ti"
+              ],
+              "path": "@/fdp-primer/di-10-zhang-weblate-fan-yi/10.12.-chang-jian-wen-ti.md",
+              "key": "fdp-primer/di-10-zhang-weblate-fan-yi/10.12.-chang-jian-wen-ti"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-10-zhang-weblate-fan-yi/10.1.-jian-jie",
+            "fdp-primer/di-10-zhang-weblate-fan-yi/10.2.-ru-he-cheng-wei-freebsd-yi-zhe",
+            "fdp-primer/di-10-zhang-weblate-fan-yi/10.3.-zi-wo-jie-shao",
+            "fdp-primer/di-10-zhang-weblate-fan-yi/10.4.-deng-lu-weblate",
+            "fdp-primer/di-10-zhang-weblate-fan-yi/10.5.-zhao-dao-bing-jia-ru-yu-yan-tuan-dui",
+            "fdp-primer/di-10-zhang-weblate-fan-yi/10.6.-zai-weblate-shang-zai-xian-fan-yi",
+            "fdp-primer/di-10-zhang-weblate-fan-yi/10.7.-li-xian-fan-yi",
+            "fdp-primer/di-10-zhang-weblate-fan-yi/10.8.-ji-yu-zi-dong-jian-yi-de-fan-yi",
+            "fdp-primer/di-10-zhang-weblate-fan-yi/10.9.-jiao-dui-yu-weblate-zhi-liang-jian-cha",
+            "fdp-primer/di-10-zhang-weblate-fan-yi/10.10.-gou-jian-yi-wen-wen-dang",
+            "fdp-primer/di-10-zhang-weblate-fan-yi/10.11.-ti-jiao-fan-yi",
+            "fdp-primer/di-10-zhang-weblate-fan-yi/10.12.-chang-jian-wen-ti"
+          ]
+        },
+        {
+          "title": "第 11 章 手册页",
+          "children": [
+            {
+              "title": "11.1.简介",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-11-zhang-shou-ce-ye/11.1.-jian-jie"
+              ],
+              "path": "@/fdp-primer/di-11-zhang-shou-ce-ye/11.1.-jian-jie.md",
+              "key": "fdp-primer/di-11-zhang-shou-ce-ye/11.1.-jian-jie"
+            },
+            {
+              "title": "11.2.手册页分节",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-11-zhang-shou-ce-ye/11.2.-shou-ce-ye-fen-jie"
+              ],
+              "path": "@/fdp-primer/di-11-zhang-shou-ce-ye/11.2.-shou-ce-ye-fen-jie.md",
+              "key": "fdp-primer/di-11-zhang-shou-ce-ye/11.2.-shou-ce-ye-fen-jie"
+            },
+            {
+              "title": "11.3.标记",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-11-zhang-shou-ce-ye/11.3.-biao-ji"
+              ],
+              "path": "@/fdp-primer/di-11-zhang-shou-ce-ye/11.3.-biao-ji.md",
+              "key": "fdp-primer/di-11-zhang-shou-ce-ye/11.3.-biao-ji"
+            },
+            {
+              "title": "11.4.手册页结构示例",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-11-zhang-shou-ce-ye/11.4.-shou-ce-ye-jie-gou-shi-li"
+              ],
+              "path": "@/fdp-primer/di-11-zhang-shou-ce-ye/11.4.-shou-ce-ye-jie-gou-shi-li.md",
+              "key": "fdp-primer/di-11-zhang-shou-ce-ye/11.4.-shou-ce-ye-jie-gou-shi-li"
+            },
+            {
+              "title": "11.5.测试",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-11-zhang-shou-ce-ye/11.5.-ce-shi"
+              ],
+              "path": "@/fdp-primer/di-11-zhang-shou-ce-ye/11.5.-ce-shi.md",
+              "key": "fdp-primer/di-11-zhang-shou-ce-ye/11.5.-ce-shi"
+            },
+            {
+              "title": "11.6.可作模板的手册页示例",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-11-zhang-shou-ce-ye/11.6.-ke-zuo-mo-ban-de-shou-ce-ye-shi-li"
+              ],
+              "path": "@/fdp-primer/di-11-zhang-shou-ce-ye/11.6.-ke-zuo-mo-ban-de-shou-ce-ye-shi-li.md",
+              "key": "fdp-primer/di-11-zhang-shou-ce-ye/11.6.-ke-zuo-mo-ban-de-shou-ce-ye-shi-li"
+            },
+            {
+              "title": "11.7.资源",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-11-zhang-shou-ce-ye/11.7.-zi-yuan"
+              ],
+              "path": "@/fdp-primer/di-11-zhang-shou-ce-ye/11.7.-zi-yuan.md",
+              "key": "fdp-primer/di-11-zhang-shou-ce-ye/11.7.-zi-yuan"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-11-zhang-shou-ce-ye/11.1.-jian-jie",
+            "fdp-primer/di-11-zhang-shou-ce-ye/11.2.-shou-ce-ye-fen-jie",
+            "fdp-primer/di-11-zhang-shou-ce-ye/11.3.-biao-ji",
+            "fdp-primer/di-11-zhang-shou-ce-ye/11.4.-shou-ce-ye-jie-gou-shi-li",
+            "fdp-primer/di-11-zhang-shou-ce-ye/11.5.-ce-shi",
+            "fdp-primer/di-11-zhang-shou-ce-ye/11.6.-ke-zuo-mo-ban-de-shou-ce-ye-shi-li",
+            "fdp-primer/di-11-zhang-shou-ce-ye/11.7.-zi-yuan"
+          ]
+        },
+        {
+          "title": "第 12 章 写作风格",
+          "children": [
+            {
+              "title": "12.1.技巧",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.1.-ji-qiao"
+              ],
+              "path": "@/fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.1.-ji-qiao.md",
+              "key": "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.1.-ji-qiao"
+            },
+            {
+              "title": "12.2.准则",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.2.-zhun-ze"
+              ],
+              "path": "@/fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.2.-zhun-ze.md",
+              "key": "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.2.-zhun-ze"
+            },
+            {
+              "title": "12.3.风格指南",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.3.-feng-ge-zhi-nan"
+              ],
+              "path": "@/fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.3.-feng-ge-zhi-nan.md",
+              "key": "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.3.-feng-ge-zhi-nan"
+            },
+            {
+              "title": "12.4.特殊字符列表",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.4.-te-shu-zi-fu-lie-biao"
+              ],
+              "path": "@/fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.4.-te-shu-zi-fu-lie-biao.md",
+              "key": "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.4.-te-shu-zi-fu-lie-biao"
+            },
+            {
+              "title": "12.5.使用 Vale 做检查",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.5.-shi-yong-vale-zuo-jian-cha"
+              ],
+              "path": "@/fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.5.-shi-yong-vale-zuo-jian-cha.md",
+              "key": "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.5.-shi-yong-vale-zuo-jian-cha"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.1.-ji-qiao",
+            "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.2.-zhun-ze",
+            "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.3.-feng-ge-zhi-nan",
+            "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.4.-te-shu-zi-fu-lie-biao",
+            "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.5.-shi-yong-vale-zuo-jian-cha"
+          ]
+        },
+        {
+          "title": "第 13 章 编辑器配置",
+          "children": [
+            {
+              "title": "13.1.Vim",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.1.-vim"
+              ],
+              "path": "@/fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.1.-vim.md",
+              "key": "fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.1.-vim"
+            },
+            {
+              "title": "13.2.Emacs",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.2.-emacs"
+              ],
+              "path": "@/fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.2.-emacs.md",
+              "key": "fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.2.-emacs"
+            },
+            {
+              "title": "13.3.nano",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.3.-nano"
+              ],
+              "path": "@/fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.3.-nano.md",
+              "key": "fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.3.-nano"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.1.-vim",
+            "fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.2.-emacs",
+            "fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.3.-nano"
+          ]
+        },
+        {
+          "title": "第 14 章 商标",
+          "children": [
+            {
+              "title": "14.1.商标符号",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-14-zhang-shang-biao/14.1.-shang-biao-fu-hao"
+              ],
+              "path": "@/fdp-primer/di-14-zhang-shang-biao/14.1.-shang-biao-fu-hao.md",
+              "key": "fdp-primer/di-14-zhang-shang-biao/14.1.-shang-biao-fu-hao"
+            },
+            {
+              "title": "14.2.商标标注",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-14-zhang-shang-biao/14.2.-shang-biao-biao-zhu"
+              ],
+              "path": "@/fdp-primer/di-14-zhang-shang-biao/14.2.-shang-biao-biao-zhu.md",
+              "key": "fdp-primer/di-14-zhang-shang-biao/14.2.-shang-biao-biao-zhu"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-14-zhang-shang-biao/14.1.-shang-biao-fu-hao",
+            "fdp-primer/di-14-zhang-shang-biao/14.2.-shang-biao-biao-zhu"
+          ]
+        },
+        {
+          "title": "第 15 章 另请参阅",
+          "children": [
+            {
+              "title": "15.1.FreeBSD 文档项目",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-15-zhang-ling-qing-can-yue/15.1.-freebsd-wen-dang-xiang-mu"
+              ],
+              "path": "@/fdp-primer/di-15-zhang-ling-qing-can-yue/15.1.-freebsd-wen-dang-xiang-mu.md",
+              "key": "fdp-primer/di-15-zhang-ling-qing-can-yue/15.1.-freebsd-wen-dang-xiang-mu"
+            },
+            {
+              "title": "15.2.Hugo",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-15-zhang-ling-qing-can-yue/15.2.-hugo"
+              ],
+              "path": "@/fdp-primer/di-15-zhang-ling-qing-can-yue/15.2.-hugo.md",
+              "key": "fdp-primer/di-15-zhang-ling-qing-can-yue/15.2.-hugo"
+            },
+            {
+              "title": "15.3.AsciiDoctor",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-15-zhang-ling-qing-can-yue/15.3.-asciidoctor"
+              ],
+              "path": "@/fdp-primer/di-15-zhang-ling-qing-can-yue/15.3.-asciidoctor.md",
+              "key": "fdp-primer/di-15-zhang-ling-qing-can-yue/15.3.-asciidoctor"
+            },
+            {
+              "title": "15.4.HTML",
+              "children": [],
+              "keys": [
+                "fdp-primer/di-15-zhang-ling-qing-can-yue/15.4.-html"
+              ],
+              "path": "@/fdp-primer/di-15-zhang-ling-qing-can-yue/15.4.-html.md",
+              "key": "fdp-primer/di-15-zhang-ling-qing-can-yue/15.4.-html"
+            }
+          ],
+          "keys": [
+            "fdp-primer/di-15-zhang-ling-qing-can-yue/15.1.-freebsd-wen-dang-xiang-mu",
+            "fdp-primer/di-15-zhang-ling-qing-can-yue/15.2.-hugo",
+            "fdp-primer/di-15-zhang-ling-qing-can-yue/15.3.-asciidoctor",
+            "fdp-primer/di-15-zhang-ling-qing-can-yue/15.4.-html"
+          ]
+        },
+        {
+          "title": "附录 A.示例",
+          "children": [
+            {
+              "title": "A.1.AsciiDoctor 书籍",
+              "children": [],
+              "keys": [
+                "fdp-primer/fu-lu-a.-shi-li/a.1.-asciidoctor-shu-ji"
+              ],
+              "path": "@/fdp-primer/fu-lu-a.-shi-li/a.1.-asciidoctor-shu-ji.md",
+              "key": "fdp-primer/fu-lu-a.-shi-li/a.1.-asciidoctor-shu-ji"
+            },
+            {
+              "title": "A.2.AsciiDoctor 文章",
+              "children": [],
+              "keys": [
+                "fdp-primer/fu-lu-a.-shi-li/a.2.-asciidoctor-wen-zhang"
+              ],
+              "path": "@/fdp-primer/fu-lu-a.-shi-li/a.2.-asciidoctor-wen-zhang.md",
+              "key": "fdp-primer/fu-lu-a.-shi-li/a.2.-asciidoctor-wen-zhang"
+            }
+          ],
+          "keys": [
+            "fdp-primer/fu-lu-a.-shi-li/a.1.-asciidoctor-shu-ji",
+            "fdp-primer/fu-lu-a.-shi-li/a.2.-asciidoctor-wen-zhang"
+          ]
+        }
+      ],
+      "keys": [
+        "fdp-primer/README",
+        "fdp-primer/CHANGELOG",
+        "fdp-primer/yi-zhe-shuo-ming",
+        "fdp-primer/freebsd-wen-dang-xiang-mu-xin-gong-xian-zhe-ru-men",
+        "fdp-primer/mu-lu",
+        "fdp-primer/gai-shu",
+        "fdp-primer/qian-yan/shell-ti-shi-fu",
+        "fdp-primer/qian-yan/pai-ban-yue-ding",
+        "fdp-primer/qian-yan/zhu-shi-ji-qiao-zhong-yao-xin-xi-jing-gao-yu-shi-li",
+        "fdp-primer/qian-yan/zhi-xie",
+        "fdp-primer/di-1-zhang-gai-shu/1.1.-freebsd-sheng-tai-xi-tong-zhong-de-wen-dang",
+        "fdp-primer/di-1-zhang-gai-shu/1.2.-kuai-su-kai-shi",
+        "fdp-primer/di-1-zhang-gai-shu/1.3.-freebsd-wen-dang-ji",
+        "fdp-primer/di-2-zhang-gong-ju/2.1.-bi-bei-gong-ju",
+        "fdp-primer/di-2-zhang-gong-ju/2.2.-ke-xuan-gong-ju",
+        "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.1.-wen-dang-yu-shou-ce-ye",
+        "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.2.-xuan-ze-mu-lu",
+        "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.3.-jian-chu-fu-ben",
+        "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.4.-geng-xin-gong-zuo-fu-ben",
+        "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.5.-huan-yuan-geng-gai",
+        "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.6.-ti-jiao-geng-gai",
+        "fdp-primer/di-3-zhang-gong-zuo-fu-ben/3.7.-git-can-kao",
+        "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.1.-ding-ceng-mu-lu-doc",
+        "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.2.-ge-mu-lu",
+        "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.3.-te-ding-wen-dang-de-xin-xi",
+        "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.4.-shu-ji-books",
+        "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.5.-wen-zhang-articles",
+        "fdp-primer/di-4-zhang-wen-dang-mu-lu-jie-gou/4.6.-guan-li-gong-xian-zhe-ming-dan",
+        "fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.1.-jiang-asciidoc-xuan-ran-wei-shu-chu",
+        "fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.2.-freebsd-wen-dang-gou-jian-gong-ju-ji",
+        "fdp-primer/di-5-zhang-freebsd-wen-dang-gou-jian-guo-cheng/5.3.-li-jie-wen-dang-shu-zhong-de-makefile",
+        "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.1.-gai-shu",
+        "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.2.-biao-ti",
+        "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.3.-duan-luo",
+        "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.4.-lie-biao",
+        "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.5.-lian-jie",
+        "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.6.-tu-pian-yu-tu-biao",
+        "fdp-primer/di-6-zhang-asciidoctor-ru-men/6.7.-xiao-jie",
+        "fdp-primer/di-7-zhang-luo-sai-ta-shi-bei/7.1.-docbook-yu-asciidoc-de-dui-bi",
+        "fdp-primer/di-8-zhang-fan-yi/8.1.-i18n-he-l10n-shi-shi-mo-yi-si",
+        "fdp-primer/di-8-zhang-fan-yi/8.2.-you-mian-xiang-yi-zhe-de-you-jian-lie-biao-ma",
+        "fdp-primer/di-8-zhang-fan-yi/8.3.-hai-xu-yao-geng-duo-yi-zhe-ma",
+        "fdp-primer/di-8-zhang-fan-yi/8.4.-wo-xu-yao-zhang-wo-na-xie-yu-yan",
+        "fdp-primer/di-8-zhang-fan-yi/8.5.-wo-xu-yao-zhang-wo-na-xie-ruan-jian",
+        "fdp-primer/di-8-zhang-fan-yi/8.6.-ru-he-liao-jie-hai-you-shui-zai-fan-yi-tong-yi-yu-yan",
+        "fdp-primer/di-8-zhang-fan-yi/8.7.-mei-you-qi-ta-ren-fan-yi-wo-de-yu-yan-wo-gai-zen-me-ban",
+        "fdp-primer/di-8-zhang-fan-yi/8.8.-yi-fan-yi-wen-dang-ying-fa-song-dao-na-li",
+        "fdp-primer/di-8-zhang-fan-yi/8.9.-ru-he-ti-jiao-wo-de-yi-wen",
+        "fdp-primer/di-8-zhang-fan-yi/8.10.-yi-wen-zhong-ke-fou-jia-ru-te-ding-yu-yan-huo-guo-jia-wen-zi",
+        "fdp-primer/di-9-zhang-po-fan-yi/9.1.-jian-jie",
+        "fdp-primer/di-9-zhang-po-fan-yi/9.2.-kuai-su-kai-shi",
+        "fdp-primer/di-9-zhang-po-fan-yi/9.3.-chuang-jian-xin-fan-yi",
+        "fdp-primer/di-9-zhang-po-fan-yi/9.4.-fan-yi",
+        "fdp-primer/di-9-zhang-po-fan-yi/9.5.-yi-zhe-ji-qiao",
+        "fdp-primer/di-9-zhang-po-fan-yi/9.6.-gou-jian-yi-wen-wen-dang",
+        "fdp-primer/di-9-zhang-po-fan-yi/9.7.-ti-jiao-xin-fan-yi",
+        "fdp-primer/di-10-zhang-weblate-fan-yi/10.1.-jian-jie",
+        "fdp-primer/di-10-zhang-weblate-fan-yi/10.2.-ru-he-cheng-wei-freebsd-yi-zhe",
+        "fdp-primer/di-10-zhang-weblate-fan-yi/10.3.-zi-wo-jie-shao",
+        "fdp-primer/di-10-zhang-weblate-fan-yi/10.4.-deng-lu-weblate",
+        "fdp-primer/di-10-zhang-weblate-fan-yi/10.5.-zhao-dao-bing-jia-ru-yu-yan-tuan-dui",
+        "fdp-primer/di-10-zhang-weblate-fan-yi/10.6.-zai-weblate-shang-zai-xian-fan-yi",
+        "fdp-primer/di-10-zhang-weblate-fan-yi/10.7.-li-xian-fan-yi",
+        "fdp-primer/di-10-zhang-weblate-fan-yi/10.8.-ji-yu-zi-dong-jian-yi-de-fan-yi",
+        "fdp-primer/di-10-zhang-weblate-fan-yi/10.9.-jiao-dui-yu-weblate-zhi-liang-jian-cha",
+        "fdp-primer/di-10-zhang-weblate-fan-yi/10.10.-gou-jian-yi-wen-wen-dang",
+        "fdp-primer/di-10-zhang-weblate-fan-yi/10.11.-ti-jiao-fan-yi",
+        "fdp-primer/di-10-zhang-weblate-fan-yi/10.12.-chang-jian-wen-ti",
+        "fdp-primer/di-11-zhang-shou-ce-ye/11.1.-jian-jie",
+        "fdp-primer/di-11-zhang-shou-ce-ye/11.2.-shou-ce-ye-fen-jie",
+        "fdp-primer/di-11-zhang-shou-ce-ye/11.3.-biao-ji",
+        "fdp-primer/di-11-zhang-shou-ce-ye/11.4.-shou-ce-ye-jie-gou-shi-li",
+        "fdp-primer/di-11-zhang-shou-ce-ye/11.5.-ce-shi",
+        "fdp-primer/di-11-zhang-shou-ce-ye/11.6.-ke-zuo-mo-ban-de-shou-ce-ye-shi-li",
+        "fdp-primer/di-11-zhang-shou-ce-ye/11.7.-zi-yuan",
+        "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.1.-ji-qiao",
+        "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.2.-zhun-ze",
+        "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.3.-feng-ge-zhi-nan",
+        "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.4.-te-shu-zi-fu-lie-biao",
+        "fdp-primer/di-12-zhang-xie-zuo-feng-ge/12.5.-shi-yong-vale-zuo-jian-cha",
+        "fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.1.-vim",
+        "fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.2.-emacs",
+        "fdp-primer/di-13-zhang-bian-ji-qi-pei-zhi/13.3.-nano",
+        "fdp-primer/di-14-zhang-shang-biao/14.1.-shang-biao-fu-hao",
+        "fdp-primer/di-14-zhang-shang-biao/14.2.-shang-biao-biao-zhu",
+        "fdp-primer/di-15-zhang-ling-qing-can-yue/15.1.-freebsd-wen-dang-xiang-mu",
+        "fdp-primer/di-15-zhang-ling-qing-can-yue/15.2.-hugo",
+        "fdp-primer/di-15-zhang-ling-qing-can-yue/15.3.-asciidoctor",
+        "fdp-primer/di-15-zhang-ling-qing-can-yue/15.4.-html",
+        "fdp-primer/fu-lu-a.-shi-li/a.1.-asciidoctor-shu-ji",
+        "fdp-primer/fu-lu-a.-shi-li/a.2.-asciidoctor-wen-zhang"
+      ]
+    }
+  ],
+  "title": "FreeBSD 文档项目新贡献者入门",
+  "home": "@/fdp-primer/_index.md"
+}

@@ -1,0 +1,102 @@
+{% set setting_page = page | default(value={}) %}
+{% set setting_section = section | default(value={}) %}
+{% set copy_code_raw %}{{<setting key="copy_code" fallback="true" page={setting_page} section={setting_section} />}}{% endset %}
+{% set integrity_value = config.extra.integrity | default(value=true) %}
+{% set integrity_enabled = integrity_value != false and integrity_value != "false" %}
+{% set seo_is_404 = true %}
+{% if page is defined or section is defined %}{% set seo_is_404 = false %}{% endif %}
+<!DOCTYPE html>
+<html dir="{{ text_direction(lang=lang) }}" lang="{{ lang }}" class="{% if config.extra.section_nav is defined and config.extra.section_nav and (config.extra.section_nav | length) > 0 %}has-section-nav{% endif %}" data-copy-code="{{ copy_code_raw | trim }}" data-copy-code-label="{{<t key="copy_code_label" />}}" data-copied-label="{{<t key="copied_label" />}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="{{ config.extra.apple_mobile_web_app_title | default(value=config.title) }}">
+  <meta name="apple-mobile-web-app-status-bar-style" content="{{ config.extra.apple_mobile_web_app_status_bar_style | default(value='default') }}">
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
+  {% if canonical is defined %}<link rel="canonical" href="{{ canonical }}">{% elif current_url is defined %}<link rel="canonical" href="{{ current_url }}">{% endif %}
+  {{<seo page={setting_page} section={setting_section} current_url={current_url | default(value=config.base_url)} is_404={seo_is_404} />}}
+  {# Browsers cache /favicon.ico for a long time and often keep the old icon
+     after a redesign even when the file changes. A version query makes the
+     replacement a new URL; bump `favicon_version` when shipping a new icon.
+     Absolute URLs (CDN, data:) are used as-is. #}
+  {% set favicon_path = config.extra.favicon | default(value='favicon.ico') %}
+  {% set favicon_version = config.extra.favicon_version | default(value='2') %}
+  <link rel="icon" href="{% if favicon_path is starting_with(pat="http") or favicon_path is starting_with(pat="//") or favicon_path is starting_with(pat="data:") %}{{ favicon_path }}{% else %}{{ get_url(path=favicon_path) }}?v={{ favicon_version }}{% endif %}">
+  {% block rss %}
+  {% set page_lang = lang | default(value=config.default_language) %}
+  {% set public_feed = config.extra.feed_url | default(value="") %}
+  {# `feed_url` names the host-level alias of the default-language feed (for
+     example /feed.rss). Other languages advertise the feed Zola generates. #}
+  {% set feed_probe = public_feed | regex_replace(pattern="[\\s\\x00-\\x1f]+", rep="") %}
+  {% if public_feed and feed_probe is matching(pat=`(?i)^(?:javascript|data|vbscript|file):`) %}{% set public_feed = "" %}{% endif %}
+  {% if public_feed and page_lang == config.default_language %}
+  {% set feed_path = public_feed | split(pat="?") | first %}
+  {# Escape the configured URL: `| safe` let a quote in `feed_url` close the
+     href attribute and inject markup. The scheme probe above still decides
+     whether the value is rendered at all. #}
+  <link rel="alternate" type="{% if feed_path is ending_with(pat='.json') %}application/feed+json{% elif feed_path is ending_with(pat='atom.xml') or feed_path is ending_with(pat='.atom') %}application/atom+xml{% else %}application/rss+xml{% endif %}" title="{{ config.title }}" href="{{ public_feed }}">
+  {% elif config.generate_feeds %}
+  {% for feed in config.feed_filenames %}
+  <link rel="alternate" type="{% if feed is ending_with(pat='.json') %}application/feed+json{% elif feed is ending_with(pat='atom.xml') or feed is ending_with(pat='.atom') %}application/atom+xml{% else %}application/rss+xml{% endif %}" title="{{ config.title }}" href="{{ get_url(path=feed, lang=page_lang) }}">
+  {% endfor %}
+  {% endif %}
+  {% endblock rss %}
+  {# Font requests cannot start until css/fonts.css has been downloaded and
+     parsed, so on a cold cache the first CJK glyphs paint in a fallback face
+     and swap seconds later. Preloading the few LXGW GB Screen subsets that
+     carry most of the glyphs on a page (0 = ASCII/Latin, 3/26/4 = the dense
+     common-hanzi blocks, 256 = fullwidth punctuation) starts those downloads
+     during HTML parsing instead. 256 carries U+FF0x/U+FF1x (including the
+     fullwidth question mark U+FF1F used in headings), so leaving it out made
+     the first paint of a heading fall back just for its punctuation.
+     `crossorigin` is required: font fetches are always CORS-mode, and a
+     preload without it does not match the later @font-face request (the
+     browser would download the file twice). The rest of the 259 subsets still
+     load on demand through unicode-range. Configure via
+     `extra.font_preload` (list of static/-relative paths); set it to `[]` to
+     disable. #}
+  {% set font_preload_default = [
+    "fonts/lxgw-wenkai-gb-screen/0.woff2",
+    "fonts/lxgw-wenkai-gb-screen/3.woff2",
+    "fonts/lxgw-wenkai-gb-screen/26.woff2",
+    "fonts/lxgw-wenkai-gb-screen/4.woff2",
+    "fonts/lxgw-wenkai-gb-screen/256.woff2"
+  ] %}
+  {% set font_preload = config.extra.font_preload | default(value=font_preload_default) %}
+  {% for font in font_preload %}
+  <link rel="preload" href="{{ get_url(path=font) }}" as="font" type="font/woff2" crossorigin="anonymous">
+  {% endfor %}
+  <link rel="stylesheet" href="{{ get_url(path='css/fonts.css', cachebust=true) }}" {% if integrity_enabled %}integrity="sha384-{{ get_hash(path='css/fonts.css', sha_type=384, base64=true) }}" crossorigin="anonymous"{% endif %}>
+  <link rel="stylesheet" href="{{ get_url(path='main.css', cachebust=true) }}" {% if integrity_enabled %}integrity="sha384-{{ get_hash(path='main.css', sha_type=384, base64=true) }}" crossorigin="anonymous"{% endif %}>
+  {% if config.extra.custom_css %}<link rel="stylesheet" href="{{ get_url(path=config.extra.custom_css, cachebust=true) }}" {% if integrity_enabled %}integrity="sha384-{{ get_hash(path=config.extra.custom_css, sha_type=384, base64=true) }}" crossorigin="anonymous"{% endif %}>{% endif %}
+  <script id="check-dark-mode">
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('zola-theme-appearance'); } catch (e) {}
+      // 未知或缺失的值一律按“跟随系统”处理，避免旧值把页面锁在错误主题。
+      var value = stored === 'light' || stored === 'dark' ? stored : 'auto';
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (value === 'dark' || (value === 'auto' && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <script id="check-mac-os">document.documentElement.classList.toggle('mac', /Mac|iPhone|iPod|iPad/i.test(navigator.platform));</script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% block body_start %}{% endblock %}
+  <div class="Layout">
+    <span tabindex="-1"></span>
+    <a href="#VPContent" class="VPSkipLink visually-hidden">{{<t key="skip_to_content_label" />}}</a>
+    <div class="VPBackdrop" hidden></div>
+    {% block page %}{% endblock %}
+  </div>
+  {% if config.extra.pagefind is not defined or config.extra.pagefind %}{% include "partials/search-modal.html" %}{% endif %}
+  {% block scripts %}{% include "partials/scripts.html" %}{% endblock %}
+  {% block body_end %}{% endblock %}
+</body>
+</html>

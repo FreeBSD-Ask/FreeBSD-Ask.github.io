@@ -1,0 +1,34 @@
++++
+title = "基金会致辞"
+template = "page.html"
+weight = 686
+date = 2026-07-13T00:49:36+08:00
+[extra]
+edit_link = "https://github.com/FreeBSD-Ask/freebsd-journal-cn/edit/main/2014-0102/letter-from-the-foundation.md"
+nav_key = "journal/2014-0102/letter-from-the-foundation"
+edit_path = "2014-0102/letter-from-the-foundation.md"
+updated = "2026-07-13T00:49:36+08:00"
+prev = { title = "Ports 报告", path = "@/journal/2014-0102/ports-report.md" }
+next = { title = "实现系统控制节点（sysctl）", path = "@/journal/2014-0102/implementing-system-control-nodes-sysctl.md" }
++++
+# 基金会致辞 {#基金会致辞}
+
+## 欢迎致辞 {#欢迎致辞}
+
+向整个 FreeBSD 社区致以问候！
+
+欢迎阅读《FreeBSD 期刊》创刊号——这是我们全新制作的专业在线杂志系列，可通过订阅或单期购买，在 Apple iTunes、Google Play 和 Amazon Kindle 等各大应用商店获取。
+
+在后续各期中，你将看到覆盖 FreeBSD 社区各个方面的长篇文章和专栏。我们的编辑覆盖面广泛，涵盖以下主题：大规模系统部署管理、应用开发、系统编程、嵌入式系统、学术研究、通用软件开发——全部围绕 FreeBSD 展开。
+
+本期（第 1 期）聚焦 FreeBSD 10——FreeBSD 项目主线最新主版本。FreeBSD 10 带来许多其他开源操作系统中尚未出现的新特性，包括基于 LLVM 的全新编译器工具链，以及成熟的、作为一等公民的内核级 ZFS 文件系统支持。
+
+《FreeBSD 期刊》每年出版 6 期。编辑委员会规划了第一年的各期主题，将涵盖 FreeBSD 10、pkgng（下一代打包系统）、网络、虚拟化、开发工具，以及对新硬件特性的支持。
+
+《FreeBSD 期刊》由 FreeBSD 基金会（<https://www.freebsdfoundation.org/>）支持——这是 501(c)(3) 非营利组织，其唯一宗旨是帮助 FreeBSD 项目成长与繁荣。你的订阅和杂志产生的广告收入有助于抵消获取、开发、设计和交付这些信息的成本。
+
+我们相信你会喜欢在《FreeBSD 期刊》中看到的内容，并希望你向所有认识的人推荐。感谢你的关注。
+
+此致敬礼，
+
+**FreeBSD 期刊编辑委员会**

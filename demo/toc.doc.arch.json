@@ -1,0 +1,281 @@
+{
+  "groups": [
+    {
+      "title": "Table of contents",
+      "items": [
+        {
+          "title": "FreeBSD 架构手册",
+          "children": [],
+          "keys": [
+            "arch/README"
+          ],
+          "path": "@/arch/_index.md",
+          "key": "arch/README"
+        },
+        {
+          "title": "编辑日志",
+          "children": [],
+          "keys": [
+            "arch/bian-ji-ri-zhi"
+          ],
+          "path": "@/arch/bian-ji-ri-zhi.md",
+          "key": "arch/bian-ji-ri-zhi"
+        },
+        {
+          "title": "译者说明",
+          "children": [],
+          "keys": [
+            "arch/yi-zhe-shuo-ming"
+          ],
+          "path": "@/arch/yi-zhe-shuo-ming.md",
+          "key": "arch/yi-zhe-shuo-ming"
+        },
+        {
+          "title": "目录",
+          "children": [],
+          "keys": [
+            "arch/mu-lu"
+          ],
+          "path": "@/arch/mu-lu.md",
+          "key": "arch/mu-lu"
+        },
+        {
+          "title": "商标",
+          "children": [],
+          "keys": [
+            "arch/shang-biao"
+          ],
+          "path": "@/arch/shang-biao.md",
+          "key": "arch/shang-biao"
+        },
+        {
+          "title": "概述",
+          "children": [],
+          "keys": [
+            "arch/gai-shu"
+          ],
+          "path": "@/arch/gai-shu.md",
+          "key": "arch/gai-shu"
+        },
+        {
+          "title": "第一部分 内核",
+          "children": [
+            {
+              "title": "第 1 章 引导和内核初始化",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua"
+            },
+            {
+              "title": "第 2 章 内核中的锁",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-2-zhang-nei-he-zhong-de-suo"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-2-zhang-nei-he-zhong-de-suo.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-2-zhang-nei-he-zhong-de-suo"
+            },
+            {
+              "title": "第 3 章 内核对象",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-3-zhang-nei-he-dui-xiang"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-3-zhang-nei-he-dui-xiang.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-3-zhang-nei-he-dui-xiang"
+            },
+            {
+              "title": "第 4 章 jail 子系统",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-4-zhang-jail-zi-xi-tong"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-4-zhang-jail-zi-xi-tong.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-4-zhang-jail-zi-xi-tong"
+            },
+            {
+              "title": "第 5 章 SYSINIT 框架",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-5-zhang-sysinit-kuang-jia"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-5-zhang-sysinit-kuang-jia.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-5-zhang-sysinit-kuang-jia"
+            },
+            {
+              "title": "第 6 章 TrustedBSD MAC 框架",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-6-zhang-trustedbsd-mac-kuang-jia"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-6-zhang-trustedbsd-mac-kuang-jia.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-6-zhang-trustedbsd-mac-kuang-jia"
+            },
+            {
+              "title": "第 7 章 虚拟内存系统",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-7-zhang-xu-ni-nei-cun-xi-tong"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-7-zhang-xu-ni-nei-cun-xi-tong.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-7-zhang-xu-ni-nei-cun-xi-tong"
+            },
+            {
+              "title": "第 8 章 SMPng 设计文档",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-8-zhang-smpng-she-ji-wen-dang"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-8-zhang-smpng-she-ji-wen-dang.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-8-zhang-smpng-she-ji-wen-dang"
+            }
+          ],
+          "keys": [
+            "arch/di-yi-bu-fen-nei-he/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua",
+            "arch/di-yi-bu-fen-nei-he/di-2-zhang-nei-he-zhong-de-suo",
+            "arch/di-yi-bu-fen-nei-he/di-3-zhang-nei-he-dui-xiang",
+            "arch/di-yi-bu-fen-nei-he/di-4-zhang-jail-zi-xi-tong",
+            "arch/di-yi-bu-fen-nei-he/di-5-zhang-sysinit-kuang-jia",
+            "arch/di-yi-bu-fen-nei-he/di-6-zhang-trustedbsd-mac-kuang-jia",
+            "arch/di-yi-bu-fen-nei-he/di-7-zhang-xu-ni-nei-cun-xi-tong",
+            "arch/di-yi-bu-fen-nei-he/di-8-zhang-smpng-she-ji-wen-dang"
+          ]
+        },
+        {
+          "title": "第二部分 设备驱动程序",
+          "children": [
+            {
+              "title": "第 9 章 编写 FreeBSD 设备驱动程序",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong-cheng-xu"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong-cheng-xu.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong-cheng-xu"
+            },
+            {
+              "title": "第 10 章 ISA 设备驱动程序",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-10-zhang-isa-she-bei-qu-dong-cheng-xu"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-10-zhang-isa-she-bei-qu-dong-cheng-xu.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-10-zhang-isa-she-bei-qu-dong-cheng-xu"
+            },
+            {
+              "title": "第 11 章 PCI 设备",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-11-zhang-pci-she-bei"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-11-zhang-pci-she-bei.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-11-zhang-pci-she-bei"
+            },
+            {
+              "title": "第 12 章 公共存取模型 SCSI 控制器",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-12-zhang-gong-gong-cun-qu-mo-xing-scsi-kong-zhi-qi"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-12-zhang-gong-gong-cun-qu-mo-xing-scsi-kong-zhi-qi.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-12-zhang-gong-gong-cun-qu-mo-xing-scsi-kong-zhi-qi"
+            },
+            {
+              "title": "第 13 章 USB 设备",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-13-zhang-usb-she-bei"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-13-zhang-usb-she-bei.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-13-zhang-usb-she-bei"
+            },
+            {
+              "title": "第 14 章 Newbus",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-14-zhang-newbus"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-14-zhang-newbus.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-14-zhang-newbus"
+            },
+            {
+              "title": "第 15 章 声音子系统",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-15-zhang-sheng-yin-zi-xi-tong"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-15-zhang-sheng-yin-zi-xi-tong.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-15-zhang-sheng-yin-zi-xi-tong"
+            },
+            {
+              "title": "第 16 章 PC 卡",
+              "children": [],
+              "keys": [
+                "arch/di-yi-bu-fen-nei-he/di-16-zhang-pc-ka"
+              ],
+              "path": "@/arch/di-yi-bu-fen-nei-he/di-16-zhang-pc-ka.md",
+              "key": "arch/di-yi-bu-fen-nei-he/di-16-zhang-pc-ka"
+            }
+          ],
+          "keys": [
+            "arch/di-yi-bu-fen-nei-he/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong-cheng-xu",
+            "arch/di-yi-bu-fen-nei-he/di-10-zhang-isa-she-bei-qu-dong-cheng-xu",
+            "arch/di-yi-bu-fen-nei-he/di-11-zhang-pci-she-bei",
+            "arch/di-yi-bu-fen-nei-he/di-12-zhang-gong-gong-cun-qu-mo-xing-scsi-kong-zhi-qi",
+            "arch/di-yi-bu-fen-nei-he/di-13-zhang-usb-she-bei",
+            "arch/di-yi-bu-fen-nei-he/di-14-zhang-newbus",
+            "arch/di-yi-bu-fen-nei-he/di-15-zhang-sheng-yin-zi-xi-tong",
+            "arch/di-yi-bu-fen-nei-he/di-16-zhang-pc-ka"
+          ]
+        },
+        {
+          "title": "第三部分 附录",
+          "children": [
+            {
+              "title": "参考文献",
+              "children": [],
+              "keys": [
+                "arch/di-er-bu-fen-fu-lu/can-kao-wen-xian"
+              ],
+              "path": "@/arch/di-er-bu-fen-fu-lu/can-kao-wen-xian.md",
+              "key": "arch/di-er-bu-fen-fu-lu/can-kao-wen-xian"
+            }
+          ],
+          "keys": [
+            "arch/di-er-bu-fen-fu-lu/can-kao-wen-xian"
+          ]
+        }
+      ],
+      "keys": [
+        "arch/README",
+        "arch/bian-ji-ri-zhi",
+        "arch/yi-zhe-shuo-ming",
+        "arch/mu-lu",
+        "arch/shang-biao",
+        "arch/gai-shu",
+        "arch/di-yi-bu-fen-nei-he/di-1-zhang-yin-dao-he-nei-he-chu-shi-hua",
+        "arch/di-yi-bu-fen-nei-he/di-2-zhang-nei-he-zhong-de-suo",
+        "arch/di-yi-bu-fen-nei-he/di-3-zhang-nei-he-dui-xiang",
+        "arch/di-yi-bu-fen-nei-he/di-4-zhang-jail-zi-xi-tong",
+        "arch/di-yi-bu-fen-nei-he/di-5-zhang-sysinit-kuang-jia",
+        "arch/di-yi-bu-fen-nei-he/di-6-zhang-trustedbsd-mac-kuang-jia",
+        "arch/di-yi-bu-fen-nei-he/di-7-zhang-xu-ni-nei-cun-xi-tong",
+        "arch/di-yi-bu-fen-nei-he/di-8-zhang-smpng-she-ji-wen-dang",
+        "arch/di-yi-bu-fen-nei-he/di-9-zhang-bian-xie-freebsd-she-bei-qu-dong-cheng-xu",
+        "arch/di-yi-bu-fen-nei-he/di-10-zhang-isa-she-bei-qu-dong-cheng-xu",
+        "arch/di-yi-bu-fen-nei-he/di-11-zhang-pci-she-bei",
+        "arch/di-yi-bu-fen-nei-he/di-12-zhang-gong-gong-cun-qu-mo-xing-scsi-kong-zhi-qi",
+        "arch/di-yi-bu-fen-nei-he/di-13-zhang-usb-she-bei",
+        "arch/di-yi-bu-fen-nei-he/di-14-zhang-newbus",
+        "arch/di-yi-bu-fen-nei-he/di-15-zhang-sheng-yin-zi-xi-tong",
+        "arch/di-yi-bu-fen-nei-he/di-16-zhang-pc-ka",
+        "arch/di-er-bu-fen-fu-lu/can-kao-wen-xian"
+      ]
+    }
+  ],
+  "title": "FreeBSD 架构手册",
+  "home": "@/arch/_index.md"
+}

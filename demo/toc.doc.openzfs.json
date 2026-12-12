@@ -1,0 +1,2429 @@
+{
+  "groups": [
+    {
+      "title": "Table of contents",
+      "items": [
+        {
+          "title": "OpenZFS 中文文档",
+          "children": [],
+          "keys": [
+            "openzfs/README"
+          ],
+          "path": "@/openzfs/_index.md",
+          "key": "openzfs/README"
+        },
+        {
+          "title": "编辑日志",
+          "children": [],
+          "keys": [
+            "openzfs/CHANGELOG"
+          ],
+          "path": "@/openzfs/CHANGELOG.md",
+          "key": "openzfs/CHANGELOG"
+        },
+        {
+          "title": "目录",
+          "children": [],
+          "keys": [
+            "openzfs/mu-lu"
+          ],
+          "path": "@/openzfs/mu-lu.md",
+          "key": "openzfs/mu-lu"
+        },
+        {
+          "title": "术语表",
+          "children": [],
+          "keys": [
+            "openzfs/shu-yu-biao"
+          ],
+          "path": "@/openzfs/shu-yu-biao.md",
+          "key": "openzfs/shu-yu-biao"
+        },
+        {
+          "title": "安装指引",
+          "children": [
+            {
+              "title": "概述",
+              "children": [],
+              "keys": [
+                "openzfs/GettingStarted"
+              ],
+              "path": "@/openzfs/GettingStarted.md",
+              "key": "openzfs/GettingStarted"
+            },
+            {
+              "title": "Alpine Linux",
+              "children": [
+                {
+                  "title": "在 Alpine Linux 中启用 ZFS 支持",
+                  "children": [],
+                  "keys": [
+                    "openzfs/AlpineLinux/index"
+                  ],
+                  "path": "@/openzfs/AlpineLinux/_index.md",
+                  "key": "openzfs/AlpineLinux/index"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 Alpine Linux",
+                  "children": [],
+                  "keys": [
+                    "openzfs/AlpineLinux/RootonZFS"
+                  ],
+                  "path": "@/openzfs/AlpineLinux/RootonZFS.md",
+                  "key": "openzfs/AlpineLinux/RootonZFS"
+                }
+              ],
+              "keys": [
+                "openzfs/AlpineLinux/index",
+                "openzfs/AlpineLinux/RootonZFS"
+              ]
+            },
+            {
+              "title": "Arch Linux",
+              "children": [
+                {
+                  "title": "在 Arch Linux 中启用 ZFS 支持",
+                  "children": [],
+                  "keys": [
+                    "openzfs/ArchLinux/index"
+                  ],
+                  "path": "@/openzfs/ArchLinux/_index.md",
+                  "key": "openzfs/ArchLinux/index"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 Arch Linux",
+                  "children": [],
+                  "keys": [
+                    "openzfs/ArchLinux/ArchLinuxRoot"
+                  ],
+                  "path": "@/openzfs/ArchLinux/ArchLinuxRoot.md",
+                  "key": "openzfs/ArchLinux/ArchLinuxRoot"
+                }
+              ],
+              "keys": [
+                "openzfs/ArchLinux/index",
+                "openzfs/ArchLinux/ArchLinuxRoot"
+              ]
+            },
+            {
+              "title": "Debian",
+              "children": [
+                {
+                  "title": "在 Debian 中启用 ZFS 支持",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Debian/index"
+                  ],
+                  "path": "@/openzfs/Debian/_index.md",
+                  "key": "openzfs/Debian/index"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 Debian 13 (Trixie)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Debian/Debian-Trixie-13"
+                  ],
+                  "path": "@/openzfs/Debian/Debian-Trixie-13.md",
+                  "key": "openzfs/Debian/Debian-Trixie-13"
+                },
+                {
+                  "title": "Debian GNU Linux initrd 文档",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Debian/Debian-GNU-Linux-initrd-documentation"
+                  ],
+                  "path": "@/openzfs/Debian/Debian-GNU-Linux-initrd-documentation.md",
+                  "key": "openzfs/Debian/Debian-GNU-Linux-initrd-documentation"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 Debian 12 (Bookworm)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Debian/Debian-Bookworm-12"
+                  ],
+                  "path": "@/openzfs/Debian/Debian-Bookworm-12.md",
+                  "key": "openzfs/Debian/Debian-Bookworm-12"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 Debian 11 (Bullseye)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Debian/Debian-Bullseye-11"
+                  ],
+                  "path": "@/openzfs/Debian/Debian-Bullseye-11.md",
+                  "key": "openzfs/Debian/Debian-Bullseye-11"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 Debian 10 (Buster)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Debian/Debian-Buster-10"
+                  ],
+                  "path": "@/openzfs/Debian/Debian-Buster-10.md",
+                  "key": "openzfs/Debian/Debian-Buster-10"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 Debian 9 (Stretch)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Debian/Debian-Stretch-9"
+                  ],
+                  "path": "@/openzfs/Debian/Debian-Stretch-9.md",
+                  "key": "openzfs/Debian/Debian-Stretch-9"
+                }
+              ],
+              "keys": [
+                "openzfs/Debian/index",
+                "openzfs/Debian/Debian-Trixie-13",
+                "openzfs/Debian/Debian-GNU-Linux-initrd-documentation",
+                "openzfs/Debian/Debian-Bookworm-12",
+                "openzfs/Debian/Debian-Bullseye-11",
+                "openzfs/Debian/Debian-Buster-10",
+                "openzfs/Debian/Debian-Stretch-9"
+              ]
+            },
+            {
+              "title": "Fedora",
+              "children": [
+                {
+                  "title": "在 Fedora 中启用 ZFS 支持",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Fedora/index"
+                  ],
+                  "path": "@/openzfs/Fedora/_index.md",
+                  "key": "openzfs/Fedora/index"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 Fedora",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Fedora/fedora-Root-on-ZFS"
+                  ],
+                  "path": "@/openzfs/Fedora/fedora-Root-on-ZFS.md",
+                  "key": "openzfs/Fedora/fedora-Root-on-ZFS"
+                }
+              ],
+              "keys": [
+                "openzfs/Fedora/index",
+                "openzfs/Fedora/fedora-Root-on-ZFS"
+              ]
+            },
+            {
+              "title": "FreeBSD",
+              "children": [
+                {
+                  "title": "FreeBSD 中的 ZFS 支持",
+                  "children": [],
+                  "keys": [
+                    "openzfs/FreeBSD"
+                  ],
+                  "path": "@/openzfs/FreeBSD.md",
+                  "key": "openzfs/FreeBSD"
+                }
+              ],
+              "keys": [
+                "openzfs/FreeBSD"
+              ]
+            },
+            {
+              "title": "Gentoo",
+              "children": [],
+              "keys": [],
+              "href": "https://wiki.gentoo.org/wiki/ZFS"
+            },
+            {
+              "title": "NixOS",
+              "children": [
+                {
+                  "title": "在 NixOS 中启用 ZFS 支持",
+                  "children": [],
+                  "keys": [
+                    "openzfs/NixOS/index"
+                  ],
+                  "path": "@/openzfs/NixOS/_index.md",
+                  "key": "openzfs/NixOS/index"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 NixOS",
+                  "children": [],
+                  "keys": [
+                    "openzfs/NixOS/NixOS-Root-on-ZFS"
+                  ],
+                  "path": "@/openzfs/NixOS/NixOS-Root-on-ZFS.md",
+                  "key": "openzfs/NixOS/NixOS-Root-on-ZFS"
+                }
+              ],
+              "keys": [
+                "openzfs/NixOS/index",
+                "openzfs/NixOS/NixOS-Root-on-ZFS"
+              ]
+            },
+            {
+              "title": "openSUSE",
+              "children": [
+                {
+                  "title": "在 openSUSE 中启用 ZFS 支持",
+                  "children": [],
+                  "keys": [
+                    "openzfs/openSUSE/index"
+                  ],
+                  "path": "@/openzfs/openSUSE/_index.md",
+                  "key": "openzfs/openSUSE/index"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 openSUSE Leap",
+                  "children": [],
+                  "keys": [
+                    "openzfs/openSUSE/zfs-on-leap"
+                  ],
+                  "path": "@/openzfs/openSUSE/zfs-on-leap.md",
+                  "key": "openzfs/openSUSE/zfs-on-leap"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 openSUSE Tumbleweed",
+                  "children": [],
+                  "keys": [
+                    "openzfs/openSUSE/zfs-on-Tumbleweed"
+                  ],
+                  "path": "@/openzfs/openSUSE/zfs-on-Tumbleweed.md",
+                  "key": "openzfs/openSUSE/zfs-on-Tumbleweed"
+                }
+              ],
+              "keys": [
+                "openzfs/openSUSE/index",
+                "openzfs/openSUSE/zfs-on-leap",
+                "openzfs/openSUSE/zfs-on-Tumbleweed"
+              ]
+            },
+            {
+              "title": "基于 RHEL 的衍生发行版",
+              "children": [
+                {
+                  "title": "在 RHEL 及其衍生版中启用 ZFS 支持",
+                  "children": [],
+                  "keys": [
+                    "openzfs/RHEL/index"
+                  ],
+                  "path": "@/openzfs/RHEL/_index.md",
+                  "key": "openzfs/RHEL/index"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 Rocky Linux",
+                  "children": [],
+                  "keys": [
+                    "openzfs/RHEL/zfs-root-on-rockylinux"
+                  ],
+                  "path": "@/openzfs/RHEL/zfs-root-on-rockylinux.md",
+                  "key": "openzfs/RHEL/zfs-root-on-rockylinux"
+                }
+              ],
+              "keys": [
+                "openzfs/RHEL/index",
+                "openzfs/RHEL/zfs-root-on-rockylinux"
+              ]
+            },
+            {
+              "title": "Slackware",
+              "children": [
+                {
+                  "title": "在 Slackware 中启用 ZFS 支持",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Slackware/index"
+                  ],
+                  "path": "@/openzfs/Slackware/_index.md",
+                  "key": "openzfs/Slackware/index"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 Slackware",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Slackware/zfs-on-Slackware"
+                  ],
+                  "path": "@/openzfs/Slackware/zfs-on-Slackware.md",
+                  "key": "openzfs/Slackware/zfs-on-Slackware"
+                }
+              ],
+              "keys": [
+                "openzfs/Slackware/index",
+                "openzfs/Slackware/zfs-on-Slackware"
+              ]
+            },
+            {
+              "title": "Ubuntu",
+              "children": [
+                {
+                  "title": "在 Ubuntu 中启用 ZFS 支持",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Ubuntu/index"
+                  ],
+                  "path": "@/openzfs/Ubuntu/_index.md",
+                  "key": "openzfs/Ubuntu/index"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 Ubuntu 22.04",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Ubuntu/22.04-zfs"
+                  ],
+                  "path": "@/openzfs/Ubuntu/22.04-zfs.md",
+                  "key": "openzfs/Ubuntu/22.04-zfs"
+                },
+                {
+                  "title": "在树莓派上构建以 ZFS 为根文件系统的 Ubuntu 22.04",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Ubuntu/22.04-rpi"
+                  ],
+                  "path": "@/openzfs/Ubuntu/22.04-rpi.md",
+                  "key": "openzfs/Ubuntu/22.04-rpi"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 Ubuntu 20.04",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Ubuntu/20.04-zfs"
+                  ],
+                  "path": "@/openzfs/Ubuntu/20.04-zfs.md",
+                  "key": "openzfs/Ubuntu/20.04-zfs"
+                },
+                {
+                  "title": "在树莓派上构建以 ZFS 为根文件系统的 Ubuntu 20.04",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Ubuntu/20.04-rpi"
+                  ],
+                  "path": "@/openzfs/Ubuntu/20.04-rpi.md",
+                  "key": "openzfs/Ubuntu/20.04-rpi"
+                },
+                {
+                  "title": "构建以 ZFS 为根文件系统的 Ubuntu 18.04",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Ubuntu/18.04-zfs"
+                  ],
+                  "path": "@/openzfs/Ubuntu/18.04-zfs.md",
+                  "key": "openzfs/Ubuntu/18.04-zfs"
+                }
+              ],
+              "keys": [
+                "openzfs/Ubuntu/index",
+                "openzfs/Ubuntu/22.04-zfs",
+                "openzfs/Ubuntu/22.04-rpi",
+                "openzfs/Ubuntu/20.04-zfs",
+                "openzfs/Ubuntu/20.04-rpi",
+                "openzfs/Ubuntu/18.04-zfs"
+              ]
+            }
+          ],
+          "keys": [
+            "openzfs/GettingStarted",
+            "openzfs/AlpineLinux/index",
+            "openzfs/AlpineLinux/RootonZFS",
+            "openzfs/ArchLinux/index",
+            "openzfs/ArchLinux/ArchLinuxRoot",
+            "openzfs/Debian/index",
+            "openzfs/Debian/Debian-Trixie-13",
+            "openzfs/Debian/Debian-GNU-Linux-initrd-documentation",
+            "openzfs/Debian/Debian-Bookworm-12",
+            "openzfs/Debian/Debian-Bullseye-11",
+            "openzfs/Debian/Debian-Buster-10",
+            "openzfs/Debian/Debian-Stretch-9",
+            "openzfs/Fedora/index",
+            "openzfs/Fedora/fedora-Root-on-ZFS",
+            "openzfs/FreeBSD",
+            "openzfs/NixOS/index",
+            "openzfs/NixOS/NixOS-Root-on-ZFS",
+            "openzfs/openSUSE/index",
+            "openzfs/openSUSE/zfs-on-leap",
+            "openzfs/openSUSE/zfs-on-Tumbleweed",
+            "openzfs/RHEL/index",
+            "openzfs/RHEL/zfs-root-on-rockylinux",
+            "openzfs/Slackware/index",
+            "openzfs/Slackware/zfs-on-Slackware",
+            "openzfs/Ubuntu/index",
+            "openzfs/Ubuntu/22.04-zfs",
+            "openzfs/Ubuntu/22.04-rpi",
+            "openzfs/Ubuntu/20.04-zfs",
+            "openzfs/Ubuntu/20.04-rpi",
+            "openzfs/Ubuntu/18.04-zfs"
+          ]
+        },
+        {
+          "title": "项目与社区",
+          "children": [
+            {
+              "title": "概述",
+              "children": [],
+              "keys": [
+                "openzfs/Project-and-Community"
+              ],
+              "path": "@/openzfs/Project-and-Community.md",
+              "key": "openzfs/Project-and-Community"
+            },
+            {
+              "title": "捐赠",
+              "children": [],
+              "keys": [
+                "openzfs/Project-and-Community/Donate"
+              ],
+              "path": "@/openzfs/Project-and-Community/Donate.md",
+              "key": "openzfs/Project-and-Community/Donate"
+            },
+            {
+              "title": "常见问题解答",
+              "children": [],
+              "keys": [
+                "openzfs/Project-and-Community/FAQ"
+              ],
+              "path": "@/openzfs/Project-and-Community/FAQ.md",
+              "key": "openzfs/Project-and-Community/FAQ"
+            },
+            {
+              "title": "FAQ：hole birth 缺陷",
+              "children": [],
+              "keys": [
+                "openzfs/Project-and-Community/FAQ-hole-birth"
+              ],
+              "path": "@/openzfs/Project-and-Community/FAQ-hole-birth.md",
+              "key": "openzfs/Project-and-Community/FAQ-hole-birth"
+            },
+            {
+              "title": "邮件列表",
+              "children": [],
+              "keys": [
+                "openzfs/Project-and-Community/MailingLists"
+              ],
+              "path": "@/openzfs/Project-and-Community/MailingLists.md",
+              "key": "openzfs/Project-and-Community/MailingLists"
+            },
+            {
+              "title": "签名密钥",
+              "children": [],
+              "keys": [
+                "openzfs/Project-and-Community/SigningKeys"
+              ],
+              "path": "@/openzfs/Project-and-Community/SigningKeys.md",
+              "key": "openzfs/Project-and-Community/SigningKeys"
+            },
+            {
+              "title": "问题跟踪器",
+              "children": [],
+              "keys": [],
+              "href": "https://github.com/openzfs/zfs/issues"
+            },
+            {
+              "title": "发布版本",
+              "children": [],
+              "keys": [],
+              "href": "https://github.com/openzfs/zfs/releases"
+            },
+            {
+              "title": "路线图",
+              "children": [],
+              "keys": [],
+              "href": "https://github.com/openzfs/zfs/milestones"
+            }
+          ],
+          "keys": [
+            "openzfs/Project-and-Community",
+            "openzfs/Project-and-Community/Donate",
+            "openzfs/Project-and-Community/FAQ",
+            "openzfs/Project-and-Community/FAQ-hole-birth",
+            "openzfs/Project-and-Community/MailingLists",
+            "openzfs/Project-and-Community/SigningKeys"
+          ]
+        },
+        {
+          "title": "开发资源",
+          "children": [
+            {
+              "title": "自定义软件包",
+              "children": [],
+              "keys": [
+                "openzfs/DeveloperResources/CustomPackages"
+              ],
+              "path": "@/openzfs/DeveloperResources/CustomPackages.md",
+              "key": "openzfs/DeveloperResources/CustomPackages"
+            },
+            {
+              "title": "构建 ZFS",
+              "children": [],
+              "keys": [
+                "openzfs/DeveloperResources/BuildingZFS"
+              ],
+              "path": "@/openzfs/DeveloperResources/BuildingZFS.md",
+              "key": "openzfs/DeveloperResources/BuildingZFS"
+            },
+            {
+              "title": "开发资源",
+              "children": [],
+              "keys": [
+                "openzfs/Project-and-Community/Developer_resources"
+              ],
+              "path": "@/openzfs/Project-and-Community/Developer_resources.md",
+              "key": "openzfs/Project-and-Community/Developer_resources"
+            },
+            {
+              "title": "Git 和 GitHub 入门指南（ZoL 版）",
+              "children": [],
+              "keys": [
+                "openzfs/DeveloperResources/Git-and-GitHub"
+              ],
+              "path": "@/openzfs/DeveloperResources/Git-and-GitHub.md",
+              "key": "openzfs/DeveloperResources/Git-and-GitHub"
+            }
+          ],
+          "keys": [
+            "openzfs/DeveloperResources/CustomPackages",
+            "openzfs/DeveloperResources/BuildingZFS",
+            "openzfs/Project-and-Community/Developer_resources",
+            "openzfs/DeveloperResources/Git-and-GitHub"
+          ]
+        },
+        {
+          "title": "性能调优",
+          "children": [
+            {
+              "title": "硬件",
+              "children": [],
+              "keys": [
+                "openzfs/Performance-Tuning/Hardware"
+              ],
+              "path": "@/openzfs/Performance-Tuning/Hardware.md",
+              "key": "openzfs/Performance-Tuning/Hardware"
+            },
+            {
+              "title": "工作负载调优",
+              "children": [],
+              "keys": [
+                "openzfs/Performance-Tuning/WorkloadTuning"
+              ],
+              "path": "@/openzfs/Performance-Tuning/WorkloadTuning.md",
+              "key": "openzfs/Performance-Tuning/WorkloadTuning"
+            },
+            {
+              "title": "OpenZFS 事务延迟",
+              "children": [],
+              "keys": [
+                "openzfs/Performance-Tuning/Transaction-Delay"
+              ],
+              "path": "@/openzfs/Performance-Tuning/Transaction-Delay.md",
+              "key": "openzfs/Performance-Tuning/Transaction-Delay"
+            },
+            {
+              "title": "ZFS I/O (ZIO) 调度器",
+              "children": [],
+              "keys": [
+                "openzfs/Performance-Tuning/ZIO-Scheduler"
+              ],
+              "path": "@/openzfs/Performance-Tuning/ZIO-Scheduler.md",
+              "key": "openzfs/Performance-Tuning/ZIO-Scheduler"
+            }
+          ],
+          "keys": [
+            "openzfs/Performance-Tuning/Hardware",
+            "openzfs/Performance-Tuning/WorkloadTuning",
+            "openzfs/Performance-Tuning/Transaction-Delay",
+            "openzfs/Performance-Tuning/ZIO-Scheduler"
+          ]
+        },
+        {
+          "title": "基础概念",
+          "children": [
+            {
+              "title": "概述",
+              "children": [],
+              "keys": [
+                "openzfs/Basic-Concepts/index"
+              ],
+              "path": "@/openzfs/Basic-Concepts/_index.md",
+              "key": "openzfs/Basic-Concepts/index"
+            },
+            {
+              "title": "写时复制",
+              "children": [],
+              "keys": [
+                "openzfs/Basic-Concepts/Copy-on-write"
+              ],
+              "path": "@/openzfs/Basic-Concepts/Copy-on-write.md",
+              "key": "openzfs/Basic-Concepts/Copy-on-write"
+            },
+            {
+              "title": "存储池结构（Pool Structure）",
+              "children": [
+                {
+                  "title": "存储池结构概述",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Pool-Structure/index"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Pool-Structure/_index.md",
+                  "key": "openzfs/Basic-Concepts/Pool-Structure/index"
+                },
+                {
+                  "title": "虚拟设备（VDEV）",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Pool-Structure/VDEV"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Pool-Structure/VDEV.md",
+                  "key": "openzfs/Basic-Concepts/Pool-Structure/VDEV"
+                },
+                {
+                  "title": "RAIDZ (ZFS RAID)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Pool-Structure/RAIDZ"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Pool-Structure/RAIDZ.md",
+                  "key": "openzfs/Basic-Concepts/Pool-Structure/RAIDZ"
+                },
+                {
+                  "title": "分布式 RAID (dRAID)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Pool-Structure/dRAID-Howto"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Pool-Structure/dRAID-Howto.md",
+                  "key": "openzfs/Basic-Concepts/Pool-Structure/dRAID-Howto"
+                },
+                {
+                  "title": "缓存与辅助设备",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Pool-Structure/Caching"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Pool-Structure/Caching.md",
+                  "key": "openzfs/Basic-Concepts/Pool-Structure/Caching"
+                },
+                {
+                  "title": "特殊 vdev",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Pool-Structure/Special-vdev"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Pool-Structure/Special-vdev.md",
+                  "key": "openzfs/Basic-Concepts/Pool-Structure/Special-vdev"
+                },
+                {
+                  "title": "更改存储池布局",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Pool-Structure/Changing-Pool-Layout"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Pool-Structure/Changing-Pool-Layout.md",
+                  "key": "openzfs/Basic-Concepts/Pool-Structure/Changing-Pool-Layout"
+                },
+                {
+                  "title": "特性标志",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Pool-Structure/Feature-Flags"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Pool-Structure/Feature-Flags.md",
+                  "key": "openzfs/Basic-Concepts/Pool-Structure/Feature-Flags"
+                }
+              ],
+              "keys": [
+                "openzfs/Basic-Concepts/Pool-Structure/index",
+                "openzfs/Basic-Concepts/Pool-Structure/VDEV",
+                "openzfs/Basic-Concepts/Pool-Structure/RAIDZ",
+                "openzfs/Basic-Concepts/Pool-Structure/dRAID-Howto",
+                "openzfs/Basic-Concepts/Pool-Structure/Caching",
+                "openzfs/Basic-Concepts/Pool-Structure/Special-vdev",
+                "openzfs/Basic-Concepts/Pool-Structure/Changing-Pool-Layout",
+                "openzfs/Basic-Concepts/Pool-Structure/Feature-Flags"
+              ]
+            },
+            {
+              "title": "数据集（Datasets）",
+              "children": [
+                {
+                  "title": "数据集概述",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Datasets/index"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Datasets/_index.md",
+                  "key": "openzfs/Basic-Concepts/Datasets/index"
+                },
+                {
+                  "title": "数据集与属性",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Datasets/Datasets-and-Properties"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Datasets/Datasets-and-Properties.md",
+                  "key": "openzfs/Basic-Concepts/Datasets/Datasets-and-Properties"
+                },
+                {
+                  "title": "ZVOL",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Datasets/ZVOLs"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Datasets/ZVOLs.md",
+                  "key": "openzfs/Basic-Concepts/Datasets/ZVOLs"
+                },
+                {
+                  "title": "快照、克隆与书签",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Datasets/Snapshots-and-Clones"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Datasets/Snapshots-and-Clones.md",
+                  "key": "openzfs/Basic-Concepts/Datasets/Snapshots-and-Clones"
+                },
+                {
+                  "title": "配额与预留",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Datasets/Quotas-and-Reservations"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Datasets/Quotas-and-Reservations.md",
+                  "key": "openzfs/Basic-Concepts/Datasets/Quotas-and-Reservations"
+                },
+                {
+                  "title": "ACL 与扩展属性",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Datasets/ACLs"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Datasets/ACLs.md",
+                  "key": "openzfs/Basic-Concepts/Datasets/ACLs"
+                }
+              ],
+              "keys": [
+                "openzfs/Basic-Concepts/Datasets/index",
+                "openzfs/Basic-Concepts/Datasets/Datasets-and-Properties",
+                "openzfs/Basic-Concepts/Datasets/ZVOLs",
+                "openzfs/Basic-Concepts/Datasets/Snapshots-and-Clones",
+                "openzfs/Basic-Concepts/Datasets/Quotas-and-Reservations",
+                "openzfs/Basic-Concepts/Datasets/ACLs"
+              ]
+            },
+            {
+              "title": "数据存储（Data Storage）",
+              "children": [
+                {
+                  "title": "数据存储概述",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Data-Storage/index"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Data-Storage/_index.md",
+                  "key": "openzfs/Basic-Concepts/Data-Storage/index"
+                },
+                {
+                  "title": "ZFS 的校验和及其用途",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Data-Storage/Checksums"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Data-Storage/Checksums.md",
+                  "key": "openzfs/Basic-Concepts/Data-Storage/Checksums"
+                },
+                {
+                  "title": "压缩",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Data-Storage/Compression"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Data-Storage/Compression.md",
+                  "key": "openzfs/Basic-Concepts/Data-Storage/Compression"
+                },
+                {
+                  "title": "去重",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Data-Storage/Deduplication"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Data-Storage/Deduplication.md",
+                  "key": "openzfs/Basic-Concepts/Data-Storage/Deduplication"
+                },
+                {
+                  "title": "块克隆",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Data-Storage/Block-Cloning"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Data-Storage/Block-Cloning.md",
+                  "key": "openzfs/Basic-Concepts/Data-Storage/Block-Cloning"
+                },
+                {
+                  "title": "原生加密",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Data-Storage/Encryption"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Data-Storage/Encryption.md",
+                  "key": "openzfs/Basic-Concepts/Data-Storage/Encryption"
+                }
+              ],
+              "keys": [
+                "openzfs/Basic-Concepts/Data-Storage/index",
+                "openzfs/Basic-Concepts/Data-Storage/Checksums",
+                "openzfs/Basic-Concepts/Data-Storage/Compression",
+                "openzfs/Basic-Concepts/Data-Storage/Deduplication",
+                "openzfs/Basic-Concepts/Data-Storage/Block-Cloning",
+                "openzfs/Basic-Concepts/Data-Storage/Encryption"
+              ]
+            },
+            {
+              "title": "操作（Operations）",
+              "children": [
+                {
+                  "title": "操作概述",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Operations/index"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Operations/_index.md",
+                  "key": "openzfs/Basic-Concepts/Operations/index"
+                },
+                {
+                  "title": "发送与接收",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Operations/Send-and-Receive"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Operations/Send-and-Receive.md",
+                  "key": "openzfs/Basic-Concepts/Operations/Send-and-Receive"
+                },
+                {
+                  "title": "Scrub 与 resilver",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Operations/Scrub-and-Resilver"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Operations/Scrub-and-Resilver.md",
+                  "key": "openzfs/Basic-Concepts/Operations/Scrub-and-Resilver"
+                },
+                {
+                  "title": "TRIM",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Operations/TRIM"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Operations/TRIM.md",
+                  "key": "openzfs/Basic-Concepts/Operations/TRIM"
+                },
+                {
+                  "title": "共享数据集",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Operations/Sharing"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Operations/Sharing.md",
+                  "key": "openzfs/Basic-Concepts/Operations/Sharing"
+                },
+                {
+                  "title": "委托管理",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Operations/Delegated-Administration"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Operations/Delegated-Administration.md",
+                  "key": "openzfs/Basic-Concepts/Operations/Delegated-Administration"
+                },
+                {
+                  "title": "启动时的存储池",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Operations/Boot-Process"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Operations/Boot-Process.md",
+                  "key": "openzfs/Basic-Concepts/Operations/Boot-Process"
+                },
+                {
+                  "title": "故障排除",
+                  "children": [],
+                  "keys": [
+                    "openzfs/Basic-Concepts/Operations/Troubleshooting"
+                  ],
+                  "path": "@/openzfs/Basic-Concepts/Operations/Troubleshooting.md",
+                  "key": "openzfs/Basic-Concepts/Operations/Troubleshooting"
+                }
+              ],
+              "keys": [
+                "openzfs/Basic-Concepts/Operations/index",
+                "openzfs/Basic-Concepts/Operations/Send-and-Receive",
+                "openzfs/Basic-Concepts/Operations/Scrub-and-Resilver",
+                "openzfs/Basic-Concepts/Operations/TRIM",
+                "openzfs/Basic-Concepts/Operations/Sharing",
+                "openzfs/Basic-Concepts/Operations/Delegated-Administration",
+                "openzfs/Basic-Concepts/Operations/Boot-Process",
+                "openzfs/Basic-Concepts/Operations/Troubleshooting"
+              ]
+            }
+          ],
+          "keys": [
+            "openzfs/Basic-Concepts/index",
+            "openzfs/Basic-Concepts/Copy-on-write",
+            "openzfs/Basic-Concepts/Pool-Structure/index",
+            "openzfs/Basic-Concepts/Pool-Structure/VDEV",
+            "openzfs/Basic-Concepts/Pool-Structure/RAIDZ",
+            "openzfs/Basic-Concepts/Pool-Structure/dRAID-Howto",
+            "openzfs/Basic-Concepts/Pool-Structure/Caching",
+            "openzfs/Basic-Concepts/Pool-Structure/Special-vdev",
+            "openzfs/Basic-Concepts/Pool-Structure/Changing-Pool-Layout",
+            "openzfs/Basic-Concepts/Pool-Structure/Feature-Flags",
+            "openzfs/Basic-Concepts/Datasets/index",
+            "openzfs/Basic-Concepts/Datasets/Datasets-and-Properties",
+            "openzfs/Basic-Concepts/Datasets/ZVOLs",
+            "openzfs/Basic-Concepts/Datasets/Snapshots-and-Clones",
+            "openzfs/Basic-Concepts/Datasets/Quotas-and-Reservations",
+            "openzfs/Basic-Concepts/Datasets/ACLs",
+            "openzfs/Basic-Concepts/Data-Storage/index",
+            "openzfs/Basic-Concepts/Data-Storage/Checksums",
+            "openzfs/Basic-Concepts/Data-Storage/Compression",
+            "openzfs/Basic-Concepts/Data-Storage/Deduplication",
+            "openzfs/Basic-Concepts/Data-Storage/Block-Cloning",
+            "openzfs/Basic-Concepts/Data-Storage/Encryption",
+            "openzfs/Basic-Concepts/Operations/index",
+            "openzfs/Basic-Concepts/Operations/Send-and-Receive",
+            "openzfs/Basic-Concepts/Operations/Scrub-and-Resilver",
+            "openzfs/Basic-Concepts/Operations/TRIM",
+            "openzfs/Basic-Concepts/Operations/Sharing",
+            "openzfs/Basic-Concepts/Operations/Delegated-Administration",
+            "openzfs/Basic-Concepts/Operations/Boot-Process",
+            "openzfs/Basic-Concepts/Operations/Troubleshooting"
+          ]
+        },
+        {
+          "title": "手册页",
+          "children": [
+            {
+              "title": "用户命令（User Commands (1)）",
+              "children": [
+                {
+                  "title": "cstyle(1)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/1/cstyle.1"
+                  ],
+                  "path": "@/openzfs/man/1/cstyle.1.md",
+                  "key": "openzfs/man/1/cstyle.1"
+                },
+                {
+                  "title": "dbufstat(1)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/1/dbufstat.1"
+                  ],
+                  "path": "@/openzfs/man/1/dbufstat.1.md",
+                  "key": "openzfs/man/1/dbufstat.1"
+                },
+                {
+                  "title": "raidz_test(1)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/1/raidz_test.1"
+                  ],
+                  "path": "@/openzfs/man/1/raidz_test.1.md",
+                  "key": "openzfs/man/1/raidz_test.1"
+                },
+                {
+                  "title": "test-runner(1)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/1/test-runner.1"
+                  ],
+                  "path": "@/openzfs/man/1/test-runner.1.md",
+                  "key": "openzfs/man/1/test-runner.1"
+                },
+                {
+                  "title": "zarcstat(1)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/1/zarcstat.1"
+                  ],
+                  "path": "@/openzfs/man/1/zarcstat.1.md",
+                  "key": "openzfs/man/1/zarcstat.1"
+                },
+                {
+                  "title": "zarcsummary(1)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/1/zarcsummary.1"
+                  ],
+                  "path": "@/openzfs/man/1/zarcsummary.1.md",
+                  "key": "openzfs/man/1/zarcsummary.1"
+                },
+                {
+                  "title": "zhack(1)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/1/zhack.1"
+                  ],
+                  "path": "@/openzfs/man/1/zhack.1.md",
+                  "key": "openzfs/man/1/zhack.1"
+                },
+                {
+                  "title": "zilstat(1)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/1/zilstat.1"
+                  ],
+                  "path": "@/openzfs/man/1/zilstat.1.md",
+                  "key": "openzfs/man/1/zilstat.1"
+                },
+                {
+                  "title": "ztest(1)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/1/ztest.1"
+                  ],
+                  "path": "@/openzfs/man/1/ztest.1.md",
+                  "key": "openzfs/man/1/ztest.1"
+                },
+                {
+                  "title": "zvol_wait(1)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/1/zvol_wait.1"
+                  ],
+                  "path": "@/openzfs/man/1/zvol_wait.1.md",
+                  "key": "openzfs/man/1/zvol_wait.1"
+                }
+              ],
+              "keys": [
+                "openzfs/man/1/cstyle.1",
+                "openzfs/man/1/dbufstat.1",
+                "openzfs/man/1/raidz_test.1",
+                "openzfs/man/1/test-runner.1",
+                "openzfs/man/1/zarcstat.1",
+                "openzfs/man/1/zarcsummary.1",
+                "openzfs/man/1/zhack.1",
+                "openzfs/man/1/zilstat.1",
+                "openzfs/man/1/ztest.1",
+                "openzfs/man/1/zvol_wait.1"
+              ]
+            },
+            {
+              "title": "设备及特殊文件（Devices and Special Files (4)）",
+              "children": [
+                {
+                  "title": "spl(4)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/4/spl.4"
+                  ],
+                  "path": "@/openzfs/man/4/spl.4.md",
+                  "key": "openzfs/man/4/spl.4"
+                },
+                {
+                  "title": "zfs(4)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/4/zfs.4"
+                  ],
+                  "path": "@/openzfs/man/4/zfs.4.md",
+                  "key": "openzfs/man/4/zfs.4"
+                }
+              ],
+              "keys": [
+                "openzfs/man/4/spl.4",
+                "openzfs/man/4/zfs.4"
+              ]
+            },
+            {
+              "title": "文件格式（File Formats (5)）",
+              "children": [
+                {
+                  "title": "vdev_id.conf(5)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/5/vdev_id.conf.5"
+                  ],
+                  "path": "@/openzfs/man/5/vdev_id.conf.5.md",
+                  "key": "openzfs/man/5/vdev_id.conf.5"
+                }
+              ],
+              "keys": [
+                "openzfs/man/5/vdev_id.conf.5"
+              ]
+            },
+            {
+              "title": "杂项（Miscellaneous (7)）",
+              "children": [
+                {
+                  "title": "dracut.zfs(7)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/7/dracut.zfs.7"
+                  ],
+                  "path": "@/openzfs/man/7/dracut.zfs.7.md",
+                  "key": "openzfs/man/7/dracut.zfs.7"
+                },
+                {
+                  "title": "vdevprops(7)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/7/vdevprops.7"
+                  ],
+                  "path": "@/openzfs/man/7/vdevprops.7.md",
+                  "key": "openzfs/man/7/vdevprops.7"
+                },
+                {
+                  "title": "zfsconcepts(7)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/7/zfsconcepts.7"
+                  ],
+                  "path": "@/openzfs/man/7/zfsconcepts.7.md",
+                  "key": "openzfs/man/7/zfsconcepts.7"
+                },
+                {
+                  "title": "zfsprops(7)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/7/zfsprops.7"
+                  ],
+                  "path": "@/openzfs/man/7/zfsprops.7.md",
+                  "key": "openzfs/man/7/zfsprops.7"
+                },
+                {
+                  "title": "zpool-features(7)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/7/zpool-features.7"
+                  ],
+                  "path": "@/openzfs/man/7/zpool-features.7.md",
+                  "key": "openzfs/man/7/zpool-features.7"
+                },
+                {
+                  "title": "zpoolconcepts(7)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/7/zpoolconcepts.7"
+                  ],
+                  "path": "@/openzfs/man/7/zpoolconcepts.7.md",
+                  "key": "openzfs/man/7/zpoolconcepts.7"
+                },
+                {
+                  "title": "zpoolprops(7)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/7/zpoolprops.7"
+                  ],
+                  "path": "@/openzfs/man/7/zpoolprops.7.md",
+                  "key": "openzfs/man/7/zpoolprops.7"
+                }
+              ],
+              "keys": [
+                "openzfs/man/7/dracut.zfs.7",
+                "openzfs/man/7/vdevprops.7",
+                "openzfs/man/7/zfsconcepts.7",
+                "openzfs/man/7/zfsprops.7",
+                "openzfs/man/7/zpool-features.7",
+                "openzfs/man/7/zpoolconcepts.7",
+                "openzfs/man/7/zpoolprops.7"
+              ]
+            },
+            {
+              "title": "系统管理命令（System Administration (8)）",
+              "children": [
+                {
+                  "title": "fsck.zfs(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/fsck.zfs.8"
+                  ],
+                  "path": "@/openzfs/man/8/fsck.zfs.8.md",
+                  "key": "openzfs/man/8/fsck.zfs.8"
+                },
+                {
+                  "title": "mount.zfs(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/mount.zfs.8"
+                  ],
+                  "path": "@/openzfs/man/8/mount.zfs.8.md",
+                  "key": "openzfs/man/8/mount.zfs.8"
+                },
+                {
+                  "title": "pam_zfs_key(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/pam_zfs_key.8"
+                  ],
+                  "path": "@/openzfs/man/8/pam_zfs_key.8.md",
+                  "key": "openzfs/man/8/pam_zfs_key.8"
+                },
+                {
+                  "title": "vdev_id(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/vdev_id.8"
+                  ],
+                  "path": "@/openzfs/man/8/vdev_id.8.md",
+                  "key": "openzfs/man/8/vdev_id.8"
+                },
+                {
+                  "title": "zdb(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zdb.8"
+                  ],
+                  "path": "@/openzfs/man/8/zdb.8.md",
+                  "key": "openzfs/man/8/zdb.8"
+                },
+                {
+                  "title": "zed(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zed.8"
+                  ],
+                  "path": "@/openzfs/man/8/zed.8.md",
+                  "key": "openzfs/man/8/zed.8"
+                },
+                {
+                  "title": "zfs(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs.8.md",
+                  "key": "openzfs/man/8/zfs.8"
+                },
+                {
+                  "title": "zfs-allow(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-allow.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-allow.8.md",
+                  "key": "openzfs/man/8/zfs-allow.8"
+                },
+                {
+                  "title": "zfs-bookmark(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-bookmark.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-bookmark.8.md",
+                  "key": "openzfs/man/8/zfs-bookmark.8"
+                },
+                {
+                  "title": "zfs-clone(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-clone.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-clone.8.md",
+                  "key": "openzfs/man/8/zfs-clone.8"
+                },
+                {
+                  "title": "zfs-create(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-create.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-create.8.md",
+                  "key": "openzfs/man/8/zfs-create.8"
+                },
+                {
+                  "title": "zfs-destroy(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-destroy.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-destroy.8.md",
+                  "key": "openzfs/man/8/zfs-destroy.8"
+                },
+                {
+                  "title": "zfs-diff(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-diff.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-diff.8.md",
+                  "key": "openzfs/man/8/zfs-diff.8"
+                },
+                {
+                  "title": "zfs-hold(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-hold.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-hold.8.md",
+                  "key": "openzfs/man/8/zfs-hold.8"
+                },
+                {
+                  "title": "zfs-jail(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-jail.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-jail.8.md",
+                  "key": "openzfs/man/8/zfs-jail.8"
+                },
+                {
+                  "title": "zfs-list(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-list.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-list.8.md",
+                  "key": "openzfs/man/8/zfs-list.8"
+                },
+                {
+                  "title": "zfs-load-key(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-load-key.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-load-key.8.md",
+                  "key": "openzfs/man/8/zfs-load-key.8"
+                },
+                {
+                  "title": "zfs-mount(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-mount.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-mount.8.md",
+                  "key": "openzfs/man/8/zfs-mount.8"
+                },
+                {
+                  "title": "zfs-mount-generator(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-mount-generator.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-mount-generator.8.md",
+                  "key": "openzfs/man/8/zfs-mount-generator.8"
+                },
+                {
+                  "title": "zfs-program(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-program.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-program.8.md",
+                  "key": "openzfs/man/8/zfs-program.8"
+                },
+                {
+                  "title": "zfs-project(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-project.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-project.8.md",
+                  "key": "openzfs/man/8/zfs-project.8"
+                },
+                {
+                  "title": "zfs-promote(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-promote.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-promote.8.md",
+                  "key": "openzfs/man/8/zfs-promote.8"
+                },
+                {
+                  "title": "zfs-receive(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-receive.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-receive.8.md",
+                  "key": "openzfs/man/8/zfs-receive.8"
+                },
+                {
+                  "title": "zfs-rename(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-rename.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-rename.8.md",
+                  "key": "openzfs/man/8/zfs-rename.8"
+                },
+                {
+                  "title": "zfs-rewrite(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-rewrite.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-rewrite.8.md",
+                  "key": "openzfs/man/8/zfs-rewrite.8"
+                },
+                {
+                  "title": "zfs-rollback(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-rollback.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-rollback.8.md",
+                  "key": "openzfs/man/8/zfs-rollback.8"
+                },
+                {
+                  "title": "zfs-send(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-send.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-send.8.md",
+                  "key": "openzfs/man/8/zfs-send.8"
+                },
+                {
+                  "title": "zfs-set(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-set.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-set.8.md",
+                  "key": "openzfs/man/8/zfs-set.8"
+                },
+                {
+                  "title": "zfs-share(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-share.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-share.8.md",
+                  "key": "openzfs/man/8/zfs-share.8"
+                },
+                {
+                  "title": "zfs-snapshot(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-snapshot.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-snapshot.8.md",
+                  "key": "openzfs/man/8/zfs-snapshot.8"
+                },
+                {
+                  "title": "zfs-upgrade(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-upgrade.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-upgrade.8.md",
+                  "key": "openzfs/man/8/zfs-upgrade.8"
+                },
+                {
+                  "title": "zfs-userspace(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-userspace.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-userspace.8.md",
+                  "key": "openzfs/man/8/zfs-userspace.8"
+                },
+                {
+                  "title": "zfs-wait(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-wait.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-wait.8.md",
+                  "key": "openzfs/man/8/zfs-wait.8"
+                },
+                {
+                  "title": "zfs-zone(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs-zone.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs-zone.8.md",
+                  "key": "openzfs/man/8/zfs-zone.8"
+                },
+                {
+                  "title": "zfs_ids_to_path(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs_ids_to_path.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs_ids_to_path.8.md",
+                  "key": "openzfs/man/8/zfs_ids_to_path.8"
+                },
+                {
+                  "title": "zfs_prepare_disk(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zfs_prepare_disk.8"
+                  ],
+                  "path": "@/openzfs/man/8/zfs_prepare_disk.8.md",
+                  "key": "openzfs/man/8/zfs_prepare_disk.8"
+                },
+                {
+                  "title": "zgenhostid(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zgenhostid.8"
+                  ],
+                  "path": "@/openzfs/man/8/zgenhostid.8.md",
+                  "key": "openzfs/man/8/zgenhostid.8"
+                },
+                {
+                  "title": "zinject(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zinject.8"
+                  ],
+                  "path": "@/openzfs/man/8/zinject.8.md",
+                  "key": "openzfs/man/8/zinject.8"
+                },
+                {
+                  "title": "zpool(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool.8.md",
+                  "key": "openzfs/man/8/zpool.8"
+                },
+                {
+                  "title": "zpool-add(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-add.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-add.8.md",
+                  "key": "openzfs/man/8/zpool-add.8"
+                },
+                {
+                  "title": "zpool-attach(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-attach.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-attach.8.md",
+                  "key": "openzfs/man/8/zpool-attach.8"
+                },
+                {
+                  "title": "zpool-checkpoint(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-checkpoint.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-checkpoint.8.md",
+                  "key": "openzfs/man/8/zpool-checkpoint.8"
+                },
+                {
+                  "title": "zpool-clear(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-clear.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-clear.8.md",
+                  "key": "openzfs/man/8/zpool-clear.8"
+                },
+                {
+                  "title": "zpool-condense(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-condense.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-condense.8.md",
+                  "key": "openzfs/man/8/zpool-condense.8"
+                },
+                {
+                  "title": "zpool-create(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-create.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-create.8.md",
+                  "key": "openzfs/man/8/zpool-create.8"
+                },
+                {
+                  "title": "zpool-ddtprune(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-ddtprune.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-ddtprune.8.md",
+                  "key": "openzfs/man/8/zpool-ddtprune.8"
+                },
+                {
+                  "title": "zpool-destroy(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-destroy.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-destroy.8.md",
+                  "key": "openzfs/man/8/zpool-destroy.8"
+                },
+                {
+                  "title": "zpool-detach(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-detach.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-detach.8.md",
+                  "key": "openzfs/man/8/zpool-detach.8"
+                },
+                {
+                  "title": "zpool-events(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-events.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-events.8.md",
+                  "key": "openzfs/man/8/zpool-events.8"
+                },
+                {
+                  "title": "zpool-export(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-export.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-export.8.md",
+                  "key": "openzfs/man/8/zpool-export.8"
+                },
+                {
+                  "title": "zpool-get(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-get.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-get.8.md",
+                  "key": "openzfs/man/8/zpool-get.8"
+                },
+                {
+                  "title": "zpool-history(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-history.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-history.8.md",
+                  "key": "openzfs/man/8/zpool-history.8"
+                },
+                {
+                  "title": "zpool-import(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-import.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-import.8.md",
+                  "key": "openzfs/man/8/zpool-import.8"
+                },
+                {
+                  "title": "zpool-initialize(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-initialize.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-initialize.8.md",
+                  "key": "openzfs/man/8/zpool-initialize.8"
+                },
+                {
+                  "title": "zpool-iostat(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-iostat.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-iostat.8.md",
+                  "key": "openzfs/man/8/zpool-iostat.8"
+                },
+                {
+                  "title": "zpool-labelclear(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-labelclear.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-labelclear.8.md",
+                  "key": "openzfs/man/8/zpool-labelclear.8"
+                },
+                {
+                  "title": "zpool-list(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-list.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-list.8.md",
+                  "key": "openzfs/man/8/zpool-list.8"
+                },
+                {
+                  "title": "zpool-offline(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-offline.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-offline.8.md",
+                  "key": "openzfs/man/8/zpool-offline.8"
+                },
+                {
+                  "title": "zpool-prefetch(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-prefetch.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-prefetch.8.md",
+                  "key": "openzfs/man/8/zpool-prefetch.8"
+                },
+                {
+                  "title": "zpool-reguid(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-reguid.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-reguid.8.md",
+                  "key": "openzfs/man/8/zpool-reguid.8"
+                },
+                {
+                  "title": "zpool-remove(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-remove.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-remove.8.md",
+                  "key": "openzfs/man/8/zpool-remove.8"
+                },
+                {
+                  "title": "zpool-reopen(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-reopen.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-reopen.8.md",
+                  "key": "openzfs/man/8/zpool-reopen.8"
+                },
+                {
+                  "title": "zpool-replace(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-replace.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-replace.8.md",
+                  "key": "openzfs/man/8/zpool-replace.8"
+                },
+                {
+                  "title": "zpool-resilver(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-resilver.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-resilver.8.md",
+                  "key": "openzfs/man/8/zpool-resilver.8"
+                },
+                {
+                  "title": "zpool-scrub(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-scrub.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-scrub.8.md",
+                  "key": "openzfs/man/8/zpool-scrub.8"
+                },
+                {
+                  "title": "zpool-split(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-split.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-split.8.md",
+                  "key": "openzfs/man/8/zpool-split.8"
+                },
+                {
+                  "title": "zpool-status(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-status.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-status.8.md",
+                  "key": "openzfs/man/8/zpool-status.8"
+                },
+                {
+                  "title": "zpool-sync(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-sync.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-sync.8.md",
+                  "key": "openzfs/man/8/zpool-sync.8"
+                },
+                {
+                  "title": "zpool-trim(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-trim.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-trim.8.md",
+                  "key": "openzfs/man/8/zpool-trim.8"
+                },
+                {
+                  "title": "zpool-upgrade(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-upgrade.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-upgrade.8.md",
+                  "key": "openzfs/man/8/zpool-upgrade.8"
+                },
+                {
+                  "title": "zpool-wait(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool-wait.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool-wait.8.md",
+                  "key": "openzfs/man/8/zpool-wait.8"
+                },
+                {
+                  "title": "zpool_influxdb(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zpool_influxdb.8"
+                  ],
+                  "path": "@/openzfs/man/8/zpool_influxdb.8.md",
+                  "key": "openzfs/man/8/zpool_influxdb.8"
+                },
+                {
+                  "title": "zstream(8)",
+                  "children": [],
+                  "keys": [
+                    "openzfs/man/8/zstream.8"
+                  ],
+                  "path": "@/openzfs/man/8/zstream.8.md",
+                  "key": "openzfs/man/8/zstream.8"
+                }
+              ],
+              "keys": [
+                "openzfs/man/8/fsck.zfs.8",
+                "openzfs/man/8/mount.zfs.8",
+                "openzfs/man/8/pam_zfs_key.8",
+                "openzfs/man/8/vdev_id.8",
+                "openzfs/man/8/zdb.8",
+                "openzfs/man/8/zed.8",
+                "openzfs/man/8/zfs.8",
+                "openzfs/man/8/zfs-allow.8",
+                "openzfs/man/8/zfs-bookmark.8",
+                "openzfs/man/8/zfs-clone.8",
+                "openzfs/man/8/zfs-create.8",
+                "openzfs/man/8/zfs-destroy.8",
+                "openzfs/man/8/zfs-diff.8",
+                "openzfs/man/8/zfs-hold.8",
+                "openzfs/man/8/zfs-jail.8",
+                "openzfs/man/8/zfs-list.8",
+                "openzfs/man/8/zfs-load-key.8",
+                "openzfs/man/8/zfs-mount.8",
+                "openzfs/man/8/zfs-mount-generator.8",
+                "openzfs/man/8/zfs-program.8",
+                "openzfs/man/8/zfs-project.8",
+                "openzfs/man/8/zfs-promote.8",
+                "openzfs/man/8/zfs-receive.8",
+                "openzfs/man/8/zfs-rename.8",
+                "openzfs/man/8/zfs-rewrite.8",
+                "openzfs/man/8/zfs-rollback.8",
+                "openzfs/man/8/zfs-send.8",
+                "openzfs/man/8/zfs-set.8",
+                "openzfs/man/8/zfs-share.8",
+                "openzfs/man/8/zfs-snapshot.8",
+                "openzfs/man/8/zfs-upgrade.8",
+                "openzfs/man/8/zfs-userspace.8",
+                "openzfs/man/8/zfs-wait.8",
+                "openzfs/man/8/zfs-zone.8",
+                "openzfs/man/8/zfs_ids_to_path.8",
+                "openzfs/man/8/zfs_prepare_disk.8",
+                "openzfs/man/8/zgenhostid.8",
+                "openzfs/man/8/zinject.8",
+                "openzfs/man/8/zpool.8",
+                "openzfs/man/8/zpool-add.8",
+                "openzfs/man/8/zpool-attach.8",
+                "openzfs/man/8/zpool-checkpoint.8",
+                "openzfs/man/8/zpool-clear.8",
+                "openzfs/man/8/zpool-condense.8",
+                "openzfs/man/8/zpool-create.8",
+                "openzfs/man/8/zpool-ddtprune.8",
+                "openzfs/man/8/zpool-destroy.8",
+                "openzfs/man/8/zpool-detach.8",
+                "openzfs/man/8/zpool-events.8",
+                "openzfs/man/8/zpool-export.8",
+                "openzfs/man/8/zpool-get.8",
+                "openzfs/man/8/zpool-history.8",
+                "openzfs/man/8/zpool-import.8",
+                "openzfs/man/8/zpool-initialize.8",
+                "openzfs/man/8/zpool-iostat.8",
+                "openzfs/man/8/zpool-labelclear.8",
+                "openzfs/man/8/zpool-list.8",
+                "openzfs/man/8/zpool-offline.8",
+                "openzfs/man/8/zpool-prefetch.8",
+                "openzfs/man/8/zpool-reguid.8",
+                "openzfs/man/8/zpool-remove.8",
+                "openzfs/man/8/zpool-reopen.8",
+                "openzfs/man/8/zpool-replace.8",
+                "openzfs/man/8/zpool-resilver.8",
+                "openzfs/man/8/zpool-scrub.8",
+                "openzfs/man/8/zpool-split.8",
+                "openzfs/man/8/zpool-status.8",
+                "openzfs/man/8/zpool-sync.8",
+                "openzfs/man/8/zpool-trim.8",
+                "openzfs/man/8/zpool-upgrade.8",
+                "openzfs/man/8/zpool-wait.8",
+                "openzfs/man/8/zpool_influxdb.8",
+                "openzfs/man/8/zstream.8"
+              ]
+            }
+          ],
+          "keys": [
+            "openzfs/man/1/cstyle.1",
+            "openzfs/man/1/dbufstat.1",
+            "openzfs/man/1/raidz_test.1",
+            "openzfs/man/1/test-runner.1",
+            "openzfs/man/1/zarcstat.1",
+            "openzfs/man/1/zarcsummary.1",
+            "openzfs/man/1/zhack.1",
+            "openzfs/man/1/zilstat.1",
+            "openzfs/man/1/ztest.1",
+            "openzfs/man/1/zvol_wait.1",
+            "openzfs/man/4/spl.4",
+            "openzfs/man/4/zfs.4",
+            "openzfs/man/5/vdev_id.conf.5",
+            "openzfs/man/7/dracut.zfs.7",
+            "openzfs/man/7/vdevprops.7",
+            "openzfs/man/7/zfsconcepts.7",
+            "openzfs/man/7/zfsprops.7",
+            "openzfs/man/7/zpool-features.7",
+            "openzfs/man/7/zpoolconcepts.7",
+            "openzfs/man/7/zpoolprops.7",
+            "openzfs/man/8/fsck.zfs.8",
+            "openzfs/man/8/mount.zfs.8",
+            "openzfs/man/8/pam_zfs_key.8",
+            "openzfs/man/8/vdev_id.8",
+            "openzfs/man/8/zdb.8",
+            "openzfs/man/8/zed.8",
+            "openzfs/man/8/zfs.8",
+            "openzfs/man/8/zfs-allow.8",
+            "openzfs/man/8/zfs-bookmark.8",
+            "openzfs/man/8/zfs-clone.8",
+            "openzfs/man/8/zfs-create.8",
+            "openzfs/man/8/zfs-destroy.8",
+            "openzfs/man/8/zfs-diff.8",
+            "openzfs/man/8/zfs-hold.8",
+            "openzfs/man/8/zfs-jail.8",
+            "openzfs/man/8/zfs-list.8",
+            "openzfs/man/8/zfs-load-key.8",
+            "openzfs/man/8/zfs-mount.8",
+            "openzfs/man/8/zfs-mount-generator.8",
+            "openzfs/man/8/zfs-program.8",
+            "openzfs/man/8/zfs-project.8",
+            "openzfs/man/8/zfs-promote.8",
+            "openzfs/man/8/zfs-receive.8",
+            "openzfs/man/8/zfs-rename.8",
+            "openzfs/man/8/zfs-rewrite.8",
+            "openzfs/man/8/zfs-rollback.8",
+            "openzfs/man/8/zfs-send.8",
+            "openzfs/man/8/zfs-set.8",
+            "openzfs/man/8/zfs-share.8",
+            "openzfs/man/8/zfs-snapshot.8",
+            "openzfs/man/8/zfs-upgrade.8",
+            "openzfs/man/8/zfs-userspace.8",
+            "openzfs/man/8/zfs-wait.8",
+            "openzfs/man/8/zfs-zone.8",
+            "openzfs/man/8/zfs_ids_to_path.8",
+            "openzfs/man/8/zfs_prepare_disk.8",
+            "openzfs/man/8/zgenhostid.8",
+            "openzfs/man/8/zinject.8",
+            "openzfs/man/8/zpool.8",
+            "openzfs/man/8/zpool-add.8",
+            "openzfs/man/8/zpool-attach.8",
+            "openzfs/man/8/zpool-checkpoint.8",
+            "openzfs/man/8/zpool-clear.8",
+            "openzfs/man/8/zpool-condense.8",
+            "openzfs/man/8/zpool-create.8",
+            "openzfs/man/8/zpool-ddtprune.8",
+            "openzfs/man/8/zpool-destroy.8",
+            "openzfs/man/8/zpool-detach.8",
+            "openzfs/man/8/zpool-events.8",
+            "openzfs/man/8/zpool-export.8",
+            "openzfs/man/8/zpool-get.8",
+            "openzfs/man/8/zpool-history.8",
+            "openzfs/man/8/zpool-import.8",
+            "openzfs/man/8/zpool-initialize.8",
+            "openzfs/man/8/zpool-iostat.8",
+            "openzfs/man/8/zpool-labelclear.8",
+            "openzfs/man/8/zpool-list.8",
+            "openzfs/man/8/zpool-offline.8",
+            "openzfs/man/8/zpool-prefetch.8",
+            "openzfs/man/8/zpool-reguid.8",
+            "openzfs/man/8/zpool-remove.8",
+            "openzfs/man/8/zpool-reopen.8",
+            "openzfs/man/8/zpool-replace.8",
+            "openzfs/man/8/zpool-resilver.8",
+            "openzfs/man/8/zpool-scrub.8",
+            "openzfs/man/8/zpool-split.8",
+            "openzfs/man/8/zpool-status.8",
+            "openzfs/man/8/zpool-sync.8",
+            "openzfs/man/8/zpool-trim.8",
+            "openzfs/man/8/zpool-upgrade.8",
+            "openzfs/man/8/zpool-wait.8",
+            "openzfs/man/8/zpool_influxdb.8",
+            "openzfs/man/8/zstream.8"
+          ]
+        },
+        {
+          "title": "ZFS 消息",
+          "children": [
+            {
+              "title": "消息 ID：ZFS-8000-14",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-14"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-14.md",
+              "key": "openzfs/msg/ZFS-8000-14"
+            },
+            {
+              "title": "消息 ID：ZFS-8000-2Q",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-2Q"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-2Q.md",
+              "key": "openzfs/msg/ZFS-8000-2Q"
+            },
+            {
+              "title": "消息 ID：ZFS-8000-3C",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-3C"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-3C.md",
+              "key": "openzfs/msg/ZFS-8000-3C"
+            },
+            {
+              "title": "消息 ID：ZFS-8000-4J",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-4J"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-4J.md",
+              "key": "openzfs/msg/ZFS-8000-4J"
+            },
+            {
+              "title": "消息 ID：ZFS-8000-5E",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-5E"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-5E.md",
+              "key": "openzfs/msg/ZFS-8000-5E"
+            },
+            {
+              "title": "消息 ID：ZFS-8000-6X",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-6X"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-6X.md",
+              "key": "openzfs/msg/ZFS-8000-6X"
+            },
+            {
+              "title": "消息 ID：ZFS-8000-72",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-72"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-72.md",
+              "key": "openzfs/msg/ZFS-8000-72"
+            },
+            {
+              "title": "消息 ID：ZFS-8000-8A",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-8A"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-8A.md",
+              "key": "openzfs/msg/ZFS-8000-8A"
+            },
+            {
+              "title": "消息 ID：ZFS-8000-9P",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-9P"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-9P.md",
+              "key": "openzfs/msg/ZFS-8000-9P"
+            },
+            {
+              "title": "消息 ID：ZFS-8000-A5",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-A5"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-A5.md",
+              "key": "openzfs/msg/ZFS-8000-A5"
+            },
+            {
+              "title": "消息 ID：ZFS-8000-ER",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-ER"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-ER.md",
+              "key": "openzfs/msg/ZFS-8000-ER"
+            },
+            {
+              "title": "消息 ID：ZFS-8000-EY",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-EY"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-EY.md",
+              "key": "openzfs/msg/ZFS-8000-EY"
+            },
+            {
+              "title": "消息 ID：ZFS-8000-HC",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-HC"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-HC.md",
+              "key": "openzfs/msg/ZFS-8000-HC"
+            },
+            {
+              "title": "消息 ID：ZFS-8000-JQ",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-JQ"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-JQ.md",
+              "key": "openzfs/msg/ZFS-8000-JQ"
+            },
+            {
+              "title": "消息 ID：ZFS-8000-K4",
+              "children": [],
+              "keys": [
+                "openzfs/msg/ZFS-8000-K4"
+              ],
+              "path": "@/openzfs/msg/ZFS-8000-K4.md",
+              "key": "openzfs/msg/ZFS-8000-K4"
+            }
+          ],
+          "keys": [
+            "openzfs/msg/ZFS-8000-14",
+            "openzfs/msg/ZFS-8000-2Q",
+            "openzfs/msg/ZFS-8000-3C",
+            "openzfs/msg/ZFS-8000-4J",
+            "openzfs/msg/ZFS-8000-5E",
+            "openzfs/msg/ZFS-8000-6X",
+            "openzfs/msg/ZFS-8000-72",
+            "openzfs/msg/ZFS-8000-8A",
+            "openzfs/msg/ZFS-8000-9P",
+            "openzfs/msg/ZFS-8000-A5",
+            "openzfs/msg/ZFS-8000-ER",
+            "openzfs/msg/ZFS-8000-EY",
+            "openzfs/msg/ZFS-8000-HC",
+            "openzfs/msg/ZFS-8000-JQ",
+            "openzfs/msg/ZFS-8000-K4"
+          ]
+        },
+        {
+          "title": "许可证",
+          "children": [
+            {
+              "title": "许可证",
+              "children": [],
+              "keys": [
+                "openzfs/License-ZFS"
+              ],
+              "path": "@/openzfs/License-ZFS.md",
+              "key": "openzfs/License-ZFS"
+            }
+          ],
+          "keys": [
+            "openzfs/License-ZFS"
+          ]
+        }
+      ],
+      "keys": [
+        "openzfs/README",
+        "openzfs/CHANGELOG",
+        "openzfs/mu-lu",
+        "openzfs/shu-yu-biao",
+        "openzfs/GettingStarted",
+        "openzfs/AlpineLinux/index",
+        "openzfs/AlpineLinux/RootonZFS",
+        "openzfs/ArchLinux/index",
+        "openzfs/ArchLinux/ArchLinuxRoot",
+        "openzfs/Debian/index",
+        "openzfs/Debian/Debian-Trixie-13",
+        "openzfs/Debian/Debian-GNU-Linux-initrd-documentation",
+        "openzfs/Debian/Debian-Bookworm-12",
+        "openzfs/Debian/Debian-Bullseye-11",
+        "openzfs/Debian/Debian-Buster-10",
+        "openzfs/Debian/Debian-Stretch-9",
+        "openzfs/Fedora/index",
+        "openzfs/Fedora/fedora-Root-on-ZFS",
+        "openzfs/FreeBSD",
+        "openzfs/NixOS/index",
+        "openzfs/NixOS/NixOS-Root-on-ZFS",
+        "openzfs/openSUSE/index",
+        "openzfs/openSUSE/zfs-on-leap",
+        "openzfs/openSUSE/zfs-on-Tumbleweed",
+        "openzfs/RHEL/index",
+        "openzfs/RHEL/zfs-root-on-rockylinux",
+        "openzfs/Slackware/index",
+        "openzfs/Slackware/zfs-on-Slackware",
+        "openzfs/Ubuntu/index",
+        "openzfs/Ubuntu/22.04-zfs",
+        "openzfs/Ubuntu/22.04-rpi",
+        "openzfs/Ubuntu/20.04-zfs",
+        "openzfs/Ubuntu/20.04-rpi",
+        "openzfs/Ubuntu/18.04-zfs",
+        "openzfs/Project-and-Community",
+        "openzfs/Project-and-Community/Donate",
+        "openzfs/Project-and-Community/FAQ",
+        "openzfs/Project-and-Community/FAQ-hole-birth",
+        "openzfs/Project-and-Community/MailingLists",
+        "openzfs/Project-and-Community/SigningKeys",
+        "openzfs/DeveloperResources/CustomPackages",
+        "openzfs/DeveloperResources/BuildingZFS",
+        "openzfs/Project-and-Community/Developer_resources",
+        "openzfs/DeveloperResources/Git-and-GitHub",
+        "openzfs/Performance-Tuning/Hardware",
+        "openzfs/Performance-Tuning/WorkloadTuning",
+        "openzfs/Performance-Tuning/Transaction-Delay",
+        "openzfs/Performance-Tuning/ZIO-Scheduler",
+        "openzfs/Basic-Concepts/index",
+        "openzfs/Basic-Concepts/Copy-on-write",
+        "openzfs/Basic-Concepts/Pool-Structure/index",
+        "openzfs/Basic-Concepts/Pool-Structure/VDEV",
+        "openzfs/Basic-Concepts/Pool-Structure/RAIDZ",
+        "openzfs/Basic-Concepts/Pool-Structure/dRAID-Howto",
+        "openzfs/Basic-Concepts/Pool-Structure/Caching",
+        "openzfs/Basic-Concepts/Pool-Structure/Special-vdev",
+        "openzfs/Basic-Concepts/Pool-Structure/Changing-Pool-Layout",
+        "openzfs/Basic-Concepts/Pool-Structure/Feature-Flags",
+        "openzfs/Basic-Concepts/Datasets/index",
+        "openzfs/Basic-Concepts/Datasets/Datasets-and-Properties",
+        "openzfs/Basic-Concepts/Datasets/ZVOLs",
+        "openzfs/Basic-Concepts/Datasets/Snapshots-and-Clones",
+        "openzfs/Basic-Concepts/Datasets/Quotas-and-Reservations",
+        "openzfs/Basic-Concepts/Datasets/ACLs",
+        "openzfs/Basic-Concepts/Data-Storage/index",
+        "openzfs/Basic-Concepts/Data-Storage/Checksums",
+        "openzfs/Basic-Concepts/Data-Storage/Compression",
+        "openzfs/Basic-Concepts/Data-Storage/Deduplication",
+        "openzfs/Basic-Concepts/Data-Storage/Block-Cloning",
+        "openzfs/Basic-Concepts/Data-Storage/Encryption",
+        "openzfs/Basic-Concepts/Operations/index",
+        "openzfs/Basic-Concepts/Operations/Send-and-Receive",
+        "openzfs/Basic-Concepts/Operations/Scrub-and-Resilver",
+        "openzfs/Basic-Concepts/Operations/TRIM",
+        "openzfs/Basic-Concepts/Operations/Sharing",
+        "openzfs/Basic-Concepts/Operations/Delegated-Administration",
+        "openzfs/Basic-Concepts/Operations/Boot-Process",
+        "openzfs/Basic-Concepts/Operations/Troubleshooting",
+        "openzfs/man/1/cstyle.1",
+        "openzfs/man/1/dbufstat.1",
+        "openzfs/man/1/raidz_test.1",
+        "openzfs/man/1/test-runner.1",
+        "openzfs/man/1/zarcstat.1",
+        "openzfs/man/1/zarcsummary.1",
+        "openzfs/man/1/zhack.1",
+        "openzfs/man/1/zilstat.1",
+        "openzfs/man/1/ztest.1",
+        "openzfs/man/1/zvol_wait.1",
+        "openzfs/man/4/spl.4",
+        "openzfs/man/4/zfs.4",
+        "openzfs/man/5/vdev_id.conf.5",
+        "openzfs/man/7/dracut.zfs.7",
+        "openzfs/man/7/vdevprops.7",
+        "openzfs/man/7/zfsconcepts.7",
+        "openzfs/man/7/zfsprops.7",
+        "openzfs/man/7/zpool-features.7",
+        "openzfs/man/7/zpoolconcepts.7",
+        "openzfs/man/7/zpoolprops.7",
+        "openzfs/man/8/fsck.zfs.8",
+        "openzfs/man/8/mount.zfs.8",
+        "openzfs/man/8/pam_zfs_key.8",
+        "openzfs/man/8/vdev_id.8",
+        "openzfs/man/8/zdb.8",
+        "openzfs/man/8/zed.8",
+        "openzfs/man/8/zfs.8",
+        "openzfs/man/8/zfs-allow.8",
+        "openzfs/man/8/zfs-bookmark.8",
+        "openzfs/man/8/zfs-clone.8",
+        "openzfs/man/8/zfs-create.8",
+        "openzfs/man/8/zfs-destroy.8",
+        "openzfs/man/8/zfs-diff.8",
+        "openzfs/man/8/zfs-hold.8",
+        "openzfs/man/8/zfs-jail.8",
+        "openzfs/man/8/zfs-list.8",
+        "openzfs/man/8/zfs-load-key.8",
+        "openzfs/man/8/zfs-mount.8",
+        "openzfs/man/8/zfs-mount-generator.8",
+        "openzfs/man/8/zfs-program.8",
+        "openzfs/man/8/zfs-project.8",
+        "openzfs/man/8/zfs-promote.8",
+        "openzfs/man/8/zfs-receive.8",
+        "openzfs/man/8/zfs-rename.8",
+        "openzfs/man/8/zfs-rewrite.8",
+        "openzfs/man/8/zfs-rollback.8",
+        "openzfs/man/8/zfs-send.8",
+        "openzfs/man/8/zfs-set.8",
+        "openzfs/man/8/zfs-share.8",
+        "openzfs/man/8/zfs-snapshot.8",
+        "openzfs/man/8/zfs-upgrade.8",
+        "openzfs/man/8/zfs-userspace.8",
+        "openzfs/man/8/zfs-wait.8",
+        "openzfs/man/8/zfs-zone.8",
+        "openzfs/man/8/zfs_ids_to_path.8",
+        "openzfs/man/8/zfs_prepare_disk.8",
+        "openzfs/man/8/zgenhostid.8",
+        "openzfs/man/8/zinject.8",
+        "openzfs/man/8/zpool.8",
+        "openzfs/man/8/zpool-add.8",
+        "openzfs/man/8/zpool-attach.8",
+        "openzfs/man/8/zpool-checkpoint.8",
+        "openzfs/man/8/zpool-clear.8",
+        "openzfs/man/8/zpool-condense.8",
+        "openzfs/man/8/zpool-create.8",
+        "openzfs/man/8/zpool-ddtprune.8",
+        "openzfs/man/8/zpool-destroy.8",
+        "openzfs/man/8/zpool-detach.8",
+        "openzfs/man/8/zpool-events.8",
+        "openzfs/man/8/zpool-export.8",
+        "openzfs/man/8/zpool-get.8",
+        "openzfs/man/8/zpool-history.8",
+        "openzfs/man/8/zpool-import.8",
+        "openzfs/man/8/zpool-initialize.8",
+        "openzfs/man/8/zpool-iostat.8",
+        "openzfs/man/8/zpool-labelclear.8",
+        "openzfs/man/8/zpool-list.8",
+        "openzfs/man/8/zpool-offline.8",
+        "openzfs/man/8/zpool-prefetch.8",
+        "openzfs/man/8/zpool-reguid.8",
+        "openzfs/man/8/zpool-remove.8",
+        "openzfs/man/8/zpool-reopen.8",
+        "openzfs/man/8/zpool-replace.8",
+        "openzfs/man/8/zpool-resilver.8",
+        "openzfs/man/8/zpool-scrub.8",
+        "openzfs/man/8/zpool-split.8",
+        "openzfs/man/8/zpool-status.8",
+        "openzfs/man/8/zpool-sync.8",
+        "openzfs/man/8/zpool-trim.8",
+        "openzfs/man/8/zpool-upgrade.8",
+        "openzfs/man/8/zpool-wait.8",
+        "openzfs/man/8/zpool_influxdb.8",
+        "openzfs/man/8/zstream.8",
+        "openzfs/msg/ZFS-8000-14",
+        "openzfs/msg/ZFS-8000-2Q",
+        "openzfs/msg/ZFS-8000-3C",
+        "openzfs/msg/ZFS-8000-4J",
+        "openzfs/msg/ZFS-8000-5E",
+        "openzfs/msg/ZFS-8000-6X",
+        "openzfs/msg/ZFS-8000-72",
+        "openzfs/msg/ZFS-8000-8A",
+        "openzfs/msg/ZFS-8000-9P",
+        "openzfs/msg/ZFS-8000-A5",
+        "openzfs/msg/ZFS-8000-ER",
+        "openzfs/msg/ZFS-8000-EY",
+        "openzfs/msg/ZFS-8000-HC",
+        "openzfs/msg/ZFS-8000-JQ",
+        "openzfs/msg/ZFS-8000-K4",
+        "openzfs/License-ZFS"
+      ]
+    }
+  ],
+  "title": "OpenZFS 中文文档",
+  "home": "@/openzfs/_index.md"
+}

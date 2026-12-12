@@ -1,0 +1,111 @@
+{# Recursive sidebar items: group entries render a `section` with an
+   `<h2…>`/`<h3…>` label, page entries render a `div`/`<li>` pair with an `<a>`
+   and a `<p class="text">`; every group element keeps its children inside a
+   single `<li>`, matching the upstream component markup. `nav_key` is the
+   page key of the current page (`extra.nav_key`), so the active trail renders
+   in the static HTML instead of waiting for JS.
+
+   `doc_home` / `doc_title` 用于去掉与侧栏顶部书名行重复的条目：前者是书名行
+   解析后的链接（已去掉末尾斜杠），后者是 `toc.title`。两者默认为空，单书站点
+   与自动侧栏不受影响。 #}
+{% component sidebar.item(item: map, depth: integer, nav_key: string, nav_key_bare: string = "", doc_home: string = "", doc_title: string = "", is_lead: bool = false, @config, @lang) %}
+{% set title = item.title %}{% if item.titles is defined and item.titles[lang] is defined %}{% set title = item.titles[lang] %}{% endif %}
+{% set is_link = item.path is defined %}{% set is_external = item.href is defined %}
+{# v1 keys carry `.md`; 1.x keys are bare. Accept both so an unmigrated site
+   keeps its active trail. #}
+{% set item_key = item.key | default(value="") %}
+{% set item_key_bare = item_key | replace(from=".md", to="") %}
+{% set nav_key_md = nav_key_bare ~ ".md" %}
+{% set is_active = item.key is defined and (item_key in [nav_key, nav_key_bare, nav_key_md] or item_key_bare in [nav_key, nav_key_bare, nav_key_md]) %}
+{% set has_active = item.keys is defined and (nav_key in item.keys or nav_key_bare in item.keys or nav_key_md in item.keys) %}
+{% set has_children = item.children is defined and item.children | length > 0 %}
+{% set is_collapsed = item.collapsed | default(value=false) and not is_active and not has_active %}
+{% set heading_tag = "h" ~ ([depth + 2, 6] | sort | first) %}
+{% set item_href = "" %}
+{% if is_link %}
+{# Resolve through nav.href: it falls back to the default language and returns
+   empty when the target exists in no language, so a missing translation hides
+   the entry instead of emitting a dead link. #}
+{% set item_href %}{{<nav.href link={item.path} />}}{% endset %}
+{% endif %}
+{# 是否与书名行重复：先看路径——链接解析后与 `doc_home` 相同（忽略末尾斜杠）
+   即重复；路径对不上时，只有根组的第一个条目（`is_lead`）可以凭标题与
+   `doc_title` 相同来认定。
+   不放宽到整个根组：书里常有同名条目指向另一页（如手册里的“FreeBSD 中文手册”
+   → freebsd-shou-ce.md），一并隐藏会让读者丢掉入口。
+   重复项只隐藏自身行：带 children 时子项原位保留，并且不再折叠，因为已经没有
+   可以点击展开的行了。 #}
+{% set is_doc_home = false %}
+{% if doc_home and is_link %}{% set is_doc_home = item_href | trim | trim_end(pat="/") == doc_home %}{% endif %}
+{% if not is_doc_home and doc_title and is_lead and title == doc_title %}{% set is_doc_home = true %}{% endif %}
+{% if is_doc_home %}
+{% if has_children %}{{<sidebar.items items={item.children} depth={depth + 1} nav_key={nav_key} nav_key_bare={nav_key_bare} doc_home={doc_home} doc_title={doc_title} />}}{% endif %}
+{% elif is_link %}
+{% if item_href | trim %}
+<div class="VPSidebarItem level-{{ depth }} collapsible is-link{% if is_active %} is-active{% endif %}{% if has_active %} has-active{% endif %}{% if is_collapsed %} collapsed{% endif %}">
+  <div class="item">
+    <div class="indicator"></div>
+    <a class="VPLink link link" href="{{ item_href | trim | safe }}"{% if is_active %} aria-current="page"{% endif %}>
+      <p class="text"><bdi>{{ title }}</bdi></p>
+    </a>
+    {% if has_children %}<button type="button" class="caret" aria-label="{{<t key="toggle_section_label" />}}" aria-expanded="{% if is_collapsed %}false{% else %}true{% endif %}"><span class="vpi-chevron-right caret-icon"></span></button>{% endif %}
+  </div>
+  {% if has_children %}<ul class="items"><li>{{<sidebar.items items={item.children} depth={depth + 1} nav_key={nav_key} nav_key_bare={nav_key_bare} doc_home={doc_home} doc_title={doc_title} />}}</li></ul>{% endif %}
+</div>
+{% endif %}
+{% elif is_external %}
+{% set external_href %}{{<nav.href link={item.href} />}}{% endset %}
+{% if external_href | trim %}
+<div class="VPSidebarItem level-{{ depth }} collapsible is-link">
+  <div class="item">
+    <div class="indicator"></div>
+    <a class="VPLink link link vp-external-link-icon" href="{{ external_href | trim | safe }}" target="_blank" rel="noopener noreferrer">
+      <p class="text"><bdi>{{ title }}</bdi></p>
+    </a>
+  </div>
+</div>
+{% endif %}
+{% else %}<section class="VPSidebarItem level-{{ depth }} collapsible{% if has_active %} has-active{% endif %}{% if is_collapsed %} collapsed{% endif %}">
+  <div class="item">
+    <div class="indicator"></div>
+    <{{ heading_tag }} class="text"><bdi>{{ title }}</bdi></{{ heading_tag }}>
+    {% if has_children %}<button type="button" class="caret" aria-label="{{<t key="toggle_section_label" />}}" aria-expanded="{% if is_collapsed %}false{% else %}true{% endif %}"><span class="vpi-chevron-right caret-icon"></span></button>{% endif %}
+  </div>
+  {% if has_children %}<ul class="items"><li>{{<sidebar.items items={item.children} depth={depth + 1} nav_key={nav_key} nav_key_bare={nav_key_bare} doc_home={doc_home} doc_title={doc_title} />}}</li></ul>{% endif %}
+</section>
+{% endif %}
+{% endcomponent %}
+
+{% component sidebar.items(items: array, depth: integer, nav_key: string, nav_key_bare: string = "", doc_home: string = "", doc_title: string = "", in_root: bool = false, @config, @lang) %}
+{# `in_root` 表示这些是根组的直接条目；其中只有第一项（`is_lead`）允许按标题
+   认定为书名重复项。递归渲染子项时不再传入，子项一律只按路径判断。 #}
+{% for item in items %}{% set is_lead = in_root and loop.first %}{{<sidebar.item item={item} depth={depth} nav_key={nav_key} nav_key_bare={nav_key_bare} doc_home={doc_home} doc_title={doc_title} is_lead={is_lead} />}}{% endfor %}
+{% endcomponent %}
+
+{# A `group` wrapper matching the upstream sidebar group markup. `no-transition`
+   keeps the initial collapse state from animating; static/js/theme.js lifts it. #}
+{% component sidebar.group(group: map, nav_key: string, nav_key_bare: string = "", doc_home: string = "", doc_title: string = "", @config, @lang) %}
+{% set title = group.title %}{% if group.titles is defined and group.titles[lang] is defined %}{% set title = group.titles[lang] %}{% endif %}
+{# A single top-level group titled `Table of contents` is the SUMMARY <h1>
+   wrapper emitted by the converter, not a navigation group. GitBook renders
+   its entries directly without printing that title; keep the wrapper for
+   the active/collapse classes but hide its row in the stylesheet.
+   根标题取自 SUMMARY 一级标题的原文，写成中文“目录”时（如 OpenBSD 手册）
+   是同一个包装层，同样隐藏；条目标题里的“目录”（mu-lu 页）不受影响。
+   根标题直接就是书名时（侧栏顶部已经显示书名行）也按根组处理。 #}
+{% set is_root = title == "Table of contents" or title == "目录" or (doc_title != "" and title == doc_title) %}
+{% set nav_key_md = nav_key_bare ~ ".md" %}
+{% set has_active = group.keys is defined and (nav_key in group.keys or nav_key_bare in group.keys or nav_key_md in group.keys) %}
+{% set has_items = group.items is defined and group.items | length > 0 %}
+{% set is_collapsed = group.collapsed | default(value=false) and not has_active and not is_root %}
+<div class="group no-transition">
+  <section class="VPSidebarItem level-0 collapsible{% if is_root %} is-root{% endif %}{% if has_active %} has-active{% endif %}{% if is_collapsed %} collapsed{% endif %}">
+    <div class="item">
+      <div class="indicator"></div>
+      {% if title %}<h2 class="text"><bdi>{{ title }}</bdi></h2>{% endif %}
+      {% if has_items %}<button type="button" class="caret" aria-label="{{<t key="toggle_section_label" />}}" aria-expanded="{% if is_collapsed %}false{% else %}true{% endif %}"><span class="vpi-chevron-right caret-icon"></span></button>{% endif %}
+    </div>
+    {% if has_items %}<ul class="items"><li>{{<sidebar.items items={group.items} depth={1} nav_key={nav_key} nav_key_bare={nav_key_bare} doc_home={doc_home} doc_title={doc_title} in_root={is_root} />}}</li></ul>{% endif %}
+  </section>
+</div>
+{% endcomponent %}

@@ -1,0 +1,157 @@
+{
+  "groups": [
+    {
+      "title": "《FreeBSD 从入门到跑路》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/book/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《FreeBSD 期刊》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/journal/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《FreeBSD 中文手册》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/handbook/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《FreeBSD Port 开发者手册》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/porter/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《FreeBSD 中文翻译文章》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/articles/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《FreeBSD 状态报告》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/status/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《FreeBSD 中文发行说明》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/relnotes/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《OpenZFS 中文文档》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/openzfs/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《OpenBSD 手册》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/openbsd/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《FreeBSD 架构手册》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/arch/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《FreeBSD 项目模型：开发模式》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/dev-model/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《FreeBSD 文档项目新贡献者入门》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/fdp-primer/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《UEFI/BIOS 注解》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/uefi/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《UNIX 生活：写给每个人的指南》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/lifewithunix/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《4.3BSD UNIX 操作系统设计与实现》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/bsd43/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《Unix 痛恨者手册》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/unix-haters/_index.md"
+        }
+      ]
+    },
+    {
+      "title": "《UNIX 四分之一世纪》",
+      "items": [
+        {
+          "title": "开始阅读",
+          "path": "@/quarter/_index.md"
+        }
+      ]
+    }
+  ]
+}

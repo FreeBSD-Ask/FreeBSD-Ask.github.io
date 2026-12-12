@@ -1,0 +1,19 @@
+{# Right-hand page outline (VPDocAside + VPDocAsideOutline). The marker is moved
+   by the scroll spy in static/js/theme.js. #}
+<div class="aside">
+  <div class="aside-curtain"></div>
+  <div class="aside-container">
+    <div class="aside-content">
+      <div class="VPDocAside">
+        <nav aria-labelledby="doc-outline-aria-label" class="VPDocAsideOutline has-outline">
+          <div class="content">
+            <div class="outline-marker"></div>
+            <div class="outline-title" id="doc-outline-aria-label" role="heading" aria-level="2">{{<t key="outline_label" />}}</div>
+            <ul class="VPDocOutlineItem root">{{ outline_html | safe }}</ul>
+          </div>
+        </nav>
+        <div class="spacer"></div>
+      </div>
+    </div>
+  </div>
+</div>

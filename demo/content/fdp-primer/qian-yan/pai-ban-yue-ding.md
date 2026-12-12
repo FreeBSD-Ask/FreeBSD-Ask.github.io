@@ -1,0 +1,28 @@
++++
+title = "排版约定"
+template = "page.html"
+weight = 8
+date = 2026-12-11T23:27:23+08:00
+[extra]
+edit_link = "https://github.com/FreeBSD-Ask/fdp-primer/edit/main/qian-yan/pai-ban-yue-ding.md"
+nav_key = "fdp-primer/qian-yan/pai-ban-yue-ding"
+edit_path = "qian-yan/pai-ban-yue-ding.md"
+updated = "2026-12-11T23:27:23+08:00"
+prev = { title = "Shell 提示符", path = "@/fdp-primer/qian-yan/shell-ti-shi-fu.md" }
+next = { title = "注释、技巧、重要信息、警告与示例", path = "@/fdp-primer/qian-yan/zhu-shi-ji-qiao-zhong-yao-xin-xi-jing-gao-yu-shi-li.md" }
++++
+# 排版约定 {#排版约定}
+
+下表说明本书使用的排版约定。
+
+| 含义 | 示例 |
+| ---- | ---- |
+| 命令的名称。 | 使用 `ls -l` 列出所有文件。 |
+| 文件的名称。 | 编辑 **.login**。 |
+| 屏幕上的计算机输出。 | `You have mail.` |
+| 用户输入的内容，与屏幕上的计算机输出相对照。 | `% date +"The time is %H:%M"`，随后输出 `The time is 09:18`。 |
+| 手册页引用。 | 使用 [su(1)](https://man.freebsd.org/cgi/man.cgi?query=su&sektion=1&format=html) 切换用户身份。 |
+| 用户和组的名称。 | 只有 `root` 才能这样做。 |
+| 强调。 | 用户*必须*这样做。 |
+| 预期由用户替换为实际内容的文字。 | 要在手册页中搜索关键词，请输入 `man -k _keyword_`。 |
+| 环境变量。 | `$HOME` 被设置为用户的主目录。 |

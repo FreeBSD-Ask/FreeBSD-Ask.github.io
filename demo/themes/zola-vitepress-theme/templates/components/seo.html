@@ -1,0 +1,65 @@
+{# Social/search metadata. Kept separate from the title/description/canonical
+   tags in base.html so a site can override this component without copying the
+   whole shell. Hreflang links are emitted only for real translations; a
+   language-switcher fallback to another language's home is not an alternate
+   of this page. #}
+{% component seo(@config, @lang, @page = {}, @section = {}, current_url = "", is_404 = false) %}
+{%- if is_404 -%}
+<meta name="robots" content="noindex, follow">
+{%- else -%}
+{%- set seo_title = config.title -%}
+{%- if page and page.title -%}{%- set seo_title = page.title -%}{%- elif section and section.title -%}{%- set seo_title = section.title -%}{%- endif -%}
+{%- set seo_description = config.description | default(value="") -%}
+{%- if page and page.description -%}{%- set seo_description = page.description -%}{%- elif section and section.description -%}{%- set seo_description = section.description -%}{%- endif -%}
+{%- set seo_type = "website" -%}
+{%- if page -%}{%- set seo_type = "article" -%}{%- endif -%}
+{%- set seo_url = current_url | default(value=config.base_url) -%}
+{%- set seo_locale = config.extra.og_locale | default(value="") -%}
+{%- if not seo_locale -%}{%- set seo_locale = lang | replace(from="-", to="_") -%}{%- endif -%}
+{%- set seo_image = config.extra.og_image | default(value="") -%}
+{%- if page and page.extra is defined and page.extra.og_image is defined -%}{%- set seo_image = page.extra.og_image -%}{%- endif -%}
+<meta property="og:title" content="{{ seo_title }}">
+{%- if seo_description %}
+<meta property="og:description" content="{{ seo_description }}">
+{%- endif %}
+<meta property="og:url" content="{{ seo_url }}">
+<meta property="og:type" content="{{ seo_type }}">
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:locale" content="{{ seo_locale }}">
+<meta name="twitter:title" content="{{ seo_title }}">
+{%- if seo_description %}
+<meta name="twitter:description" content="{{ seo_description }}">
+{%- endif %}
+{%- if seo_image %}
+{%- if seo_image is starting_with(pat="http") or seo_image is starting_with(pat="//") -%}
+{%- set seo_image_url = seo_image -%}
+{%- else -%}
+{%- set seo_image_url = get_url(path=seo_image, cachebust=true) -%}
+{%- endif %}
+<meta property="og:image" content="{{ seo_image_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ seo_image_url }}">
+{%- else %}
+<meta name="twitter:card" content="summary">
+{%- endif %}
+{%- if page and page.date %}
+<meta property="article:published_time" content="{{ page.date | date(format='%Y-%m-%d') }}">
+{%- endif %}
+{%- if page and page.extra is defined and page.extra.updated is defined and page.extra.updated %}
+<meta property="article:modified_time" content="{{ page.extra.updated }}">
+{%- endif %}
+{%- set seo_translations = false -%}
+{%- if page and page.translations is defined -%}{%- set seo_translations = page.translations -%}{%- elif section and section.translations is defined -%}{%- set seo_translations = section.translations -%}{%- endif -%}
+{%- if seo_translations -%}
+{%- for t in seo_translations -%}
+{%- set t_lang = t.lang | default(value=config.default_language) -%}
+{%- if t_lang != lang %}
+<link rel="alternate" hreflang="{{ t_lang }}" href="{{ t.permalink }}">
+{%- if t_lang == config.default_language %}
+<link rel="alternate" hreflang="x-default" href="{{ t.permalink }}">
+{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endif %}
+{%- endif -%}
+{% endcomponent %}

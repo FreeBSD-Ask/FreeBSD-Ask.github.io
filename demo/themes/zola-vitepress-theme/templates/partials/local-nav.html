@@ -1,0 +1,27 @@
+{# Local nav: sidebar toggle for touch, page-outline dropdown until the
+   right-hand outline appears at 80rem. #}
+<div class="VPLocalNav{% if has_sidebar is defined and has_sidebar %} has-sidebar{% endif %}{% if not (has_outline is defined and has_outline) %} empty{% endif %}" data-local-nav>
+  <div class="container">
+    {% if has_sidebar is defined and has_sidebar %}
+    <button type="button" class="menu" aria-expanded="false" aria-controls="VPSidebarNav" data-sidebar-toggle>
+      <span class="vpi-text-align-start menu-icon" aria-hidden="true"></span>
+      <span class="menu-text">{{<t key="sidebar_menu_label" />}}</span>
+    </button>
+    {% endif %}
+    <div class="VPLocalNavOutlineDropdown" style="--vp-vh:0px">
+      {% if has_outline is defined and has_outline %}
+      <button type="button" aria-expanded="false" aria-controls="vp-local-outline" data-outline-toggle><span class="menu-text">{{<t key="outline_label" />}}</span><span class="vpi-chevron-right icon" aria-hidden="true"></span></button>
+      <div id="vp-local-outline" class="items" hidden>
+        <div class="header">
+          <a class="top-link" href="#" data-return-top>{{<t key="return_to_top_label" />}}</a>
+        </div>
+        <div class="outline">
+          <ul class="VPDocOutlineItem nested">{{ outline_html | safe }}</ul>
+        </div>
+      </div>
+      {% else %}
+      <button type="button" data-return-top>{{<t key="return_to_top_label" />}}</button>
+      {% endif %}
+    </div>
+  </div>
+</div>

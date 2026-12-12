@@ -1,0 +1,434 @@
+// Sidebar (left table of contents) and the backdrop behind the mobile drawer.
+//
+// Visual metrics follow the reference GitBook rendering: 14/20 links, 12/16
+// uppercase group labels, 6px pill radius, 2px gaps, no indentation rails and
+// a transparent surface over the page gradient on desktop. The markup keeps
+// the existing VPSidebarItem classes so the collapse/active-trail JS does not
+// need a second contract.
+
+.VPSidebar {
+  --book-sidebar-fg: #6b6256;
+  --book-sidebar-strong: #1f1d1a;
+  --book-sidebar-hover: #f6f2ec;
+  --book-sidebar-active-bg: #fff1f4;
+  --book-sidebar-active-fg: #ff0072;
+  --book-sidebar-active-hover-bg: #ffe8ee;
+  --book-sidebar-active-hover-fg: #934859;
+  --book-sidebar-border: #ebe4dc;
+  --book-sidebar-muted: #e0d8cd;
+}
+
+.dark .VPSidebar {
+  --book-sidebar-fg: #b1b7ba;
+  --book-sidebar-strong: #feffff;
+  --book-sidebar-hover: #162127;
+  --book-sidebar-active-bg: #292d2b;
+  --book-sidebar-active-fg: #a8e6cf;
+  --book-sidebar-active-hover-bg: #26332e;
+  --book-sidebar-active-hover-fg: #c6f2e1;
+  --book-sidebar-border: #273338;
+  --book-sidebar-muted: #273338;
+}
+
+// Mobile drawer ---------------------------------------------------------------
+
+.VPSidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  z-index: var(--vp-z-index-sidebar);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 0;
+  width: 80vw;
+  max-width: calc(100vw - 4.5rem);
+  background-color: var(--vp-c-bg);
+  border-inline-end: 1px solid var(--book-sidebar-border);
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  transform: translateX(calc(-100% * var(--vp-direction-multiplier)));
+  transition: opacity 0.25s, transform 0.25s ease, visibility 0.25s;
+  overscroll-behavior: contain;
+}
+
+.VPSidebar.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  transition: opacity 0.25s, transform 0.4s cubic-bezier(0.19, 1, 0.22, 1), visibility 0s;
+}
+
+// The drawer's own header. Hidden on desktop; the target keeps the logo and
+// site name at the top of the mobile sheet.
+.VPSidebarHeader {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem 0.75rem 2rem;
+  min-height: 3.5rem;
+}
+
+.VPSidebarHeader .title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--vp-c-text-1);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.VPSidebarHeader .title > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.VPSidebarHeader .logo {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
+.dark .VPSidebarHeader .logo.light {
+  display: none;
+}
+
+.VPSidebarHeader .logo.dark {
+  display: none;
+}
+
+.dark .VPSidebarHeader .logo.dark {
+  display: block;
+}
+
+// 当前文档标题：多书站点的侧栏第一行标出所在书目，否则读者只会看到
+// 一堆章节标题。它与目录条目共用 nav 的左右内边距，底部分隔线把书名
+// 与章节分开；单书站点没有该字段时不渲染。
+.VPSidebarDocTitle {
+  display: block;
+  margin: 0 0 0.5rem;
+  padding: 0.25rem 0 0.75rem;
+  border-bottom: 1px solid var(--book-sidebar-border);
+  color: var(--book-sidebar-strong);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.VPSidebarDocTitle:hover {
+  color: var(--book-sidebar-active-fg);
+}
+
+.VPSidebar > .curtain {
+  display: none;
+}
+
+.VPSidebar > .nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem 0.5625rem 0.5rem 1.25rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  font-family: var(--vp-font-family-base);
+  outline: 0;
+}
+
+.VPSidebar > .nav::-webkit-scrollbar {
+  display: none;
+}
+
+// Desktop column --------------------------------------------------------------
+
+@media (min-width: 60rem) {
+  .VPSidebar {
+    inset-inline-start: 0;
+    // 与正文列顶边（导航栏 + 3rem 上留白）对齐；目录自身的 1.5rem
+    // 内边距再加上 nav 的 0.5rem，得到参考站“顶边下 32px 起排”。
+    top: calc(var(--vp-nav-height) + 3rem);
+    bottom: auto;
+    height: calc(100vh - var(--vp-nav-height) - 3rem);
+    width: var(--vp-sidebar-width);
+    max-width: none;
+    padding: 1.5rem 0 1rem;
+    background-color: transparent;
+    border-inline-end: 0;
+    opacity: 1;
+    visibility: visible;
+    overflow: visible;
+    transform: translateX(0);
+    box-shadow: none;
+    transition: none;
+  }
+
+  .VPSidebarHeader {
+    display: none;
+  }
+
+  // 60–89rem：目录链接胶囊的外缘必须停在侧栏列的右边线上，与正文列
+  // 的 2rem 内边距相加才是可见的左间距。这里原先写
+  // `width: calc(100% + 0.875rem)` 配 `padding-right: 0`，让胶囊向右
+  // 溢出 14px 压过侧栏盒边线，于是左侧可见间距比右侧 TOC 少 14px
+  // （1280/1366 实测 50px vs 64px）。改成满宽并把这个右内边距还给
+  // 滚动容器：胶囊不再越界，左右间距在 60rem 以上任何宽度都相等。
+  .VPSidebar > .nav {
+    flex: 1 1 auto;
+    width: 100%;
+    padding: 0.5rem 0.875rem 0.5rem 1.25rem;
+  }
+}
+
+@media (min-width: 90rem) {
+  // 左右 TOC 对称：左栏外缘距屏幕 7.5vw，右栏外缘距屏幕 7.5vw。
+  .VPSidebar {
+    inset-inline-start: var(--toc-gutter);
+  }
+
+  // 链接胶囊就是 TOC 的可见外缘，直接贴住 7.5vw，不再多缩进 1.25rem。
+  .VPSidebar > .nav {
+    width: 100%;
+    padding-inline: 0;
+  }
+}
+
+// Items -----------------------------------------------------------------------
+
+.VPSidebar .nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.VPSidebar .items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+// The templates wrap each component in a single <li>; `display: contents`
+// lets the component box become the flex item, so gaps line up exactly.
+.VPSidebar .items > li {
+  display: contents;
+}
+
+.VPSidebar .group,
+.VPSidebar .group + .group {
+  margin: 0;
+  padding: 0;
+  width: auto;
+  border: 0;
+}
+
+.VPSidebarItem {
+  margin: 0;
+  padding: 0;
+  word-break: break-word;
+}
+
+.VPSidebarItem > .item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2rem;
+  border-radius: 0.375rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.VPSidebarItem > .item > .indicator {
+  display: none;
+}
+
+.VPSidebarItem > .item .text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  transition: none;
+}
+
+// Page links
+.VPSidebarItem.is-link > .item {
+  color: var(--book-sidebar-fg);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+.VPSidebarItem.is-link > .item > .link {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0.375rem 0.375rem 0.375rem 0.75rem;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-decoration: none;
+}
+
+.VPSidebarItem.is-link > .item:hover {
+  background-color: var(--book-sidebar-hover);
+  color: var(--book-sidebar-strong);
+}
+
+.VPSidebarItem.is-link.is-active > .item {
+  background-color: var(--book-sidebar-active-bg);
+  color: var(--book-sidebar-active-fg);
+}
+
+.VPSidebarItem.is-link.is-active > .item > .link {
+  font-weight: 600;
+}
+
+.VPSidebarItem.is-link.is-active > .item:hover {
+  background-color: var(--book-sidebar-active-hover-bg);
+  color: var(--book-sidebar-active-hover-fg);
+}
+
+// Group labels (chapter and section headings)
+.VPSidebarItem:not(.is-link) > .item {
+  padding: 0.375rem 0.375rem 0.375rem 0.75rem;
+  color: var(--book-sidebar-strong);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.VPSidebarItem:not(.is-link) > .item:hover {
+  background-color: var(--book-sidebar-hover);
+  color: var(--book-sidebar-strong);
+}
+
+// The root group is the SUMMARY <h1> wrapper, not a visible heading: the
+// reference sidebar starts directly with the top-level links.
+.VPSidebarItem.is-root {
+  margin-top: 0 !important;
+}
+
+.VPSidebarItem.is-root > .item {
+  display: none;
+}
+
+.VPSidebarItem.is-root > .items {
+  display: flex !important;
+  margin-top: 0;
+}
+
+// Groups are separated from the previous block by 16px; the first item of a
+// group starts 1px under its label.
+// Groups are separated from the previous block by 16px; the 2px flex gap
+// already contributes 2px, so the margin is 14px.
+.VPSidebarItem:not(.is-link):not(.is-root) {
+  margin-top: calc(1rem - 2px);
+}
+
+.VPSidebarItem:not(.is-link) > .items {
+  margin-top: 1px;
+}
+
+.VPSidebarItem.collapsed > .items {
+  display: none;
+}
+
+// Caret: only visible while the row is hovered/focused, matching the target.
+.VPSidebarItem > .item > .caret {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin: 0 -2px 0 0;
+  padding: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0;
+  background: none;
+  color: currentColor;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.VPSidebarItem > .item:hover > .caret,
+.VPSidebarItem > .item > .caret:focus-visible {
+  opacity: 1;
+}
+
+.VPSidebarItem > .item > .caret > .caret-icon {
+  font-size: 0.75rem;
+  transform: rotate(90deg);
+  transition: transform 0.2s;
+}
+
+.VPSidebarItem.collapsed > .item > .caret > .caret-icon {
+  transform: rotate(0deg);
+}
+
+// Ancestor rows keep their regular color; only the active page is tinted.
+.VPSidebarItem.has-active > .item,
+.VPSidebarItem.has-active > .item .text,
+.VPSidebarItem.has-active > .item > .link > .text {
+  color: inherit;
+}
+
+.VPSidebarItem.level-0.is-link > .item > .link:hover .text,
+.VPSidebarItem.level-1.is-link > .item > .link:hover .text,
+.VPSidebarItem.level-2.is-link > .item > .link:hover .text,
+.VPSidebarItem.level-3.is-link > .item > .link:hover .text,
+.VPSidebarItem.level-4.is-link > .item > .link:hover .text,
+.VPSidebarItem.level-5.is-link > .item > .link:hover .text {
+  color: inherit;
+}
+
+// Backdrop --------------------------------------------------------------------
+
+.VPBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--vp-z-index-backdrop);
+  background-color: color-mix(in oklab, var(--vp-c-bg) 35%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: opacity 0.5s;
+}
+
+.dark .VPBackdrop {
+  background-color: color-mix(in oklab, #000407 40%, transparent);
+}
+
+.VPBackdrop.fade-enter-from,
+.VPBackdrop.fade-leave-to {
+  opacity: 0;
+}
+
+.VPBackdrop.fade-leave-active {
+  transition-duration: 0.25s;
+}
+
+@media (min-width: 80rem) {
+  .VPBackdrop {
+    display: none;
+  }
+}

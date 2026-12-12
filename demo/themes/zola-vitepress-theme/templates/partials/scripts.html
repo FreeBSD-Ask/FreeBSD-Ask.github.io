@@ -1,0 +1,65 @@
+{# Runtime scripts. theme.js covers everything the reference site hydrates:
+   appearance, drawers, flyouts, the nav overflow engine, the outline scroll
+   spy, the code copy buttons and image zoom. #}
+{% set integrity_value = config.extra.integrity | default(value=true) %}
+{% set integrity_enabled = integrity_value != false and integrity_value != "false" %}
+{% set setting_page = page | default(value={}) %}
+{% set setting_section = section | default(value={}) %}
+{% set lightbox_raw %}{{<setting key="lightbox" fallback="true" page={setting_page} section={setting_section} />}}{% endset %}
+{% if lightbox_raw | trim != "false" %}<script defer src="{{ get_url(path='js/medium-zoom.min.js', cachebust=true) }}" {% if integrity_enabled %}integrity="sha384-{{ get_hash(path='js/medium-zoom.min.js', sha_type=384, base64=true) }}" crossorigin="anonymous"{% endif %}></script>{% endif %}
+<script defer src="{{ get_url(path='js/theme.js', cachebust=true) }}" {% if integrity_enabled %}integrity="sha384-{{ get_hash(path='js/theme.js', sha_type=384, base64=true) }}" crossorigin="anonymous"{% endif %}></script>
+{% if config.extra.pagefind is not defined or config.extra.pagefind %}<script defer src="{{ get_url(path='js/search.js', cachebust=true) }}" {% if integrity_enabled %}integrity="sha384-{{ get_hash(path='js/search.js', sha_type=384, base64=true) }}" crossorigin="anonymous"{% endif %}></script>{% endif %}
+{% set doc_content = "" %}{% if page is defined %}{% set doc_content = page.content %}{% elif section is defined %}{% set doc_content = section.content %}{% endif %}
+{% set math_raw %}{{<setting key="math" fallback="true" page={setting_page} section={setting_section} />}}{% endset %}
+{% set math_enabled = math_raw | trim != "false" %}
+{# A bare `$` is also a shell prompt. Strip rendered code first, then look for
+   actual delimiters so code-heavy pages do not download MathJax. #}
+{% if math_enabled and ("$" in doc_content or "\\(" in doc_content or "\\[" in doc_content) %}
+  {% set prose = doc_content | regex_replace(pattern=`(?s)<pre[^>]*>.*?</pre>|<code[^>]*>.*?</code>`, rep="") | striptags %}
+  {% if prose is matching(pat=`(?s)\\$\\$.+?\\$\\$`) or prose is matching(pat=`\\$[^$\\n\\s{](?:[^$\\n]*[^$\\n\\s])?\\$`) or prose is containing(pat="\\(") or prose is containing(pat="\\[") %}
+  <script>
+    window.MathJax = {
+      // MathJax 4 loads rarely used font ranges on demand; point them at the
+      // copy shipped with the theme instead of the default jsDelivr URL.
+      // json_encode() does not escape "<": an id containing a closing script
+      // tag would end the inline script. Escape it as a JS unicode sequence.
+      loader: { paths: { fonts: {{ get_url(path='js/mathjax/fonts') | json_encode | replace(from="<", to="\\u003c") | safe }} } },
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'annotation', 'annotation-xml'],
+        // The reference site's MathJax configuration does not load the
+        // speech/Braille workers; keep the same behaviour and save the extra
+        // download.
+        enableEnrichment: false,
+        enableSpeech: false,
+        enableBraille: false,
+        menuOptions: { settings: { enrich: false, speech: false, braille: false } }
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="{{ get_url(path='js/mathjax/tex-svg.js') }}" {% if integrity_enabled %}integrity="sha384-{{ get_hash(path='js/mathjax/tex-svg.js', sha_type=384, base64=true) }}" crossorigin="anonymous"{% endif %}></script>
+  {% endif %}
+{% endif %}
+{% if config.extra.analytics_google %}
+{# Zola merges theme.toml's [extra] defaults under the site's, so
+   `analytics_google_loader` is always defined (as "" when the site leaves it
+   out). Tera's `default` only fires on undefined values, not on an empty
+   string, so test the value explicitly: an unset or blank loader means "load
+   the same property we configure" and keeps the two ids in step. #}
+{% set analytics_loader = config.extra.analytics_google_loader | default(value="") %}
+{% if analytics_loader | trim == "" %}{% set analytics_loader = config.extra.analytics_google %}{% endif %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ analytics_loader | urlencode }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // See the MathJax loader above: escape "<" so a value containing a closing
+  // script tag cannot end this inline script.
+  gtag('config', {{ config.extra.analytics_google | json_encode | replace(from="<", to="\\u003c") | safe }});
+</script>
+{% endif %}

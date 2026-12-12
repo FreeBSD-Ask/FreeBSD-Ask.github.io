@@ -1,0 +1,33 @@
+{# 外观切换是三态：浅色 / 跟随系统 / 深色。存储值与 <html> 上的 dark 类由
+   static/js/theme.js 维护。服务端一律按“跟随系统”渲染初始状态，与 base.html
+   的内联脚本一致；theme.js 启动时再按存储值更新 aria-checked、title 与
+   aria-label。 #}
+
+{# 一个选项。place 为 menu 时是顶栏菜单里的 menuitemradio，为 group 时是移动端
+   分段按钮里的 radio。文字取 *_mode_option，悬停提示取 *_mode_switch_title；
+   “跟随系统”没有单独的图标，用日、月并排表示。 #}
+{% component appearance.option(value: string, place: string, @config, @lang) %}
+{%- set label_key = value ~ "_mode_option" -%}
+{%- set title_key = value ~ "_mode_switch_title" -%}
+{%- set label %}{{<t key={label_key} />}}{% endset -%}
+{%- set hint %}{{<t key={title_key} />}}{% endset -%}
+{%- set icon = "" -%}
+{%- if value == "light" -%}
+  {%- set icon = "vpi-sun" -%}
+{%- elif value == "dark" -%}
+  {%- set icon = "vpi-moon" -%}
+{%- endif -%}
+<button type="button" class="VPAppearanceOption" role="{% if place == "menu" %}menuitemradio{% else %}radio{% endif %}" data-appearance-option="{{ value }}" aria-checked="{% if value == "auto" %}true{% else %}false{% endif %}"{% if place == "menu" %} tabindex="-1" title="{{ hint }}"{% elif value != "auto" %} tabindex="-1"{% endif %}>{% if place == "menu" %}<span class="VPAppearanceIcon{% if not icon %} auto{% endif %}" aria-hidden="true">{% if icon %}<span class="{{ icon }}"></span>{% else %}<span class="vpi-sun"></span><span class="vpi-moon"></span>{% endif %}</span>{% endif %}<span class="VPAppearanceLabel">{{ label }}</span>{% if place == "menu" %}<span class="VPAppearanceCheck" aria-hidden="true"></span>{% endif %}</button>{% endcomponent %}
+
+{# 顶栏的触发按钮与下拉菜单。外壳沿用 VPFlyout：悬停、点击、Escape 与点击外部
+   收起都交给 theme.js 现有的弹出层逻辑，这里只补 menubutton 语义。按钮里仍是
+   原来的开关滑块，显示当前生效的主题（日或月）；当前模式写在 title 与
+   aria-label 里，并在菜单项上打勾。labelledby 参数已不再使用，保留只为兼容
+   旧调用。 #}
+{% component appearance.switch(labelledby: string = "", @config, @lang) %}
+{%- set name %}{{<t key="dark_mode_switch_label" />}}{% if lang is matching(pat=`^(?i)(zh|ja)`) %}：{% else %}: {% endif %}{{<t key="auto_mode_option" />}}{% endset -%}
+<div class="VPFlyout VPAppearanceFlyout" data-appearance-menu><button type="button" class="button VPSwitch VPSwitchAppearance" aria-haspopup="menu" aria-expanded="false" aria-controls="vp-appearance-menu" data-appearance-toggle data-appearance-label="{{<t key="dark_mode_switch_label" />}}" aria-label="{{ name }}" title="{{ name }}"><span class="check"><span class="icon"><span class="vpi-sun sun" aria-hidden="true"></span><span class="vpi-moon moon" aria-hidden="true"></span></span></span></button><div class="menu" id="vp-appearance-menu"><div class="VPMenu"><div class="VPAppearanceMenu" role="menu" aria-label="{{<t key="dark_mode_switch_label" />}}">{{<appearance.option value="light" place="menu" />}}{{<appearance.option value="auto" place="menu" />}}{{<appearance.option value="dark" place="menu" />}}</div></div></div></div>{% endcomponent %}
+
+{# 导航屏幕里带标签的一行：分段按钮列出三个选项（radiogroup），与顶栏菜单共用
+   同一组 data-appearance-option，由 theme.js 一并维护。 #}
+{% component appearance.row(kind: string, id: string, @config, @lang) %}<div class="VPNavAppearance {{ kind }}" data-nav-cluster="appearance"><p id="{{ id }}" class="text">{{<t key="dark_mode_switch_label" />}}</p><div class="VPAppearanceGroup" role="radiogroup" aria-labelledby="{{ id }}" data-appearance-group>{{<appearance.option value="light" place="group" />}}{{<appearance.option value="auto" place="group" />}}{{<appearance.option value="dark" place="group" />}}</div></div>{% endcomponent %}

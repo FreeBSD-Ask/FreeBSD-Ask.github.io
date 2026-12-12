@@ -1,0 +1,51 @@
+{# Document footer: edit link, last-updated stamp and the previous/next pager.
+   The converter records `extra.prev` / `extra.next` ({ title, path }) in
+   SUMMARY.md order, the same flat order the reference site's pager uses. #}
+{% set edit_path = doc.extra.edit_path | default(value=doc.relative_path) %}
+{% set updated = doc.extra.updated | default(value="") %}
+{% set prev = doc.extra.prev | default(value=false) %}
+{% set next = doc.extra.next | default(value=false) %}
+{% set last_updated_date_style = config.extra.last_updated_date_style | default(value="full") %}
+{% set last_updated_time_style = config.extra.last_updated_time_style | default(value="full") %}
+{% set last_updated_locale = config.extra.last_updated_locale | default(value="") %}
+{% set edit_href = "" %}
+{# 多书站点里每本书属于不同仓库，构建器按页面 `edit_path` 写入绝对地址
+   `extra.edit_link`；单书站点没有该字段时继续用 `edit_link_pattern`。 #}
+{% set edit_link = doc.extra.edit_link | default(value="") %}
+{% if edit_link is string %}{% set edit_href = edit_link %}{% endif %}
+{% if not edit_href and config.extra.edit_link_pattern and edit_path %}
+{% set edit_href = config.extra.edit_link_pattern | replace(from=':path', to=edit_path) %}
+{% endif %}
+{% if edit_href %}
+{% set edit_probe = edit_href | regex_replace(pattern="[\\s\\x00-\\x1f]+", rep="") %}
+{% if edit_href is matching(pat=`(?i)^(?:javascript|data|vbscript|file):`) or edit_probe is matching(pat=`(?i)^(?:javascript|data|vbscript|file):`) %}{% set edit_href = "" %}{% endif %}
+{% endif %}
+{% if edit_href or updated or prev or next %}
+<footer class="VPDocFooter">
+  {% if edit_href or updated %}
+  <div class="edit-info">
+    {% if edit_href %}
+    <div class="edit-link">
+      <a class="VPLink link vp-external-link-icon no-icon edit-link-button" href="{{ edit_href }}" target="_blank" rel="noopener noreferrer"><span class="vpi-square-pen edit-link-icon"></span> {{<t key="edit_link_text" />}}</a>
+    </div>
+    {% endif %}
+    {% if updated %}
+    <div class="last-updated">
+      <p class="VPLastUpdated"><bdi>{{<t key="last_updated_text" />}}:</bdi><time dir="auto" datetime="{{ updated }}" class="last-updated-time" data-last-updated data-date-style="{{ last_updated_date_style }}" data-time-style="{{ last_updated_time_style }}"{% if last_updated_locale %} data-locale="{{ last_updated_locale }}"{% endif %}>{{ updated | date(format="%Y-%m-%d %H:%M:%S") }}</time></p>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if prev or next %}
+  <nav class="prev-next" aria-labelledby="doc-footer-aria-label">
+    <span class="visually-hidden" id="doc-footer-aria-label">{{<t key="pager_label" />}}</span>
+    <div class="pager">
+      {% if prev %}<a class="VPLink link pager-link prev" href="{{ get_url(path=prev.path, trailing_slash=true, lang=lang) }}"><span class="desc">{{<t key="prev_text" />}}</span><span class="title"><bdi>{{ prev.title }}</bdi></span></a>{% endif %}
+    </div>
+    <div class="pager">
+      {% if next %}<a class="VPLink link pager-link next" href="{{ get_url(path=next.path, trailing_slash=true, lang=lang) }}"><span class="desc">{{<t key="next_text" />}}</span><span class="title"><bdi>{{ next.title }}</bdi></span></a>{% endif %}
+    </div>
+  </nav>
+  {% endif %}
+</footer>
+{% endif %}

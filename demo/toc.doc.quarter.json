@@ -1,0 +1,497 @@
+{
+  "groups": [
+    {
+      "title": "Table of contents",
+      "items": [
+        {
+          "title": "UNIX 四分之一世纪",
+          "children": [],
+          "keys": [
+            "quarter/README"
+          ],
+          "path": "@/quarter/_index.md",
+          "key": "quarter/README"
+        },
+        {
+          "title": "目录",
+          "children": [],
+          "keys": [
+            "quarter/mu-lu"
+          ],
+          "path": "@/quarter/mu-lu.md",
+          "key": "quarter/mu-lu"
+        },
+        {
+          "title": "前言",
+          "children": [],
+          "keys": [
+            "quarter/mix/Preface"
+          ],
+          "path": "@/quarter/mix/Preface.md",
+          "key": "quarter/mix/Preface"
+        },
+        {
+          "title": "致谢",
+          "children": [],
+          "keys": [
+            "quarter/mix/Acknowledgements"
+          ],
+          "path": "@/quarter/mix/Acknowledgements.md",
+          "key": "quarter/mix/Acknowledgements"
+        },
+        {
+          "title": "简介",
+          "children": [],
+          "keys": [
+            "quarter/mix/Introduction"
+          ],
+          "path": "@/quarter/mix/Introduction.md",
+          "key": "quarter/mix/Introduction"
+        },
+        {
+          "title": "序幕",
+          "children": [
+            {
+              "title": "太空序曲",
+              "children": [],
+              "keys": [
+                "quarter/chapters/0-Prelude_to_Space"
+              ],
+              "path": "@/quarter/chapters/0-Prelude_to_Space.md",
+              "key": "quarter/chapters/0-Prelude_to_Space"
+            },
+            {
+              "title": "1969 年夏到 1970 年秋",
+              "children": [],
+              "keys": [
+                "quarter/chapters/1-Summer_1969-Fall_1970"
+              ],
+              "path": "@/quarter/chapters/1-Summer_1969-Fall_1970.md",
+              "key": "quarter/chapters/1-Summer_1969-Fall_1970"
+            },
+            {
+              "title": "机械计算和电子计算",
+              "children": [],
+              "keys": [
+                "quarter/chapters/2-Calculating_and_Computing"
+              ],
+              "path": "@/quarter/chapters/2-Calculating_and_Computing.md",
+              "key": "quarter/chapters/2-Calculating_and_Computing"
+            },
+            {
+              "title": "操作系统",
+              "children": [],
+              "keys": [
+                "quarter/chapters/3-Operating_System"
+              ],
+              "path": "@/quarter/chapters/3-Operating_System.md",
+              "key": "quarter/chapters/3-Operating_System"
+            },
+            {
+              "title": "MAC 项目：CTSS 和 Multics",
+              "children": [],
+              "keys": [
+                "quarter/chapters/4-Project_MAC_CTSS_and_Multics"
+              ],
+              "path": "@/quarter/chapters/4-Project_MAC_CTSS_and_Multics.md",
+              "key": "quarter/chapters/4-Project_MAC_CTSS_and_Multics"
+            }
+          ],
+          "keys": [
+            "quarter/chapters/0-Prelude_to_Space",
+            "quarter/chapters/1-Summer_1969-Fall_1970",
+            "quarter/chapters/2-Calculating_and_Computing",
+            "quarter/chapters/3-Operating_System",
+            "quarter/chapters/4-Project_MAC_CTSS_and_Multics"
+          ]
+        },
+        {
+          "title": "一款系统的诞生",
+          "children": [
+            {
+              "title": "PDP-11",
+              "children": [],
+              "keys": [
+                "quarter/chapters/5-The_PDP_11"
+              ],
+              "path": "@/quarter/chapters/5-The_PDP_11.md",
+              "key": "quarter/chapters/5-The_PDP_11"
+            },
+            {
+              "title": "1971 年，第 1 版",
+              "children": [],
+              "keys": [
+                "quarter/chapters/6-First_Edition_1971"
+              ],
+              "path": "@/quarter/chapters/6-First_Edition_1971.md",
+              "key": "quarter/chapters/6-First_Edition_1971"
+            },
+            {
+              "title": "1971-1973，C 语言和管道",
+              "children": [],
+              "keys": [
+                "quarter/chapters/7-C_and_pipes_1971_to_1973"
+              ],
+              "path": "@/quarter/chapters/7-C_and_pipes_1971_to_1973.md",
+              "key": "quarter/chapters/7-C_and_pipes_1971_to_1973"
+            },
+            {
+              "title": "1973，第一篇论文",
+              "children": [],
+              "keys": [
+                "quarter/chapters/8-The_First_Paper_1973"
+              ],
+              "path": "@/quarter/chapters/8-The_First_Paper_1973.md",
+              "key": "quarter/chapters/8-The_First_Paper_1973"
+            },
+            {
+              "title": "法律 第一幕",
+              "children": [],
+              "keys": [
+                "quarter/chapters/9-The_Law_Part_I"
+              ],
+              "path": "@/quarter/chapters/9-The_Law_Part_I.md",
+              "key": "quarter/chapters/9-The_Law_Part_I"
+            }
+          ],
+          "keys": [
+            "quarter/chapters/5-The_PDP_11",
+            "quarter/chapters/6-First_Edition_1971",
+            "quarter/chapters/7-C_and_pipes_1971_to_1973",
+            "quarter/chapters/8-The_First_Paper_1973",
+            "quarter/chapters/9-The_Law_Part_I"
+          ]
+        },
+        {
+          "title": "是什么让 UNIX 成为 UNIX？",
+          "children": [
+            {
+              "title": "用户 第一幕",
+              "children": [],
+              "keys": [
+                "quarter/chapters/10-The_Users"
+              ],
+              "path": "@/quarter/chapters/10-The_Users.md",
+              "key": "quarter/chapters/10-The_Users"
+            },
+            {
+              "title": "为什么是 UNIX",
+              "children": [],
+              "keys": [
+                "quarter/chapters/11-Why_Unix"
+              ],
+              "path": "@/quarter/chapters/11-Why_Unix.md",
+              "key": "quarter/chapters/11-Why_Unix"
+            },
+            {
+              "title": "风格和工具",
+              "children": [],
+              "keys": [
+                "quarter/chapters/12-Style_and_Tools"
+              ],
+              "path": "@/quarter/chapters/12-Style_and_Tools.md",
+              "key": "quarter/chapters/12-Style_and_Tools"
+            },
+            {
+              "title": "PWB 和 MERT",
+              "children": [],
+              "keys": [
+                "quarter/chapters/13-PWB_and_MERT"
+              ],
+              "path": "@/quarter/chapters/13-PWB_and_MERT.md",
+              "key": "quarter/chapters/13-PWB_and_MERT"
+            },
+            {
+              "title": "实用工具",
+              "children": [],
+              "keys": [
+                "quarter/chapters/14-Utilities"
+              ],
+              "path": "@/quarter/chapters/14-Utilities.md",
+              "key": "quarter/chapters/14-Utilities"
+            }
+          ],
+          "keys": [
+            "quarter/chapters/10-The_Users",
+            "quarter/chapters/11-Why_Unix",
+            "quarter/chapters/12-Style_and_Tools",
+            "quarter/chapters/13-PWB_and_MERT",
+            "quarter/chapters/14-Utilities"
+          ]
+        },
+        {
+          "title": "UNIX 的传播与发展",
+          "children": [
+            {
+              "title": "用户 第二幕",
+              "children": [],
+              "keys": [
+                "quarter/chapters/15-The_Users_Part_II"
+              ],
+              "path": "@/quarter/chapters/15-The_Users_Part_II.md",
+              "key": "quarter/chapters/15-The_Users_Part_II"
+            },
+            {
+              "title": "伯克利 UNIX 第一幕",
+              "children": [],
+              "keys": [
+                "quarter/chapters/16-Berkeley_Unix_Part_I"
+              ],
+              "path": "@/quarter/chapters/16-Berkeley_Unix_Part_I.md",
+              "key": "quarter/chapters/16-Berkeley_Unix_Part_I"
+            },
+            {
+              "title": "第 7 版",
+              "children": [],
+              "keys": [
+                "quarter/chapters/17-Version_7"
+              ],
+              "path": "@/quarter/chapters/17-Version_7.md",
+              "key": "quarter/chapters/17-Version_7"
+            },
+            {
+              "title": "伯克利 UNIX 第二幕",
+              "children": [],
+              "keys": [
+                "quarter/chapters/18-Berkeley_Unix_Part_II"
+              ],
+              "path": "@/quarter/chapters/18-Berkeley_Unix_Part_II.md",
+              "key": "quarter/chapters/18-Berkeley_Unix_Part_II"
+            },
+            {
+              "title": "商业 UNIX",
+              "children": [],
+              "keys": [
+                "quarter/chapters/19-Commercial_Unix"
+              ],
+              "path": "@/quarter/chapters/19-Commercial_Unix.md",
+              "key": "quarter/chapters/19-Commercial_Unix"
+            },
+            {
+              "title": "DEC",
+              "children": [],
+              "keys": [
+                "quarter/chapters/20-DEC"
+              ],
+              "path": "@/quarter/chapters/20-DEC.md",
+              "key": "quarter/chapters/20-DEC"
+            },
+            {
+              "title": "法律 第二幕",
+              "children": [],
+              "keys": [
+                "quarter/chapters/21-The_Law_Part_II"
+              ],
+              "path": "@/quarter/chapters/21-The_Law_Part_II.md",
+              "key": "quarter/chapters/21-The_Law_Part_II"
+            }
+          ],
+          "keys": [
+            "quarter/chapters/15-The_Users_Part_II",
+            "quarter/chapters/16-Berkeley_Unix_Part_I",
+            "quarter/chapters/17-Version_7",
+            "quarter/chapters/18-Berkeley_Unix_Part_II",
+            "quarter/chapters/19-Commercial_Unix",
+            "quarter/chapters/20-DEC",
+            "quarter/chapters/21-The_Law_Part_II"
+          ]
+        },
+        {
+          "title": "UNIX 产业",
+          "children": [
+            {
+              "title": "\\/usr\\/group",
+              "children": [],
+              "keys": [
+                "quarter/chapters/22-usr_group"
+              ],
+              "path": "@/quarter/chapters/22-usr_group.md",
+              "key": "quarter/chapters/22-usr_group"
+            },
+            {
+              "title": "Sun 和 JAW",
+              "children": [],
+              "keys": [
+                "quarter/chapters/23-Sun_and_JAWS"
+              ],
+              "path": "@/quarter/chapters/23-Sun_and_JAWS.md",
+              "key": "quarter/chapters/23-Sun_and_JAWS"
+            },
+            {
+              "title": "标准",
+              "children": [],
+              "keys": [
+                "quarter/chapters/24-Standards"
+              ],
+              "path": "@/quarter/chapters/24-Standards.md",
+              "key": "quarter/chapters/24-Standards"
+            }
+          ],
+          "keys": [
+            "quarter/chapters/22-usr_group",
+            "quarter/chapters/23-Sun_and_JAWS",
+            "quarter/chapters/24-Standards"
+          ]
+        },
+        {
+          "title": "现状",
+          "children": [
+            {
+              "title": "互相争斗的 UNIX",
+              "children": [],
+              "keys": [
+                "quarter/chapters/25-Dulling_Unixes"
+              ],
+              "path": "@/quarter/chapters/25-Dulling_Unixes.md",
+              "key": "quarter/chapters/25-Dulling_Unixes"
+            },
+            {
+              "title": "衍生版本",
+              "children": [],
+              "keys": [
+                "quarter/chapters/26-Offspring_Systems"
+              ],
+              "path": "@/quarter/chapters/26-Offspring_Systems.md",
+              "key": "quarter/chapters/26-Offspring_Systems"
+            },
+            {
+              "title": "OSF 和 UI",
+              "children": [],
+              "keys": [
+                "quarter/chapters/27-OSF_and_UI"
+              ],
+              "path": "@/quarter/chapters/27-OSF_and_UI.md",
+              "key": "quarter/chapters/27-OSF_and_UI"
+            },
+            {
+              "title": "VAX 后的伯克利 UNIX",
+              "children": [],
+              "keys": [
+                "quarter/chapters/28-Berkeley_Unix_After_the_VAX"
+              ],
+              "path": "@/quarter/chapters/28-Berkeley_Unix_After_the_VAX.md",
+              "key": "quarter/chapters/28-Berkeley_Unix_After_the_VAX"
+            },
+            {
+              "title": "法律 第三幕",
+              "children": [],
+              "keys": [
+                "quarter/chapters/29-The_Law_Part_III"
+              ],
+              "path": "@/quarter/chapters/29-The_Law_Part_III.md",
+              "key": "quarter/chapters/29-The_Law_Part_III"
+            }
+          ],
+          "keys": [
+            "quarter/chapters/25-Dulling_Unixes",
+            "quarter/chapters/26-Offspring_Systems",
+            "quarter/chapters/27-OSF_and_UI",
+            "quarter/chapters/28-Berkeley_Unix_After_the_VAX",
+            "quarter/chapters/29-The_Law_Part_III"
+          ]
+        },
+        {
+          "title": "落幕",
+          "children": [
+            {
+              "title": "结语：UNIX 为什么能成功",
+              "children": [],
+              "keys": [
+                "quarter/mix/What_Made_It_work"
+              ],
+              "path": "@/quarter/mix/What_Made_It_work.md",
+              "key": "quarter/mix/What_Made_It_work"
+            },
+            {
+              "title": "进一步阅读",
+              "children": [],
+              "keys": [
+                "quarter/mix/book"
+              ],
+              "path": "@/quarter/mix/book.md",
+              "key": "quarter/mix/book"
+            },
+            {
+              "title": "人物与术语表",
+              "children": [],
+              "keys": [
+                "quarter/mix/who"
+              ],
+              "path": "@/quarter/mix/who.md",
+              "key": "quarter/mix/who"
+            },
+            {
+              "title": "术语表",
+              "children": [],
+              "keys": [
+                "quarter/mix/glossary"
+              ],
+              "path": "@/quarter/mix/glossary.md",
+              "key": "quarter/mix/glossary"
+            },
+            {
+              "title": "附图",
+              "children": [],
+              "keys": [
+                "quarter/mix/Attached_Photos"
+              ],
+              "path": "@/quarter/mix/Attached_Photos.md",
+              "key": "quarter/mix/Attached_Photos"
+            }
+          ],
+          "keys": [
+            "quarter/mix/What_Made_It_work",
+            "quarter/mix/book",
+            "quarter/mix/who",
+            "quarter/mix/glossary",
+            "quarter/mix/Attached_Photos"
+          ]
+        }
+      ],
+      "keys": [
+        "quarter/README",
+        "quarter/mu-lu",
+        "quarter/mix/Preface",
+        "quarter/mix/Acknowledgements",
+        "quarter/mix/Introduction",
+        "quarter/chapters/0-Prelude_to_Space",
+        "quarter/chapters/1-Summer_1969-Fall_1970",
+        "quarter/chapters/2-Calculating_and_Computing",
+        "quarter/chapters/3-Operating_System",
+        "quarter/chapters/4-Project_MAC_CTSS_and_Multics",
+        "quarter/chapters/5-The_PDP_11",
+        "quarter/chapters/6-First_Edition_1971",
+        "quarter/chapters/7-C_and_pipes_1971_to_1973",
+        "quarter/chapters/8-The_First_Paper_1973",
+        "quarter/chapters/9-The_Law_Part_I",
+        "quarter/chapters/10-The_Users",
+        "quarter/chapters/11-Why_Unix",
+        "quarter/chapters/12-Style_and_Tools",
+        "quarter/chapters/13-PWB_and_MERT",
+        "quarter/chapters/14-Utilities",
+        "quarter/chapters/15-The_Users_Part_II",
+        "quarter/chapters/16-Berkeley_Unix_Part_I",
+        "quarter/chapters/17-Version_7",
+        "quarter/chapters/18-Berkeley_Unix_Part_II",
+        "quarter/chapters/19-Commercial_Unix",
+        "quarter/chapters/20-DEC",
+        "quarter/chapters/21-The_Law_Part_II",
+        "quarter/chapters/22-usr_group",
+        "quarter/chapters/23-Sun_and_JAWS",
+        "quarter/chapters/24-Standards",
+        "quarter/chapters/25-Dulling_Unixes",
+        "quarter/chapters/26-Offspring_Systems",
+        "quarter/chapters/27-OSF_and_UI",
+        "quarter/chapters/28-Berkeley_Unix_After_the_VAX",
+        "quarter/chapters/29-The_Law_Part_III",
+        "quarter/mix/What_Made_It_work",
+        "quarter/mix/book",
+        "quarter/mix/who",
+        "quarter/mix/glossary",
+        "quarter/mix/Attached_Photos"
+      ]
+    }
+  ],
+  "title": "UNIX 四分之一世纪",
+  "home": "@/quarter/_index.md"
+}

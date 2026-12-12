@@ -1,0 +1,169 @@
+// 顶栏第二行：图书分类导航（参考站 GitBook 的 “Sections” 行）。
+//
+// 参考站实测：整行 45px，条目 33px 高、6px 12px 内边距、14px 字号；
+// 当前分类只用品红文字 + 500 字重表示，没有底色；悬停给一层浅色底。
+// 行内可横向滚动，窄屏下分类放不下时左右滑动。
+//
+// 高度体系：`--vp-nav-bar-height` 是第一行的高度（始终 64px），供第一行
+// 的容器、标题、按钮使用；`--vp-nav-height` 是整个顶栏的总高度，供正文、
+// 侧栏、右侧目录的顶部偏移使用。存在第二行时总高度变为 64 + 45 = 109px。
+// 两行共用同一块 `.VPNavBar::before` 背景，分隔线 `.divider` 在两行之下。
+
+:root {
+  --vp-nav-bar-height: 4rem;
+  --vp-section-nav-height: 2.8125rem;
+  // 刘海屏安全区：导航总高度把它算进去，容器再把这段留白补回来。
+  --vp-safe-top: env(safe-area-inset-top, 0px);
+}
+
+html:not(.hide-nav) {
+  --vp-nav-height: calc(var(--vp-nav-bar-height) + var(--vp-safe-top));
+}
+
+html.has-section-nav:not(.hide-nav) {
+  --vp-nav-height: calc(var(--vp-nav-bar-height) + var(--vp-section-nav-height) + var(--vp-safe-top));
+}
+
+.VPNavBar > .wrapper {
+  padding-top: var(--vp-safe-top);
+}
+
+.VPNavBarSections {
+  position: relative;
+  z-index: 2;
+  height: var(--vp-section-nav-height);
+  padding-inline: max(0.75rem, env(safe-area-inset-left)) max(0.75rem, env(safe-area-inset-right));
+  // `.VPNavBar` 本身是 pointer-events: none，第一行的容器单独放开了；
+  // 第二行在容器之外，需要自己放开。
+  pointer-events: auto;
+}
+
+@media (min-width: 48rem) {
+  .VPNavBarSections {
+    padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
+  }
+}
+
+.VPNavBarSections .section-nav {
+  margin: 0 auto;
+  max-width: var(--vp-layout-max-width);
+  height: 100%;
+}
+
+.VPNavBarSections .list {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  // 桌面端四个分类放得下，不能在这里开滚动容器：`overflow-x: auto` 会把
+  // `overflow-y` 一并算成 auto，分类下拉会被 45px 高的行裁掉。
+  overflow: visible;
+  white-space: nowrap;
+}
+
+// 第一行的浮层（外观、语言、文档菜单）会下探到第二行，必须盖在它上面，
+// 否则第二行的 ul 会拦截菜单项的点击。
+.VPNavBar > .wrapper .VPFlyout .menu,
+.VPNavBar > .wrapper .VPNavBarMenuGroup > .menu {
+  z-index: 4;
+}
+
+.VPNavBarSections .section-item {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+// 单本书的分类是链接，多本书的分类是触发按钮；两者共用同一套胶囊尺寸。
+.VPNavBarSections .section-link,
+.VPNavBarSections .section-toggle {
+  display: inline-flex;
+  align-items: center;
+  height: 2.0625rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  color: var(--vp-c-text-2);
+  font-family: var(--vp-font-family-base);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+
+.VPNavBarSections .section-link:hover,
+.VPNavBarSections .section-toggle:hover {
+  background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
+
+.VPNavBarSections .section-link.active,
+.VPNavBarSections .section-toggle.active,
+.VPNavBarSections .section-toggle[aria-expanded="true"] {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+}
+
+.VPNavBarSections .section-link:focus-visible,
+.VPNavBarSections .section-toggle:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.section-toggle .text-icon {
+  margin-inline-start: 0.125rem;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+// 分类下拉：挂在按钮下方，左对齐；盖住分隔线并浮在正文之上。
+.VPNavBarSections .VPFlyout .menu {
+  top: 100%;
+  inset-inline: 0 auto;
+  margin-top: 0.25rem;
+  z-index: var(--vp-z-index-nav);
+}
+
+.VPNavBarSections .VPMenu {
+  min-width: 14rem;
+  max-height: calc(100vh - var(--vp-nav-height) - 1.5rem);
+}
+
+// 窄屏下分类行可横向滚动，overflow 会裁掉绝对定位的下拉；改成固定定位的
+// 通栏面板，贴在顶栏下方，不再受滚动容器裁剪。
+@media (max-width: 47.999rem) {
+  // 窄屏才允许分类行横向滚动；下拉改成 fixed 通栏面板，不受滚动容器裁剪。
+  .VPNavBarSections .list {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .VPNavBarSections .list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .VPNavBarSections .VPFlyout .menu {
+    position: fixed;
+    top: var(--vp-nav-height);
+    inset-inline: 0;
+    margin: 0;
+    padding: 0.5rem 0.75rem 0.75rem;
+  }
+
+  .VPNavBarSections .VPMenu {
+    width: 100%;
+    max-height: calc(100vh - var(--vp-nav-height) - 1.5rem);
+    overflow-y: auto;
+  }
+}

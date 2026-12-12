@@ -1,0 +1,89 @@
+# 由 bin/build-multidoc-demo.ts 生成，请勿手工修改。
+base_url = "https://doc.bsdcn.org"
+title = "FreeBSD 中文文档"
+description = "FreeBSD 中文社区文档团队维护的文档"
+default_language = "zh-CN"
+theme = "zola-vitepress-theme"
+compile_sass = false
+minify_html = false
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["feed.xml"]
+feed_limit = 20
+hard_link_static = false
+skip_content_templating = ["**/*.md"]
+
+[slugify]
+paths = "safe"
+taxonomies = "on"
+anchors = "on"
+
+[markdown]
+smart_punctuation = false
+bottom_footnotes = true
+lazy_async_image = false
+github_alerts = true
+insert_anchor_links = "right"
+external_links_target_blank = true
+external_links_no_referrer = true
+external_links_external = false
+
+[markdown.highlighting]
+style = "inline"
+light_theme = "github-light"
+dark_theme = "github-dark"
+error_on_missing_language = false
+add_color_scheme = false
+data_attr_position = "pre"
+
+[link_checker]
+internal_level = "error"
+
+[extra]
+site_title = "FreeBSD 中文社区"
+logo = "logo.svg"
+logo_width = 32
+logo_height = 32
+favicon = "favicon.ico"
+feed_url = "https://doc.bsdcn.org/feed.rss"
+outline_level = "deep"
+pagefind = true
+math = true
+lightbox = true
+copy_code = true
+analytics_google = "G-31WQ8W3FF6"
+nav = [
+  { text = "FreeBSD 中文社区", link = "https://bsdcn.org" },
+  { text = "视频教程Ⅰ", link = "https://www.bilibili.com/video/BV1Qji2YLEgS/" },
+]
+section_nav = [
+  { title = "FreeBSD 从入门到跑路", activeMatch = "^/(book)/", link = "@/book/_index.md", items = [
+      { text = "FreeBSD 从入门到跑路", link = "@/book/_index.md", activeMatch = "^/book/" },
+  ] },
+  { title = "期刊", activeMatch = "^/(journal)/", link = "@/journal/_index.md", items = [
+      { text = "FreeBSD 期刊", link = "@/journal/_index.md", activeMatch = "^/journal/" },
+  ] },
+  { title = "官方文档", activeMatch = "^/(handbook|porter|articles|status|relnotes|openzfs|arch|dev-model|fdp-primer)/", items = [
+      { text = "FreeBSD 中文手册", link = "@/handbook/_index.md", activeMatch = "^/handbook/" },
+      { text = "FreeBSD Port 开发者手册", link = "@/porter/_index.md", activeMatch = "^/porter/" },
+      { text = "FreeBSD 中文翻译文章", link = "@/articles/_index.md", activeMatch = "^/articles/" },
+      { text = "FreeBSD 状态报告", link = "@/status/_index.md", activeMatch = "^/status/" },
+      { text = "FreeBSD 中文发行说明", link = "@/relnotes/_index.md", activeMatch = "^/relnotes/" },
+      { text = "OpenZFS 中文文档", link = "@/openzfs/_index.md", activeMatch = "^/openzfs/" },
+      { text = "FreeBSD 架构手册", link = "@/arch/_index.md", activeMatch = "^/arch/" },
+      { text = "FreeBSD 项目模型：开发模式", link = "@/dev-model/_index.md", activeMatch = "^/dev-model/" },
+      { text = "FreeBSD 文档项目新贡献者入门", link = "@/fdp-primer/_index.md", activeMatch = "^/fdp-primer/" },
+  ] },
+  { title = "文章与书籍", activeMatch = "^/(openbsd|uefi|lifewithunix|bsd43|unix-haters|quarter)/", items = [
+      { text = "OpenBSD 手册", link = "@/openbsd/_index.md", activeMatch = "^/openbsd/" },
+      { text = "UEFI/BIOS 注解", link = "@/uefi/_index.md", activeMatch = "^/uefi/" },
+      { text = "UNIX 生活：写给每个人的指南", link = "@/lifewithunix/_index.md", activeMatch = "^/lifewithunix/" },
+      { text = "4.3BSD UNIX 操作系统设计与实现", link = "@/bsd43/_index.md", activeMatch = "^/bsd43/" },
+      { text = "Unix 痛恨者手册", link = "@/unix-haters/_index.md", activeMatch = "^/unix-haters/" },
+      { text = "UNIX 四分之一世纪", link = "@/quarter/_index.md", activeMatch = "^/quarter/" },
+  ] },
+]
+social_links = [
+  { icon = "rss", link = "/feed.rss", label = "RSS" },
+]
+footer = { message = "FreeBSD 中文文档", copyright = "© 2018–2026 FreeBSD 中文社区" }

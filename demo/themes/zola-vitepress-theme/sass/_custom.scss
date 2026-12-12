@@ -1,0 +1,726 @@
+// Site overrides, ported from the reference site's custom.css and the
+// <style> block of its layout component. These unscoped rules come last and
+// win on source order where selectors tie, which `@use "custom"` at the end of
+// main.scss reproduces.
+
+// 霞鹜文楷屏幕阅读版 -----------------------------------------------------------
+//
+// custom.css asks for 霞鹜文楷 as the body font. The upstream default theme
+// ships language-aware stacks in fonts.css that come later in the cascade, so
+// its zh-CN build ends up on "Inter Core" + system sans, with 霞鹜文楷 only in
+// code. This theme makes zh-CN pages lead with 霞鹜文楷 instead (2026-12-05),
+// and no longer ships Noto Sans SC: bold runs stay in the body face.
+//
+// The upstream theme deliberately leaves the "Inter Core" subsets short of CJK
+// and some punctuation so a CJK webfont can sit between it and the system
+// families; keeping it behind 霞鹜文楷 only lends glyphs 霞鹜文楷 lacks
+// (extended Latin).
+
+:root {
+  --vp-sidebar-width: 17rem;
+  // 桌面（≥90rem）左右 TOC 距屏幕边缘的对称外边距，单位随视口宽度变化：
+  // 7.5% 视口宽，见下方断点。
+  --toc-gutter: 0px;
+  // 正文文字列最大宽度（rem 为绝对单位，不随视口百分比漂移）
+  --doc-text-max: 68rem;
+  // 导航链接组与右侧动作组之间的间距
+  --nav-menu-gap: 1.5rem;
+  // 右 TOC 的可见宽度（.aside-container 为 14rem；.aside 外层 16rem 里含 2rem 左内边距，
+  // 所以“中位线”要按 14rem 算，而不是 16rem）
+  --nav-toc-w: 14rem;
+
+  --vp-font-family-base: "Inter", -apple-system, BlinkMacSystemFont, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --vp-font-family-mono: "LXGW WenKai Mono GB Screen";
+  // 参考站页头 Logo 为 32×32（默认主题是 24×24）。
+  --vp-nav-logo-height: 2rem;
+  // 右侧目录当前项：日间为浅粉底 + 品牌色文字。
+  --book-outline-active-bg: #ffe0e7;
+  --book-outline-active-fg: #ff0072;
+}
+
+// zh-CN：霞鹜文楷屏幕阅读版打头。
+[lang]:where(:lang(zh)) {
+  --vp-font-family-base: "LXGW WenKai GB Screen", "Inter Core", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", BlinkMacSystemFont, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+// ja / ko：上游默认主题的语言字体栈，原样采纳。
+[lang]:where(:lang(ja)) {
+  --vp-font-family-base: "Inter Core", "Hiragino Sans", "Meiryo", "Yu Gothic", "Noto Sans CJK JP", BlinkMacSystemFont, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+[lang]:where(:lang(ko)) {
+  --vp-font-family-base: "Inter Core", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", BlinkMacSystemFont, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+body,
+p,
+span {
+  font-family: var(--vp-font-family-base);
+  font-weight: normal;
+}
+
+// 粗体：custom.css 切到 Noto Sans SC 并加到 700；Noto 已废弃，沿用正文栈。
+strong,
+b {
+  font-weight: 700;
+}
+
+// 常见笔记本/小桌面（≥1200px）左栏略宽
+@media (min-width: 75rem) {
+  :root {
+    --vp-sidebar-width: 18rem;
+  }
+}
+
+// 大桌面：左右 TOC 对称地各距屏幕边缘 7.5% 视口宽。左栏保持参考站的
+// 18rem（288px），正文列在两条 TOC 之间居中；更宽时正文列仍限宽。
+@media (min-width: 90rem) {
+  :root {
+    --vp-sidebar-width: 18rem;
+    --toc-gutter: 7.5vw;
+  }
+}
+
+// 超宽屏放宽整体版心，否则 4K / 带鱼屏中间只剩一条窄带
+@media (min-width: 120rem) {
+  :root {
+    --vp-layout-max-width: 110rem;
+  }
+}
+
+@media (min-width: 160rem) {
+  :root {
+    --vp-layout-max-width: 130rem;
+  }
+}
+
+// brand 配色（秋冬季配色为 #FF0072，春夏配色为 #007FFF）
+:root {
+  --vp-c-brand-1: #ff0072;
+  --vp-c-brand-2: #3dd68c;
+  --vp-c-brand-3: #30a46c;
+}
+
+// 夜间配色
+.dark {
+  --vp-c-brand-1: #3dd68c;
+  --vp-c-brand-2: #30a46c;
+  --vp-c-brand-3: #298459;
+  --book-outline-active-bg: rgba(61, 214, 140, 0.16);
+  --book-outline-active-fg: #3dd68c;
+
+  // 夜间背景不再是纯黑，而是带青绿色的深色层次（与 book.bsdcn.org 夜间
+  // 渐变同色）：正文、浮层与代码块都在同一色系里，靠明度差与描边分层。
+  --vp-c-bg: #000407;
+  --vp-c-bg-alt: #0a1216;
+  --vp-c-bg-elv: #101a1e;
+  --vp-c-bg-soft: #0d1519;
+}
+
+// 站点背景与顶栏 ---------------------------------------------------------------
+//
+// 浅色复刻 book.bsdcn.org 的 `theme-gradient`：背景从右上（tint-4）沿左下
+// 方向渐变到 60% 处的 tint-1，`fixed` 让页面滚动时渐变本身不动。顶栏沿用
+// 同一渐变并叠 16px 模糊，得到半透明的毛玻璃效果。
+// 夜间按用户要求不做渐变，整页与顶栏都是纯黑（见下方 `.dark` 覆盖）。
+:root {
+  --site-bg-from: #f6f2ec;
+  --site-bg-to: #ffffff;
+  --site-bg: #ffffff;
+  // 导航项（搜索框右侧的文档菜单）用主色 9 号实心按钮：粉底白字，
+  // 悬停压到 10 号，当前页再深一档。与 book.bsdcn.org 的 header 按钮一致。
+  --site-nav-pill-bg: #ff0072;
+  --site-nav-pill-bg-hover: #e7005f;
+  --site-nav-pill-fg: #ffffff;
+  --site-nav-pill-active-bg: #e7005f;
+  --site-nav-pill-active-fg: #ffffff;
+  // 正文标题（H1–H4）与 book.bsdcn.org 一致，使用 tint-12
+  --vp-c-heading: #1f1d1a;
+  --vp-nav-backdrop-filter: blur(16px);
+}
+
+// 侧栏在桌面列布局下直接压在页面渐变上，表面透明；移动端抽屉必须不透明，
+// 否则展开后正文会透过来。变量只在侧栏断点（60rem）以上覆盖，移动端沿用
+// vendor 默认的 `--vp-c-bg-alt`。
+@media (min-width: 60rem) {
+  :root {
+    --vp-sidebar-bg-color: transparent;
+  }
+}
+
+// 浅色表面统一走 GitBook 的暖色 tint 梯级（tint-2 代码块、tint-3 行内代码、
+// tint-6 分割线、tint-7/8 描边、tint-11/12 文字），否则 VitePress 的冷灰
+// 表面（#f6f6f7、#e2e2e3）会在暖色渐变上形成色块。必须用 :not(.dark)，
+// 否则与 .dark 同特异性却更靠后的 :root 会把这些值带进夜间模式。
+:root:not(.dark) {
+  --vp-c-bg-alt: #fbfaf8;
+  --vp-c-bg-soft: #fbfaf8;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-text-1: #1f1d1a;
+  --vp-c-text-2: #6b6256;
+  --vp-c-text-3: #8d7554;
+  --vp-c-divider: #ebe4dc;
+  --vp-c-gutter: #ebe4dc;
+  --vp-c-border: #d4cbbf;
+  --vp-c-default-soft: #faf7f3;
+  --vp-code-color: #1f1d1a;
+  --vp-code-block-color: #1f1d1a;
+  --vp-code-bg: #faf7f3;
+  --vp-code-block-bg: #fbfaf8;
+}
+
+.dark {
+  // 夜间纯黑，不用青绿渐变；页面与顶栏都取这个值。
+  --site-bg: #000000;
+  --site-nav-pill-bg: #a8e6cf;
+  --site-nav-pill-bg-hover: #639f89;
+  --site-nav-pill-fg: #1d1d1d;
+  --site-nav-pill-active-bg: #639f89;
+  --site-nav-pill-active-fg: #1d1d1d;
+  --vp-c-heading: #feffff;
+}
+
+html,
+body {
+  background-color: var(--site-bg);
+}
+
+body {
+  background-image: linear-gradient(
+    to bottom left in oklab,
+    var(--site-bg-from) 0px,
+    var(--site-bg-to) 60%
+  );
+  background-attachment: fixed;
+}
+
+.VPNavBar::before {
+  background-image: linear-gradient(
+    to bottom left in oklab,
+    var(--site-bg-from) 0px,
+    var(--site-bg-to) 60%
+  );
+  background-color: transparent;
+}
+
+// 夜间纯黑：页面背景不再套渐变；顶栏改成不透明黑，滚动时正文不会从顶栏
+// 底下透出来（原先靠渐变的实色层遮挡）。
+.dark body {
+  background-image: none;
+}
+
+.dark .VPNavBar::before {
+  background-image: none;
+  background-color: #000000;
+}
+
+// 搜索框右侧的导航项：粉色 / 夜间墨绿的胶囊。分组按钮（点击展开的文档菜单）
+// 与普通链接共用同一套外观，悬停加深，当前页用主色高亮。
+.VPNavBarMenu .list {
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.VPNavBarMenuLink,
+.VPNavBarMenuGroup > .button {
+  min-height: 0;
+  height: 2.4375rem;
+  padding: 0 1rem;
+  border: 1px solid var(--site-nav-pill-bg);
+  border-radius: 0.75rem;
+  background-color: var(--site-nav-pill-bg);
+  color: var(--site-nav-pill-fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuGroup > .button:hover {
+  border-color: var(--site-nav-pill-bg-hover);
+  background-color: var(--site-nav-pill-bg-hover);
+  color: var(--site-nav-pill-fg);
+}
+
+.VPNavBarMenuLink.active,
+.VPNavBarMenuGroup.active > .button {
+  border-color: var(--site-nav-pill-active-bg);
+  background-color: var(--site-nav-pill-active-bg);
+  color: var(--site-nav-pill-active-fg);
+}
+
+.VPNavBarMenuGroup > .button .text,
+.VPNavBarMenuGroup > .button .text-icon {
+  color: inherit;
+}
+
+// 胶囊按钮只有 2.4375rem 高，下拉层却按导航栏高度定位，两者之间因此留下
+// 一段空隙。指针从按钮移向菜单项时先进入空隙，`pointerleave` 立即关闭面板，
+// 菜单看起来点不中。把下拉层挂到按钮底部，再用透明内边距补回原来的视觉
+// 间距，使命中区域连续。
+.VPNavBarMenuGroup > .menu {
+  top: 100%;
+  padding-top: calc(var(--vp-nav-bar-height) / 2 + 1.25rem - 2.4375rem);
+}
+
+// 正文链接：季节配色 + 下划线（与参考站一致：1px、下划线偏移 2px，
+// 默认用 60% 透明度的链接色，悬停时转为实色）。锚点与图片链接不参与，
+// 避免标题旁的 # 和图片下沿多出一条线。
+.vp-doc a:not(.header-anchor):not(:has(> img)) {
+  text-decoration: underline;
+  text-decoration-thickness: max(0.07em, 1px);
+  text-underline-offset: 2px;
+  text-decoration-color: color-mix(in oklab, currentColor 60%, transparent);
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc a:not(.header-anchor):not(:has(> img)):hover {
+  text-decoration-color: currentColor;
+}
+
+// 正文段落首行缩进两个字符
+.content p {
+  text-indent: 2em;
+}
+
+// 引用块内相邻段落之间留 1em
+.vp-doc blockquote > p + p {
+  margin-block-start: 1em;
+}
+
+// 标题颜色：与 book.bsdcn.org 一致使用 tint-12 实色（浅色近黑、夜间近白），
+// 不再做橙色渐变，避免不同层级标题在同一页面里出现两套配色。
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6 {
+  color: var(--vp-c-heading);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.vp-doc h1 {
+  font-weight: 700;
+}
+
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6 {
+  font-weight: 600;
+}
+
+.vp-doc .header-anchor:before {
+  color: var(--vp-c-heading);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+// 深色底上代码块与正文同色，补一圈极淡内描边维持边界
+.dark .vp-doc div[class*="language-"],
+.dark .vp-doc pre.giallo {
+  box-shadow: inset 0 0 0 1px var(--vp-c-divider);
+}
+
+// 浅色代码块：GitBook 的 tint-2 底 + tint-6 描边 + 12px 圆角，
+// 正文色用 tint-12（giallo 默认是 GitHub 的 #24292e，且以内联样式输出，
+// 必须用 !important 覆盖）；内描边由真实 border 取代。
+html:not(.dark) .vp-doc pre.giallo {
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: none;
+  color: var(--vp-c-text-1) !important;
+}
+
+html:not(.dark) .vp-doc pre.giallo,
+html:not(.dark) .vp-doc div[class*="language-"] {
+  border-radius: 0.75rem;
+}
+
+// 引用块左侧竖线用 tint-7（VitePress 默认是冷灰 tint 外的 divider）
+html:not(.dark) .vp-doc blockquote {
+  border-inline-start-color: #e0d8cd;
+}
+
+// 搜索按钮：白色底 + tint-7 描边 + 12px 圆角（悬停不变形）
+html:not(.dark) .blog-search > .nav-search-btn-wait {
+  background-color: #ffffff;
+  border-color: #e0d8cd;
+  border-radius: 0.75rem;
+}
+
+html:not(.dark) .blog-search > .nav-search-btn-wait:hover {
+  border-color: var(--vp-c-brand-1);
+  border-radius: 0.75rem;
+}
+
+// 右侧目录长条目换行
+.outline-link {
+  white-space: normal !important;
+}
+
+// 正文文字列宽度：与参考站一致，最多 48rem（768px）。两条 TOC 之间
+// 的剩余空间由正文列居中，宽度不参与 1:1 对齐（用户裁定）。
+.VPDoc.has-sidebar .content-container {
+  max-width: 48rem;
+}
+
+@media (min-width: 60rem) {
+  // 导航栏标题：主题为左栏预留了 (--vp-sidebar-width - 2rem) 的盒子，
+  // 但盒子左缘带着 .wrapper 的 2rem 内边距。右侧同样补 2rem，
+  // 内容盒就与左栏目录文字列等宽，居中即“左栏 TOC 文字列正中”。
+  // 选择器与线上一致，同时命中外层 div.title 与内层 a.title。
+  .VPNavBar.has-sidebar .title {
+    padding-inline: 0 2rem !important;
+  }
+
+  // 主题把 .VPNavBarTitle 限宽为 (左栏宽 - 4rem)，会让居中窗口偏左，
+  // 放开限制，让 logo + 站名占满这块预留区（仍受上一条 2rem 右内边距约束）。
+  .VPNavBarTitle.has-sidebar {
+    max-width: none !important;
+  }
+
+  // logo 与站名整体居中于左栏目录文字列
+  .VPNavBarTitle .title {
+    justify-content: center;
+  }
+
+  // 搜索框不要弹性撑开：pagefind 给 .blog-search 设了 flex:1，
+  // 盒子会吃掉一大段空白（1920 下盒子 355px、按钮只有 126px）。
+  .VPNavBar .content-body > .search {
+    flex: 0 0 auto !important;
+    // 可见搜索框左缘与 H1 左缘（正文列左缘）重合：.blog-search 自带 32px
+    // 左内边距，导航内容起点再加 2rem 正好补齐（示例：1440 下
+    // 288+32+32=352）。
+    margin-inline: 2rem 0 !important;
+  }
+
+  // 导航菜单贴着右侧动作组左缘、依次向左排列
+  .VPNavBar .content-body > .menu {
+    justify-content: flex-end !important;
+    padding-inline: 0 var(--nav-menu-gap);
+  }
+
+  .VPNavBar .content-body > .menu .list {
+    justify-content: flex-end !important;
+  }
+
+  // RSS 左移一个自身宽度：与夜间模式互换次序（RSS 在左、夜间模式压角）。
+  // 同时抹掉主题给 .social-links 的 -0.5rem 右外扩，让整组右缘不带悬出。
+  .VPNavBar .content-body > .social-links {
+    order: 1;
+    margin-inline-end: 0 !important;
+  }
+
+  .VPNavBar .content-body > .appearance {
+    order: 2;
+  }
+
+  .VPNavBar .content-body > .extra {
+    order: 3;
+  }
+}
+
+@media (min-width: 90rem) {
+  // 7.5% 布局下正文列左缘 = 7.5vw + 18rem。导航标题预留区补上
+  // 这段左移量，搜索框（wrapper 2rem + 标题 + margin 2rem）的可见
+  // 左缘才能仍落在正文 H1 左缘。
+  .VPNavBar.has-sidebar > .wrapper > .container > .title {
+    min-width: calc(var(--toc-gutter) + var(--vp-sidebar-width) - 4rem);
+    max-width: calc(var(--toc-gutter) + var(--vp-sidebar-width) - 4rem);
+  }
+
+  .VPNavBarTitle .title {
+    justify-content: flex-start;
+  }
+
+  // 正文列与两条 TOC 的间距：左侧留 2rem 呼吸位，右侧由右栏自身的
+  // 2rem 左内边距提供。去掉组件默认的水平内边距，TOC 外缘才正好
+  // 停在 7.5vw。
+  .VPDoc {
+    padding-inline: 2rem 0;
+  }
+
+  .VPDoc > .container > .content {
+    padding-inline: 0;
+    min-width: 0;
+  }
+
+  // 右栏固定 16rem（可见 14rem），不再参与 flex 收缩。
+  .VPDoc .aside {
+    flex: 0 0 16rem;
+    max-width: 16rem;
+  }
+}
+
+// ≥80rem 才出现右侧目录（更窄时 .aside 为 display:none）。
+// 右 TOC 可见宽度 14rem（.aside-container），右缘与内容区右缘齐平
+// → 其中位线距右缘 7rem。夜间/白天开关是顶栏最右侧的控件，让它的
+// 右缘停在这条中位线上。
+//
+// 注意必须用 margin 而不是 padding：主题的溢出引擎用 content-body.clientWidth
+// 判断可用宽度，padding 会计入 clientWidth，引擎便误判“还有空间”，
+// 在 1280/1366 这类临界宽度上会让菜单直接压到搜索框上；margin 会真正缩小 clientWidth。
+// 放不下的菜单项按主题既有规则收进 ⋯，不会挤压搜索框。
+@media (min-width: 80rem) {
+  .VPNavBar .content-body {
+    margin-inline-end: calc(var(--nav-toc-w) / 2);
+  }
+}
+
+// 数学公式
+mjx-assistive-mml {
+  display: none !important;
+}
+
+mjx-container[jax="SVG"] {
+  display: block;
+  text-align: center;
+}
+
+// 图片缩放（站点布局组件的 <style>）
+.medium-zoom-overlay {
+  -webkit-backdrop-filter: blur(5rem);
+  backdrop-filter: blur(5rem);
+}
+
+.medium-zoom-overlay,
+.medium-zoom-image--opened {
+  z-index: 999;
+}
+
+// 正文排版对齐 book.bsdcn.org：只改字号、行高与段间距，正文宽度与主题栅格
+// 保持不变。参考站为 16px/26px 正文、36/30/24px 标题与 20px 段前距。
+.vp-doc {
+  p,
+  ul,
+  ol,
+  li {
+    line-height: 1.625;
+  }
+
+  p {
+    margin: 1.25rem 0 0;
+    text-indent: 0;
+  }
+
+  // 仅当正文以段落开头（没有标题）时才压掉段前距；紧跟 H1 的首段必须
+  // 保留 1.25rem，否则标题与正文贴在一起。
+  p:first-child {
+    margin-top: 0;
+  }
+
+  // 参考站列表：1.625em 缩进、条目上下 .5em、嵌套列表 .75em。
+  ul,
+  ol {
+    margin: 1.25rem 0 0;
+    padding-inline-start: 1.625em;
+  }
+
+  li {
+    margin: 0.5em 0;
+  }
+
+  li > ul,
+  li > ol {
+    margin: 0.75em 0 0;
+  }
+
+  // 字距与参考站一致：H1 -0.025em，H2–H6 -0.0125em。
+  h1 {
+    letter-spacing: -0.025em;
+    font-size: 2.25rem;
+    line-height: 1.25;
+  }
+
+  h2 {
+    border-top: 0;
+    letter-spacing: -0.0125em;
+    font-size: 1.875rem;
+    line-height: 1.2;
+    margin: 1.25rem 0 0;
+    padding-top: 1.875rem;
+  }
+
+  h3 {
+    letter-spacing: -0.0125em;
+    font-size: 1.5rem;
+    line-height: 1.3333;
+    margin: 1.25rem 0 0;
+    padding-top: 1.125rem;
+  }
+
+  h4 {
+    letter-spacing: -0.0125em;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    margin: 1.25rem 0 0;
+  }
+
+  h5 {
+    letter-spacing: -0.0125em;
+    font-size: 1.125rem;
+    line-height: 1.4444;
+    margin: 1.25rem 0 0;
+  }
+
+  h6 {
+    letter-spacing: -0.0125em;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 1.25rem 0 0;
+  }
+
+  // 参考站引用块：2px 左侧竖线、上下 12px、左 24px。
+  blockquote {
+    border-inline-start-width: 0.125rem;
+    line-height: 1.625;
+    margin: 1.25rem 0 0;
+    padding: 0.75rem 0 0.75rem 1.5rem;
+  }
+
+  blockquote p {
+    margin: 0;
+  }
+
+  // 正文图片统一 4px 圆角，与参考站一致。
+  img {
+    border-radius: 0.25rem;
+  }
+
+  // 参考站正文链接为常规字重（主题默认 500）。
+  a {
+    font-weight: 400;
+  }
+
+  // 行内代码：14px/20px、1px 6px 内边距、4px 圆角、tint-2 底。
+  code:not(pre code) {
+    font-size: 0.875em;
+    line-height: 1.4286;
+    padding: 1px 6px;
+    border-radius: 0.25rem;
+  }
+
+  // 表格：14px/24px、上下 2em、仅表头与行分隔线，无斑马纹与单元格边框。
+  table {
+    width: 100%;
+    margin: 2em 0;
+    font-size: 0.875em;
+    line-height: 1.71429;
+    border-collapse: collapse;
+  }
+
+  thead {
+    border-bottom: 1px solid var(--vp-c-divider);
+  }
+
+  tbody tr {
+    background-color: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--vp-c-divider);
+  }
+
+  tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  tr:nth-child(2n) {
+    background-color: transparent;
+  }
+
+  th,
+  td {
+    border: 0;
+    padding: 0.5rem 0.75rem;
+  }
+
+  th {
+    text-align: start;
+    font-size: inherit;
+    font-weight: 500;
+    color: var(--vp-c-text-1);
+    background-color: transparent;
+  }
+
+  td {
+    font-size: inherit;
+  }
+
+  hr {
+    margin: 1.25rem 0 0;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+html:not(.dark) .vp-doc :not(pre) > code {
+  background-color: #faf7f3;
+}
+
+// 代码块：与参考站一致的 14px/20px、12px 圆角与 tint-6 描边。行号槽
+// （2rem + 1.5rem）是主题保留的功能，内部留白随行高一起收紧。
+.vp-doc pre.giallo {
+  margin: 1.25rem 0;
+  padding: 0.625rem 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+.vp-doc pre.giallo > code {
+  padding-inline-end: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4286;
+}
+
+// GitBook 的正文标题按视口分三档：<360 为 24/20/18，360–743 为 30/24/20，
+// ≥744 为 36/30/24。旧规则把前两档的起点放在 480/1024，导致手机上 H1 偏小，
+// 且 H3 仍是桌面的 24px，反而比 H2 的 20px 还大。
+@media (max-width: 22.499rem) {
+  .vp-doc h1 {
+    font-size: 1.5rem;
+  }
+
+  .vp-doc h2 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .vp-doc h3 {
+    font-size: 1.125rem;
+    line-height: 1.5556;
+  }
+}
+
+@media (min-width: 22.5rem) and (max-width: 46.499rem) {
+  .vp-doc h1 {
+    font-size: 1.875rem;
+  }
+
+  .vp-doc h2 {
+    font-size: 1.5rem;
+    line-height: 1.3333;
+  }
+
+  .vp-doc h3 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+}
+
+// 顶栏改为全宽常驻后，锚点还要避开吸顶的第二行；≥80rem 时该行为 0。
+.vp-doc [id] {
+  scroll-margin-top: calc(
+    var(--vp-nav-height) + var(--vp-local-nav-height) +
+      var(--vp-layout-top-height, 0px) + 1.5rem
+  );
+}
+
+// 代码块行高见上方 14px/20px 的规则；这里不再重复覆盖，避免源序反转。

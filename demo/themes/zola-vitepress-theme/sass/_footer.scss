@@ -1,0 +1,69 @@
+// 站点页脚（VPFooter）。站点配置了 [extra.footer] 就渲染：首页与文档页
+// （包括带侧栏的页面）都在最底部显示，位于翻页导航下方。页脚本身通栏，
+// 顶部分隔线拉满整个视口宽度；内部容器仍然居中限宽、文字居中，不做
+// 多栏。页面级关闭见 templates/partials/footer.html。
+
+.VPFooter {
+  position: relative;
+  z-index: var(--vp-z-index-footer);
+  border-top: 1px solid var(--vp-c-divider);
+  padding: 2rem 1.5rem;
+  // 用站点底色而不是 `--vp-c-bg`：浅色时页面渐变到底部已是白色，深色时
+  // 站点是纯黑而 `--vp-c-bg` 带一点青绿。实色底还能挡住固定侧栏滚到页脚
+  // 背后的内容。
+  background-color: var(--site-bg);
+}
+
+.VPFooter .container {
+  margin: 0 auto;
+  max-width: var(--vp-layout-max-width);
+  text-align: center;
+}
+
+.VPFooter .message,
+.VPFooter .copyright {
+  line-height: 1.5;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--vp-c-text-1);
+}
+
+.VPFooter a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-underline-offset: 0.125rem;
+  transition: color 0.25s;
+}
+
+.VPFooter a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+@media (min-width: 48rem) {
+  .VPFooter {
+    padding: 2rem;
+  }
+}
+
+// 桌面端的左侧栏与右侧目录是固定定位、一直延伸到视口底部，滚到页底时
+// 会压在页脚上。页脚盖在它们上方，并给两个滚动容器补出等高的底部留白，
+// 最后一条目录仍能滚到页脚之上。页脚高度约 7rem（两行文字 + 上下 2rem）。
+:root {
+  --vp-footer-clearance: 7rem;
+}
+
+@media (min-width: 60rem) {
+  .VPFooter {
+    z-index: calc(var(--vp-z-index-sidebar) + 1);
+  }
+
+  html:has(.VPFooter) .VPSidebar > .nav {
+    padding-bottom: var(--vp-footer-clearance);
+  }
+}
+
+@media (min-width: 80rem) {
+  html:has(.VPFooter) .VPDoc .aside-content {
+    padding-bottom: var(--vp-footer-clearance);
+  }
+}

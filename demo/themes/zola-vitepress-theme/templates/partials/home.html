@@ -1,0 +1,84 @@
+{# Home layout: hero + optional feature grid + site footer. Opt in with
+   `[extra] layout = "home"` (or simply define `[extra.hero]`) on the root
+   section. The document shell is deliberately not used here: no sidebar and
+   no page outline, matching the default theme's home layout. #}
+{% set hero = section.extra | get(key="hero", default={}) %}
+{% set features = section.extra | get(key="features", default=[]) %}
+{% set hero_name = hero | get(key="name", default=section.title) %}
+{% set hero_text = hero | get(key="text", default="") %}
+{% set hero_tagline = hero | get(key="tagline", default="") %}
+{% set hero_image = hero | get(key="image", default="") %}
+{% set hero_image_alt = hero | get(key="imageAlt", default="") %}
+{% set hero_actions = hero | get(key="actions", default=[]) %}
+{% set doc = section %}
+{% set has_sidebar = false %}
+{% set has_outline = false %}
+{% set doc_toc = [] %}
+{% set doc_translations = section.translations %}
+{% include "partials/nav.html" %}
+<div class="VPContent is-home" id="VPContent">
+  <main class="VPHome">
+    <section class="VPHero{% if hero_image %} has-image{% endif %}">
+      <div class="container">
+        <div class="main">
+          <h1 class="heading">
+            <span class="name clip" dir="auto">{{ hero_name }}</span>
+            {% if hero_text %}<span class="text" dir="auto">{{ hero_text }}</span>{% endif %}
+          </h1>
+          {% if hero_tagline %}<p class="tagline"><bdi>{{ hero_tagline }}</bdi></p>{% endif %}
+          {% if hero_actions is iterable and hero_actions | length > 0 %}
+          <div class="actions">
+            {% for action in hero_actions %}
+            {% set action_link = action | get(key="link", default="") %}
+            {% set action_text = action | get(key="text", default="") %}
+            {% set action_theme = action | get(key="theme", default="") %}
+            {% set action_target = action | get(key="target", default="") %}
+            {% set action_rel = action | get(key="rel", default="") %}
+            {% set action_href %}{{<nav.href link={action_link} />}}{% endset %}
+            {% if action_href %}
+            <div class="action"><a class="VPButton medium{% if action_theme %} {{ action_theme }}{% endif %}" href="{{ action_href | safe }}"{% if action_target %} target="{{ action_target }}"{% elif action_link is matching(pat=`^[A-Za-z][A-Za-z0-9+.-]*:`) or action_link is starting_with(pat="//") %} target="_blank"{% endif %}{% if action_rel %} rel="{{ action_rel }}"{% elif action_link is matching(pat=`^[A-Za-z][A-Za-z0-9+.-]*:`) or action_link is starting_with(pat="//") %} rel="noopener noreferrer"{% endif %}>{{ action_text }}</a></div>
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        {% if hero_image %}
+        <div class="image"><div class="image-container"><div class="image-bg"></div><img class="image-src" src="{{ get_url(path=hero_image) }}" alt="{{ hero_image_alt }}"></div></div>
+        {% endif %}
+      </div>
+    </section>
+    {% if features is iterable and features | length > 0 %}
+    {% set feature_count = features | length %}
+    {% set grid = "grid-4" %}
+    {% if feature_count == 2 %}{% set grid = "grid-2" %}
+    {% elif feature_count == 3 %}{% set grid = "grid-3" %}
+    {% elif feature_count % 3 == 0 %}{% set grid = "grid-6" %}
+    {% endif %}
+    <section class="VPFeatures">
+      <div class="container">
+        <ul class="items">
+          {% for feature in features %}
+          {% set feature_title = feature | get(key="title", default="") %}
+          {% set feature_details = feature | get(key="details", default="") %}
+          {% set feature_icon = feature | get(key="icon", default="") %}
+          {% set feature_link = feature | get(key="link", default="") %}
+          {% set feature_link_text = feature | get(key="linkText", default="Learn more") %}
+          <li class="item {{ grid }}">
+            <article class="box{% if feature_link %} link{% endif %}">
+              {% if feature_icon %}{% set feature_social = {"icon": feature_icon} %}<div class="icon">{{<nav.icon social={feature_social} />}}</div>{% endif %}
+              <h2 class="title">{{ feature_title }}</h2>
+              {% if feature_details %}<p class="details">{{ feature_details }}</p>{% endif %}
+              {% if feature_link %}
+              {% set feature_href %}{{<nav.href link={feature_link} />}}{% endset %}
+              {% if feature_href %}<a class="link-text" href="{{ feature_href | safe }}"{% if feature | get(key="target", default="") %} target="{{ feature | get(key="target", default="") }}"{% endif %}{% if feature | get(key="rel", default="") %} rel="{{ feature | get(key="rel", default="") }}"{% endif %}><span class="link-text-value">{{ feature_link_text }}</span><span class="vpi-arrow-right link-text-icon" aria-hidden="true"></span></a>{% endif %}
+              {% endif %}
+            </article>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+    {% endif %}
+  </main>
+</div>
+{% include "partials/footer.html" %}

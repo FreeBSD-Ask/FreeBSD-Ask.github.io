@@ -1,0 +1,176 @@
+// 外观切换的三态界面：浅色 / 跟随系统 / 深色。
+//
+// 触发按钮与下拉面板沿用 _nav.scss 里 VPFlyout、VPMenu 与 VPSwitch 的外观，
+// 这里只补它们没覆盖的部分：触发按钮与面板的位置、菜单项、当前项的勾选标记，
+// 以及移动端导航屏幕里的分段按钮。
+//
+// 本文件在 main.scss 里排在最后，与前面的规则同特异性时以这里为准，所以
+// 选择器都限定在组件自己的类名下，不影响语言切换与“⋯”菜单。
+
+// 顶栏触发按钮 ---------------------------------------------------------------
+//
+// .VPFlyout .button 给按钮加了左右内边距和整条导航栏的高度。这里改回开关
+// 滑块本身的大小：按钮的盒子就是那个滑块，外框、焦点环与改动前完全一样，
+// 导航栏右缘的对齐也不受影响。
+
+.VPNavBarAppearance .VPFlyout > .button {
+  padding: 0;
+  height: 1.375rem;
+}
+
+// 滑块只有 22px 高，直接点击的目标太小。用伪元素把按钮的命中区域在上下方向
+// 撑到整条导航栏，悬停展开后指针也能从按钮一路移进面板，中间没有空隙。
+
+.VPNavBarAppearance .VPFlyout > .button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  // 只用第一行的高度；第二行存在时总高 109px，撑到总高会盖住分类按钮。
+  height: var(--vp-nav-bar-height);
+  transform: translateY(-50%);
+}
+
+// 面板上缘放在滑块中心下方 1.25rem（滑块高的一半 0.6875rem 加 1.25rem），与
+// 其他弹出层处在同一水平线上。VPFlyout 的默认值按整条导航栏高的按钮计算，
+// 对滑块来说会多出半个滑块的高度，在按钮与面板之间留下一道指针过不去的空隙。
+//
+// 展开时 visibility 不参与过渡：否则第一帧面板仍是 hidden，菜单项还不能
+// 聚焦，键盘展开后就没法在同一次事件里把焦点交给当前项。收起时保留原过渡，
+// 面板淡出后再隐藏。
+
+.VPNavBarAppearance .VPFlyout > .menu {
+  top: 1.9375rem;
+  transition: opacity 0.25s;
+}
+
+.VPNavBarAppearance .VPFlyout > .button[aria-expanded="false"] + .menu {
+  transition:
+    opacity 0.1s,
+    visibility 0.1s;
+}
+
+// 选项（顶栏菜单项与移动端分段按钮共用）--------------------------------------
+//
+// 规格与 .VPMenuLink > .link 一致：32px 行高、0.875rem、悬停时浅底加品牌色。
+
+.VPAppearanceOption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  width: 100%;
+  padding: 0 0.75rem;
+  border-radius: 0.375rem;
+  line-height: 2.2857143;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: start;
+  white-space: nowrap;
+  color: var(--vp-c-text-1);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.VPAppearanceOption .VPAppearanceLabel {
+  min-width: 0;
+}
+
+// 菜单项 ---------------------------------------------------------------------
+
+.VPAppearanceMenu {
+  display: flex;
+  flex-direction: column;
+}
+
+.VPAppearanceMenu .VPAppearanceOption:hover,
+.VPAppearanceMenu .VPAppearanceOption:focus-visible {
+  color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-default-soft);
+}
+
+// 当前项用品牌色文字加勾选标记表示
+.VPAppearanceMenu .VPAppearanceOption[aria-checked="true"] {
+  color: var(--vp-c-brand-1);
+}
+
+// 图标列宽度固定，三个选项的文字左缘对齐；“跟随系统”放日、月两个小图标。
+.VPAppearanceOption .VPAppearanceIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.0625rem;
+  width: 1.5rem;
+  height: 1rem;
+  font-size: 1rem;
+}
+
+.VPAppearanceOption .VPAppearanceIcon.auto {
+  font-size: 0.6875rem;
+}
+
+// 勾选标记靠右，只有当前项显示；占位保留，三项文字不会左右跳动。
+// 对勾用蒙版画成，沿用现有图标的着色方式（currentColor），不新增图标资源。
+.VPAppearanceOption .VPAppearanceCheck {
+  display: block;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  width: 0.875rem;
+  height: 0.875rem;
+  background-color: currentColor;
+  visibility: hidden;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.VPAppearanceOption[aria-checked="true"] .VPAppearanceCheck {
+  visibility: visible;
+}
+
+// 移动端分段按钮 -------------------------------------------------------------
+//
+// 导航屏幕的内容区只有 18rem 宽，标签与三个按钮排不进同一行，分段按钮独占一行。
+// 轨道不另上底色：选中格用浮层表面加浅阴影表示“浮起”，在浅色、深色两套
+// 配色里都比所在行更亮；换成半透明轨道在深色下反而会比选中格更亮。
+
+.VPNavScreenAppearance {
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+}
+
+.VPAppearanceGroup {
+  display: grid;
+  flex: 1 0 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.125rem;
+  padding: 0.1875rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 0.5rem;
+}
+
+.VPAppearanceGroup .VPAppearanceOption {
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--vp-c-text-2);
+}
+
+.VPAppearanceGroup .VPAppearanceLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.VPAppearanceGroup .VPAppearanceOption:hover {
+  color: var(--vp-c-text-1);
+}
+
+.VPAppearanceGroup .VPAppearanceOption[aria-checked="true"] {
+  color: var(--vp-c-text-1);
+  background-color: var(--vp-c-bg-elv);
+  box-shadow: var(--vp-shadow-1);
+}

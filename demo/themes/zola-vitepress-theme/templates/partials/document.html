@@ -1,0 +1,143 @@
+{# Document page shell: nav + local nav + sidebar + VPContent/VPDoc.
+   `doc` is a Zola page or section (same fields). The caller sets it.
+
+   Sidebar data is resolved here once, so `partials/sidebar.html` and the
+   `has-sidebar` layout classes cannot disagree. Selection order (first file
+   that exists and has a non-empty `groups` array):
+     toc.doc.<volume>.<chapter>.<lang>.json → toc.doc.<volume>.<chapter>.json
+     → toc.doc.<doc_key>.<lang>.json → toc.doc.<doc_key>.json
+     → toc.<lang>.json → toc.json → the section tree of this language.
+   The `<volume>.<chapter>` level is optional: very large books can ship one
+   `toc.doc.<volume>.<chapter>.json` per chapter so every page renders only its
+   own chapter instead of the whole book. Sites without those files keep the
+   existing per-book behaviour. #}
+{% set doc_path_parts = doc.relative_path | split(pat="/") %}
+{% set doc_key_raw = doc_path_parts | first %}
+{# `doc_key` is a book slug, not a filename: strip `.md` and the current
+   language suffix so root pages (`_index.md` / `_index.<lang>.md`) never
+   produce `toc.doc._index.md.<lang>.json`. #}
+{% set doc_key = doc_key_raw | replace(from="." ~ lang ~ ".md", to="") | replace(from=".md", to="") %}
+{# Chapter key for `v01/c01/page.md` and `v01/c01/_index.md`; for a volume
+   index (`v01/_index.md`) it stays equal to `doc_key`. #}
+{% set chapter_key = doc_key %}
+{% if doc_path_parts | length >= 3 %}
+{% set chapter_key = doc_key_raw ~ "." ~ doc_path_parts[1] %}
+{% endif %}
+{% set toc = false %}
+{# Both keys are joined into a `load_data` path, and load_data resolves `..`
+   outside the site root. Book slugs and chapter directory names come from
+   untrusted book paths, so a key containing a path separator (or a Windows
+   drive/stream colon) is ignored; the page-level override gets the same
+   check. Any other character, including CJK directory names, is allowed. #}
+{% if chapter_key is containing(pat="/") or chapter_key is containing(pat="\\") or chapter_key is containing(pat=":") %}{% set chapter_key = doc_key %}{% endif %}
+{# Explicit per-page/per-section override: `[extra] sidebar_toc = "<key>"`
+   loads `toc.doc.<key>[.<lang>].json`. The outline converter uses it to give
+   every subsection page a small section-level sidebar instead of its whole
+   chapter. #}
+{% set sidebar_toc_key = doc.extra.sidebar_toc | default(value="") %}
+{% if sidebar_toc_key is containing(pat="/") or sidebar_toc_key is containing(pat="\\") or sidebar_toc_key is containing(pat=":") %}{% set sidebar_toc_key = "" %}{% endif %}
+{% if sidebar_toc_key %}
+{% set toc_candidate = load_data(path="toc.doc." ~ sidebar_toc_key ~ "." ~ lang ~ ".json", required=false) %}
+{% if toc_candidate and toc_candidate.groups is defined and (toc_candidate.groups | length) > 0 %}{% set toc = toc_candidate %}{% endif %}
+{% if not toc %}
+{% set toc_candidate = load_data(path="toc.doc." ~ sidebar_toc_key ~ ".json", required=false) %}
+{% if toc_candidate and toc_candidate.groups is defined and (toc_candidate.groups | length) > 0 %}{% set toc = toc_candidate %}{% endif %}
+{% endif %}
+{% endif %}
+{% if not toc and chapter_key != doc_key %}
+{% set toc_candidate = load_data(path="toc.doc." ~ chapter_key ~ "." ~ lang ~ ".json", required=false) %}
+{% if toc_candidate and toc_candidate.groups is defined and (toc_candidate.groups | length) > 0 %}{% set toc = toc_candidate %}{% endif %}
+{% if not toc %}
+{% set toc_candidate = load_data(path="toc.doc." ~ chapter_key ~ ".json", required=false) %}
+{% if toc_candidate and toc_candidate.groups is defined and (toc_candidate.groups | length) > 0 %}{% set toc = toc_candidate %}{% endif %}
+{% endif %}
+{% endif %}
+{% if not toc %}
+{% set toc_candidate = load_data(path="toc.doc." ~ doc_key ~ "." ~ lang ~ ".json", required=false) %}
+{% if toc_candidate and toc_candidate.groups is defined and (toc_candidate.groups | length) > 0 %}{% set toc = toc_candidate %}{% endif %}
+{% endif %}
+{% if not toc %}
+{% set toc_candidate = load_data(path="toc.doc." ~ doc_key ~ ".json", required=false) %}
+{% if toc_candidate and toc_candidate.groups is defined and (toc_candidate.groups | length) > 0 %}{% set toc = toc_candidate %}{% endif %}
+{% endif %}
+{% if not toc %}
+{% set toc_candidate = load_data(path="toc." ~ lang ~ ".json", required=false) %}
+{% if toc_candidate and toc_candidate.groups is defined and (toc_candidate.groups | length) > 0 %}{% set toc = toc_candidate %}{% endif %}
+{% endif %}
+{% if not toc %}
+{% set toc_candidate = load_data(path="toc.json", required=false) %}
+{% if toc_candidate and toc_candidate.groups is defined and (toc_candidate.groups | length) > 0 %}{% set toc = toc_candidate %}{% endif %}
+{% endif %}
+{% set root_section = get_section(path="_index.md", lang=lang, allow_missing=true) %}
+{% set has_toc = toc and toc.groups is defined and (toc.groups | length) > 0 %}
+{% set has_auto = root_section and (root_section.pages or root_section.subsections) %}
+{% set has_sidebar = has_toc or has_auto %}
+{% set setting_page = page | default(value={}) %}
+{% set setting_section = section | default(value={}) %}
+{# outline_level keeps its TOML type: "deep", an integer, or [min, max].
+   The generic setting component returns strings, so resolve this one inline. #}
+{% set outline_level = config.extra.outline_level | default(value="deep") %}
+{% set outline_parent = setting_section %}
+{% if not outline_parent and setting_page and setting_page.ancestors is defined and setting_page.ancestors | length > 0 %}
+{% set ancestor_path = setting_page.ancestors | last %}
+{% set ancestor_path = ancestor_path | replace(from="." ~ lang ~ ".md", to=".md") %}
+{% set outline_parent = get_section(path=ancestor_path, metadata_only=true, lang=lang, allow_missing=true) %}
+{% endif %}
+{% if setting_page and setting_page.extra is defined and setting_page.extra.outline_level is defined %}
+{% set outline_level = setting_page.extra.outline_level %}
+{% elif outline_parent and outline_parent.extra is defined and outline_parent.extra.outline_level is defined %}
+{% set outline_level = outline_parent.extra.outline_level %}
+{% endif %}
+{% set outline_min = 2 %}
+{% set outline_max = 6 %}
+{% if outline_level is number %}
+{% set outline_min = outline_level %}
+{% set outline_max = outline_level %}
+{% elif outline_level is iterable and outline_level is not string %}
+{% set outline_min = outline_level[0] %}
+{% set outline_max = outline_level[1] %}
+{% elif outline_level == false %}
+{# `outline_level = false` disables the aside and the mobile outline button. #}
+{% set outline_min = 0 %}
+{% set outline_max = 0 %}
+{% endif %}
+{# Render the outline once; its presence also decides whether the aside and
+   the mobile outline button exist. A separate "has any heading" probe would
+   ignore `max` and render an empty outline for pages whose headings are all
+   outside the configured range. #}
+{% set outline_html %}{{<toc.items items={doc.toc} min={outline_min} max={outline_max} />}}{% endset %}
+{% set outline_html = outline_html | trim %}
+{% set has_outline = outline_html != "" %}
+{% set nav_key_raw = doc.extra.nav_key | default(value=doc.relative_path) %}
+{# Normalize translated physical paths (`_index.<lang>.md`, `page.<lang>.md`)
+   back to the default-language logical key, then derive the bare 1.x form. #}
+{% set nav_key = nav_key_raw | replace(from="." ~ lang ~ ".md", to=".md") %}
+{# 1.x toc keys have no `.md` suffix; keep the bare form next to the v1 key so
+   both shapes can match in the sidebar components. #}
+{% set nav_key_bare = nav_key | replace(from=".md", to="") %}
+{% set doc_toc = doc.toc %}
+{% set doc_translations = doc.translations %}
+{% set page_name = "_" ~ doc.relative_path | replace(from=".md", to="") | replace(from=".", to="_") | replace(from="/", to="_") %}
+{% set doc_updated = doc.extra.updated | default(value="") %}
+{% include "partials/nav.html" %}
+{% include "partials/local-nav.html" %}
+{% include "partials/sidebar.html" %}
+<div class="VPContent{% if has_sidebar %} has-sidebar{% endif %}" id="VPContent">
+  <div class="VPDoc{% if has_sidebar %} has-sidebar{% endif %}{% if has_outline %} has-aside{% endif %}">
+    <div class="container">
+      {% if has_outline %}{% include "partials/aside.html" %}{% endif %}
+      <div class="content">
+        <div class="content-container">
+          <main class="main">
+            {% include "partials/breadcrumb.html" %}
+            <div style="position:relative;" class="vp-doc {{ page_name }}">
+              <div data-pagefind-body="true"{% if doc_updated %} data-pagefind-meta="date:{{ doc_updated | date(format="%s") }}"{% endif %}>{{ doc.content | safe }}</div>
+            </div>
+          </main>
+          {% include "partials/doc-footer.html" %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% include "partials/footer.html" %}

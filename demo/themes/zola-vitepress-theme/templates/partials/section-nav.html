@@ -1,0 +1,43 @@
+{# 顶栏第二行：图书分类导航（参考站 GitBook 的 “Sections” 行）。
+
+   数据来自构建器写入的 `[extra] section_nav`：每个分类带 `title`、
+   `activeMatch`（当前路径的正则）与组内书目 `items`；只有一本书的分类另带
+   `link`，渲染成直接链接而不是下拉。多书分类复用 `.VPFlyout` 的
+   hover / click / Escape / 点击外部关闭逻辑，不另写脚本。
+
+   `<html>` 上的 `has-section-nav` 类由 base.html 按同一份数据添加，样式据此
+   把导航总高度从 64px 抬到 109px（64 + 45）。 #}
+{% set section_nav = config.extra.section_nav | default(value=[]) %}
+{% if section_nav is iterable and section_nav | length > 0 %}
+<div class="VPNavBarSections" data-section-nav>
+  <nav class="section-nav" aria-label="{{<t key="section_nav_label" />}}">
+    <ul class="list">
+      {% for section in section_nav %}
+      {% set section_active = false %}
+      {% if section.activeMatch is defined and section.activeMatch %}
+      {% set section_active = current_path and (current_path is matching(pat=section.activeMatch)) %}
+      {% endif %}
+      {% if section.link is defined and section.link %}
+      {% set section_href %}{{<nav.href link={section.link} />}}{% endset %}
+      {% if section_href | trim %}
+      <li class="section-item">
+        <a class="section-link{% if section_active %} active{% endif %}" href="{{ section_href | trim | safe }}"{% if section_active %} aria-current="page"{% endif %}><bdi>{{ section.title }}</bdi></a>
+      </li>
+      {% endif %}
+      {% else %}
+      <li class="section-item VPFlyout">
+        <button type="button" class="button section-toggle{% if section_active %} active{% endif %}" aria-expanded="false" aria-haspopup="menu" aria-controls="section-menu-{{ loop.index }}"><bdi>{{ section.title }}</bdi><span class="vpi-chevron-down text-icon" aria-hidden="true"></span></button>
+        <div class="menu" id="section-menu-{{ loop.index }}">
+          <div class="VPMenu">
+            <ul class="group">
+              {% for item in section.items %}{{<nav.item item={item} place="menu" index={loop.index0} current_path={current_path} />}}{% endfor %}
+            </ul>
+          </div>
+        </div>
+      </li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
+</div>
+{% endif %}
