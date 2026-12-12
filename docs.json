@@ -3,31 +3,36 @@
     "slug": "book",
     "dir": "book",
     "title": "FreeBSD 从入门到跑路",
+    "group": "FreeBSD 从入门到跑路",
     "repo": "FreeBSD-Ask/FreeBSD-Ask"
-  },
-  {
-    "slug": "handbook",
-    "dir": "handbook",
-    "title": "FreeBSD 中文手册",
-    "repo": "FreeBSD-Ask/Handbook"
   },
   {
     "slug": "journal",
     "dir": "journal",
     "title": "FreeBSD 期刊",
+    "group": "期刊",
     "repo": "FreeBSD-Ask/freebsd-journal-cn",
     "assets": "referenced"
+  },
+  {
+    "slug": "handbook",
+    "dir": "handbook",
+    "title": "FreeBSD 中文手册",
+    "group": "官方文档",
+    "repo": "FreeBSD-Ask/Handbook"
   },
   {
     "slug": "porter",
     "dir": "porter-handbook",
     "title": "FreeBSD Port 开发者手册",
+    "group": "官方文档",
     "repo": "FreeBSD-Ask/porter-handbook"
   },
   {
     "slug": "articles",
     "dir": "Translated-articles",
     "title": "FreeBSD 中文翻译文章",
+    "group": "官方文档",
     "repo": "FreeBSD-Ask/Translated-articles",
     "assets": "referenced"
   },
@@ -35,6 +40,7 @@
     "slug": "status",
     "dir": "FreeBSD-Status-Report-CN",
     "title": "FreeBSD 状态报告",
+    "group": "官方文档",
     "repo": "FreeBSD-Ask/FreeBSD-Status-Report-CN",
     "assets": "referenced"
   },
@@ -42,6 +48,7 @@
     "slug": "relnotes",
     "dir": "FreeBSD-relnotes-CN",
     "title": "FreeBSD 中文发行说明",
+    "group": "官方文档",
     "repo": "FreeBSD-Ask/FreeBSD-relnotes-CN",
     "assets": "referenced"
   },
@@ -49,6 +56,7 @@
     "slug": "openzfs",
     "dir": "openzfs-docs-cn",
     "title": "OpenZFS 中文文档",
+    "group": "官方文档",
     "repo": "FreeBSD-Ask/openzfs-docs-cn",
     "assets": "referenced"
   },
@@ -56,18 +64,21 @@
     "slug": "openbsd",
     "dir": "openbsdhandbook",
     "title": "OpenBSD 手册",
+    "group": "文章与书籍",
     "repo": "FreeBSD-Ask/openbsdhandbook"
   },
   {
     "slug": "arch",
     "dir": "books-arch-handbook",
     "title": "FreeBSD 架构手册",
+    "group": "官方文档",
     "repo": "FreeBSD-Ask/books-arch-handbook"
   },
   {
     "slug": "dev-model",
     "dir": "dev-model",
     "title": "FreeBSD 项目模型：开发模式",
+    "group": "官方文档",
     "repo": "FreeBSD-Ask/dev-model",
     "assets": "referenced"
   },
@@ -75,6 +86,7 @@
     "slug": "fdp-primer",
     "dir": "fdp-primer",
     "title": "FreeBSD 文档项目新贡献者入门",
+    "group": "官方文档",
     "repo": "FreeBSD-Ask/fdp-primer",
     "assets": "referenced"
   },
@@ -82,6 +94,7 @@
     "slug": "uefi",
     "dir": "UEFI-Book",
     "title": "UEFI/BIOS 注解",
+    "group": "文章与书籍",
     "repo": "FreeBSD-Ask/UEFI-Book",
     "assets": "referenced"
   },
@@ -89,6 +102,7 @@
     "slug": "lifewithunix",
     "dir": "LifeWithUnix",
     "title": "UNIX 生活：写给每个人的指南",
+    "group": "文章与书籍",
     "repo": "FreeBSD-Ask/LifeWithUnix",
     "assets": "referenced"
   },
@@ -96,6 +110,7 @@
     "slug": "bsd43",
     "dir": "4.3BSD",
     "title": "4.3BSD UNIX 操作系统设计与实现",
+    "group": "文章与书籍",
     "repo": "FreeBSD-Ask/4.3BSD",
     "assets": "referenced"
   },
@@ -103,6 +118,7 @@
     "slug": "unix-haters",
     "dir": "unix-haters",
     "title": "Unix 痛恨者手册",
+    "group": "文章与书籍",
     "repo": "FreeBSD-Ask/unix-haters",
     "assets": "referenced"
   },
@@ -110,6 +126,7 @@
     "slug": "quarter",
     "dir": "A-Quarter-Century-of-UNIX-zh",
     "title": "UNIX 四分之一世纪",
+    "group": "文章与书籍",
     "repo": "FreeBSD-Ask/A-Quarter-Century-of-UNIX-zh",
     "assets": "referenced"
   }

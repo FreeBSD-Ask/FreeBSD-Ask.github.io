@@ -5,8 +5,9 @@
 # 全部在本文件维护。主题仓库不包含任何站点值，换主题或换站点壳时
 # 只需改这里。
 #
-# 构建器把它写成生成站点 demo/zola.toml 的 [extra]。docs.json 里的全部文档
-# 收进顶栏的“文档”点击菜单，首页不再重复列举书目。
+# 构建器把它写成生成站点 demo/zola.toml 的 [extra]。docs.json 里每本书的
+# group 字段生成顶栏第二行的图书分类导航（“FreeBSD 从入门到跑路 / 期刊 /
+# 官方文档 / 文章与书籍”），首页不再重复列举书目。
 
 title = "FreeBSD 中文文档"
 description = "FreeBSD 中文社区文档团队维护的文档"
@@ -15,8 +16,8 @@ default_language = "zh-CN"
 
 # 站点图标由 static/ 提供，构建时写入生成站点的 static/ 根目录。
 logo = "logo.svg"
-logo_width = 24
-logo_height = 24
+logo_width = 32
+logo_height = 32
 favicon = "favicon.ico"
 
 # Google Analytics：只在本文件维护一个测量 ID。
@@ -33,7 +34,7 @@ home = """
 
 FreeBSD 赓续了计算机系统研究小组（Computer Systems Research Group, CSRG）的未竟事业；它是真正自由（Liberty）的操作系统，在这波谲云诡的世界中仍然坚守 BSD UNIX 哲学——恪守古老的法则，追寻真正的自由。
 
-这里汇总了 FreeBSD 中文社区文档团队维护的中文文档，涵盖安装、配置、系统管理、内核与开发等主题。每本书都有独立的目录树，通过顶部“文档”菜单在书目之间切换，搜索框可检索全部文档。
+这里汇总了 FreeBSD 中文社区文档团队维护的中文文档，涵盖安装、配置、系统管理、内核与开发等主题。每本书都有独立的目录树，通过顶栏第二行的图书分类导航在书目之间切换，搜索框可检索全部文档。
 
 ## 关于 FreeBSD 中文社区
 
@@ -49,7 +50,8 @@ FreeBSD 中文社区（Chinese FreeBSD Community，CFC）由志愿者共同维�
 - Telegram 群组：<https://t.me/oh_my_BSD>（需代理）
 """
 
-# 顶栏“文档”点击菜单的标题。
+# 未写 group 的文档归入以这个名称命名的分类；本仓库 17 本书都有 group，
+# 它只作为兜底组名使用。
 nav_docs_title = "文档"
 
 # 文档菜单之后追加的顶部导航项。
@@ -65,3 +67,9 @@ link = "https://www.bilibili.com/video/BV1Qji2YLEgS/"
 icon = "rss"
 link = "/feed.rss"
 label = "RSS"
+
+# 站点页脚：通栏显示在每个页面的最底部。构建器把本表写成生成站点
+# [extra] 里的 footer 内联表；两个文案都是纯文本。
+[footer]
+message = "FreeBSD 中文文档"
+copyright = "© 2018–2026 FreeBSD 中文社区"
