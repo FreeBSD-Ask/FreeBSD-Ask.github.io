@@ -106,6 +106,10 @@ jobs:
           bun-version: 1.4.5
       - name: Install Pagefind
         run: bash bin/install-pagefind.sh
+      - name: Install fontTools
+        # 按页内嵌首屏字体需要 fontTools 与 brotli；缺失时转换器会退化为
+        # 子集预加载，构建不会失败，但首屏仍可能在慢网短暂回退。
+        run: python3 -m pip install --user fonttools brotli
       - name: Build the multi-document site
         env:
           BASE_URL: https://doc.bsdcn.org
