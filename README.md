@@ -9,7 +9,7 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 
 ## 与主题的关系
 
-站点外壳（模板、样式、搜索、转换器）来自子模块 `themes/zola-vitepress-theme`，该仓库不包含任何 FreeBSD 专属内容。凡是站点自己的信息——标题、描述、导航、社交链接、站点图标、统计代码与首页正文——都写在根目录的 `theme.toml` 里，由 `bin/build.ts` 传给主题的多文档构建器，最终生成为 `demo/zola.toml` 的 `[extra]`。
+站点外壳（模板、样式、搜索、转换器）来自子模块 `themes/zola-vitepress-theme`，该仓库不包含任何 FreeBSD 专属内容。凡是站点自己的信息——标题、描述、导航、社交链接、站点图标、统计代码与首页正文——都写在根目录的 `theme.toml` 里，由主题的多文档构建器（`gitbook2zola build --config`）读取，最终生成为 `demo/zola.toml` 的 `[extra]`。
 
 换主题或换部署壳时，只需要改 `theme.toml` 与 `docs.json`，不需要改主题仓库。
 
@@ -22,7 +22,7 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 | `sources/<dir>/` | 各文档仓库的源码：SHA-1 仓库登记为 git 子模块；SHA-256 仓库无法用 gitlink 记录，由构建器按 `docs.json` 自动浅克隆 |
 | `themes/zola-vitepress-theme/` | 主题子模块：转换器、Zola 模板、Sass 与 Pagefind 搜索 |
 | `static/` | 站点品牌资源（`logo.svg`、`favicon.ico`），构建时复制进生成站点的 `static/` |
-| `bin/build.ts` | 按 `docs.json` 逐本调用主题的转换器，合并内容并生成 `demo/` |
+| 主题的 `gitbook2zola` | 按 `docs.json` 逐本调用主题的转换器，合并内容并生成 `demo/`；本仓库不再有自己的构建脚本 |
 | `bin/` 其余脚本 | `install-zola.sh`、`install-pagefind.sh` 与 `vercel-build.sh`，只依赖 Zola 与 Pagefind 独立二进制 |
 | `pages/` | GitHub Pages 的跳转页（根路径与 404 深链接） |
 | `vercel.json` | Vercel 构建配置：自备 Zola 0.23.6 musl 二进制，输出 `demo/public` |
@@ -52,14 +52,19 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 - Unix 痛恨者手册
 - UNIX 四分之一世纪
 
-新增文档：在 `docs.json` 里登记 `slug`、`dir`、`title` 与 `repo`，然后推送即可触发重建。SHA-1 仓库建议同时添加为 `sources/<dir>` 子模块；SHA-256 对象格式的仓库（如 `dev-model`、`fdp-primer`）无法作为子模块记录在 SHA-1 超级工程里，`bin/build.ts` 与 CI 会在构建时按 `docs.json` 的 `repo` 自动浅克隆。
+新增文档：在 `docs.json` 里登记 `slug`、`dir`、`title` 与 `repo`，然后推送即可触发重建。SHA-1 仓库建议同时添加为 `sources/<dir>` 子模块；SHA-256 对象格式的仓库（如 `dev-model`、`fdp-primer`）无法作为子模块记录在 SHA-1 超级工程里，构建器与 CI 会在构建时按 `docs.json` 的 `repo` 自动浅克隆。
 
 ## 本地构建
 
-需要 Zola 0.23.6、Bun 与 Pagefind 1.6.0（独立二进制，放进 `PATH`）。子模块未初始化时，`bin/build.ts` 会按 `docs.json` 自动浅克隆。
+需要 Zola 0.23.6、Rust 1.100.1 与 Pagefind 1.6.0（独立二进制，放进 `PATH`）。子模块未初始化时，主题的 Rust 构建器会按 `docs.json` 自动浅克隆。
 
 ```sh
-bun run bin/build.ts
+cargo run --release --manifest-path themes/zola-vitepress-theme/tools/Cargo.toml \
+  -p gitbook2zola -- build \
+  --config docs.json --sources sources --output demo \
+  --base-url https://doc.bsdcn.org \
+  --theme-path themes/zola-vitepress-theme \
+  --site-config theme.toml
 cd demo
 sh build.sh
 ```
@@ -71,9 +76,9 @@ sh build.sh
 ### `sync_deploy.yml` —— 同步文档并重新生成站点
 
 - **触发**：影响站点生成的改动（`.gitmodules`、`docs.json`、`theme.toml`、`vercel.json`、`bin/`、`static/`、`sources/`、`themes/`）、每天 01:30 UTC 的定时任务，以及手动 `workflow_dispatch`。
-- **构建作业**：`git submodule update --remote` 把主题与各文档切到跟踪分支的最新提交，用 Bun 生成 `demo/`；`zola check` 与 `sh build.sh` 通过后上传站点源码（不含 `public/`）。该作业不持有写入凭据。
+- **构建作业**：`git submodule update --remote` 把主题与各文档切到跟踪分支的最新提交，用主题的 Rust 构建器生成 `demo/`；`zola check` 与 `sh build.sh` 通过后上传站点源码（不含 `public/`）。该作业不持有写入凭据。
 - **发布作业**：独立作业，只下载制品并把 `demo/`、`bin/`、`vercel.json` 强推到 `zola-site` 分支；令牌只在最后一次 `git push` 出现。部署分支每次用单个提交覆盖，提交说明记录本次使用的主题与各文档提交号。
-- **发布**：Vercel 的生产分支是 `zola-site`。`bin/install-zola.sh` 下载 Zola 0.23.6 的 musl 二进制（校验 sha256），`bin/vercel-build.sh` 执行 `zola build`、复制 `/feed.rss` 别名并用 Pagefind 1.6.0 建索引——构建阶段不安装 Bun 或 Node.js。
+- **发布**：Vercel 的生产分支是 `zola-site`。`bin/install-zola.sh` 下载 Zola 0.23.6 的 musl 二进制（校验 sha256），`bin/vercel-build.sh` 执行 `zola build`、复制 `/feed.rss` 别名并用 Pagefind 1.6.0 建索引——构建阶段不安装 Bun、Node.js 或 Python。
 - **子模块指针不在 `main` 回写**：`main` 始终由 `git submodule update --remote` 取上游最新，避免部署内容与 `main` 记录不一致。
 - **PR 分支**：只跑构建作业，不发布；并发组按分支区分。
 

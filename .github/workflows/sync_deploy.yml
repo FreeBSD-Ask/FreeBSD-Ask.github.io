@@ -98,22 +98,32 @@ jobs:
           sudo swapon /swapfile
           swapon --show
       - name: Install Zola
-        uses: taiki-e/install-action@ddbdb3c12fbe943b2930a6348dda5ca57d70454f # v2.90.18
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
         with:
           tool: zola@0.23.6
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
-          bun-version: 1.4.5
+          toolchain: 1.100.1
       - name: Install Pagefind
         run: bash bin/install-pagefind.sh
-      - name: Install fontTools
-        # 按页内嵌首屏字体需要 fontTools 与 brotli；缺失时转换器会退化为
-        # 子集预加载，构建不会失败，但首屏仍可能在慢网短暂回退。
-        run: python3 -m pip install --user fonttools brotli
       - name: Build the multi-document site
         env:
           BASE_URL: https://doc.bsdcn.org
-        run: bun run bin/build.ts
+        run: |
+          # The builder is the Rust binary that ships with the theme; this
+          # workflow installs no Node, Bun or Python. The per-page inline font
+          # subset is off until the Rust subsetter lands, so the pages keep
+          # the subset preloads.
+          cargo run --release \
+            --manifest-path themes/zola-vitepress-theme/tools/Cargo.toml \
+            -p gitbook2zola -- build \
+            --config docs.json \
+            --sources sources \
+            --output demo \
+            --base-url "$BASE_URL" \
+            --theme-path themes/zola-vitepress-theme \
+            --site-config theme.toml \
+            --no-critical-fonts
       - name: Vendor theme for the deployed site
         run: |
           # 转换器在 demo/themes 下建的是指向子模块的符号链接；要提交进部署分支的
