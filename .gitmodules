@@ -77,3 +77,9 @@
 	path = themes/zola-vitepress-theme
 	url = https://github.com/FreeBSD-Ask/zola-vitepress-theme.git
 	branch = main
+[submodule "sources/dev-model"]
+	path = sources/dev-model
+	url = https://github.com/FreeBSD-Ask/dev-model
+[submodule "sources/fdp-primer"]
+	path = sources/fdp-primer
+	url = https://github.com/FreeBSD-Ask/fdp-primer
