@@ -123,6 +123,7 @@ jobs:
             --base-url "$BASE_URL" \
             --theme-path themes/zola-vitepress-theme \
             --site-config theme.toml \
+            --site-assets static \
             --no-critical-fonts
       - name: Vendor theme for the deployed site
         run: |
