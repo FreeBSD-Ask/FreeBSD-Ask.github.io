@@ -59,17 +59,28 @@ jobs:
       - name: Update submodules
         # 主题与各文档都在 themes/、sources/ 下，统一更新到各自跟踪分支的最新提交，
         # 让任意文档或站点壳的更新都反映到生成结果里。
-        # --remote 会把子模块切到其跟踪分支（.gitmodules 里的 branch = main），
-        # 但 checkout 先检出的游离 HEAD 需要显式切回分支，避免子模块停在游离状态。
+        # 不用 update --remote：配置的分支在上游不存在时它会直接失败，而检出又会
+        # 因子模块工作树里的残留改动（例如历史上按 CRLF 提交、却声明 eol=lf 的文件）
+        # 被 git 拒绝。这里逐个 fetch，再按实际存在的分支强制检出。
         run: |
-          git submodule update --init --recursive --remote
+          git submodule update --init --recursive
           git submodule foreach --recursive '
-            branch="$(git config -f "$toplevel/.gitmodules" "submodule.$name.branch" || echo main)"
-            # 上游未提供该分支时（个别仓库只有 master）退回默认分支，不强行切换。
-            if git rev-parse --verify --quiet "origin/$branch" >/dev/null; then
-              git checkout -q -B "$branch" "origin/$branch"
+            branch="$(git config -f "$toplevel/.gitmodules" "submodule.$name.branch" || true)"
+            git fetch -q --prune origin
+            # 未配置分支，或上游没有该分支时，退回上游的默认分支。
+            if [ -z "$branch" ] || ! git rev-parse --verify --quiet "refs/remotes/origin/$branch" >/dev/null; then
+              configured="$branch"
+              git remote set-head origin --auto >/dev/null 2>&1 || true
+              branch="$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed "s#^origin/##")"
+              if [ -n "$configured" ]; then
+                echo "$name: 上游没有 $configured，改用默认分支 ${branch:-未知}"
+              fi
+            fi
+            if [ -n "$branch" ] && git rev-parse --verify --quiet "refs/remotes/origin/$branch" >/dev/null; then
+              # -f 丢弃子模块里由行尾属性造成的幽灵改动，否则切换提交会被拒绝。
+              git checkout -qf -B "$branch" "refs/remotes/origin/$branch"
             else
-              echo "$name: origin/$branch 不存在，保留上游默认分支"
+              echo "$name: 无法确定跟踪分支，停留在 $(git rev-parse --short HEAD)"
             fi
           '
           git submodule status
