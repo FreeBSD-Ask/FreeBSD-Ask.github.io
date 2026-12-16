@@ -71,7 +71,7 @@
 [submodule "sources/A-Quarter-Century-of-UNIX-zh"]
 	path = sources/A-Quarter-Century-of-UNIX-zh
 	url = https://github.com/FreeBSD-Ask/A-Quarter-Century-of-UNIX-zh.git
-	branch = master
+	branch = main
 
 [submodule "themes/zola-vitepress-theme"]
 	path = themes/zola-vitepress-theme
