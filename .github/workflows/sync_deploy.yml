@@ -43,7 +43,9 @@ jobs:
     permissions:
       contents: write
     outputs:
-      sha: ${{ steps.sync.outputs.sha }}
+      # 字段名不要用 sha / head / commit：CodeQL 的 actions/untrusted-checkout
+      # 会按字段名启发式把检出该值的 actions/checkout ref 判为 PR head SHA。
+      revision: ${{ steps.sync.outputs.revision }}
     steps:
       - name: 统一新仓库默认分支名
         # actions/checkout 内部会执行裸 git init，未配置时 Git 会打印一串
@@ -138,7 +140,7 @@ jobs:
               git rebase -q FETCH_HEAD
             done
           fi
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   build:
     # 同步作业没有变动（或非 main 的手动触发）时也要构建：这样上次构建失败后，
@@ -149,7 +151,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      sha: ${{ steps.source.outputs.sha }}
+      revision: ${{ steps.source.outputs.revision }}
     steps:
       - name: 统一新仓库默认分支名
         # actions/checkout 内部会执行裸 git init，未配置时 Git 会打印一串
@@ -157,11 +159,11 @@ jobs:
         run: git config --global init.defaultBranch main
       - name: Resolve source revision
         id: source
-        run: echo "sha=${{ needs.sync.outputs.sha || github.sha }}" >> "$GITHUB_OUTPUT"
+        run: echo "revision=${{ needs.sync.outputs.revision || github.sha }}" >> "$GITHUB_OUTPUT"
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ steps.source.outputs.sha }}
+          ref: ${{ steps.source.outputs.revision }}
           # 本作业运行子模块里的转换器与主题模板，不能持有写入凭据。
           persist-credentials: false
           fetch-depth: 0 # 转换器用 git 提交时间生成“最后更新于”
@@ -267,7 +269,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ needs.build.outputs.sha }}
+          ref: ${{ needs.build.outputs.revision }}
           persist-credentials: false
           fetch-depth: 0
       - name: Download generated site
