@@ -5,9 +5,10 @@
 # 全部在本文件维护。主题仓库不包含任何站点值，换主题或换站点壳时
 # 只需改这里。
 #
-# 构建器把它写成生成站点 demo/zola.toml 的 [extra]。docs.json 里每本书的
-# group 字段生成顶栏第二行的图书分类导航（“FreeBSD 从入门到跑路 / 期刊 /
-# 官方文档 / 文章与书籍”），首页不再重复列举书目。
+# 构建器把它写成生成站点 demo/zola.toml 的 [extra]。docs.json 里 27 篇文档的
+# group 字段生成顶栏第二行的图书分类导航（包括 FreeBSD 从入门到跑路、FreeBSD
+# 期刊、FreeBSD 文档、文章与书籍、DragonFlyBSD/OpenBSD 文档、NetBSD 文档），
+# 首页不再重复列举书目。
 
 title = "FreeBSD 中文文档"
 description = "FreeBSD 中文社区文档团队维护的文档"
@@ -50,7 +51,7 @@ FreeBSD 中文社区（Chinese FreeBSD Community，CFC）由志愿者共同维�
 - Telegram 群组：<https://t.me/oh_my_BSD>（需代理）
 """
 
-# 未写 group 的文档归入以这个名称命名的分类；本仓库 17 本书都有 group，
+# 未写 group 的文档归入以这个名称命名的分类；本仓库 27 篇文档都有 group，
 # 它只作为兜底组名使用。
 nav_docs_title = "文档"
 
@@ -62,6 +63,16 @@ link = "https://bsdcn.org"
 [[nav_extra]]
 text = "视频教程Ⅰ"
 link = "https://www.bilibili.com/video/BV1Qji2YLEgS/"
+
+[[social_links]]
+icon = "discord"
+link = "https://discord.com/channels/991306240137367572/991306240137367578"
+label = "Discord"
+
+[[social_links]]
+icon = "github"
+link = "https://github.com/FreeBSD-Ask"
+label = "GitHub"
 
 [[social_links]]
 icon = "rss"

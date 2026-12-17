@@ -32,25 +32,35 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 
 ## 收录的文档
 
-当前收录 17 个中文文档：
+当前收录 27 个中文文档：
 
 - FreeBSD 从入门到跑路
-- FreeBSD 中文手册
 - FreeBSD 期刊
-- FreeBSD Port 开发者手册
-- FreeBSD 中文翻译文章
 - FreeBSD 状态报告
-- FreeBSD 中文发行说明
-- OpenZFS 中文文档
-- OpenBSD 手册
-- FreeBSD 架构手册
-- FreeBSD 项目模型：开发模式
+- FreeBSD 发行说明
+- FreeBSD 手册
 - FreeBSD 文档项目新贡献者入门
-- UEFI/BIOS 注解
-- UNIX 生活：写给每个人的指南
-- 4.3BSD UNIX 操作系统设计与实现
-- Unix 痛恨者手册
+- FreeBSD 项目模型：开发模式
+- FreeBSD Port 开发者手册
+- FreeBSD 开发者手册
+- FreeBSD 架构手册
+- FreeBSD 项目文章
+- FreeBSD 项目书籍
+- 4.3 BSD UNIX 操作系统设计与实现
 - UNIX 四分之一世纪
+- Unix 痛恨者手册
+- UNIX 生活
+- 网络文章集锦
+- OpenZFS 文档
+- 树莓派中文文档
+- UEFI/BIOS 注解
+- BSD 家族导论
+- OpenBSD 手册
+- DragonFlyBSD 中文文档
+- NetBSD 指南
+- NetBSD 文档：常见问题与操作指南
+- NetBSD 内部机制
+- pkgsrc 指南
 
 新增文档：在 `docs.json` 里登记 `slug`、`dir`、`title` 与 `repo`，然后推送即可触发重建。SHA-1 仓库建议同时添加为 `sources/<dir>` 子模块；SHA-256 对象格式的仓库（如 `dev-model`、`fdp-primer`）无法作为子模块记录在 SHA-1 超级工程里，构建器与 CI 会在构建时按 `docs.json` 的 `repo` 自动浅克隆。
 

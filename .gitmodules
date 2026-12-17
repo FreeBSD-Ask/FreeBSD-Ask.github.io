@@ -83,3 +83,43 @@
 [submodule "sources/fdp-primer"]
 	path = sources/fdp-primer
 	url = https://github.com/FreeBSD-Ask/fdp-primer
+[submodule "sources/developers-handbook"]
+	path = sources/developers-handbook
+	url = https://github.com/FreeBSD-Ask/developers-handbook.git
+	branch = main
+[submodule "sources/articles"]
+	path = sources/articles
+	url = https://github.com/FreeBSD-Ask/articles.git
+	branch = main
+[submodule "sources/shu-ji"]
+	path = sources/shu-ji
+	url = https://github.com/FreeBSD-Ask/book.git
+	branch = main
+[submodule "sources/rpicn"]
+	path = sources/rpicn
+	url = https://github.com/FreeBSD-Ask/rpicn.git
+	branch = main
+[submodule "sources/other-bsd"]
+	path = sources/other-bsd
+	url = https://github.com/FreeBSD-Ask/other-bsd.git
+	branch = main
+[submodule "sources/dragonflybsd-Documentation"]
+	path = sources/dragonflybsd-Documentation
+	url = https://github.com/FreeBSD-Ask/dragonflybsd-Documentation.git
+	branch = main
+[submodule "sources/NetBSD-guide"]
+	path = sources/NetBSD-guide
+	url = https://github.com/FreeBSD-Ask/NetBSD-guide.git
+	branch = main
+[submodule "sources/NetBSD-Documentation-Other-FAQs-and-HOWTOs"]
+	path = sources/NetBSD-Documentation-Other-FAQs-and-HOWTOs
+	url = https://github.com/FreeBSD-Ask/NetBSD-Documentation-Other-FAQs-and-HOWTOs.git
+	branch = main
+[submodule "sources/NetBSD-Internals"]
+	path = sources/NetBSD-Internals
+	url = https://github.com/FreeBSD-Ask/NetBSD-Internals.git
+	branch = main
+[submodule "sources/NetBSD-pkgsrc"]
+	path = sources/NetBSD-pkgsrc
+	url = https://github.com/FreeBSD-Ask/NetBSD-pkgsrc.git
+	branch = main

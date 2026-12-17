@@ -10,108 +10,108 @@
     "slug": "journal",
     "dir": "journal",
     "title": "FreeBSD 期刊",
-    "group": "期刊",
+    "group": "FreeBSD 期刊",
     "repo": "FreeBSD-Ask/freebsd-journal-cn",
-    "assets": "referenced"
-  },
-  {
-    "slug": "handbook",
-    "dir": "handbook",
-    "title": "FreeBSD 中文手册",
-    "group": "官方文档",
-    "repo": "FreeBSD-Ask/Handbook"
-  },
-  {
-    "slug": "porter",
-    "dir": "porter-handbook",
-    "title": "FreeBSD Port 开发者手册",
-    "group": "官方文档",
-    "repo": "FreeBSD-Ask/porter-handbook"
-  },
-  {
-    "slug": "articles",
-    "dir": "Translated-articles",
-    "title": "FreeBSD 中文翻译文章",
-    "group": "官方文档",
-    "repo": "FreeBSD-Ask/Translated-articles",
     "assets": "referenced"
   },
   {
     "slug": "status",
     "dir": "FreeBSD-Status-Report-CN",
     "title": "FreeBSD 状态报告",
-    "group": "官方文档",
+    "group": "FreeBSD 文档",
     "repo": "FreeBSD-Ask/FreeBSD-Status-Report-CN",
-    "assets": "referenced"
+    "assets": "referenced",
+    "subtitle": "FreeBSD 项目状态报告"
   },
   {
     "slug": "relnotes",
     "dir": "FreeBSD-relnotes-CN",
-    "title": "FreeBSD 中文发行说明",
-    "group": "官方文档",
+    "title": "FreeBSD 发行说明",
+    "group": "FreeBSD 文档",
     "repo": "FreeBSD-Ask/FreeBSD-relnotes-CN",
     "assets": "referenced"
   },
   {
-    "slug": "openzfs",
-    "dir": "openzfs-docs-cn",
-    "title": "OpenZFS 中文文档",
-    "group": "官方文档",
-    "repo": "FreeBSD-Ask/openzfs-docs-cn",
-    "assets": "referenced"
-  },
-  {
-    "slug": "openbsd",
-    "dir": "openbsdhandbook",
-    "title": "OpenBSD 手册",
-    "group": "文章与书籍",
-    "repo": "FreeBSD-Ask/openbsdhandbook"
-  },
-  {
-    "slug": "arch",
-    "dir": "books-arch-handbook",
-    "title": "FreeBSD 架构手册",
-    "group": "官方文档",
-    "repo": "FreeBSD-Ask/books-arch-handbook"
-  },
-  {
-    "slug": "dev-model",
-    "dir": "dev-model",
-    "title": "FreeBSD 项目模型：开发模式",
-    "group": "官方文档",
-    "repo": "FreeBSD-Ask/dev-model",
-    "assets": "referenced"
+    "slug": "handbook",
+    "dir": "handbook",
+    "title": "FreeBSD 手册",
+    "group": "FreeBSD 文档",
+    "repo": "FreeBSD-Ask/Handbook",
+    "subtitle": "面向 FreeBSD 用户，持续演进的全面资源"
   },
   {
     "slug": "fdp-primer",
     "dir": "fdp-primer",
     "title": "FreeBSD 文档项目新贡献者入门",
-    "group": "官方文档",
+    "group": "FreeBSD 文档",
     "repo": "FreeBSD-Ask/fdp-primer",
+    "assets": "referenced",
+    "subtitle": "为 FreeBSD 文档项目做贡献所需了解的一切"
+  },
+  {
+    "slug": "dev-model",
+    "dir": "dev-model",
+    "title": "FreeBSD 项目模型：开发模式",
+    "group": "FreeBSD 文档",
+    "repo": "FreeBSD-Ask/dev-model",
+    "assets": "referenced",
+    "subtitle": "对 FreeBSD 项目组织结构的正式研究。"
+  },
+  {
+    "slug": "porter",
+    "dir": "porter-handbook",
+    "title": "FreeBSD Port 开发者手册",
+    "group": "FreeBSD 文档",
+    "repo": "FreeBSD-Ask/porter-handbook",
+    "subtitle": "如果您计划将第三方软件移植到 FreeBSD（Port），这是必读内容。"
+  },
+  {
+    "slug": "developers-handbook",
+    "dir": "developers-handbook",
+    "title": "FreeBSD 开发者手册",
+    "group": "FreeBSD 文档",
+    "repo": "FreeBSD-Ask/developers-handbook",
+    "assets": "referenced",
+    "subtitle": "面向希望为 FreeBSD 开发软件的人（而不仅仅是那些开发 FreeBSD 操作系统本体的人）"
+  },
+  {
+    "slug": "arch",
+    "dir": "books-arch-handbook",
+    "title": "FreeBSD 架构手册",
+    "group": "FreeBSD 文档",
+    "repo": "FreeBSD-Ask/books-arch-handbook",
+    "subtitle": "本书专为 FreeBSD 系统开发者编写，涵盖了众多关键 FreeBSD 内核子系统的架构细节。"
+  },
+  {
+    "slug": "project-articles",
+    "dir": "articles",
+    "title": "FreeBSD 项目文章",
+    "group": "FreeBSD 文档",
+    "repo": "FreeBSD-Ask/articles",
     "assets": "referenced"
   },
   {
-    "slug": "uefi",
-    "dir": "UEFI-Book",
-    "title": "UEFI/BIOS 注解",
-    "group": "文章与书籍",
-    "repo": "FreeBSD-Ask/UEFI-Book",
-    "assets": "referenced"
-  },
-  {
-    "slug": "lifewithunix",
-    "dir": "LifeWithUnix",
-    "title": "UNIX 生活：写给每个人的指南",
-    "group": "文章与书籍",
-    "repo": "FreeBSD-Ask/LifeWithUnix",
+    "slug": "shu-ji",
+    "dir": "shu-ji",
+    "title": "FreeBSD 项目书籍",
+    "group": "FreeBSD 文档",
+    "repo": "FreeBSD-Ask/book",
     "assets": "referenced"
   },
   {
     "slug": "bsd43",
     "dir": "4.3BSD",
-    "title": "4.3BSD UNIX 操作系统设计与实现",
+    "title": "4.3 BSD UNIX 操作系统设计与实现",
     "group": "文章与书籍",
     "repo": "FreeBSD-Ask/4.3BSD",
+    "assets": "referenced"
+  },
+  {
+    "slug": "quarter",
+    "dir": "A-Quarter-Century-of-UNIX-zh",
+    "title": "UNIX 四分之一世纪",
+    "group": "文章与书籍",
+    "repo": "FreeBSD-Ask/A-Quarter-Century-of-UNIX-zh",
     "assets": "referenced"
   },
   {
@@ -123,11 +123,99 @@
     "assets": "referenced"
   },
   {
-    "slug": "quarter",
-    "dir": "A-Quarter-Century-of-UNIX-zh",
-    "title": "UNIX 四分之一世纪",
+    "slug": "lifewithunix",
+    "dir": "LifeWithUnix",
+    "title": "UNIX 生活",
     "group": "文章与书籍",
-    "repo": "FreeBSD-Ask/A-Quarter-Century-of-UNIX-zh",
+    "repo": "FreeBSD-Ask/LifeWithUnix",
+    "assets": "referenced"
+  },
+  {
+    "slug": "articles",
+    "dir": "Translated-articles",
+    "title": "网络文章集锦",
+    "group": "文章与书籍",
+    "repo": "FreeBSD-Ask/Translated-articles",
+    "assets": "referenced"
+  },
+  {
+    "slug": "openzfs",
+    "dir": "openzfs-docs-cn",
+    "title": "OpenZFS 文档",
+    "group": "文章与书籍",
+    "repo": "FreeBSD-Ask/openzfs-docs-cn",
+    "assets": "referenced"
+  },
+  {
+    "slug": "rpicn",
+    "dir": "rpicn",
+    "title": "树莓派中文文档",
+    "group": "文章与书籍",
+    "repo": "FreeBSD-Ask/rpicn",
+    "assets": "referenced"
+  },
+  {
+    "slug": "uefi",
+    "dir": "UEFI-Book",
+    "title": "UEFI/BIOS 注解",
+    "group": "文章与书籍",
+    "repo": "FreeBSD-Ask/UEFI-Book",
+    "assets": "referenced",
+    "subtitle": "AMI BIOS"
+  },
+  {
+    "slug": "family",
+    "dir": "other-bsd",
+    "title": "BSD 家族导论",
+    "group": "DragonFlyBSD/OpenBSD 文档",
+    "repo": "FreeBSD-Ask/other-bsd",
+    "assets": "referenced"
+  },
+  {
+    "slug": "openbsd",
+    "dir": "openbsdhandbook",
+    "title": "OpenBSD 手册",
+    "group": "DragonFlyBSD/OpenBSD 文档",
+    "repo": "FreeBSD-Ask/openbsdhandbook"
+  },
+  {
+    "slug": "dragonflybsd",
+    "dir": "dragonflybsd-Documentation",
+    "title": "DragonFlyBSD 中文文档",
+    "group": "DragonFlyBSD/OpenBSD 文档",
+    "repo": "FreeBSD-Ask/dragonflybsd-Documentation",
+    "assets": "referenced"
+  },
+  {
+    "slug": "netbsd-guide",
+    "dir": "NetBSD-guide",
+    "title": "NetBSD 指南",
+    "group": "NetBSD 文档",
+    "repo": "FreeBSD-Ask/NetBSD-guide",
+    "assets": "referenced"
+  },
+  {
+    "slug": "netbsd-faq",
+    "dir": "NetBSD-Documentation-Other-FAQs-and-HOWTOs",
+    "title": "NetBSD 文档：常见问题与操作指南",
+    "group": "NetBSD 文档",
+    "repo": "FreeBSD-Ask/NetBSD-Documentation-Other-FAQs-and-HOWTOs",
+    "assets": "referenced"
+  },
+  {
+    "slug": "netbsd-internals",
+    "dir": "NetBSD-Internals",
+    "title": "NetBSD 内部机制",
+    "group": "NetBSD 文档",
+    "repo": "FreeBSD-Ask/NetBSD-Internals",
+    "assets": "referenced"
+  },
+  {
+    "slug": "netbsd-pkgsrc",
+    "dir": "NetBSD-pkgsrc",
+    "title": "pkgsrc 指南",
+    "group": "NetBSD 文档",
+    "repo": "FreeBSD-Ask/NetBSD-pkgsrc",
     "assets": "referenced"
   }
 ]
