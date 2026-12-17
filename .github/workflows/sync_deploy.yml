@@ -15,14 +15,14 @@ on:
       - themes/**
       - .github/workflows/sync_deploy.yml
   schedule:
-    # 每天 01:30 UTC 拉取子模块最新提交（上游文档/主题更新不会改本仓库指针）
-    - cron: '30 1 * * *'
+    # 每 30 分钟拉取子模块最新提交，并把子模块指针同步回 main。
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 # 发布由 Vercel 的 Git 集成完成：生产分支是 zola-site，Vercel 按该分支上的
 # vercel.json 只用 musl 版 Zola 与 Pagefind 构建 demo/，不安装 Bun/Node.js。
-# 本工作流把主题与全部文档更到上游最新，重新生成 demo/，校验通过后发布到
-# zola-site 分支；main 只保留书稿、配置与子模块指针。
+# 本工作流先把主题与全部文档的指针提交到 main，再基于该提交重新生成 demo/，
+# 校验通过后发布到 zola-site 分支；main 只保留书稿、配置与子模块指针。
 # 聚合站约 1.1 GB，超过 GitHub Pages 的 1 GB 上限，因此不使用 Pages。
 permissions:
   contents: read
@@ -36,33 +36,36 @@ env:
   DEPLOY_BRANCH: zola-site
 
 jobs:
-  build:
+  sync:
+    # 只有 main 回写子模块指针；其它 ref 的 workflow_dispatch 只做只读构建。
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.sync.outputs.sha }}
     steps:
       - name: 统一新仓库默认分支名
         # actions/checkout 内部会执行裸 git init，未配置时 Git 会打印一串
         # “Using 'master' as the name for the initial branch” 提示。
         run: git config --global init.defaultBranch main
-      - name: Show the timezone
-        run: |
-          date
-          uname -r
-          free -hg
-          pwd
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          # 本作业运行子模块里的转换器与主题模板，不能持有写入凭据。
+          ref: main
+          # 本作业只执行 Git 命令；写凭据只在推送 main 的那一步注入。
           persist-credentials: false
-          fetch-depth: 0 # 转换器用 git 提交时间生成“最后更新于”
+          fetch-depth: 0 # 推送被拒时需要完整历史来变基
           submodules: recursive
-      - name: Update submodules
+      - name: Update submodules and commit pointers
+        id: commit
         # 主题与各文档都在 themes/、sources/ 下，统一更新到各自跟踪分支的最新提交，
-        # 让任意文档或站点壳的更新都反映到生成结果里。
+        # 只把变动的子模块指针写进 main，后续构建基于这次提交进行。
         # 不用 update --remote：配置的分支在上游不存在时它会直接失败，而检出又会
         # 因子模块工作树里的残留改动（例如历史上按 CRLF 提交、却声明 eol=lf 的文件）
         # 被 git 拒绝。这里逐个 fetch，再按实际存在的分支强制检出。
         run: |
+          set -euo pipefail
           git submodule update --init --recursive
           git submodule foreach --recursive '
             branch="$(git config -f "$toplevel/.gitmodules" "submodule.$name.branch" || true)"
@@ -84,10 +87,90 @@ jobs:
             fi
           '
           git submodule status
+
+          # 只暂存子模块 gitlink 的变化，不把子模块内的文件改动带进提交。
+          changed="$(git diff --ignore-submodules=dirty --name-only -- sources themes)"
+          if [ -z "$changed" ]; then
+            echo "子模块无变动"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          printf '%s\n' "$changed"
+          while IFS= read -r path; do
+            if [ -n "$path" ]; then
+              git add -- "$path"
+            fi
+          done <<< "$changed"
+          if git diff --cached --quiet; then
+            echo "子模块指针没有实际变化"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          {
+            echo "同步子模块指针"
+            echo
+            git diff --cached --raw | awk '{printf "- %s: %s -> %s\n", $6, substr($3, 1, 12), substr($4, 1, 12)}'
+          } > "$RUNNER_TEMP/commit-message.txt"
+          git commit -q -F "$RUNNER_TEMP/commit-message.txt"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "指针提交：$(git rev-parse --short HEAD)"
+      - name: Push pointer commit to main
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ "${{ steps.commit.outputs.changed }}" = "true" ]; then
+            remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            for attempt in 1 2 3; do
+              if git push -q "$remote" HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "推送 main 失败：连续 3 次被拒绝" >&2
+                exit 1
+              fi
+              echo "main 已前进，第 ${attempt} 次重试前先变基"
+              git fetch -q "$remote" main
+              git rebase -q FETCH_HEAD
+            done
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    # 同步作业没有变动（或非 main 的手动触发）时也要构建：这样上次构建失败后，
+    # 下一次定时运行即使没有新的子模块提交，也会基于当前 main 重试。
+    needs: sync
+    if: always() && !cancelled() && (needs.sync.result == 'success' || needs.sync.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.source.outputs.sha }}
+    steps:
+      - name: 统一新仓库默认分支名
+        # actions/checkout 内部会执行裸 git init，未配置时 Git 会打印一串
+        # “Using 'master' as the name for the initial branch” 提示。
+        run: git config --global init.defaultBranch main
+      - name: Resolve source revision
+        id: source
+        run: echo "sha=${{ needs.sync.outputs.sha || github.sha }}" >> "$GITHUB_OUTPUT"
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ steps.source.outputs.sha }}
+          # 本作业运行子模块里的转换器与主题模板，不能持有写入凭据。
+          persist-credentials: false
+          fetch-depth: 0 # 转换器用 git 提交时间生成“最后更新于”
+          submodules: recursive
       - name: Record source revisions
-        # 记录本次生成实际使用的主题与各文档提交，供部署提交说明使用。
+        # 记录本次生成实际使用的主仓库、主题与各文档提交，供部署提交说明使用。
         run: |
           {
+            echo "主仓库: $(git rev-parse HEAD)"
             echo "主题: $(git -C themes/zola-vitepress-theme rev-parse HEAD)"
             git submodule status | awk '{print $2 ": " $1}'
           } > "$RUNNER_TEMP/source-revisions.txt"
@@ -136,25 +219,17 @@ jobs:
             --site-config theme.toml \
             --site-assets static \
             --no-critical-fonts
-      - name: Vendor theme for the deployed site
-        run: |
-          # 转换器在 demo/themes 下建的是指向子模块的符号链接；要提交进部署分支的
-          # 版本必须是真实文件，因为 Vercel 检出时不会初始化子模块。
-          rm -rf demo/themes/zola-vitepress-theme
-          mkdir -p demo/themes/zola-vitepress-theme
-          cp -r themes/zola-vitepress-theme/theme.toml \
-                themes/zola-vitepress-theme/templates \
-                themes/zola-vitepress-theme/sass \
-                themes/zola-vitepress-theme/static \
-                themes/zola-vitepress-theme/LICENSE \
-                themes/zola-vitepress-theme/THIRD-PARTY-NOTICES.md \
-                demo/themes/zola-vitepress-theme/
       - name: Check internal links
         working-directory: demo
         run: zola check --skip-external-links
       - name: Build the static site
         working-directory: demo
         run: sh build.sh
+      - name: Remove the theme link before upload
+        # 转换器在 demo/themes 下建的是指向运行器绝对路径的符号链接，不能进制品。
+        # 发布作业会在 zola-site 里把主题登记为子模块（demo/themes/zola-vitepress-theme），
+        # Vercel 检出时会按 .gitmodules 初始化它。
+        run: rm -rf demo/themes/zola-vitepress-theme
       - name: Show Usage
         run: |
           du -sh demo/public
@@ -185,13 +260,16 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      statuses: read
     steps:
       - name: 统一新仓库默认分支名
         run: git config --global init.defaultBranch main
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ needs.build.outputs.sha }}
           persist-credentials: false
+          fetch-depth: 0
       - name: Download generated site
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         env:
@@ -211,7 +289,9 @@ jobs:
       - name: Publish to the deploy branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -euo pipefail
           remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
           # 部署分支只放站点源码、构建脚本与 vercel.json。单提交覆盖，避免
@@ -220,29 +300,59 @@ jobs:
           rm -rf "$publish"
           mkdir -p "$publish/bin"
           cp -r demo "$publish/demo"
-          rm -rf "$publish/demo/public" "$publish/demo/.build"
+          rm -rf "$publish/demo/public" "$publish/demo/.build" "$publish/demo/themes"
+          mkdir -p "$publish/demo/themes"
           cp bin/install-zola.sh bin/install-pagefind.sh bin/vercel-build.sh "$publish/bin/"
           cp vercel.json "$publish/vercel.json"
+
+          # 主题在部署分支里登记为子模块：检出到与本次构建相同的提交，
+          # 不再复制主题文件。Vercel 会自动初始化该子模块。
+          theme_path="themes/zola-vitepress-theme"
+          theme_sha="$(git ls-tree HEAD "$theme_path" | awk '{print $3}')"
+          theme_url="$(git config -f .gitmodules --get "submodule.${theme_path}.url")"
+          if [ -z "$theme_sha" ] || [ -z "$theme_url" ]; then
+            echo "无法从当前提交读取主题子模块信息" >&2
+            exit 1
+          fi
+          {
+            echo '[submodule "demo/themes/zola-vitepress-theme"]'
+            printf '\tpath = demo/themes/zola-vitepress-theme\n'
+            printf '\turl = %s\n' "$theme_url"
+          } > "$publish/.gitmodules"
 
           git -C "$publish" init -q -b "$DEPLOY_BRANCH"
           git -C "$publish" config user.name "github-actions[bot]"
           git -C "$publish" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C "$publish" add -A
+          git -C "$publish" update-index --add --cacheinfo "160000,${theme_sha},demo/themes/zola-vitepress-theme"
 
-          # 与当前部署分支的树比较；内容完全一致时不推送，避免空构建。
+          # 与当前部署分支的树比较；内容完全一致时通常跳过推送，避免空构建。
           has_previous=false
           if git ls-remote --exit-code --heads "$remote" "$DEPLOY_BRANCH" >/dev/null 2>&1; then
             git -C "$publish" fetch -q "$remote" "$DEPLOY_BRANCH:refs/deploy/previous"
             has_previous=true
           fi
+          retry_deploy=false
           if $has_previous && git -C "$publish" diff --cached --quiet refs/deploy/previous; then
-            echo "生成的站点与当前部署分支一致，跳过推送"
-            exit 0
+            prev_sha="$(git -C "$publish" rev-parse refs/deploy/previous)"
+            prev_state="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${prev_sha}/statuses" \
+              --jq '([.[] | select(.context == "Vercel")] | first | .state) // ""' 2>/dev/null || true)"
+            if [ "$prev_state" = "failure" ] || [ "$prev_state" = "error" ]; then
+              echo "生成的站点与当前部署分支一致，但上次 Vercel 部署失败（${prev_state}），重新推送以重试"
+              retry_deploy=true
+            else
+              echo "生成的站点与当前部署分支一致，跳过推送（上次 Vercel 状态：${prev_state:-未知}）"
+              exit 0
+            fi
           fi
 
           # 提交说明记录本次使用的主题与各文档提交，便于追溯部署内容。
           {
             echo "更新生成的 Zola 站点"
+            if $retry_deploy; then
+              echo
+              echo "上次 Vercel 部署失败且站点内容未变化，重新推送以重试"
+            fi
             echo
             cat source-revisions/source-revisions.txt
           } > "$publish/commit-message.txt"

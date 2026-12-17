@@ -75,12 +75,12 @@ sh build.sh
 
 ### `sync_deploy.yml` —— 同步文档并重新生成站点
 
-- **触发**：影响站点生成的改动（`.gitmodules`、`docs.json`、`theme.toml`、`vercel.json`、`bin/`、`static/`、`sources/`、`themes/`）、每天 01:30 UTC 的定时任务，以及手动 `workflow_dispatch`。
-- **构建作业**：`git submodule update --remote` 把主题与各文档切到跟踪分支的最新提交，用主题的 Rust 构建器生成 `demo/`；`zola check` 与 `sh build.sh` 通过后上传站点源码（不含 `public/`）。该作业不持有写入凭据。
-- **发布作业**：独立作业，只下载制品并把 `demo/`、`bin/`、`vercel.json` 强推到 `zola-site` 分支；令牌只在最后一次 `git push` 出现。部署分支每次用单个提交覆盖，提交说明记录本次使用的主题与各文档提交号。
-- **发布**：Vercel 的生产分支是 `zola-site`。`bin/install-zola.sh` 下载 Zola 0.23.6 的 musl 二进制（校验 sha256），`bin/vercel-build.sh` 执行 `zola build`、复制 `/feed.rss` 别名并用 Pagefind 1.6.0 建索引——构建阶段不安装 Bun、Node.js 或 Python。
-- **子模块指针不在 `main` 回写**：`main` 始终由 `git submodule update --remote` 取上游最新，避免部署内容与 `main` 记录不一致。
-- **PR 分支**：只跑构建作业，不发布；并发组按分支区分。
+- **触发**：影响站点生成的改动（`.gitmodules`、`docs.json`、`theme.toml`、`vercel.json`、`bin/`、`static/`、`sources/`、`themes/`）、每 30 分钟的定时任务，以及手动 `workflow_dispatch`。
+- **同步作业**（`sync`）：逐个子模块 `fetch` 后按 `.gitmodules` 配置的跟踪分支强制检出；只把发生变动的子模块指针提交并以 `github-actions[bot]` 推送到 `main`，没有变动就不产生提交。`main` 始终记录实际参与构建的主题与文档提交。
+- **构建作业**（`build`）：检出同步作业输出的提交（非 `main` 的手动触发回退到 `github.sha`），直接使用其中已提交的子模块指针，用主题的 Rust 构建器生成 `demo/`；`zola check` 与 `sh build.sh` 通过后删除主题符号链接并上传站点源码（不含 `public/`）。该作业不持有写入凭据。构建作业在每次触发时都无条件执行，因此上次构建失败后，下一次定时运行即使没有新的子模块变动也会重试。
+- **发布作业**（`publish`）：独立作业，只下载制品并把 `demo/`、`bin/`、`vercel.json` 强推到 `zola-site` 分支；令牌只在最后一次 `git push` 出现。主题以子模块 gitlink 记录在部署分支的 `demo/themes/zola-vitepress-theme`，不再复制主题文件。部署分支每次用单个提交覆盖，提交说明记录本次使用的主仓库、主题与各文档提交号；生成的树与当前部署分支一致时，若上次 Vercel 部署为 `success` 则跳过推送，若为 `failure`/`error` 则用相同树重推一个新提交以触发重试。
+- **发布**：Vercel 的生产分支是 `zola-site`。`bin/install-zola.sh` 下载 Zola 0.23.6 的 musl 二进制（校验 sha256），`bin/vercel-build.sh` 执行 `zola build`、复制 `/feed.rss` 别名并用 Pagefind 1.6.0 建索引——构建阶段不安装 Bun、Node.js 或 Python。Vercel 检出时会初始化部署分支里的主题子模块，并检出到 gitlink 指定的提交。
+- **非 `main` 的手动触发**：跳过同步作业，按所选 ref 已提交的子模块指针只跑构建作业，不发布；并发组按分支区分。
 
 ### `pages.yml` —— GitHub Pages 跳转
 
