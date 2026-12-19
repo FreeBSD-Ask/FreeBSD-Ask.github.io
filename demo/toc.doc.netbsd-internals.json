@@ -1,0 +1,517 @@
+{
+  "groups": [
+    {
+      "title": "目录",
+      "items": [
+        {
+          "title": "NetBSD 内部机制",
+          "children": [],
+          "keys": [
+            "netbsd-internals/README"
+          ],
+          "path": "@/netbsd-internals/_index.md",
+          "key": "netbsd-internals/README"
+        },
+        {
+          "title": "前言",
+          "children": [],
+          "keys": [
+            "netbsd-internals/00-preface/preface"
+          ],
+          "path": "@/netbsd-internals/00-preface/preface.md",
+          "key": "netbsd-internals/00-preface/preface"
+        },
+        {
+          "title": "第 1 章 内存管理",
+          "children": [
+            {
+              "title": "1.1 UVM 虚拟内存管理器",
+              "children": [],
+              "keys": [
+                "netbsd-internals/01-memory-management/1.1-uvm"
+              ],
+              "path": "@/netbsd-internals/01-memory-management/1.1-uvm.md",
+              "key": "netbsd-internals/01-memory-management/1.1-uvm"
+            },
+            {
+              "title": "1.2 管理固定内存",
+              "children": [],
+              "keys": [
+                "netbsd-internals/01-memory-management/1.2-wired-memory"
+              ],
+              "path": "@/netbsd-internals/01-memory-management/1.2-wired-memory.md",
+              "key": "netbsd-internals/01-memory-management/1.2-wired-memory"
+            }
+          ],
+          "keys": [
+            "netbsd-internals/01-memory-management/README",
+            "netbsd-internals/01-memory-management/1.1-uvm",
+            "netbsd-internals/01-memory-management/1.2-wired-memory"
+          ],
+          "path": "@/netbsd-internals/01-memory-management/_index.md",
+          "key": "netbsd-internals/01-memory-management/README"
+        },
+        {
+          "title": "第 2 章 文件系统内部结构",
+          "children": [
+            {
+              "title": "2.1 结构概览",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.1-structural-overview"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.1-structural-overview.md",
+              "key": "netbsd-internals/02-file-system-internals/2.1-structural-overview"
+            },
+            {
+              "title": "2.2 vnode 接口概述",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.2-vnode-interface"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.2-vnode-interface.md",
+              "key": "netbsd-internals/02-file-system-internals/2.2-vnode-interface"
+            },
+            {
+              "title": "2.3 VFS 接口概述",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.3-vfs-interface"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.3-vfs-interface.md",
+              "key": "netbsd-internals/02-file-system-internals/2.3-vfs-interface"
+            },
+            {
+              "title": "2.4 文件系统概览",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.4-file-systems-overview"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.4-file-systems-overview.md",
+              "key": "netbsd-internals/02-file-system-internals/2.4-file-systems-overview"
+            },
+            {
+              "title": "2.5 初始化与清理",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.5-initialization-and-cleanup"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.5-initialization-and-cleanup.md",
+              "key": "netbsd-internals/02-file-system-internals/2.5-initialization-and-cleanup"
+            },
+            {
+              "title": "2.6 挂载与卸载",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.6-mounting-and-unmounting"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.6-mounting-and-unmounting.md",
+              "key": "netbsd-internals/02-file-system-internals/2.6-mounting-and-unmounting"
+            },
+            {
+              "title": "2.7 文件系统统计",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.7-file-system-statistics"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.7-file-system-statistics.md",
+              "key": "netbsd-internals/02-file-system-internals/2.7-file-system-statistics"
+            },
+            {
+              "title": "2.8 vnode 管理",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.8-vnode-management"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.8-vnode-management.md",
+              "key": "netbsd-internals/02-file-system-internals/2.8-vnode-management"
+            },
+            {
+              "title": "2.9 根 vnode",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.9-root-vnode"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.9-root-vnode.md",
+              "key": "netbsd-internals/02-file-system-internals/2.9-root-vnode"
+            },
+            {
+              "title": "2.10 路径名解析过程",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.10-path-name-resolution"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.10-path-name-resolution.md",
+              "key": "netbsd-internals/02-file-system-internals/2.10-path-name-resolution"
+            },
+            {
+              "title": "2.11 文件管理",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.11-file-management"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.11-file-management.md",
+              "key": "netbsd-internals/02-file-system-internals/2.11-file-management"
+            },
+            {
+              "title": "2.12 符号链接管理",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.12-symbolic-link-management"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.12-symbolic-link-management.md",
+              "key": "netbsd-internals/02-file-system-internals/2.12-symbolic-link-management"
+            },
+            {
+              "title": "2.13 目录管理",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.13-directory-management"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.13-directory-management.md",
+              "key": "netbsd-internals/02-file-system-internals/2.13-directory-management"
+            },
+            {
+              "title": "2.14 特殊节点",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.14-special-nodes"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.14-special-nodes.md",
+              "key": "netbsd-internals/02-file-system-internals/2.14-special-nodes"
+            },
+            {
+              "title": "2.15 NFS 支持",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.15-nfs-support"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.15-nfs-support.md",
+              "key": "netbsd-internals/02-file-system-internals/2.15-nfs-support"
+            },
+            {
+              "title": "2.16 逐步编写文件系统",
+              "children": [],
+              "keys": [
+                "netbsd-internals/02-file-system-internals/2.16-writing-a-file-system"
+              ],
+              "path": "@/netbsd-internals/02-file-system-internals/2.16-writing-a-file-system.md",
+              "key": "netbsd-internals/02-file-system-internals/2.16-writing-a-file-system"
+            }
+          ],
+          "keys": [
+            "netbsd-internals/02-file-system-internals/README",
+            "netbsd-internals/02-file-system-internals/2.1-structural-overview",
+            "netbsd-internals/02-file-system-internals/2.2-vnode-interface",
+            "netbsd-internals/02-file-system-internals/2.3-vfs-interface",
+            "netbsd-internals/02-file-system-internals/2.4-file-systems-overview",
+            "netbsd-internals/02-file-system-internals/2.5-initialization-and-cleanup",
+            "netbsd-internals/02-file-system-internals/2.6-mounting-and-unmounting",
+            "netbsd-internals/02-file-system-internals/2.7-file-system-statistics",
+            "netbsd-internals/02-file-system-internals/2.8-vnode-management",
+            "netbsd-internals/02-file-system-internals/2.9-root-vnode",
+            "netbsd-internals/02-file-system-internals/2.10-path-name-resolution",
+            "netbsd-internals/02-file-system-internals/2.11-file-management",
+            "netbsd-internals/02-file-system-internals/2.12-symbolic-link-management",
+            "netbsd-internals/02-file-system-internals/2.13-directory-management",
+            "netbsd-internals/02-file-system-internals/2.14-special-nodes",
+            "netbsd-internals/02-file-system-internals/2.15-nfs-support",
+            "netbsd-internals/02-file-system-internals/2.16-writing-a-file-system"
+          ],
+          "path": "@/netbsd-internals/02-file-system-internals/_index.md",
+          "key": "netbsd-internals/02-file-system-internals/README"
+        },
+        {
+          "title": "第 3 章 进程与线程",
+          "children": [
+            {
+              "title": "3.1 进程启动",
+              "children": [],
+              "keys": [
+                "netbsd-internals/03-processes-and-threads/3.1-process-startup"
+              ],
+              "path": "@/netbsd-internals/03-processes-and-threads/3.1-process-startup.md",
+              "key": "netbsd-internals/03-processes-and-threads/3.1-process-startup"
+            },
+            {
+              "title": "3.2 陷阱与系统调用",
+              "children": [],
+              "keys": [
+                "netbsd-internals/03-processes-and-threads/3.2-traps-and-system-calls"
+              ],
+              "path": "@/netbsd-internals/03-processes-and-threads/3.2-traps-and-system-calls.md",
+              "key": "netbsd-internals/03-processes-and-threads/3.2-traps-and-system-calls"
+            },
+            {
+              "title": "3.3 进程与线程的创建",
+              "children": [],
+              "keys": [
+                "netbsd-internals/03-processes-and-threads/3.3-process-and-thread-creation"
+              ],
+              "path": "@/netbsd-internals/03-processes-and-threads/3.3-process-and-thread-creation.md",
+              "key": "netbsd-internals/03-processes-and-threads/3.3-process-and-thread-creation"
+            },
+            {
+              "title": "3.4 进程与线程的终止",
+              "children": [],
+              "keys": [
+                "netbsd-internals/03-processes-and-threads/3.4-process-and-thread-termination"
+              ],
+              "path": "@/netbsd-internals/03-processes-and-threads/3.4-process-and-thread-termination.md",
+              "key": "netbsd-internals/03-processes-and-threads/3.4-process-and-thread-termination"
+            },
+            {
+              "title": "3.5 信号递送",
+              "children": [],
+              "keys": [
+                "netbsd-internals/03-processes-and-threads/3.5-signal-delivery"
+              ],
+              "path": "@/netbsd-internals/03-processes-and-threads/3.5-signal-delivery.md",
+              "key": "netbsd-internals/03-processes-and-threads/3.5-signal-delivery"
+            },
+            {
+              "title": "3.6 线程调度",
+              "children": [],
+              "keys": [
+                "netbsd-internals/03-processes-and-threads/3.6-thread-scheduling"
+              ],
+              "path": "@/netbsd-internals/03-processes-and-threads/3.6-thread-scheduling.md",
+              "key": "netbsd-internals/03-processes-and-threads/3.6-thread-scheduling"
+            }
+          ],
+          "keys": [
+            "netbsd-internals/03-processes-and-threads/README",
+            "netbsd-internals/03-processes-and-threads/3.1-process-startup",
+            "netbsd-internals/03-processes-and-threads/3.2-traps-and-system-calls",
+            "netbsd-internals/03-processes-and-threads/3.3-process-and-thread-creation",
+            "netbsd-internals/03-processes-and-threads/3.4-process-and-thread-termination",
+            "netbsd-internals/03-processes-and-threads/3.5-signal-delivery",
+            "netbsd-internals/03-processes-and-threads/3.6-thread-scheduling"
+          ],
+          "path": "@/netbsd-internals/03-processes-and-threads/_index.md",
+          "key": "netbsd-internals/03-processes-and-threads/README"
+        },
+        {
+          "title": "第 4 章 网络",
+          "children": [
+            {
+              "title": "4.1 路由",
+              "children": [],
+              "keys": [
+                "netbsd-internals/04-networking/4.1-routing"
+              ],
+              "path": "@/netbsd-internals/04-networking/4.1-routing.md",
+              "key": "netbsd-internals/04-networking/4.1-routing"
+            },
+            {
+              "title": "4.2 套接字",
+              "children": [],
+              "keys": [
+                "netbsd-internals/04-networking/4.2-sockets"
+              ],
+              "path": "@/netbsd-internals/04-networking/4.2-sockets.md",
+              "key": "netbsd-internals/04-networking/4.2-sockets"
+            },
+            {
+              "title": "4.3 mbuf",
+              "children": [],
+              "keys": [
+                "netbsd-internals/04-networking/4.3-mbufs"
+              ],
+              "path": "@/netbsd-internals/04-networking/4.3-mbufs.md",
+              "key": "netbsd-internals/04-networking/4.3-mbufs"
+            },
+            {
+              "title": "4.4 IP 层",
+              "children": [],
+              "keys": [
+                "netbsd-internals/04-networking/4.4-ip-layer"
+              ],
+              "path": "@/netbsd-internals/04-networking/4.4-ip-layer.md",
+              "key": "netbsd-internals/04-networking/4.4-ip-layer"
+            },
+            {
+              "title": "4.5 UDP",
+              "children": [],
+              "keys": [
+                "netbsd-internals/04-networking/4.5-udp"
+              ],
+              "path": "@/netbsd-internals/04-networking/4.5-udp.md",
+              "key": "netbsd-internals/04-networking/4.5-udp"
+            },
+            {
+              "title": "4.6 TCP",
+              "children": [],
+              "keys": [
+                "netbsd-internals/04-networking/4.6-tcp"
+              ],
+              "path": "@/netbsd-internals/04-networking/4.6-tcp.md",
+              "key": "netbsd-internals/04-networking/4.6-tcp"
+            }
+          ],
+          "keys": [
+            "netbsd-internals/04-networking/README",
+            "netbsd-internals/04-networking/4.1-routing",
+            "netbsd-internals/04-networking/4.2-sockets",
+            "netbsd-internals/04-networking/4.3-mbufs",
+            "netbsd-internals/04-networking/4.4-ip-layer",
+            "netbsd-internals/04-networking/4.5-udp",
+            "netbsd-internals/04-networking/4.6-tcp"
+          ],
+          "path": "@/netbsd-internals/04-networking/_index.md",
+          "key": "netbsd-internals/04-networking/README"
+        },
+        {
+          "title": "第 5 章 网络服务",
+          "children": [
+            {
+              "title": "5.1 IEEE 802.11",
+              "children": [],
+              "keys": [
+                "netbsd-internals/05-networking-services/5.1-ieee-80211"
+              ],
+              "path": "@/netbsd-internals/05-networking-services/5.1-ieee-80211.md",
+              "key": "netbsd-internals/05-networking-services/5.1-ieee-80211"
+            },
+            {
+              "title": "5.2 IPSec",
+              "children": [],
+              "keys": [
+                "netbsd-internals/05-networking-services/5.2-ipsec"
+              ],
+              "path": "@/netbsd-internals/05-networking-services/5.2-ipsec.md",
+              "key": "netbsd-internals/05-networking-services/5.2-ipsec"
+            },
+            {
+              "title": "5.3 网络伪设备",
+              "children": [],
+              "keys": [
+                "netbsd-internals/05-networking-services/5.3-networking-pseudo-devices"
+              ],
+              "path": "@/netbsd-internals/05-networking-services/5.3-networking-pseudo-devices.md",
+              "key": "netbsd-internals/05-networking-services/5.3-networking-pseudo-devices"
+            },
+            {
+              "title": "5.4 包过滤器",
+              "children": [],
+              "keys": [
+                "netbsd-internals/05-networking-services/5.4-packet-filters"
+              ],
+              "path": "@/netbsd-internals/05-networking-services/5.4-packet-filters.md",
+              "key": "netbsd-internals/05-networking-services/5.4-packet-filters"
+            }
+          ],
+          "keys": [
+            "netbsd-internals/05-networking-services/README",
+            "netbsd-internals/05-networking-services/5.1-ieee-80211",
+            "netbsd-internals/05-networking-services/5.2-ipsec",
+            "netbsd-internals/05-networking-services/5.3-networking-pseudo-devices",
+            "netbsd-internals/05-networking-services/5.4-packet-filters"
+          ],
+          "path": "@/netbsd-internals/05-networking-services/_index.md",
+          "key": "netbsd-internals/05-networking-services/README"
+        },
+        {
+          "title": "附录 A 致谢",
+          "children": [
+            {
+              "title": "A.1 作者",
+              "children": [],
+              "keys": [
+                "netbsd-internals/appendix-a-acknowledgments/a.1-authors"
+              ],
+              "path": "@/netbsd-internals/appendix-a-acknowledgments/a.1-authors.md",
+              "key": "netbsd-internals/appendix-a-acknowledgments/a.1-authors"
+            },
+            {
+              "title": "A.2 许可",
+              "children": [],
+              "keys": [
+                "netbsd-internals/appendix-a-acknowledgments/a.2-license"
+              ],
+              "path": "@/netbsd-internals/appendix-a-acknowledgments/a.2-license.md",
+              "key": "netbsd-internals/appendix-a-acknowledgments/a.2-license"
+            }
+          ],
+          "keys": [
+            "netbsd-internals/appendix-a-acknowledgments/README",
+            "netbsd-internals/appendix-a-acknowledgments/a.1-authors",
+            "netbsd-internals/appendix-a-acknowledgments/a.2-license"
+          ],
+          "path": "@/netbsd-internals/appendix-a-acknowledgments/_index.md",
+          "key": "netbsd-internals/appendix-a-acknowledgments/README"
+        },
+        {
+          "title": "附录 B 参考文献",
+          "children": [
+            {
+              "title": "B.1 参考文献",
+              "children": [],
+              "keys": [
+                "netbsd-internals/appendix-b-bibliography/b.1-bibliography"
+              ],
+              "path": "@/netbsd-internals/appendix-b-bibliography/b.1-bibliography.md",
+              "key": "netbsd-internals/appendix-b-bibliography/b.1-bibliography"
+            }
+          ],
+          "keys": [
+            "netbsd-internals/appendix-b-bibliography/README",
+            "netbsd-internals/appendix-b-bibliography/b.1-bibliography"
+          ],
+          "path": "@/netbsd-internals/appendix-b-bibliography/_index.md",
+          "key": "netbsd-internals/appendix-b-bibliography/README"
+        }
+      ],
+      "keys": [
+        "netbsd-internals/README",
+        "netbsd-internals/00-preface/preface",
+        "netbsd-internals/01-memory-management/README",
+        "netbsd-internals/01-memory-management/1.1-uvm",
+        "netbsd-internals/01-memory-management/1.2-wired-memory",
+        "netbsd-internals/02-file-system-internals/README",
+        "netbsd-internals/02-file-system-internals/2.1-structural-overview",
+        "netbsd-internals/02-file-system-internals/2.2-vnode-interface",
+        "netbsd-internals/02-file-system-internals/2.3-vfs-interface",
+        "netbsd-internals/02-file-system-internals/2.4-file-systems-overview",
+        "netbsd-internals/02-file-system-internals/2.5-initialization-and-cleanup",
+        "netbsd-internals/02-file-system-internals/2.6-mounting-and-unmounting",
+        "netbsd-internals/02-file-system-internals/2.7-file-system-statistics",
+        "netbsd-internals/02-file-system-internals/2.8-vnode-management",
+        "netbsd-internals/02-file-system-internals/2.9-root-vnode",
+        "netbsd-internals/02-file-system-internals/2.10-path-name-resolution",
+        "netbsd-internals/02-file-system-internals/2.11-file-management",
+        "netbsd-internals/02-file-system-internals/2.12-symbolic-link-management",
+        "netbsd-internals/02-file-system-internals/2.13-directory-management",
+        "netbsd-internals/02-file-system-internals/2.14-special-nodes",
+        "netbsd-internals/02-file-system-internals/2.15-nfs-support",
+        "netbsd-internals/02-file-system-internals/2.16-writing-a-file-system",
+        "netbsd-internals/03-processes-and-threads/README",
+        "netbsd-internals/03-processes-and-threads/3.1-process-startup",
+        "netbsd-internals/03-processes-and-threads/3.2-traps-and-system-calls",
+        "netbsd-internals/03-processes-and-threads/3.3-process-and-thread-creation",
+        "netbsd-internals/03-processes-and-threads/3.4-process-and-thread-termination",
+        "netbsd-internals/03-processes-and-threads/3.5-signal-delivery",
+        "netbsd-internals/03-processes-and-threads/3.6-thread-scheduling",
+        "netbsd-internals/04-networking/README",
+        "netbsd-internals/04-networking/4.1-routing",
+        "netbsd-internals/04-networking/4.2-sockets",
+        "netbsd-internals/04-networking/4.3-mbufs",
+        "netbsd-internals/04-networking/4.4-ip-layer",
+        "netbsd-internals/04-networking/4.5-udp",
+        "netbsd-internals/04-networking/4.6-tcp",
+        "netbsd-internals/05-networking-services/README",
+        "netbsd-internals/05-networking-services/5.1-ieee-80211",
+        "netbsd-internals/05-networking-services/5.2-ipsec",
+        "netbsd-internals/05-networking-services/5.3-networking-pseudo-devices",
+        "netbsd-internals/05-networking-services/5.4-packet-filters",
+        "netbsd-internals/appendix-a-acknowledgments/README",
+        "netbsd-internals/appendix-a-acknowledgments/a.1-authors",
+        "netbsd-internals/appendix-a-acknowledgments/a.2-license",
+        "netbsd-internals/appendix-b-bibliography/README",
+        "netbsd-internals/appendix-b-bibliography/b.1-bibliography"
+      ]
+    }
+  ],
+  "title": "NetBSD 内部机制",
+  "home": "@/netbsd-internals/_index.md"
+}

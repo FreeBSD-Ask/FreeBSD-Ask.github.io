@@ -1,0 +1,41 @@
+{
+  "groups": [
+    {
+      "title": "Table of contents",
+      "items": [
+        {
+          "title": "book",
+          "children": [],
+          "keys": [
+            "shu-ji/README"
+          ],
+          "path": "@/shu-ji/_index.md",
+          "key": "shu-ji/README"
+        },
+        {
+          "title": "FreeBSD 常见问题解答",
+          "children": [
+            {
+              "title": "FreeBSD 常见问题解答",
+              "children": [],
+              "keys": [
+                "shu-ji/freebsd-chang-jian-wen-ti-jie-da/freebsd-chang-jian-wen-ti-jie-da"
+              ],
+              "path": "@/shu-ji/freebsd-chang-jian-wen-ti-jie-da/freebsd-chang-jian-wen-ti-jie-da.md",
+              "key": "shu-ji/freebsd-chang-jian-wen-ti-jie-da/freebsd-chang-jian-wen-ti-jie-da"
+            }
+          ],
+          "keys": [
+            "shu-ji/freebsd-chang-jian-wen-ti-jie-da/freebsd-chang-jian-wen-ti-jie-da"
+          ]
+        }
+      ],
+      "keys": [
+        "shu-ji/README",
+        "shu-ji/freebsd-chang-jian-wen-ti-jie-da/freebsd-chang-jian-wen-ti-jie-da"
+      ]
+    }
+  ],
+  "title": "FreeBSD 项目书籍",
+  "home": "@/shu-ji/_index.md"
+}

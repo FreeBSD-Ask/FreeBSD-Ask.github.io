@@ -1,0 +1,198 @@
+{
+  "groups": [
+    {
+      "title": "Table of contents",
+      "items": [
+        {
+          "title": "BSD 家族导论",
+          "children": [],
+          "keys": [
+            "family/README"
+          ],
+          "path": "@/family/_index.md",
+          "key": "family/README"
+        },
+        {
+          "title": "OpenBSD 系统入门",
+          "children": [
+            {
+              "title": "OpenBSD 项目概述",
+              "children": [],
+              "keys": [
+                "family/fu-lu1/openbsd-xiang-mu-gai-shu"
+              ],
+              "path": "@/family/fu-lu1/openbsd-xiang-mu-gai-shu.md",
+              "key": "family/fu-lu1/openbsd-xiang-mu-gai-shu"
+            },
+            {
+              "title": "OpenBSD 系统安装",
+              "children": [],
+              "keys": [
+                "family/fu-lu1/openbsd-xi-tong-an-zhuang"
+              ],
+              "path": "@/family/fu-lu1/openbsd-xi-tong-an-zhuang.md",
+              "key": "family/fu-lu1/openbsd-xi-tong-an-zhuang"
+            },
+            {
+              "title": "OpenBSD 系统配置",
+              "children": [],
+              "keys": [
+                "family/fu-lu1/openbsd-xi-tong-pei-zhi"
+              ],
+              "path": "@/family/fu-lu1/openbsd-xi-tong-pei-zhi.md",
+              "key": "family/fu-lu1/openbsd-xi-tong-pei-zhi"
+            },
+            {
+              "title": "OpenBSD 包管理器",
+              "children": [],
+              "keys": [
+                "family/fu-lu1/openbsd-bao-guan-li-qi"
+              ],
+              "path": "@/family/fu-lu1/openbsd-bao-guan-li-qi.md",
+              "key": "family/fu-lu1/openbsd-bao-guan-li-qi"
+            },
+            {
+              "title": "桌面和其他软件",
+              "children": [],
+              "keys": [
+                "family/fu-lu1/zhuo-mian-he-qi-ta-ruan-jian"
+              ],
+              "path": "@/family/fu-lu1/zhuo-mian-he-qi-ta-ruan-jian.md",
+              "key": "family/fu-lu1/zhuo-mian-he-qi-ta-ruan-jian"
+            },
+            {
+              "title": "在昉·星光 2 开发板（RISC-V）上安装 OpenBSD",
+              "children": [],
+              "keys": [
+                "family/fu-lu1/zai-fang-xing-guang-2-kai-fa-ban-risc-v-shang-an-zhuang-openbsd"
+              ],
+              "path": "@/family/fu-lu1/zai-fang-xing-guang-2-kai-fa-ban-risc-v-shang-an-zhuang-openbsd.md",
+              "key": "family/fu-lu1/zai-fang-xing-guang-2-kai-fa-ban-risc-v-shang-an-zhuang-openbsd"
+            },
+            {
+              "title": "在树莓派上安装 OpenBSD",
+              "children": [],
+              "keys": [
+                "family/fu-lu1/zai-shu-mei-pai-shang-an-zhuang-openbsd"
+              ],
+              "path": "@/family/fu-lu1/zai-shu-mei-pai-shang-an-zhuang-openbsd.md",
+              "key": "family/fu-lu1/zai-shu-mei-pai-shang-an-zhuang-openbsd"
+            }
+          ],
+          "keys": [
+            "family/fu-lu1/openbsd-xiang-mu-gai-shu",
+            "family/fu-lu1/openbsd-xi-tong-an-zhuang",
+            "family/fu-lu1/openbsd-xi-tong-pei-zhi",
+            "family/fu-lu1/openbsd-bao-guan-li-qi",
+            "family/fu-lu1/zhuo-mian-he-qi-ta-ruan-jian",
+            "family/fu-lu1/zai-fang-xing-guang-2-kai-fa-ban-risc-v-shang-an-zhuang-openbsd",
+            "family/fu-lu1/zai-shu-mei-pai-shang-an-zhuang-openbsd"
+          ]
+        },
+        {
+          "title": "NetBSD 系统入门",
+          "children": [
+            {
+              "title": "NetBSD 项目概述",
+              "children": [],
+              "keys": [
+                "family/fu-lu2/netbsd-xiang-mu-gai-shu"
+              ],
+              "path": "@/family/fu-lu2/netbsd-xiang-mu-gai-shu.md",
+              "key": "family/fu-lu2/netbsd-xiang-mu-gai-shu"
+            },
+            {
+              "title": "NetBSD 安装示例",
+              "children": [],
+              "keys": [
+                "family/fu-lu2/netbsd-an-zhuang-shi-li"
+              ],
+              "path": "@/family/fu-lu2/netbsd-an-zhuang-shi-li.md",
+              "key": "family/fu-lu2/netbsd-an-zhuang-shi-li"
+            },
+            {
+              "title": "NetBSD 软件源与包管理器",
+              "children": [],
+              "keys": [
+                "family/fu-lu2/netbsd-ruan-jian-yuan-yu-bao-guan-li-qi"
+              ],
+              "path": "@/family/fu-lu2/netbsd-ruan-jian-yuan-yu-bao-guan-li-qi.md",
+              "key": "family/fu-lu2/netbsd-ruan-jian-yuan-yu-bao-guan-li-qi"
+            },
+            {
+              "title": "桌面及中文软件配置",
+              "children": [],
+              "keys": [
+                "family/fu-lu2/zhuo-mian-ji-zhong-wen-ruan-jian-pei-zhi"
+              ],
+              "path": "@/family/fu-lu2/zhuo-mian-ji-zhong-wen-ruan-jian-pei-zhi.md",
+              "key": "family/fu-lu2/zhuo-mian-ji-zhong-wen-ruan-jian-pei-zhi"
+            }
+          ],
+          "keys": [
+            "family/fu-lu2/netbsd-xiang-mu-gai-shu",
+            "family/fu-lu2/netbsd-an-zhuang-shi-li",
+            "family/fu-lu2/netbsd-ruan-jian-yuan-yu-bao-guan-li-qi",
+            "family/fu-lu2/zhuo-mian-ji-zhong-wen-ruan-jian-pei-zhi"
+          ]
+        },
+        {
+          "title": "其他 BSD",
+          "children": [
+            {
+              "title": "DragonFly BSD 系统导论",
+              "children": [],
+              "keys": [
+                "family/fu-lu3/dragonfly-bsd-xi-tong-dao-lun"
+              ],
+              "path": "@/family/fu-lu3/dragonfly-bsd-xi-tong-dao-lun.md",
+              "key": "family/fu-lu3/dragonfly-bsd-xi-tong-dao-lun"
+            },
+            {
+              "title": "TwinCAT/BSD 系统导论",
+              "children": [],
+              "keys": [
+                "family/fu-lu3/twincat-bsd-xi-tong-dao-lun"
+              ],
+              "path": "@/family/fu-lu3/twincat-bsd-xi-tong-dao-lun.md",
+              "key": "family/fu-lu3/twincat-bsd-xi-tong-dao-lun"
+            },
+            {
+              "title": "FreeBSD 桌面发行版评述",
+              "children": [],
+              "keys": [
+                "family/fu-lu3/freebsd-zhuo-mian-fa-xing-ban-ping-shu"
+              ],
+              "path": "@/family/fu-lu3/freebsd-zhuo-mian-fa-xing-ban-ping-shu.md",
+              "key": "family/fu-lu3/freebsd-zhuo-mian-fa-xing-ban-ping-shu"
+            }
+          ],
+          "keys": [
+            "family/fu-lu3/dragonfly-bsd-xi-tong-dao-lun",
+            "family/fu-lu3/twincat-bsd-xi-tong-dao-lun",
+            "family/fu-lu3/freebsd-zhuo-mian-fa-xing-ban-ping-shu"
+          ]
+        }
+      ],
+      "keys": [
+        "family/README",
+        "family/fu-lu1/openbsd-xiang-mu-gai-shu",
+        "family/fu-lu1/openbsd-xi-tong-an-zhuang",
+        "family/fu-lu1/openbsd-xi-tong-pei-zhi",
+        "family/fu-lu1/openbsd-bao-guan-li-qi",
+        "family/fu-lu1/zhuo-mian-he-qi-ta-ruan-jian",
+        "family/fu-lu1/zai-fang-xing-guang-2-kai-fa-ban-risc-v-shang-an-zhuang-openbsd",
+        "family/fu-lu1/zai-shu-mei-pai-shang-an-zhuang-openbsd",
+        "family/fu-lu2/netbsd-xiang-mu-gai-shu",
+        "family/fu-lu2/netbsd-an-zhuang-shi-li",
+        "family/fu-lu2/netbsd-ruan-jian-yuan-yu-bao-guan-li-qi",
+        "family/fu-lu2/zhuo-mian-ji-zhong-wen-ruan-jian-pei-zhi",
+        "family/fu-lu3/dragonfly-bsd-xi-tong-dao-lun",
+        "family/fu-lu3/twincat-bsd-xi-tong-dao-lun",
+        "family/fu-lu3/freebsd-zhuo-mian-fa-xing-ban-ping-shu"
+      ]
+    }
+  ],
+  "title": "BSD 家族导论",
+  "home": "@/family/_index.md"
+}

@@ -1,0 +1,447 @@
+{
+  "groups": [
+    {
+      "title": "Table of contents",
+      "items": [
+        {
+          "title": "NetBSD 文档：其他常见问题与操作指南",
+          "children": [],
+          "keys": [
+            "netbsd-faq/README"
+          ],
+          "path": "@/netbsd-faq/_index.md",
+          "key": "netbsd-faq/README"
+        },
+        {
+          "title": "编辑日志",
+          "children": [],
+          "keys": [
+            "netbsd-faq/CHANGELOG"
+          ],
+          "path": "@/netbsd-faq/CHANGELOG.md",
+          "key": "netbsd-faq/CHANGELOG"
+        },
+        {
+          "title": "目录",
+          "children": [],
+          "keys": [
+            "netbsd-faq/mu-lu"
+          ],
+          "path": "@/netbsd-faq/mu-lu.md",
+          "key": "netbsd-faq/mu-lu"
+        },
+        {
+          "title": "第 1 章 硬件支持",
+          "children": [
+            {
+              "title": "1.1.受支持设备列表",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.1.-shou-zhi-chi-she-bei-lie-biao"
+              ],
+              "path": "@/netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.1.-shou-zhi-chi-she-bei-lie-biao.md",
+              "key": "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.1.-shou-zhi-chi-she-bei-lie-biao"
+            },
+            {
+              "title": "1.2.图形加速",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.2.-tu-xing-jia-su"
+              ],
+              "path": "@/netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.2.-tu-xing-jia-su.md",
+              "key": "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.2.-tu-xing-jia-su"
+            },
+            {
+              "title": "1.3.配置 WiFi",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.3.-pei-zhi-wifi"
+              ],
+              "path": "@/netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.3.-pei-zhi-wifi.md",
+              "key": "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.3.-pei-zhi-wifi"
+            },
+            {
+              "title": "1.4.虚拟机",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.4.-xu-ni-ji"
+              ],
+              "path": "@/netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.4.-xu-ni-ji.md",
+              "key": "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.4.-xu-ni-ji"
+            }
+          ],
+          "keys": [
+            "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.1.-shou-zhi-chi-she-bei-lie-biao",
+            "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.2.-tu-xing-jia-su",
+            "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.3.-pei-zhi-wifi",
+            "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.4.-xu-ni-ji"
+          ]
+        },
+        {
+          "title": "第 2 章 用户配置",
+          "children": [
+            {
+              "title": "2.1.添加用户",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.1.-tian-jia-yong-hu"
+              ],
+              "path": "@/netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.1.-tian-jia-yong-hu.md",
+              "key": "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.1.-tian-jia-yong-hu"
+            },
+            {
+              "title": "2.2.选择 shell",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.2.-xuan-ze-shell"
+              ],
+              "path": "@/netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.2.-xuan-ze-shell.md",
+              "key": "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.2.-xuan-ze-shell"
+            },
+            {
+              "title": "2.3.向 PATH 添加内容",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.3.-xiang-path-tian-jia-nei-rong"
+              ],
+              "path": "@/netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.3.-xiang-path-tian-jia-nei-rong.md",
+              "key": "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.3.-xiang-path-tian-jia-nei-rong"
+            },
+            {
+              "title": "2.4.为所有用户设置",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.4.-wei-suo-you-yong-hu-she-zhi"
+              ],
+              "path": "@/netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.4.-wei-suo-you-yong-hu-she-zhi.md",
+              "key": "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.4.-wei-suo-you-yong-hu-she-zhi"
+            }
+          ],
+          "keys": [
+            "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.1.-tian-jia-yong-hu",
+            "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.2.-xuan-ze-shell",
+            "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.3.-xiang-path-tian-jia-nei-rong",
+            "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.4.-wei-suo-you-yong-hu-she-zhi"
+          ]
+        },
+        {
+          "title": "第 3 章 管理第三方软件",
+          "children": [
+            {
+              "title": "3.1.NetBSD 上的软件包管理",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.1.-netbsd-shang-de-ruan-jian-bao-guan-li"
+              ],
+              "path": "@/netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.1.-netbsd-shang-de-ruan-jian-bao-guan-li.md",
+              "key": "netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.1.-netbsd-shang-de-ruan-jian-bao-guan-li"
+            },
+            {
+              "title": "3.2.使用 pkgin 安装二进制软件包",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.2.-shi-yong-pkgin-an-zhuang-er-jin-zhi-ruan-jian-bao"
+              ],
+              "path": "@/netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.2.-shi-yong-pkgin-an-zhuang-er-jin-zhi-ruan-jian-bao.md",
+              "key": "netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.2.-shi-yong-pkgin-an-zhuang-er-jin-zhi-ruan-jian-bao"
+            },
+            {
+              "title": "3.3.进阶：获取 pkgsrc 并从源码构建软件包",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.3.-jin-jie-huo-qu-pkgsrc-bing-cong-yuan-ma-gou-jian-ruan-jian-bao"
+              ],
+              "path": "@/netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.3.-jin-jie-huo-qu-pkgsrc-bing-cong-yuan-ma-gou-jian-ruan-jian-bao.md",
+              "key": "netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.3.-jin-jie-huo-qu-pkgsrc-bing-cong-yuan-ma-gou-jian-ruan-jian-bao"
+            }
+          ],
+          "keys": [
+            "netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.1.-netbsd-shang-de-ruan-jian-bao-guan-li",
+            "netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.2.-shi-yong-pkgin-an-zhuang-er-jin-zhi-ruan-jian-bao",
+            "netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.3.-jin-jie-huo-qu-pkgsrc-bing-cong-yuan-ma-gou-jian-ruan-jian-bao"
+          ]
+        },
+        {
+          "title": "第 4 章 系统服务（守护进程）",
+          "children": [
+            {
+              "title": "4.1.管理服务",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.1.-guan-li-fu-wu"
+              ],
+              "path": "@/netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.1.-guan-li-fu-wu.md",
+              "key": "netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.1.-guan-li-fu-wu"
+            },
+            {
+              "title": "4.2.开机启动服务",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.2.-kai-ji-qi-dong-fu-wu"
+              ],
+              "path": "@/netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.2.-kai-ji-qi-dong-fu-wu.md",
+              "key": "netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.2.-kai-ji-qi-dong-fu-wu"
+            },
+            {
+              "title": "4.3.运行周期性任务",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.3.-yun-xing-zhou-qi-xing-ren-wu"
+              ],
+              "path": "@/netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.3.-yun-xing-zhou-qi-xing-ren-wu.md",
+              "key": "netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.3.-yun-xing-zhou-qi-xing-ren-wu"
+            }
+          ],
+          "keys": [
+            "netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.1.-guan-li-fu-wu",
+            "netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.2.-kai-ji-qi-dong-fu-wu",
+            "netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.3.-yun-xing-zhou-qi-xing-ren-wu"
+          ]
+        },
+        {
+          "title": "第 5 章 在 NetBSD 下编辑文件",
+          "children": [
+            {
+              "title": "5.1.可用的文本编辑器",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-5-zhang-bian-ji-wen-jian/5.1.-ke-yong-de-wen-ben-bian-ji-qi"
+              ],
+              "path": "@/netbsd-faq/di-5-zhang-bian-ji-wen-jian/5.1.-ke-yong-de-wen-ben-bian-ji-qi.md",
+              "key": "netbsd-faq/di-5-zhang-bian-ji-wen-jian/5.1.-ke-yong-de-wen-ben-bian-ji-qi"
+            },
+            {
+              "title": "5.2.修改 /etc/motd",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-5-zhang-bian-ji-wen-jian/5.2.-xiu-gai-etc-motd"
+              ],
+              "path": "@/netbsd-faq/di-5-zhang-bian-ji-wen-jian/5.2.-xiu-gai-etc-motd.md",
+              "key": "netbsd-faq/di-5-zhang-bian-ji-wen-jian/5.2.-xiu-gai-etc-motd"
+            }
+          ],
+          "keys": [
+            "netbsd-faq/di-5-zhang-bian-ji-wen-jian/5.1.-ke-yong-de-wen-ben-bian-ji-qi",
+            "netbsd-faq/di-5-zhang-bian-ji-wen-jian/5.2.-xiu-gai-etc-motd"
+          ]
+        },
+        {
+          "title": "第 6 章 磁盘与文件系统",
+          "children": [
+            {
+              "title": "6.1.查看磁盘设备名",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.1.-cha-kan-ci-pan-she-bei-ming"
+              ],
+              "path": "@/netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.1.-cha-kan-ci-pan-she-bei-ming.md",
+              "key": "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.1.-cha-kan-ci-pan-she-bei-ming"
+            },
+            {
+              "title": "6.2.在 FFS 文件系统上启用元数据日志（WAPBL）",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.2.-zai-ffs-wen-jian-xi-tong-shang-qi-yong-yuan-shu-ju-ri-zhi-wapbl"
+              ],
+              "path": "@/netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.2.-zai-ffs-wen-jian-xi-tong-shang-qi-yong-yuan-shu-ju-ri-zhi-wapbl.md",
+              "key": "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.2.-zai-ffs-wen-jian-xi-tong-shang-qi-yong-yuan-shu-ju-ri-zhi-wapbl"
+            },
+            {
+              "title": "6.3.向现有系统添加磁盘",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.3.-xiang-xian-you-xi-tong-tian-jia-ci-pan"
+              ],
+              "path": "@/netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.3.-xiang-xian-you-xi-tong-tian-jia-ci-pan.md",
+              "key": "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.3.-xiang-xian-you-xi-tong-tian-jia-ci-pan"
+            },
+            {
+              "title": "6.4.将 /usr 从根分区移到其他分区",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.4.-jiang-usr-cong-gen-fen-qu-yi-dao-qi-ta-fen-qu"
+              ],
+              "path": "@/netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.4.-jiang-usr-cong-gen-fen-qu-yi-dao-qi-ta-fen-qu.md",
+              "key": "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.4.-jiang-usr-cong-gen-fen-qu-yi-dao-qi-ta-fen-qu"
+            },
+            {
+              "title": "6.5.如何以读写方式挂载“只读”文件系统",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.5.-ru-he-yi-du-xie-fang-shi-gua-zai-zhi-du-wen-jian-xi-tong"
+              ],
+              "path": "@/netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.5.-ru-he-yi-du-xie-fang-shi-gua-zai-zhi-du-wen-jian-xi-tong.md",
+              "key": "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.5.-ru-he-yi-du-xie-fang-shi-gua-zai-zhi-du-wen-jian-xi-tong"
+            },
+            {
+              "title": "6.6.何时可以安全使用 fsck",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.6.-he-shi-ke-yi-an-quan-shi-yong-fsck"
+              ],
+              "path": "@/netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.6.-he-shi-ke-yi-an-quan-shi-yong-fsck.md",
+              "key": "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.6.-he-shi-ke-yi-an-quan-shi-yong-fsck"
+            }
+          ],
+          "keys": [
+            "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.1.-cha-kan-ci-pan-she-bei-ming",
+            "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.2.-zai-ffs-wen-jian-xi-tong-shang-qi-yong-yuan-shu-ju-ri-zhi-wapbl",
+            "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.3.-xiang-xian-you-xi-tong-tian-jia-ci-pan",
+            "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.4.-jiang-usr-cong-gen-fen-qu-yi-dao-qi-ta-fen-qu",
+            "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.5.-ru-he-yi-du-xie-fang-shi-gua-zai-zhi-du-wen-jian-xi-tong",
+            "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.6.-he-shi-ke-yi-an-quan-shi-yong-fsck"
+          ]
+        },
+        {
+          "title": "第 7 章 内存与交换空间配置",
+          "children": [
+            {
+              "title": "7.1.需要多少交换空间",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-7-zhang-nei-cun-yu-jiao-huan-kong-jian/7.1.-xu-yao-duo-shao-jiao-huan-kong-jian"
+              ],
+              "path": "@/netbsd-faq/di-7-zhang-nei-cun-yu-jiao-huan-kong-jian/7.1.-xu-yao-duo-shao-jiao-huan-kong-jian.md",
+              "key": "netbsd-faq/di-7-zhang-nei-cun-yu-jiao-huan-kong-jian/7.1.-xu-yao-duo-shao-jiao-huan-kong-jian"
+            },
+            {
+              "title": "7.2.向运行中的系统添加交换空间",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-7-zhang-nei-cun-yu-jiao-huan-kong-jian/7.2.-xiang-yun-xing-zhong-de-xi-tong-tian-jia-jiao-huan-kong-jian"
+              ],
+              "path": "@/netbsd-faq/di-7-zhang-nei-cun-yu-jiao-huan-kong-jian/7.2.-xiang-yun-xing-zhong-de-xi-tong-tian-jia-jiao-huan-kong-jian.md",
+              "key": "netbsd-faq/di-7-zhang-nei-cun-yu-jiao-huan-kong-jian/7.2.-xiang-yun-xing-zhong-de-xi-tong-tian-jia-jiao-huan-kong-jian"
+            }
+          ],
+          "keys": [
+            "netbsd-faq/di-7-zhang-nei-cun-yu-jiao-huan-kong-jian/7.1.-xu-yao-duo-shao-jiao-huan-kong-jian",
+            "netbsd-faq/di-7-zhang-nei-cun-yu-jiao-huan-kong-jian/7.2.-xiang-yun-xing-zhong-de-xi-tong-tian-jia-jiao-huan-kong-jian"
+          ]
+        },
+        {
+          "title": "第 8 章 系统救援",
+          "children": [
+            {
+              "title": "8.1.单用户模式",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.1.-dan-yong-hu-mo-shi"
+              ],
+              "path": "@/netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.1.-dan-yong-hu-mo-shi.md",
+              "key": "netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.1.-dan-yong-hu-mo-shi"
+            },
+            {
+              "title": "8.2.如何从单用户模式切换到多用户模式",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.2.-ru-he-cong-dan-yong-hu-mo-shi-qie-huan-dao-duo-yong-hu-mo-shi"
+              ],
+              "path": "@/netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.2.-ru-he-cong-dan-yong-hu-mo-shi-qie-huan-dao-duo-yong-hu-mo-shi.md",
+              "key": "netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.2.-ru-he-cong-dan-yong-hu-mo-shi-qie-huan-dao-duo-yong-hu-mo-shi"
+            },
+            {
+              "title": "8.3.重建 /dev",
+              "children": [],
+              "keys": [
+                "netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.3.-zhong-jian-dev"
+              ],
+              "path": "@/netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.3.-zhong-jian-dev.md",
+              "key": "netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.3.-zhong-jian-dev"
+            }
+          ],
+          "keys": [
+            "netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.1.-dan-yong-hu-mo-shi",
+            "netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.2.-ru-he-cong-dan-yong-hu-mo-shi-qie-huan-dao-duo-yong-hu-mo-shi",
+            "netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.3.-zhong-jian-dev"
+          ]
+        },
+        {
+          "title": "附录 A 从 NetBSD 打印到远程 SMB 打印机",
+          "children": [
+            {
+              "title": "A.1.简介",
+              "children": [],
+              "keys": [
+                "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.1.-jian-jie"
+              ],
+              "path": "@/netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.1.-jian-jie.md",
+              "key": "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.1.-jian-jie"
+            },
+            {
+              "title": "A.2.前提条件",
+              "children": [],
+              "keys": [
+                "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.2.-qian-ti-tiao-jian"
+              ],
+              "path": "@/netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.2.-qian-ti-tiao-jian.md",
+              "key": "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.2.-qian-ti-tiao-jian"
+            },
+            {
+              "title": "A.3.使用 Samba 设置远程打印",
+              "children": [],
+              "keys": [
+                "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.3.-shi-yong-samba-she-zhi-yuan-cheng-da-yin"
+              ],
+              "path": "@/netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.3.-shi-yong-samba-she-zhi-yuan-cheng-da-yin.md",
+              "key": "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.3.-shi-yong-samba-she-zhi-yuan-cheng-da-yin"
+            },
+            {
+              "title": "A.4.示例文件",
+              "children": [],
+              "keys": [
+                "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.4.-shi-li-wen-jian"
+              ],
+              "path": "@/netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.4.-shi-li-wen-jian.md",
+              "key": "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.4.-shi-li-wen-jian"
+            }
+          ],
+          "keys": [
+            "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.1.-jian-jie",
+            "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.2.-qian-ti-tiao-jian",
+            "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.3.-shi-yong-samba-she-zhi-yuan-cheng-da-yin",
+            "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.4.-shi-li-wen-jian"
+          ]
+        }
+      ],
+      "keys": [
+        "netbsd-faq/README",
+        "netbsd-faq/CHANGELOG",
+        "netbsd-faq/mu-lu",
+        "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.1.-shou-zhi-chi-she-bei-lie-biao",
+        "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.2.-tu-xing-jia-su",
+        "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.3.-pei-zhi-wifi",
+        "netbsd-faq/di-1-zhang-ying-jian-zhi-chi/1.4.-xu-ni-ji",
+        "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.1.-tian-jia-yong-hu",
+        "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.2.-xuan-ze-shell",
+        "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.3.-xiang-path-tian-jia-nei-rong",
+        "netbsd-faq/di-2-zhang-yong-hu-pei-zhi/2.4.-wei-suo-you-yong-hu-she-zhi",
+        "netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.1.-netbsd-shang-de-ruan-jian-bao-guan-li",
+        "netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.2.-shi-yong-pkgin-an-zhuang-er-jin-zhi-ruan-jian-bao",
+        "netbsd-faq/di-3-zhang-di-san-fang-ruan-jian-guan-li/3.3.-jin-jie-huo-qu-pkgsrc-bing-cong-yuan-ma-gou-jian-ruan-jian-bao",
+        "netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.1.-guan-li-fu-wu",
+        "netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.2.-kai-ji-qi-dong-fu-wu",
+        "netbsd-faq/di-4-zhang-xi-tong-fu-wu/4.3.-yun-xing-zhou-qi-xing-ren-wu",
+        "netbsd-faq/di-5-zhang-bian-ji-wen-jian/5.1.-ke-yong-de-wen-ben-bian-ji-qi",
+        "netbsd-faq/di-5-zhang-bian-ji-wen-jian/5.2.-xiu-gai-etc-motd",
+        "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.1.-cha-kan-ci-pan-she-bei-ming",
+        "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.2.-zai-ffs-wen-jian-xi-tong-shang-qi-yong-yuan-shu-ju-ri-zhi-wapbl",
+        "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.3.-xiang-xian-you-xi-tong-tian-jia-ci-pan",
+        "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.4.-jiang-usr-cong-gen-fen-qu-yi-dao-qi-ta-fen-qu",
+        "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.5.-ru-he-yi-du-xie-fang-shi-gua-zai-zhi-du-wen-jian-xi-tong",
+        "netbsd-faq/di-6-zhang-ci-pan-yu-wen-jian-xi-tong/6.6.-he-shi-ke-yi-an-quan-shi-yong-fsck",
+        "netbsd-faq/di-7-zhang-nei-cun-yu-jiao-huan-kong-jian/7.1.-xu-yao-duo-shao-jiao-huan-kong-jian",
+        "netbsd-faq/di-7-zhang-nei-cun-yu-jiao-huan-kong-jian/7.2.-xiang-yun-xing-zhong-de-xi-tong-tian-jia-jiao-huan-kong-jian",
+        "netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.1.-dan-yong-hu-mo-shi",
+        "netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.2.-ru-he-cong-dan-yong-hu-mo-shi-qie-huan-dao-duo-yong-hu-mo-shi",
+        "netbsd-faq/di-8-zhang-ying-ji-xi-tong/8.3.-zhong-jian-dev",
+        "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.1.-jian-jie",
+        "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.2.-qian-ti-tiao-jian",
+        "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.3.-shi-yong-samba-she-zhi-yuan-cheng-da-yin",
+        "netbsd-faq/fu-lu-a.-yuan-cheng-smb-da-yin/a.4.-shi-li-wen-jian"
+      ]
+    }
+  ],
+  "title": "NetBSD 文档：常见问题与操作指南",
+  "home": "@/netbsd-faq/_index.md"
+}

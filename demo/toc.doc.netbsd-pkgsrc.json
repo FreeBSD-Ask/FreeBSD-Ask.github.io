@@ -1,0 +1,2015 @@
+{
+  "groups": [
+    {
+      "title": "Table of contents",
+      "items": [
+        {
+          "title": "pkgsrc 指南",
+          "children": [],
+          "keys": [
+            "netbsd-pkgsrc/README"
+          ],
+          "path": "@/netbsd-pkgsrc/_index.md",
+          "key": "netbsd-pkgsrc/README"
+        },
+        {
+          "title": "编辑日志",
+          "children": [],
+          "keys": [
+            "netbsd-pkgsrc/CHANGELOG"
+          ],
+          "path": "@/netbsd-pkgsrc/CHANGELOG.md",
+          "key": "netbsd-pkgsrc/CHANGELOG"
+        },
+        {
+          "title": "译者说明与术语表",
+          "children": [],
+          "keys": [
+            "netbsd-pkgsrc/yi-zhe-shuo-ming"
+          ],
+          "path": "@/netbsd-pkgsrc/yi-zhe-shuo-ming.md",
+          "key": "netbsd-pkgsrc/yi-zhe-shuo-ming"
+        },
+        {
+          "title": "目录",
+          "children": [],
+          "keys": [
+            "netbsd-pkgsrc/mu-lu"
+          ],
+          "path": "@/netbsd-pkgsrc/mu-lu.md",
+          "key": "netbsd-pkgsrc/mu-lu"
+        },
+        {
+          "title": "第 1 章 什么是 pkgsrc？",
+          "children": [
+            {
+              "title": "1.1.简介",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.1.-jian-jie"
+              ],
+              "path": "@/netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.1.-jian-jie.md",
+              "key": "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.1.-jian-jie"
+            },
+            {
+              "title": "1.2.概述",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.2.-gai-shu"
+              ],
+              "path": "@/netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.2.-gai-shu.md",
+              "key": "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.2.-gai-shu"
+            },
+            {
+              "title": "1.3.术语",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.3.-shu-yu"
+              ],
+              "path": "@/netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.3.-shu-yu.md",
+              "key": "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.3.-shu-yu"
+            },
+            {
+              "title": "1.4.排版约定",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.4.-pai-ban-yue-ding"
+              ],
+              "path": "@/netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.4.-pai-ban-yue-ding.md",
+              "key": "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.4.-pai-ban-yue-ding"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/index",
+            "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.1.-jian-jie",
+            "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.2.-gai-shu",
+            "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.3.-shu-yu",
+            "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.4.-pai-ban-yue-ding"
+          ],
+          "path": "@/netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/_index.md",
+          "key": "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/index"
+        },
+        {
+          "title": "第一部分：pkgsrc 用户指南",
+          "children": [],
+          "keys": [
+            "netbsd-pkgsrc/di-yi-bu-fen-pkgsrc-yong-hu-zhi-nan"
+          ],
+          "path": "@/netbsd-pkgsrc/di-yi-bu-fen-pkgsrc-yong-hu-zhi-nan.md",
+          "key": "netbsd-pkgsrc/di-yi-bu-fen-pkgsrc-yong-hu-zhi-nan"
+        },
+        {
+          "title": "第 2 章 获取帮助",
+          "children": [],
+          "keys": [
+            "netbsd-pkgsrc/di-2-zhang-huo-qu-bang-zhu/index"
+          ],
+          "path": "@/netbsd-pkgsrc/di-2-zhang-huo-qu-bang-zhu/_index.md",
+          "key": "netbsd-pkgsrc/di-2-zhang-huo-qu-bang-zhu/index"
+        },
+        {
+          "title": "第 3 章 获取 pkgsrc 并保持更新",
+          "children": [
+            {
+              "title": "3.1.首次获取 pkgsrc",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-3-zhang-huo-qu-pkgsrc-bing-bao-chi-geng-xin/3.1.-shou-ci-huo-qu-pkgsrc"
+              ],
+              "path": "@/netbsd-pkgsrc/di-3-zhang-huo-qu-pkgsrc-bing-bao-chi-geng-xin/3.1.-shou-ci-huo-qu-pkgsrc.md",
+              "key": "netbsd-pkgsrc/di-3-zhang-huo-qu-pkgsrc-bing-bao-chi-geng-xin/3.1.-shou-ci-huo-qu-pkgsrc"
+            },
+            {
+              "title": "3.2.保持 pkgsrc 最新",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-3-zhang-huo-qu-pkgsrc-bing-bao-chi-geng-xin/3.2.-bao-chi-pkgsrc-zui-xin"
+              ],
+              "path": "@/netbsd-pkgsrc/di-3-zhang-huo-qu-pkgsrc-bing-bao-chi-geng-xin/3.2.-bao-chi-pkgsrc-zui-xin.md",
+              "key": "netbsd-pkgsrc/di-3-zhang-huo-qu-pkgsrc-bing-bao-chi-geng-xin/3.2.-bao-chi-pkgsrc-zui-xin"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-3-zhang-huo-qu-pkgsrc-bing-bao-chi-geng-xin/index",
+            "netbsd-pkgsrc/di-3-zhang-huo-qu-pkgsrc-bing-bao-chi-geng-xin/3.1.-shou-ci-huo-qu-pkgsrc",
+            "netbsd-pkgsrc/di-3-zhang-huo-qu-pkgsrc-bing-bao-chi-geng-xin/3.2.-bao-chi-pkgsrc-zui-xin"
+          ],
+          "path": "@/netbsd-pkgsrc/di-3-zhang-huo-qu-pkgsrc-bing-bao-chi-geng-xin/_index.md",
+          "key": "netbsd-pkgsrc/di-3-zhang-huo-qu-pkgsrc-bing-bao-chi-geng-xin/index"
+        },
+        {
+          "title": "第 4 章 在 NetBSD 以外的系统上使用 pkgsrc",
+          "children": [
+            {
+              "title": "4.1.二进制发行版",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-4-zhang-zai-netbsd-yi-wai-de-xi-tong-shang-shi-yong-pkgsrc/4.1.-er-jin-zhi-fa-xing-ban"
+              ],
+              "path": "@/netbsd-pkgsrc/di-4-zhang-zai-netbsd-yi-wai-de-xi-tong-shang-shi-yong-pkgsrc/4.1.-er-jin-zhi-fa-xing-ban.md",
+              "key": "netbsd-pkgsrc/di-4-zhang-zai-netbsd-yi-wai-de-xi-tong-shang-shi-yong-pkgsrc/4.1.-er-jin-zhi-fa-xing-ban"
+            },
+            {
+              "title": "4.2.引导 pkgsrc",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-4-zhang-zai-netbsd-yi-wai-de-xi-tong-shang-shi-yong-pkgsrc/4.2.-yin-dao-pkgsrc"
+              ],
+              "path": "@/netbsd-pkgsrc/di-4-zhang-zai-netbsd-yi-wai-de-xi-tong-shang-shi-yong-pkgsrc/4.2.-yin-dao-pkgsrc.md",
+              "key": "netbsd-pkgsrc/di-4-zhang-zai-netbsd-yi-wai-de-xi-tong-shang-shi-yong-pkgsrc/4.2.-yin-dao-pkgsrc"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-4-zhang-zai-netbsd-yi-wai-de-xi-tong-shang-shi-yong-pkgsrc/index",
+            "netbsd-pkgsrc/di-4-zhang-zai-netbsd-yi-wai-de-xi-tong-shang-shi-yong-pkgsrc/4.1.-er-jin-zhi-fa-xing-ban",
+            "netbsd-pkgsrc/di-4-zhang-zai-netbsd-yi-wai-de-xi-tong-shang-shi-yong-pkgsrc/4.2.-yin-dao-pkgsrc"
+          ],
+          "path": "@/netbsd-pkgsrc/di-4-zhang-zai-netbsd-yi-wai-de-xi-tong-shang-shi-yong-pkgsrc/_index.md",
+          "key": "netbsd-pkgsrc/di-4-zhang-zai-netbsd-yi-wai-de-xi-tong-shang-shi-yong-pkgsrc/index"
+        },
+        {
+          "title": "第 5 章 使用 pkgsrc",
+          "children": [
+            {
+              "title": "5.1.使用二进制软件包",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-5-zhang-shi-yong-pkgsrc/5.1.-shi-yong-er-jin-zhi-ruan-jian-bao"
+              ],
+              "path": "@/netbsd-pkgsrc/di-5-zhang-shi-yong-pkgsrc/5.1.-shi-yong-er-jin-zhi-ruan-jian-bao.md",
+              "key": "netbsd-pkgsrc/di-5-zhang-shi-yong-pkgsrc/5.1.-shi-yong-er-jin-zhi-ruan-jian-bao"
+            },
+            {
+              "title": "5.2.从源码构建软件包",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-5-zhang-shi-yong-pkgsrc/5.2.-cong-yuan-ma-gou-jian-ruan-jian-bao"
+              ],
+              "path": "@/netbsd-pkgsrc/di-5-zhang-shi-yong-pkgsrc/5.2.-cong-yuan-ma-gou-jian-ruan-jian-bao.md",
+              "key": "netbsd-pkgsrc/di-5-zhang-shi-yong-pkgsrc/5.2.-cong-yuan-ma-gou-jian-ruan-jian-bao"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-5-zhang-shi-yong-pkgsrc/index",
+            "netbsd-pkgsrc/di-5-zhang-shi-yong-pkgsrc/5.1.-shi-yong-er-jin-zhi-ruan-jian-bao",
+            "netbsd-pkgsrc/di-5-zhang-shi-yong-pkgsrc/5.2.-cong-yuan-ma-gou-jian-ruan-jian-bao"
+          ],
+          "path": "@/netbsd-pkgsrc/di-5-zhang-shi-yong-pkgsrc/_index.md",
+          "key": "netbsd-pkgsrc/di-5-zhang-shi-yong-pkgsrc/index"
+        },
+        {
+          "title": "第 6 章 配置 pkgsrc",
+          "children": [
+            {
+              "title": "6.1.常规配置",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.1.-chang-gui-pei-zhi"
+              ],
+              "path": "@/netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.1.-chang-gui-pei-zhi.md",
+              "key": "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.1.-chang-gui-pei-zhi"
+            },
+            {
+              "title": "6.2.影响构建过程的变量",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.2.-ying-xiang-gou-jian-guo-cheng-de-bian-liang"
+              ],
+              "path": "@/netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.2.-ying-xiang-gou-jian-guo-cheng-de-bian-liang.md",
+              "key": "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.2.-ying-xiang-gou-jian-guo-cheng-de-bian-liang"
+            },
+            {
+              "title": "6.3.原生软件与 pkgsrc 软件的取舍",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.3.-yuan-sheng-ruan-jian-yu-pkgsrc-ruan-jian-de-qu-she"
+              ],
+              "path": "@/netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.3.-yuan-sheng-ruan-jian-yu-pkgsrc-ruan-jian-de-qu-she.md",
+              "key": "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.3.-yuan-sheng-ruan-jian-yu-pkgsrc-ruan-jian-de-qu-she"
+            },
+            {
+              "title": "6.4.影响安装过程的变量",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.4.-ying-xiang-an-zhuang-guo-cheng-de-bian-liang"
+              ],
+              "path": "@/netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.4.-ying-xiang-an-zhuang-guo-cheng-de-bian-liang.md",
+              "key": "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.4.-ying-xiang-an-zhuang-guo-cheng-de-bian-liang"
+            },
+            {
+              "title": "6.5.选择与配置编译器",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.5.-xuan-ze-yu-pei-zhi-bian-yi-qi"
+              ],
+              "path": "@/netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.5.-xuan-ze-yu-pei-zhi-bian-yi-qi.md",
+              "key": "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.5.-xuan-ze-yu-pei-zhi-bian-yi-qi"
+            },
+            {
+              "title": "6.6.开发者与高级设置",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.6.-kai-fa-zhe-yu-gao-ji-she-zhi"
+              ],
+              "path": "@/netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.6.-kai-fa-zhe-yu-gao-ji-she-zhi.md",
+              "key": "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.6.-kai-fa-zhe-yu-gao-ji-she-zhi"
+            },
+            {
+              "title": "6.7.选择构建选项",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.7.-xuan-ze-gou-jian-xuan-xiang"
+              ],
+              "path": "@/netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.7.-xuan-ze-gou-jian-xuan-xiang.md",
+              "key": "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.7.-xuan-ze-gou-jian-xuan-xiang"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/index",
+            "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.1.-chang-gui-pei-zhi",
+            "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.2.-ying-xiang-gou-jian-guo-cheng-de-bian-liang",
+            "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.3.-yuan-sheng-ruan-jian-yu-pkgsrc-ruan-jian-de-qu-she",
+            "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.4.-ying-xiang-an-zhuang-guo-cheng-de-bian-liang",
+            "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.5.-xuan-ze-yu-pei-zhi-bian-yi-qi",
+            "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.6.-kai-fa-zhe-yu-gao-ji-she-zhi",
+            "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.7.-xuan-ze-gou-jian-xuan-xiang"
+          ],
+          "path": "@/netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/_index.md",
+          "key": "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/index"
+        },
+        {
+          "title": "第 7 章 创建二进制软件包",
+          "children": [
+            {
+              "title": "7.1.构建单个二进制软件包",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-7-zhang-chuang-jian-er-jin-zhi-ruan-jian-bao/7.1.-gou-jian-dan-ge-er-jin-zhi-ruan-jian-bao"
+              ],
+              "path": "@/netbsd-pkgsrc/di-7-zhang-chuang-jian-er-jin-zhi-ruan-jian-bao/7.1.-gou-jian-dan-ge-er-jin-zhi-ruan-jian-bao.md",
+              "key": "netbsd-pkgsrc/di-7-zhang-chuang-jian-er-jin-zhi-ruan-jian-bao/7.1.-gou-jian-dan-ge-er-jin-zhi-ruan-jian-bao"
+            },
+            {
+              "title": "7.2.创建二进制软件包的设置",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-7-zhang-chuang-jian-er-jin-zhi-ruan-jian-bao/7.2.-chuang-jian-er-jin-zhi-ruan-jian-bao-de-she-zhi"
+              ],
+              "path": "@/netbsd-pkgsrc/di-7-zhang-chuang-jian-er-jin-zhi-ruan-jian-bao/7.2.-chuang-jian-er-jin-zhi-ruan-jian-bao-de-she-zhi.md",
+              "key": "netbsd-pkgsrc/di-7-zhang-chuang-jian-er-jin-zhi-ruan-jian-bao/7.2.-chuang-jian-er-jin-zhi-ruan-jian-bao-de-she-zhi"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-7-zhang-chuang-jian-er-jin-zhi-ruan-jian-bao/index",
+            "netbsd-pkgsrc/di-7-zhang-chuang-jian-er-jin-zhi-ruan-jian-bao/7.1.-gou-jian-dan-ge-er-jin-zhi-ruan-jian-bao",
+            "netbsd-pkgsrc/di-7-zhang-chuang-jian-er-jin-zhi-ruan-jian-bao/7.2.-chuang-jian-er-jin-zhi-ruan-jian-bao-de-she-zhi"
+          ],
+          "path": "@/netbsd-pkgsrc/di-7-zhang-chuang-jian-er-jin-zhi-ruan-jian-bao/_index.md",
+          "key": "netbsd-pkgsrc/di-7-zhang-chuang-jian-er-jin-zhi-ruan-jian-bao/index"
+        },
+        {
+          "title": "第 8 章 为 pkgsrc 中的全部软件包创建二进制软件包（批量构建）",
+          "children": [
+            {
+              "title": "8.1.准备工作",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.1.-zhun-bei-gong-zuo"
+              ],
+              "path": "@/netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.1.-zhun-bei-gong-zuo.md",
+              "key": "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.1.-zhun-bei-gong-zuo"
+            },
+            {
+              "title": "8.2.运行 pbulk 构建",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.2.-yun-xing-pbulk-gou-jian"
+              ],
+              "path": "@/netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.2.-yun-xing-pbulk-gou-jian.md",
+              "key": "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.2.-yun-xing-pbulk-gou-jian"
+            },
+            {
+              "title": "8.3.运行 bob 构建",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.3.-yun-xing-bob-gou-jian"
+              ],
+              "path": "@/netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.3.-yun-xing-bob-gou-jian.md",
+              "key": "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.3.-yun-xing-bob-gou-jian"
+            },
+            {
+              "title": "8.4.加速批量构建扫描",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.4.-jia-su-pi-liang-gou-jian-sao-miao"
+              ],
+              "path": "@/netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.4.-jia-su-pi-liang-gou-jian-sao-miao.md",
+              "key": "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.4.-jia-su-pi-liang-gou-jian-sao-miao"
+            },
+            {
+              "title": "8.5.完整批量构建的要求",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.5.-wan-zheng-pi-liang-gou-jian-de-yao-qiu"
+              ],
+              "path": "@/netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.5.-wan-zheng-pi-liang-gou-jian-de-yao-qiu.md",
+              "key": "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.5.-wan-zheng-pi-liang-gou-jian-de-yao-qiu"
+            },
+            {
+              "title": "8.6.批量构建的变体",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.6.-pi-liang-gou-jian-de-bian-ti"
+              ],
+              "path": "@/netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.6.-pi-liang-gou-jian-de-bian-ti.md",
+              "key": "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.6.-pi-liang-gou-jian-de-bian-ti"
+            },
+            {
+              "title": "8.7.创建多 CD-ROM 软件包集合",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.7.-chuang-jian-duo-cd-rom-ruan-jian-bao-ji-he"
+              ],
+              "path": "@/netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.7.-chuang-jian-duo-cd-rom-ruan-jian-bao-ji-he.md",
+              "key": "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.7.-chuang-jian-duo-cd-rom-ruan-jian-bao-ji-he"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/index",
+            "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.1.-zhun-bei-gong-zuo",
+            "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.2.-yun-xing-pbulk-gou-jian",
+            "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.3.-yun-xing-bob-gou-jian",
+            "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.4.-jia-su-pi-liang-gou-jian-sao-miao",
+            "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.5.-wan-zheng-pi-liang-gou-jian-de-yao-qiu",
+            "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.6.-pi-liang-gou-jian-de-bian-ti",
+            "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.7.-chuang-jian-duo-cd-rom-ruan-jian-bao-ji-he"
+          ],
+          "path": "@/netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/_index.md",
+          "key": "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/index"
+        },
+        {
+          "title": "第 9 章 已安装文件的目录布局",
+          "children": [
+            {
+              "title": "9.1.${LOCALBASE} 中的文件系统布局",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-9-zhang-yi-an-zhuang-wen-jian-de-mu-lu-bu-ju/9.1.-localbase-zhong-de-wen-jian-xi-tong-bu-ju"
+              ],
+              "path": "@/netbsd-pkgsrc/di-9-zhang-yi-an-zhuang-wen-jian-de-mu-lu-bu-ju/9.1.-localbase-zhong-de-wen-jian-xi-tong-bu-ju.md",
+              "key": "netbsd-pkgsrc/di-9-zhang-yi-an-zhuang-wen-jian-de-mu-lu-bu-ju/9.1.-localbase-zhong-de-wen-jian-xi-tong-bu-ju"
+            },
+            {
+              "title": "9.2.${VARBASE} 中的文件系统布局",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-9-zhang-yi-an-zhuang-wen-jian-de-mu-lu-bu-ju/9.2.-varbase-zhong-de-wen-jian-xi-tong-bu-ju"
+              ],
+              "path": "@/netbsd-pkgsrc/di-9-zhang-yi-an-zhuang-wen-jian-de-mu-lu-bu-ju/9.2.-varbase-zhong-de-wen-jian-xi-tong-bu-ju.md",
+              "key": "netbsd-pkgsrc/di-9-zhang-yi-an-zhuang-wen-jian-de-mu-lu-bu-ju/9.2.-varbase-zhong-de-wen-jian-xi-tong-bu-ju"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-9-zhang-yi-an-zhuang-wen-jian-de-mu-lu-bu-ju/index",
+            "netbsd-pkgsrc/di-9-zhang-yi-an-zhuang-wen-jian-de-mu-lu-bu-ju/9.1.-localbase-zhong-de-wen-jian-xi-tong-bu-ju",
+            "netbsd-pkgsrc/di-9-zhang-yi-an-zhuang-wen-jian-de-mu-lu-bu-ju/9.2.-varbase-zhong-de-wen-jian-xi-tong-bu-ju"
+          ],
+          "path": "@/netbsd-pkgsrc/di-9-zhang-yi-an-zhuang-wen-jian-de-mu-lu-bu-ju/_index.md",
+          "key": "netbsd-pkgsrc/di-9-zhang-yi-an-zhuang-wen-jian-de-mu-lu-bu-ju/index"
+        },
+        {
+          "title": "第 10 章 常见问题",
+          "children": [
+            {
+              "title": "10.1.有与软件包相关的邮件列表吗？",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.1.-you-yu-ruan-jian-bao-xiang-guan-de-you-jian-lie-biao-ma"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.1.-you-yu-ruan-jian-bao-xiang-guan-de-you-jian-lie-biao-ma.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.1.-you-yu-ruan-jian-bao-xiang-guan-de-you-jian-lie-biao-ma"
+            },
+            {
+              "title": "10.2.软件包管理工具（pkgtools）",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.2.-ruan-jian-bao-guan-li-gong-ju-pkgtools"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.2.-ruan-jian-bao-guan-li-gong-ju-pkgtools.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.2.-ruan-jian-bao-guan-li-gong-ju-pkgtools"
+            },
+            {
+              "title": "10.3.非 root 用户如何使用 pkgsrc",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.3.-fei-root-yong-hu-ru-he-shi-yong-pkgsrc"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.3.-fei-root-yong-hu-ru-he-shi-yong-pkgsrc.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.3.-fei-root-yong-hu-ru-he-shi-yong-pkgsrc"
+            },
+            {
+              "title": "10.4.获取 distfiles 时如何续传？",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.4.-huo-qu-distfiles-shi-ru-he-xu-chuan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.4.-huo-qu-distfiles-shi-ru-he-xu-chuan.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.4.-huo-qu-distfiles-shi-ru-he-xu-chuan"
+            },
+            {
+              "title": "10.5.如何从 pkgsrc 安装和使用模块化 X.org？",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.5.-ru-he-cong-pkgsrc-an-zhuang-he-shi-yong-mo-kuai-hua-x-org"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.5.-ru-he-cong-pkgsrc-an-zhuang-he-shi-yong-mo-kuai-hua-x-org.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.5.-ru-he-cong-pkgsrc-an-zhuang-he-shi-yong-mo-kuai-hua-x-org"
+            },
+            {
+              "title": "10.6.如何在防火墙后获取文件",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.6.-ru-he-zai-fang-huo-qiang-hou-huo-qu-wen-jian"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.6.-ru-he-zai-fang-huo-qiang-hou-huo-qu-wen-jian.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.6.-ru-he-zai-fang-huo-qiang-hou-huo-qu-wen-jian"
+            },
+            {
+              "title": "10.7.如何从 HTTPS 站点获取文件",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.7.-ru-he-cong-https-zhan-dian-huo-qu-wen-jian"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.7.-ru-he-cong-https-zhan-dian-huo-qu-wen-jian.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.7.-ru-he-cong-https-zhan-dian-huo-qu-wen-jian"
+            },
+            {
+              "title": "10.8.如何让 make fetch 使用被动 FTP？",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.8.-ru-he-rang-make-fetch-shi-yong-bei-dong-ftp"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.8.-ru-he-rang-make-fetch-shi-yong-bei-dong-ftp.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.8.-ru-he-rang-make-fetch-shi-yong-bei-dong-ftp"
+            },
+            {
+              "title": "10.9.如何一次获取全部 distfiles",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.9.-ru-he-yi-ci-huo-qu-quan-bu-distfiles"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.9.-ru-he-yi-ci-huo-qu-quan-bu-distfiles.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.9.-ru-he-yi-ci-huo-qu-quan-bu-distfiles"
+            },
+            {
+              "title": "10.10.“Don't know how to make /usr/share/tmac/tmac.andoc”是什么意思？",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.10.-don-t-know-how-to-make-usr-share-tmac-tmac-andoc-shi-shen-me-yi-si"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.10.-don-t-know-how-to-make-usr-share-tmac-tmac-andoc-shi-shen-me-yi-si.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.10.-don-t-know-how-to-make-usr-share-tmac-tmac-andoc-shi-shen-me-yi-si"
+            },
+            {
+              "title": "10.11.“Could not find bsd.own.mk”是什么意思？",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.11.-could-not-find-bsd-own-mk-shi-shen-me-yi-si"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.11.-could-not-find-bsd-own-mk-shi-shen-me-yi-si.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.11.-could-not-find-bsd-own-mk-shi-shen-me-yi-si"
+            },
+            {
+              "title": "10.12.配合 pkgsrc 使用 sudo 或 priv",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.12.-pei-he-pkgsrc-shi-yong-sudo-huo-priv"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.12.-pei-he-pkgsrc-shi-yong-sudo-huo-priv.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.12.-pei-he-pkgsrc-shi-yong-sudo-huo-priv"
+            },
+            {
+              "title": "10.13.如何更改配置文件的位置？",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.13.-ru-he-geng-gai-pei-zhi-wen-jian-de-wei-zhi"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.13.-ru-he-geng-gai-pei-zhi-wen-jian-de-wei-zhi.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.13.-ru-he-geng-gai-pei-zhi-wen-jian-de-wei-zhi"
+            },
+            {
+              "title": "10.14.自动化安全检查",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.14.-zi-dong-hua-an-quan-jian-cha"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.14.-zi-dong-hua-an-quan-jian-cha.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.14.-zi-dong-hua-an-quan-jian-cha"
+            },
+            {
+              "title": "10.15.为什么有些软件包忽略我的 CFLAGS？",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.15.-wei-shen-me-you-xie-ruan-jian-bao-hu-le-wo-de-cflags"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.15.-wei-shen-me-you-xie-ruan-jian-bao-hu-le-wo-de-cflags.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.15.-wei-shen-me-you-xie-ruan-jian-bao-hu-le-wo-de-cflags"
+            },
+            {
+              "title": "10.16.软件包无法构建怎么办？",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.16.-ruan-jian-bao-wu-fa-gou-jian-zen-me-ban"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.16.-ruan-jian-bao-wu-fa-gou-jian-zen-me-ban.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.16.-ruan-jian-bao-wu-fa-gou-jian-zen-me-ban"
+            },
+            {
+              "title": "10.17.“Makefile appears to contain unresolved cvs/rcs/??? merge conflicts”是什么意思？",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.17.-makefile-appears-to-contain-unresolved-cvs-rcs-merge-conflicts-shi-shen-me-yi-si"
+              ],
+              "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.17.-makefile-appears-to-contain-unresolved-cvs-rcs-merge-conflicts-shi-shen-me-yi-si.md",
+              "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.17.-makefile-appears-to-contain-unresolved-cvs-rcs-merge-conflicts-shi-shen-me-yi-si"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/index",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.1.-you-yu-ruan-jian-bao-xiang-guan-de-you-jian-lie-biao-ma",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.2.-ruan-jian-bao-guan-li-gong-ju-pkgtools",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.3.-fei-root-yong-hu-ru-he-shi-yong-pkgsrc",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.4.-huo-qu-distfiles-shi-ru-he-xu-chuan",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.5.-ru-he-cong-pkgsrc-an-zhuang-he-shi-yong-mo-kuai-hua-x-org",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.6.-ru-he-zai-fang-huo-qiang-hou-huo-qu-wen-jian",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.7.-ru-he-cong-https-zhan-dian-huo-qu-wen-jian",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.8.-ru-he-rang-make-fetch-shi-yong-bei-dong-ftp",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.9.-ru-he-yi-ci-huo-qu-quan-bu-distfiles",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.10.-don-t-know-how-to-make-usr-share-tmac-tmac-andoc-shi-shen-me-yi-si",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.11.-could-not-find-bsd-own-mk-shi-shen-me-yi-si",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.12.-pei-he-pkgsrc-shi-yong-sudo-huo-priv",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.13.-ru-he-geng-gai-pei-zhi-wen-jian-de-wei-zhi",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.14.-zi-dong-hua-an-quan-jian-cha",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.15.-wei-shen-me-you-xie-ruan-jian-bao-hu-le-wo-de-cflags",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.16.-ruan-jian-bao-wu-fa-gou-jian-zen-me-ban",
+            "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.17.-makefile-appears-to-contain-unresolved-cvs-rcs-merge-conflicts-shi-shen-me-yi-si"
+          ],
+          "path": "@/netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/_index.md",
+          "key": "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/index"
+        },
+        {
+          "title": "第二部分：pkgsrc 开发者指南",
+          "children": [],
+          "keys": [
+            "netbsd-pkgsrc/di-er-bu-fen-pkgsrc-kai-fa-zhe-zhi-nan"
+          ],
+          "path": "@/netbsd-pkgsrc/di-er-bu-fen-pkgsrc-kai-fa-zhe-zhi-nan.md",
+          "key": "netbsd-pkgsrc/di-er-bu-fen-pkgsrc-kai-fa-zhe-zhi-nan"
+        },
+        {
+          "title": "第 11 章 获取帮助",
+          "children": [],
+          "keys": [
+            "netbsd-pkgsrc/di-11-zhang-huo-qu-bang-zhu/index"
+          ],
+          "path": "@/netbsd-pkgsrc/di-11-zhang-huo-qu-bang-zhu/_index.md",
+          "key": "netbsd-pkgsrc/di-11-zhang-huo-qu-bang-zhu/index"
+        },
+        {
+          "title": "第 12 章 软件包的组成——文件、目录与内容",
+          "children": [
+            {
+              "title": "12.1.Makefile",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.1.-makefile"
+              ],
+              "path": "@/netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.1.-makefile.md",
+              "key": "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.1.-makefile"
+            },
+            {
+              "title": "12.2.distinfo",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.2.-distinfo"
+              ],
+              "path": "@/netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.2.-distinfo.md",
+              "key": "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.2.-distinfo"
+            },
+            {
+              "title": "12.3.patches/",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.3.-patches"
+              ],
+              "path": "@/netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.3.-patches.md",
+              "key": "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.3.-patches"
+            },
+            {
+              "title": "12.4.其他必需文件",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.4.-qi-ta-bi-xu-wen-jian"
+              ],
+              "path": "@/netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.4.-qi-ta-bi-xu-wen-jian.md",
+              "key": "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.4.-qi-ta-bi-xu-wen-jian"
+            },
+            {
+              "title": "12.5.可选文件",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.5.-ke-xuan-wen-jian"
+              ],
+              "path": "@/netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.5.-ke-xuan-wen-jian.md",
+              "key": "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.5.-ke-xuan-wen-jian"
+            },
+            {
+              "title": "12.6.work",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.6.-work"
+              ],
+              "path": "@/netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.6.-work.md",
+              "key": "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.6.-work"
+            },
+            {
+              "title": "12.7.files/",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.7.-files"
+              ],
+              "path": "@/netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.7.-files.md",
+              "key": "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.7.-files"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/index",
+            "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.1.-makefile",
+            "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.2.-distinfo",
+            "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.3.-patches",
+            "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.4.-qi-ta-bi-xu-wen-jian",
+            "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.5.-ke-xuan-wen-jian",
+            "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.6.-work",
+            "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.7.-files"
+          ],
+          "path": "@/netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/_index.md",
+          "key": "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/index"
+        },
+        {
+          "title": "第 13 章 构建过程",
+          "children": [
+            {
+              "title": "13.1.简介",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.1.-jian-jie"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.1.-jian-jie.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.1.-jian-jie"
+            },
+            {
+              "title": "13.2.程序位置",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.2.-cheng-xu-wei-zhi"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.2.-cheng-xu-wei-zhi.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.2.-cheng-xu-wei-zhi"
+            },
+            {
+              "title": "13.3.构建过程中使用的目录",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.3.-gou-jian-guo-cheng-zhong-shi-yong-de-mu-lu"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.3.-gou-jian-guo-cheng-zhong-shi-yong-de-mu-lu.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.3.-gou-jian-guo-cheng-zhong-shi-yong-de-mu-lu"
+            },
+            {
+              "title": "13.4.运行一个阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.4.-yun-xing-yi-ge-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.4.-yun-xing-yi-ge-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.4.-yun-xing-yi-ge-jie-duan"
+            },
+            {
+              "title": "13.5.fetch 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.5.-fetch-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.5.-fetch-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.5.-fetch-jie-duan"
+            },
+            {
+              "title": "13.6.checksum 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.6.-checksum-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.6.-checksum-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.6.-checksum-jie-duan"
+            },
+            {
+              "title": "13.7.extract 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.7.-extract-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.7.-extract-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.7.-extract-jie-duan"
+            },
+            {
+              "title": "13.8.patch 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.8.-patch-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.8.-patch-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.8.-patch-jie-duan"
+            },
+            {
+              "title": "13.9.tools 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.9.-tools-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.9.-tools-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.9.-tools-jie-duan"
+            },
+            {
+              "title": "13.10.wrapper 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.10.-wrapper-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.10.-wrapper-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.10.-wrapper-jie-duan"
+            },
+            {
+              "title": "13.11.configure 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.11.-configure-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.11.-configure-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.11.-configure-jie-duan"
+            },
+            {
+              "title": "13.12.build 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.12.-build-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.12.-build-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.12.-build-jie-duan"
+            },
+            {
+              "title": "13.13.test 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.13.-test-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.13.-test-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.13.-test-jie-duan"
+            },
+            {
+              "title": "13.14.install 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.14.-install-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.14.-install-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.14.-install-jie-duan"
+            },
+            {
+              "title": "13.15.package 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.15.-package-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.15.-package-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.15.-package-jie-duan"
+            },
+            {
+              "title": "13.16.清理",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.16.-qing-li"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.16.-qing-li.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.16.-qing-li"
+            },
+            {
+              "title": "13.17.其他有用的目标",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.17.-qi-ta-you-yong-de-mu-biao"
+              ],
+              "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.17.-qi-ta-you-yong-de-mu-biao.md",
+              "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.17.-qi-ta-you-yong-de-mu-biao"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/index",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.1.-jian-jie",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.2.-cheng-xu-wei-zhi",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.3.-gou-jian-guo-cheng-zhong-shi-yong-de-mu-lu",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.4.-yun-xing-yi-ge-jie-duan",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.5.-fetch-jie-duan",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.6.-checksum-jie-duan",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.7.-extract-jie-duan",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.8.-patch-jie-duan",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.9.-tools-jie-duan",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.10.-wrapper-jie-duan",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.11.-configure-jie-duan",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.12.-build-jie-duan",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.13.-test-jie-duan",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.14.-install-jie-duan",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.15.-package-jie-duan",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.16.-qing-li",
+            "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.17.-qi-ta-you-yong-de-mu-biao"
+          ],
+          "path": "@/netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/_index.md",
+          "key": "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/index"
+        },
+        {
+          "title": "第 14 章 从零创建新的 pkgsrc 软件包",
+          "children": [
+            {
+              "title": "14.1.常见的软件包类型",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-14-zhang-cong-ling-chuang-jian-xin-de-pkgsrc-ruan-jian-bao/14.1.-chang-jian-de-ruan-jian-bao-lei-xing"
+              ],
+              "path": "@/netbsd-pkgsrc/di-14-zhang-cong-ling-chuang-jian-xin-de-pkgsrc-ruan-jian-bao/14.1.-chang-jian-de-ruan-jian-bao-lei-xing.md",
+              "key": "netbsd-pkgsrc/di-14-zhang-cong-ling-chuang-jian-xin-de-pkgsrc-ruan-jian-bao/14.1.-chang-jian-de-ruan-jian-bao-lei-xing"
+            },
+            {
+              "title": "14.2.示例",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-14-zhang-cong-ling-chuang-jian-xin-de-pkgsrc-ruan-jian-bao/14.2.-shi-li"
+              ],
+              "path": "@/netbsd-pkgsrc/di-14-zhang-cong-ling-chuang-jian-xin-de-pkgsrc-ruan-jian-bao/14.2.-shi-li.md",
+              "key": "netbsd-pkgsrc/di-14-zhang-cong-ling-chuang-jian-xin-de-pkgsrc-ruan-jian-bao/14.2.-shi-li"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-14-zhang-cong-ling-chuang-jian-xin-de-pkgsrc-ruan-jian-bao/index",
+            "netbsd-pkgsrc/di-14-zhang-cong-ling-chuang-jian-xin-de-pkgsrc-ruan-jian-bao/14.1.-chang-jian-de-ruan-jian-bao-lei-xing",
+            "netbsd-pkgsrc/di-14-zhang-cong-ling-chuang-jian-xin-de-pkgsrc-ruan-jian-bao/14.2.-shi-li"
+          ],
+          "path": "@/netbsd-pkgsrc/di-14-zhang-cong-ling-chuang-jian-xin-de-pkgsrc-ruan-jian-bao/_index.md",
+          "key": "netbsd-pkgsrc/di-14-zhang-cong-ling-chuang-jian-xin-de-pkgsrc-ruan-jian-bao/index"
+        },
+        {
+          "title": "第 15 章 编写 Makefile",
+          "children": [
+            {
+              "title": "15.1.注意事项",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.1.-zhu-yi-shi-xiang"
+              ],
+              "path": "@/netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.1.-zhu-yi-shi-xiang.md",
+              "key": "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.1.-zhu-yi-shi-xiang"
+            },
+            {
+              "title": "15.2.Makefile 变量",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.2.-makefile-bian-liang"
+              ],
+              "path": "@/netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.2.-makefile-bian-liang.md",
+              "key": "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.2.-makefile-bian-liang"
+            },
+            {
+              "title": "15.3.代码片段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.3.-dai-ma-pian-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.3.-dai-ma-pian-duan.md",
+              "key": "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.3.-dai-ma-pian-duan"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/index",
+            "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.1.-zhu-yi-shi-xiang",
+            "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.2.-makefile-bian-liang",
+            "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.3.-dai-ma-pian-duan"
+          ],
+          "path": "@/netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/_index.md",
+          "key": "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/index"
+        },
+        {
+          "title": "第 16 章 选项处理",
+          "children": [
+            {
+              "title": "16.1.全局默认选项",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.1.-quan-ju-mo-ren-xuan-xiang"
+              ],
+              "path": "@/netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.1.-quan-ju-mo-ren-xuan-xiang.md",
+              "key": "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.1.-quan-ju-mo-ren-xuan-xiang"
+            },
+            {
+              "title": "16.2.将软件包改为使用 bsd.options.mk",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.2.-jiang-ruan-jian-bao-gai-wei-shi-yong-bsd-options-mk"
+              ],
+              "path": "@/netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.2.-jiang-ruan-jian-bao-gai-wei-shi-yong-bsd-options-mk.md",
+              "key": "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.2.-jiang-ruan-jian-bao-gai-wei-shi-yong-bsd-options-mk"
+            },
+            {
+              "title": "16.3.选项名称",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.3.-xuan-xiang-ming-cheng"
+              ],
+              "path": "@/netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.3.-xuan-xiang-ming-cheng.md",
+              "key": "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.3.-xuan-xiang-ming-cheng"
+            },
+            {
+              "title": "16.4.确定依赖项的选项",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.4.-que-ding-yi-lai-xiang-de-xuan-xiang"
+              ],
+              "path": "@/netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.4.-que-ding-yi-lai-xiang-de-xuan-xiang.md",
+              "key": "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.4.-que-ding-yi-lai-xiang-de-xuan-xiang"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/index",
+            "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.1.-quan-ju-mo-ren-xuan-xiang",
+            "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.2.-jiang-ruan-jian-bao-gai-wei-shi-yong-bsd-options-mk",
+            "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.3.-xuan-xiang-ming-cheng",
+            "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.4.-que-ding-yi-lai-xiang-de-xuan-xiang"
+          ],
+          "path": "@/netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/_index.md",
+          "key": "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/index"
+        },
+        {
+          "title": "第 17 章 构建或运行时所需的工具",
+          "children": [
+            {
+              "title": "17.1.pkgsrc 构建使用的工具",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.1.-pkgsrc-gou-jian-shi-yong-de-gong-ju"
+              ],
+              "path": "@/netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.1.-pkgsrc-gou-jian-shi-yong-de-gong-ju.md",
+              "key": "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.1.-pkgsrc-gou-jian-shi-yong-de-gong-ju"
+            },
+            {
+              "title": "17.2.软件包需要的工具",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.2.-ruan-jian-bao-xu-yao-de-gong-ju"
+              ],
+              "path": "@/netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.2.-ruan-jian-bao-xu-yao-de-gong-ju.md",
+              "key": "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.2.-ruan-jian-bao-xu-yao-de-gong-ju"
+            },
+            {
+              "title": "17.3.平台提供的工具",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.3.-ping-tai-ti-gong-de-gong-ju"
+              ],
+              "path": "@/netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.3.-ping-tai-ti-gong-de-gong-ju.md",
+              "key": "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.3.-ping-tai-ti-gong-de-gong-ju"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/index",
+            "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.1.-pkgsrc-gou-jian-shi-yong-de-gong-ju",
+            "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.2.-ruan-jian-bao-xu-yao-de-gong-ju",
+            "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.3.-ping-tai-ti-gong-de-gong-ju"
+          ],
+          "path": "@/netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/_index.md",
+          "key": "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/index"
+        },
+        {
+          "title": "第 18 章 Buildlink 方法",
+          "children": [
+            {
+              "title": "18.1.将软件包改用 buildlink3",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.1.-jiang-ruan-jian-bao-gai-yong-buildlink3"
+              ],
+              "path": "@/netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.1.-jiang-ruan-jian-bao-gai-yong-buildlink3.md",
+              "key": "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.1.-jiang-ruan-jian-bao-gai-yong-buildlink3"
+            },
+            {
+              "title": "18.2.编写 buildlink3.mk 文件",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.2.-bian-xie-buildlink3-mk-wen-jian"
+              ],
+              "path": "@/netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.2.-bian-xie-buildlink3-mk-wen-jian.md",
+              "key": "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.2.-bian-xie-buildlink3-mk-wen-jian"
+            },
+            {
+              "title": "18.3.编写 builtin.mk 文件",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.3.-bian-xie-builtin-mk-wen-jian"
+              ],
+              "path": "@/netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.3.-bian-xie-builtin-mk-wen-jian.md",
+              "key": "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.3.-bian-xie-builtin-mk-wen-jian"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/index",
+            "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.1.-jiang-ruan-jian-bao-gai-yong-buildlink3",
+            "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.2.-bian-xie-buildlink3-mk-wen-jian",
+            "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.3.-bian-xie-builtin-mk-wen-jian"
+          ],
+          "path": "@/netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/_index.md",
+          "key": "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/index"
+        },
+        {
+          "title": "第 19 章 PLIST 相关问题",
+          "children": [
+            {
+              "title": "19.1.RCS ID",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.1.-rcs-id"
+              ],
+              "path": "@/netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.1.-rcs-id.md",
+              "key": "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.1.-rcs-id"
+            },
+            {
+              "title": "19.2.半自动生成 PLIST",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.2.-ban-zi-dong-sheng-cheng-plist"
+              ],
+              "path": "@/netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.2.-ban-zi-dong-sheng-cheng-plist.md",
+              "key": "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.2.-ban-zi-dong-sheng-cheng-plist"
+            },
+            {
+              "title": "19.3.调整 make print-PLIST 的输出",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.3.-diao-zheng-make-print-plist-de-shu-chu"
+              ],
+              "path": "@/netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.3.-diao-zheng-make-print-plist-de-shu-chu.md",
+              "key": "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.3.-diao-zheng-make-print-plist-de-shu-chu"
+            },
+            {
+              "title": "19.4.PLIST 中的变量替换",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.4.-plist-zhong-de-bian-liang-ti-huan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.4.-plist-zhong-de-bian-liang-ti-huan.md",
+              "key": "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.4.-plist-zhong-de-bian-liang-ti-huan"
+            },
+            {
+              "title": "19.5.手册页压缩",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.5.-shou-ce-ye-ya-suo"
+              ],
+              "path": "@/netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.5.-shou-ce-ye-ya-suo.md",
+              "key": "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.5.-shou-ce-ye-ya-suo"
+            },
+            {
+              "title": "19.6.用 PLIST_SRC 更改 PLIST 来源",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.6.-yong-plist-src-geng-gai-plist-lai-yuan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.6.-yong-plist-src-geng-gai-plist-lai-yuan.md",
+              "key": "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.6.-yong-plist-src-geng-gai-plist-lai-yuan"
+            },
+            {
+              "title": "19.7.平台相关与互不相同的 PLIST",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.7.-ping-tai-xiang-guan-yu-hu-bu-xiang-tong-de-plist"
+              ],
+              "path": "@/netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.7.-ping-tai-xiang-guan-yu-hu-bu-xiang-tong-de-plist.md",
+              "key": "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.7.-ping-tai-xiang-guan-yu-hu-bu-xiang-tong-de-plist"
+            },
+            {
+              "title": "19.8.构建专用的 PLIST",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.8.-gou-jian-zhuan-yong-de-plist"
+              ],
+              "path": "@/netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.8.-gou-jian-zhuan-yong-de-plist.md",
+              "key": "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.8.-gou-jian-zhuan-yong-de-plist"
+            },
+            {
+              "title": "19.9.软件包之间共享目录",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.9.-ruan-jian-bao-zhi-jian-gong-xiang-mu-lu"
+              ],
+              "path": "@/netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.9.-ruan-jian-bao-zhi-jian-gong-xiang-mu-lu.md",
+              "key": "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.9.-ruan-jian-bao-zhi-jian-gong-xiang-mu-lu"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/index",
+            "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.1.-rcs-id",
+            "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.2.-ban-zi-dong-sheng-cheng-plist",
+            "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.3.-diao-zheng-make-print-plist-de-shu-chu",
+            "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.4.-plist-zhong-de-bian-liang-ti-huan",
+            "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.5.-shou-ce-ye-ya-suo",
+            "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.6.-yong-plist-src-geng-gai-plist-lai-yuan",
+            "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.7.-ping-tai-xiang-guan-yu-hu-bu-xiang-tong-de-plist",
+            "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.8.-gou-jian-zhuan-yong-de-plist",
+            "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.9.-ruan-jian-bao-zhi-jian-gong-xiang-mu-lu"
+          ],
+          "path": "@/netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/_index.md",
+          "key": "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/index"
+        },
+        {
+          "title": "第 20 章 pkginstall 框架",
+          "children": [
+            {
+              "title": "20.1.安装前缀之外的文件与目录",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.1.-an-zhuang-qian-zhui-zhi-wai-de-wen-jian-yu-mu-lu"
+              ],
+              "path": "@/netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.1.-an-zhuang-qian-zhui-zhi-wai-de-wen-jian-yu-mu-lu.md",
+              "key": "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.1.-an-zhuang-qian-zhui-zhi-wai-de-wen-jian-yu-mu-lu"
+            },
+            {
+              "title": "20.2.配置文件",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.2.-pei-zhi-wen-jian"
+              ],
+              "path": "@/netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.2.-pei-zhi-wen-jian.md",
+              "key": "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.2.-pei-zhi-wen-jian"
+            },
+            {
+              "title": "20.3.系统启动脚本",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.3.-xi-tong-qi-dong-jiao-ben"
+              ],
+              "path": "@/netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.3.-xi-tong-qi-dong-jiao-ben.md",
+              "key": "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.3.-xi-tong-qi-dong-jiao-ben"
+            },
+            {
+              "title": "20.4.系统用户与组",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.4.-xi-tong-yong-hu-yu-zu"
+              ],
+              "path": "@/netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.4.-xi-tong-yong-hu-yu-zu.md",
+              "key": "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.4.-xi-tong-yong-hu-yu-zu"
+            },
+            {
+              "title": "20.5.系统 shell",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.5.-xi-tong-shell"
+              ],
+              "path": "@/netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.5.-xi-tong-shell.md",
+              "key": "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.5.-xi-tong-shell"
+            },
+            {
+              "title": "20.6.字体",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.6.-zi-ti"
+              ],
+              "path": "@/netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.6.-zi-ti.md",
+              "key": "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.6.-zi-ti"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/index",
+            "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.1.-an-zhuang-qian-zhui-zhi-wai-de-wen-jian-yu-mu-lu",
+            "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.2.-pei-zhi-wen-jian",
+            "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.3.-xi-tong-qi-dong-jiao-ben",
+            "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.4.-xi-tong-yong-hu-yu-zu",
+            "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.5.-xi-tong-shell",
+            "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.6.-zi-ti"
+          ],
+          "path": "@/netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/_index.md",
+          "key": "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/index"
+        },
+        {
+          "title": "第 21 章 让软件包正常工作",
+          "children": [
+            {
+              "title": "21.1.一般操作",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.1.-yi-ban-cao-zuo"
+              ],
+              "path": "@/netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.1.-yi-ban-cao-zuo.md",
+              "key": "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.1.-yi-ban-cao-zuo"
+            },
+            {
+              "title": "21.2.fetch 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.2.-fetch-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.2.-fetch-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.2.-fetch-jie-duan"
+            },
+            {
+              "title": "21.3.configure 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.3.-configure-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.3.-configure-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.3.-configure-jie-duan"
+            },
+            {
+              "title": "21.4.编程语言",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.4.-bian-cheng-yu-yan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.4.-bian-cheng-yu-yan.md",
+              "key": "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.4.-bian-cheng-yu-yan"
+            },
+            {
+              "title": "21.5.build 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.5.-build-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.5.-build-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.5.-build-jie-duan"
+            },
+            {
+              "title": "21.6.install 阶段",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.6.-install-jie-duan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.6.-install-jie-duan.md",
+              "key": "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.6.-install-jie-duan"
+            },
+            {
+              "title": "21.7.标记有问题的软件包",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.7.-biao-ji-you-wen-ti-de-ruan-jian-bao"
+              ],
+              "path": "@/netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.7.-biao-ji-you-wen-ti-de-ruan-jian-bao.md",
+              "key": "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.7.-biao-ji-you-wen-ti-de-ruan-jian-bao"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/index",
+            "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.1.-yi-ban-cao-zuo",
+            "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.2.-fetch-jie-duan",
+            "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.3.-configure-jie-duan",
+            "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.4.-bian-cheng-yu-yan",
+            "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.5.-build-jie-duan",
+            "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.6.-install-jie-duan",
+            "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.7.-biao-ji-you-wen-ti-de-ruan-jian-bao"
+          ],
+          "path": "@/netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/_index.md",
+          "key": "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/index"
+        },
+        {
+          "title": "第 22 章 GNOME 打包与移植",
+          "children": [
+            {
+              "title": "22.1.元软件包",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.1.-yuan-ruan-jian-bao"
+              ],
+              "path": "@/netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.1.-yuan-ruan-jian-bao.md",
+              "key": "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.1.-yuan-ruan-jian-bao"
+            },
+            {
+              "title": "22.2.打包 GNOME 应用程序",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.2.-da-bao-gnome-ying-yong-cheng-xu"
+              ],
+              "path": "@/netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.2.-da-bao-gnome-ying-yong-cheng-xu.md",
+              "key": "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.2.-da-bao-gnome-ying-yong-cheng-xu"
+            },
+            {
+              "title": "22.3.更新 GNOME 到新版本",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.3.-geng-xin-gnome-dao-xin-ban-ben"
+              ],
+              "path": "@/netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.3.-geng-xin-gnome-dao-xin-ban-ben.md",
+              "key": "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.3.-geng-xin-gnome-dao-xin-ban-ben"
+            },
+            {
+              "title": "22.4.补丁指南",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.4.-bu-ding-zhi-nan"
+              ],
+              "path": "@/netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.4.-bu-ding-zhi-nan.md",
+              "key": "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.4.-bu-ding-zhi-nan"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/index",
+            "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.1.-yuan-ruan-jian-bao",
+            "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.2.-da-bao-gnome-ying-yong-cheng-xu",
+            "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.3.-geng-xin-gnome-dao-xin-ban-ben",
+            "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.4.-bu-ding-zhi-nan"
+          ],
+          "path": "@/netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/_index.md",
+          "key": "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/index"
+        },
+        {
+          "title": "第 23 章 提交与入库",
+          "children": [
+            {
+              "title": "23.1.提交二进制软件包",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.1.-ti-jiao-er-jin-zhi-ruan-jian-bao"
+              ],
+              "path": "@/netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.1.-ti-jiao-er-jin-zhi-ruan-jian-bao.md",
+              "key": "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.1.-ti-jiao-er-jin-zhi-ruan-jian-bao"
+            },
+            {
+              "title": "23.2.提交源码软件包（面向非 NetBSD 开发者）",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.2.-ti-jiao-yuan-ma-ruan-jian-bao-mian-xiang-fei-netbsd-kai-fa-zhe"
+              ],
+              "path": "@/netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.2.-ti-jiao-yuan-ma-ruan-jian-bao-mian-xiang-fei-netbsd-kai-fa-zhe.md",
+              "key": "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.2.-ti-jiao-yuan-ma-ruan-jian-bao-mian-xiang-fei-netbsd-kai-fa-zhe"
+            },
+            {
+              "title": "23.3.添加、更新或删除软件包时的一般注意事项",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.3.-tian-jia-geng-xin-huo-shan-chu-ruan-jian-bao-shi-de-yi-ban-zhu-yi-shi-xiang"
+              ],
+              "path": "@/netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.3.-tian-jia-geng-xin-huo-shan-chu-ruan-jian-bao-shi-de-yi-ban-zhu-yi-shi-xiang.md",
+              "key": "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.3.-tian-jia-geng-xin-huo-shan-chu-ruan-jian-bao-shi-de-yi-ban-zhu-yi-shi-xiang"
+            },
+            {
+              "title": "23.4.提交信息",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.4.-ti-jiao-xin-xi"
+              ],
+              "path": "@/netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.4.-ti-jiao-xin-xi.md",
+              "key": "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.4.-ti-jiao-xin-xi"
+            },
+            {
+              "title": "23.5.提交入库：向 CVS 添加软件包",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.5.-ti-jiao-ru-ku-xiang-cvs-tian-jia-ruan-jian-bao"
+              ],
+              "path": "@/netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.5.-ti-jiao-ru-ku-xiang-cvs-tian-jia-ruan-jian-bao.md",
+              "key": "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.5.-ti-jiao-ru-ku-xiang-cvs-tian-jia-ruan-jian-bao"
+            },
+            {
+              "title": "23.6.将软件包更新到新版本",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.6.-jiang-ruan-jian-bao-geng-xin-dao-xin-ban-ben"
+              ],
+              "path": "@/netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.6.-jiang-ruan-jian-bao-geng-xin-dao-xin-ban-ben.md",
+              "key": "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.6.-jiang-ruan-jian-bao-geng-xin-dao-xin-ban-ben"
+            },
+            {
+              "title": "23.7.在 pkgsrc 中重命名软件包",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.7.-zai-pkgsrc-zhong-zhong-ming-ming-ruan-jian-bao"
+              ],
+              "path": "@/netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.7.-zai-pkgsrc-zhong-zhong-ming-ming-ruan-jian-bao.md",
+              "key": "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.7.-zai-pkgsrc-zhong-zhong-ming-ming-ruan-jian-bao"
+            },
+            {
+              "title": "23.8.在 pkgsrc 中移动软件包",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.8.-zai-pkgsrc-zhong-yi-dong-ruan-jian-bao"
+              ],
+              "path": "@/netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.8.-zai-pkgsrc-zhong-yi-dong-ruan-jian-bao.md",
+              "key": "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.8.-zai-pkgsrc-zhong-yi-dong-ruan-jian-bao"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/index",
+            "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.1.-ti-jiao-er-jin-zhi-ruan-jian-bao",
+            "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.2.-ti-jiao-yuan-ma-ruan-jian-bao-mian-xiang-fei-netbsd-kai-fa-zhe",
+            "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.3.-tian-jia-geng-xin-huo-shan-chu-ruan-jian-bao-shi-de-yi-ban-zhu-yi-shi-xiang",
+            "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.4.-ti-jiao-xin-xi",
+            "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.5.-ti-jiao-ru-ku-xiang-cvs-tian-jia-ruan-jian-bao",
+            "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.6.-jiang-ruan-jian-bao-geng-xin-dao-xin-ban-ben",
+            "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.7.-zai-pkgsrc-zhong-zhong-ming-ming-ruan-jian-bao",
+            "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.8.-zai-pkgsrc-zhong-yi-dong-ruan-jian-bao"
+          ],
+          "path": "@/netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/_index.md",
+          "key": "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/index"
+        },
+        {
+          "title": "第 24 章 pkgsrc 政策",
+          "children": [
+            {
+              "title": "24.1.更新受限的软件包",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-24-zhang-pkgsrc-zheng-ce/24.1.-geng-xin-shou-xian-de-ruan-jian-bao"
+              ],
+              "path": "@/netbsd-pkgsrc/di-24-zhang-pkgsrc-zheng-ce/24.1.-geng-xin-shou-xian-de-ruan-jian-bao.md",
+              "key": "netbsd-pkgsrc/di-24-zhang-pkgsrc-zheng-ce/24.1.-geng-xin-shou-xian-de-ruan-jian-bao"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-24-zhang-pkgsrc-zheng-ce/index",
+            "netbsd-pkgsrc/di-24-zhang-pkgsrc-zheng-ce/24.1.-geng-xin-shou-xian-de-ruan-jian-bao"
+          ],
+          "path": "@/netbsd-pkgsrc/di-24-zhang-pkgsrc-zheng-ce/_index.md",
+          "key": "netbsd-pkgsrc/di-24-zhang-pkgsrc-zheng-ce/index"
+        },
+        {
+          "title": "第 25 章 常见问题",
+          "children": [],
+          "keys": [
+            "netbsd-pkgsrc/di-25-zhang-chang-jian-wen-ti/index"
+          ],
+          "path": "@/netbsd-pkgsrc/di-25-zhang-chang-jian-wen-ti/_index.md",
+          "key": "netbsd-pkgsrc/di-25-zhang-chang-jian-wen-ti/index"
+        },
+        {
+          "title": "第三部分：pkgsrc 基础设施内部机制",
+          "children": [],
+          "keys": [
+            "netbsd-pkgsrc/di-san-bu-fen-pkgsrc-ji-chu-she-shi-nei-bu-ji-zhi"
+          ],
+          "path": "@/netbsd-pkgsrc/di-san-bu-fen-pkgsrc-ji-chu-she-shi-nei-bu-ji-zhi.md",
+          "key": "netbsd-pkgsrc/di-san-bu-fen-pkgsrc-ji-chu-she-shi-nei-bu-ji-zhi"
+        },
+        {
+          "title": "第 26 章 pkgsrc 基础设施的设计",
+          "children": [
+            {
+              "title": "26.1.变量定义的含义",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.1.-bian-liang-ding-yi-de-han-yi"
+              ],
+              "path": "@/netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.1.-bian-liang-ding-yi-de-han-yi.md",
+              "key": "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.1.-bian-liang-ding-yi-de-han-yi"
+            },
+            {
+              "title": "26.2.防患于未然",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.2.-fang-huan-yu-wei-ran"
+              ],
+              "path": "@/netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.2.-fang-huan-yu-wei-ran.md",
+              "key": "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.2.-fang-huan-yu-wei-ran"
+            },
+            {
+              "title": "26.3.变量求值",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.3.-bian-liang-qiu-zhi"
+              ],
+              "path": "@/netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.3.-bian-liang-qiu-zhi.md",
+              "key": "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.3.-bian-liang-qiu-zhi"
+            },
+            {
+              "title": "26.4.如何指定变量？",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.4.-ru-he-zhi-ding-bian-liang"
+              ],
+              "path": "@/netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.4.-ru-he-zhi-ding-bian-liang.md",
+              "key": "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.4.-ru-he-zhi-ding-bian-liang"
+            },
+            {
+              "title": "26.5.为 Makefile 片段设计接口",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.5.-wei-makefile-pian-duan-she-ji-jie-kou"
+              ],
+              "path": "@/netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.5.-wei-makefile-pian-duan-she-ji-jie-kou.md",
+              "key": "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.5.-wei-makefile-pian-duan-she-ji-jie-kou"
+            },
+            {
+              "title": "26.6.文件的加载顺序",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.6.-wen-jian-de-jia-zai-shun-xu"
+              ],
+              "path": "@/netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.6.-wen-jian-de-jia-zai-shun-xu.md",
+              "key": "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.6.-wen-jian-de-jia-zai-shun-xu"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/index",
+            "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.1.-bian-liang-ding-yi-de-han-yi",
+            "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.2.-fang-huan-yu-wei-ran",
+            "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.3.-bian-liang-qiu-zhi",
+            "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.4.-ru-he-zhi-ding-bian-liang",
+            "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.5.-wei-makefile-pian-duan-she-ji-jie-kou",
+            "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.6.-wen-jian-de-jia-zai-shun-xu"
+          ],
+          "path": "@/netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/_index.md",
+          "key": "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/index"
+        },
+        {
+          "title": "第 27 章 回归测试",
+          "children": [
+            {
+              "title": "27.1.运行回归测试",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-27-zhang-hui-gui-ce-shi/27.1.-yun-xing-hui-gui-ce-shi"
+              ],
+              "path": "@/netbsd-pkgsrc/di-27-zhang-hui-gui-ce-shi/27.1.-yun-xing-hui-gui-ce-shi.md",
+              "key": "netbsd-pkgsrc/di-27-zhang-hui-gui-ce-shi/27.1.-yun-xing-hui-gui-ce-shi"
+            },
+            {
+              "title": "27.2.添加新的回归测试",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-27-zhang-hui-gui-ce-shi/27.2.-tian-jia-xin-de-hui-gui-ce-shi"
+              ],
+              "path": "@/netbsd-pkgsrc/di-27-zhang-hui-gui-ce-shi/27.2.-tian-jia-xin-de-hui-gui-ce-shi.md",
+              "key": "netbsd-pkgsrc/di-27-zhang-hui-gui-ce-shi/27.2.-tian-jia-xin-de-hui-gui-ce-shi"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-27-zhang-hui-gui-ce-shi/index",
+            "netbsd-pkgsrc/di-27-zhang-hui-gui-ce-shi/27.1.-yun-xing-hui-gui-ce-shi",
+            "netbsd-pkgsrc/di-27-zhang-hui-gui-ce-shi/27.2.-tian-jia-xin-de-hui-gui-ce-shi"
+          ],
+          "path": "@/netbsd-pkgsrc/di-27-zhang-hui-gui-ce-shi/_index.md",
+          "key": "netbsd-pkgsrc/di-27-zhang-hui-gui-ce-shi/index"
+        },
+        {
+          "title": "第 28 章 移植 pkgsrc",
+          "children": [
+            {
+              "title": "28.1.将 pkgsrc 移植到新的操作系统",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/di-28-zhang-yi-zhi-pkgsrc/28.1.-jiang-pkgsrc-yi-zhi-dao-xin-de-cao-zuo-xi-tong"
+              ],
+              "path": "@/netbsd-pkgsrc/di-28-zhang-yi-zhi-pkgsrc/28.1.-jiang-pkgsrc-yi-zhi-dao-xin-de-cao-zuo-xi-tong.md",
+              "key": "netbsd-pkgsrc/di-28-zhang-yi-zhi-pkgsrc/28.1.-jiang-pkgsrc-yi-zhi-dao-xin-de-cao-zuo-xi-tong"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/di-28-zhang-yi-zhi-pkgsrc/index",
+            "netbsd-pkgsrc/di-28-zhang-yi-zhi-pkgsrc/28.1.-jiang-pkgsrc-yi-zhi-dao-xin-de-cao-zuo-xi-tong"
+          ],
+          "path": "@/netbsd-pkgsrc/di-28-zhang-yi-zhi-pkgsrc/_index.md",
+          "key": "netbsd-pkgsrc/di-28-zhang-yi-zhi-pkgsrc/index"
+        },
+        {
+          "title": "附录 A 一个简单的示例软件包：bison",
+          "children": [
+            {
+              "title": "A.1.files",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/fu-lu-a-yi-ge-jian-dan-de-shi-li-ruan-jian-bao-bison/a.1.-files"
+              ],
+              "path": "@/netbsd-pkgsrc/fu-lu-a-yi-ge-jian-dan-de-shi-li-ruan-jian-bao-bison/a.1.-files.md",
+              "key": "netbsd-pkgsrc/fu-lu-a-yi-ge-jian-dan-de-shi-li-ruan-jian-bao-bison/a.1.-files"
+            },
+            {
+              "title": "A.2.构建、安装与打包的步骤",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/fu-lu-a-yi-ge-jian-dan-de-shi-li-ruan-jian-bao-bison/a.2.-gou-jian-an-zhuang-yu-da-bao-de-bu-zhou"
+              ],
+              "path": "@/netbsd-pkgsrc/fu-lu-a-yi-ge-jian-dan-de-shi-li-ruan-jian-bao-bison/a.2.-gou-jian-an-zhuang-yu-da-bao-de-bu-zhou.md",
+              "key": "netbsd-pkgsrc/fu-lu-a-yi-ge-jian-dan-de-shi-li-ruan-jian-bao-bison/a.2.-gou-jian-an-zhuang-yu-da-bao-de-bu-zhou"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/fu-lu-a-yi-ge-jian-dan-de-shi-li-ruan-jian-bao-bison/index",
+            "netbsd-pkgsrc/fu-lu-a-yi-ge-jian-dan-de-shi-li-ruan-jian-bao-bison/a.1.-files",
+            "netbsd-pkgsrc/fu-lu-a-yi-ge-jian-dan-de-shi-li-ruan-jian-bao-bison/a.2.-gou-jian-an-zhuang-yu-da-bao-de-bu-zhou"
+          ],
+          "path": "@/netbsd-pkgsrc/fu-lu-a-yi-ge-jian-dan-de-shi-li-ruan-jian-bao-bison/_index.md",
+          "key": "netbsd-pkgsrc/fu-lu-a-yi-ge-jian-dan-de-shi-li-ruan-jian-bao-bison/index"
+        },
+        {
+          "title": "附录 B 安全加固",
+          "children": [
+            {
+              "title": "B.1.机制",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.1.-ji-zhi"
+              ],
+              "path": "@/netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.1.-ji-zhi.md",
+              "key": "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.1.-ji-zhi"
+            },
+            {
+              "title": "B.2.注意事项",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.2.-zhu-yi-shi-xiang"
+              ],
+              "path": "@/netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.2.-zhu-yi-shi-xiang.md",
+              "key": "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.2.-zhu-yi-shi-xiang"
+            },
+            {
+              "title": "B.3.审计系统",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.3.-shen-ji-xi-tong"
+              ],
+              "path": "@/netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.3.-shen-ji-xi-tong.md",
+              "key": "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.3.-shen-ji-xi-tong"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/index",
+            "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.1.-ji-zhi",
+            "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.2.-zhu-yi-shi-xiang",
+            "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.3.-shen-ji-xi-tong"
+          ],
+          "path": "@/netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/_index.md",
+          "key": "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/index"
+        },
+        {
+          "title": "附录 C 构建日志",
+          "children": [
+            {
+              "title": "C.1.构建 figlet",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/fu-lu-c-gou-jian-ri-zhi/c.1.-gou-jian-figlet"
+              ],
+              "path": "@/netbsd-pkgsrc/fu-lu-c-gou-jian-ri-zhi/c.1.-gou-jian-figlet.md",
+              "key": "netbsd-pkgsrc/fu-lu-c-gou-jian-ri-zhi/c.1.-gou-jian-figlet"
+            },
+            {
+              "title": "C.2.打包 figlet",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/fu-lu-c-gou-jian-ri-zhi/c.2.-da-bao-figlet"
+              ],
+              "path": "@/netbsd-pkgsrc/fu-lu-c-gou-jian-ri-zhi/c.2.-da-bao-figlet.md",
+              "key": "netbsd-pkgsrc/fu-lu-c-gou-jian-ri-zhi/c.2.-da-bao-figlet"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/fu-lu-c-gou-jian-ri-zhi/index",
+            "netbsd-pkgsrc/fu-lu-c-gou-jian-ri-zhi/c.1.-gou-jian-figlet",
+            "netbsd-pkgsrc/fu-lu-c-gou-jian-ri-zhi/c.2.-da-bao-figlet"
+          ],
+          "path": "@/netbsd-pkgsrc/fu-lu-c-gou-jian-ri-zhi/_index.md",
+          "key": "netbsd-pkgsrc/fu-lu-c-gou-jian-ri-zhi/index"
+        },
+        {
+          "title": "附录 D pkgsrc FTP 服务器的目录布局",
+          "children": [
+            {
+              "title": "D.1.distfiles：分发的源文件",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.1.-distfiles-fen-fa-de-yuan-wen-jian"
+              ],
+              "path": "@/netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.1.-distfiles-fen-fa-de-yuan-wen-jian.md",
+              "key": "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.1.-distfiles-fen-fa-de-yuan-wen-jian"
+            },
+            {
+              "title": "D.2.misc：杂项",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.2.-misc-za-xiang"
+              ],
+              "path": "@/netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.2.-misc-za-xiang.md",
+              "key": "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.2.-misc-za-xiang"
+            },
+            {
+              "title": "D.3.packages：二进制软件包",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.3.-packages-er-jin-zhi-ruan-jian-bao"
+              ],
+              "path": "@/netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.3.-packages-er-jin-zhi-ruan-jian-bao.md",
+              "key": "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.3.-packages-er-jin-zhi-ruan-jian-bao"
+            },
+            {
+              "title": "D.4.reports：批量构建报告",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.4.-reports-pi-liang-gou-jian-bao-gao"
+              ],
+              "path": "@/netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.4.-reports-pi-liang-gou-jian-bao-gao.md",
+              "key": "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.4.-reports-pi-liang-gou-jian-bao-gao"
+            },
+            {
+              "title": "D.5.current、stable、pkgsrc-20xxQy：源码软件包",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.5.-current-stable-pkgsrc-20xxqy-yuan-ma-ruan-jian-bao"
+              ],
+              "path": "@/netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.5.-current-stable-pkgsrc-20xxqy-yuan-ma-ruan-jian-bao.md",
+              "key": "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.5.-current-stable-pkgsrc-20xxqy-yuan-ma-ruan-jian-bao"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/index",
+            "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.1.-distfiles-fen-fa-de-yuan-wen-jian",
+            "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.2.-misc-za-xiang",
+            "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.3.-packages-er-jin-zhi-ruan-jian-bao",
+            "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.4.-reports-pi-liang-gou-jian-bao-gao",
+            "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.5.-current-stable-pkgsrc-20xxqy-yuan-ma-ruan-jian-bao"
+          ],
+          "path": "@/netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/_index.md",
+          "key": "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/index"
+        },
+        {
+          "title": "附录 E 帮助主题",
+          "children": [],
+          "keys": [
+            "netbsd-pkgsrc/fu-lu-e-bang-zhu-zhu-ti/index"
+          ],
+          "path": "@/netbsd-pkgsrc/fu-lu-e-bang-zhu-zhu-ti/_index.md",
+          "key": "netbsd-pkgsrc/fu-lu-e-bang-zhu-zhu-ti/index"
+        },
+        {
+          "title": "附录 F pkgsrc 指南的编辑规范",
+          "children": [
+            {
+              "title": "F.1.Make 目标",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/fu-lu-f-pkgsrc-zhi-nan-de-bian-ji-gui-fan/f.1.-make-mu-biao"
+              ],
+              "path": "@/netbsd-pkgsrc/fu-lu-f-pkgsrc-zhi-nan-de-bian-ji-gui-fan/f.1.-make-mu-biao.md",
+              "key": "netbsd-pkgsrc/fu-lu-f-pkgsrc-zhi-nan-de-bian-ji-gui-fan/f.1.-make-mu-biao"
+            },
+            {
+              "title": "F.2.流程",
+              "children": [],
+              "keys": [
+                "netbsd-pkgsrc/fu-lu-f-pkgsrc-zhi-nan-de-bian-ji-gui-fan/f.2.-liu-cheng"
+              ],
+              "path": "@/netbsd-pkgsrc/fu-lu-f-pkgsrc-zhi-nan-de-bian-ji-gui-fan/f.2.-liu-cheng.md",
+              "key": "netbsd-pkgsrc/fu-lu-f-pkgsrc-zhi-nan-de-bian-ji-gui-fan/f.2.-liu-cheng"
+            }
+          ],
+          "keys": [
+            "netbsd-pkgsrc/fu-lu-f-pkgsrc-zhi-nan-de-bian-ji-gui-fan/index",
+            "netbsd-pkgsrc/fu-lu-f-pkgsrc-zhi-nan-de-bian-ji-gui-fan/f.1.-make-mu-biao",
+            "netbsd-pkgsrc/fu-lu-f-pkgsrc-zhi-nan-de-bian-ji-gui-fan/f.2.-liu-cheng"
+          ],
+          "path": "@/netbsd-pkgsrc/fu-lu-f-pkgsrc-zhi-nan-de-bian-ji-gui-fan/_index.md",
+          "key": "netbsd-pkgsrc/fu-lu-f-pkgsrc-zhi-nan-de-bian-ji-gui-fan/index"
+        }
+      ],
+      "keys": [
+        "netbsd-pkgsrc/README",
+        "netbsd-pkgsrc/CHANGELOG",
+        "netbsd-pkgsrc/yi-zhe-shuo-ming",
+        "netbsd-pkgsrc/mu-lu",
+        "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/index",
+        "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.1.-jian-jie",
+        "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.2.-gai-shu",
+        "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.3.-shu-yu",
+        "netbsd-pkgsrc/di-1-zhang-shen-me-shi-pkgsrc/1.4.-pai-ban-yue-ding",
+        "netbsd-pkgsrc/di-yi-bu-fen-pkgsrc-yong-hu-zhi-nan",
+        "netbsd-pkgsrc/di-2-zhang-huo-qu-bang-zhu/index",
+        "netbsd-pkgsrc/di-3-zhang-huo-qu-pkgsrc-bing-bao-chi-geng-xin/index",
+        "netbsd-pkgsrc/di-3-zhang-huo-qu-pkgsrc-bing-bao-chi-geng-xin/3.1.-shou-ci-huo-qu-pkgsrc",
+        "netbsd-pkgsrc/di-3-zhang-huo-qu-pkgsrc-bing-bao-chi-geng-xin/3.2.-bao-chi-pkgsrc-zui-xin",
+        "netbsd-pkgsrc/di-4-zhang-zai-netbsd-yi-wai-de-xi-tong-shang-shi-yong-pkgsrc/index",
+        "netbsd-pkgsrc/di-4-zhang-zai-netbsd-yi-wai-de-xi-tong-shang-shi-yong-pkgsrc/4.1.-er-jin-zhi-fa-xing-ban",
+        "netbsd-pkgsrc/di-4-zhang-zai-netbsd-yi-wai-de-xi-tong-shang-shi-yong-pkgsrc/4.2.-yin-dao-pkgsrc",
+        "netbsd-pkgsrc/di-5-zhang-shi-yong-pkgsrc/index",
+        "netbsd-pkgsrc/di-5-zhang-shi-yong-pkgsrc/5.1.-shi-yong-er-jin-zhi-ruan-jian-bao",
+        "netbsd-pkgsrc/di-5-zhang-shi-yong-pkgsrc/5.2.-cong-yuan-ma-gou-jian-ruan-jian-bao",
+        "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/index",
+        "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.1.-chang-gui-pei-zhi",
+        "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.2.-ying-xiang-gou-jian-guo-cheng-de-bian-liang",
+        "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.3.-yuan-sheng-ruan-jian-yu-pkgsrc-ruan-jian-de-qu-she",
+        "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.4.-ying-xiang-an-zhuang-guo-cheng-de-bian-liang",
+        "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.5.-xuan-ze-yu-pei-zhi-bian-yi-qi",
+        "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.6.-kai-fa-zhe-yu-gao-ji-she-zhi",
+        "netbsd-pkgsrc/di-6-zhang-pei-zhi-pkgsrc/6.7.-xuan-ze-gou-jian-xuan-xiang",
+        "netbsd-pkgsrc/di-7-zhang-chuang-jian-er-jin-zhi-ruan-jian-bao/index",
+        "netbsd-pkgsrc/di-7-zhang-chuang-jian-er-jin-zhi-ruan-jian-bao/7.1.-gou-jian-dan-ge-er-jin-zhi-ruan-jian-bao",
+        "netbsd-pkgsrc/di-7-zhang-chuang-jian-er-jin-zhi-ruan-jian-bao/7.2.-chuang-jian-er-jin-zhi-ruan-jian-bao-de-she-zhi",
+        "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/index",
+        "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.1.-zhun-bei-gong-zuo",
+        "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.2.-yun-xing-pbulk-gou-jian",
+        "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.3.-yun-xing-bob-gou-jian",
+        "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.4.-jia-su-pi-liang-gou-jian-sao-miao",
+        "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.5.-wan-zheng-pi-liang-gou-jian-de-yao-qiu",
+        "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.6.-pi-liang-gou-jian-de-bian-ti",
+        "netbsd-pkgsrc/di-8-zhang-wei-pkgsrc-zhong-de-quan-bu-ruan-jian-bao-chuang-jian-er-jin-zhi-ruan-jian-bao-pi-liang-gou-jian/8.7.-chuang-jian-duo-cd-rom-ruan-jian-bao-ji-he",
+        "netbsd-pkgsrc/di-9-zhang-yi-an-zhuang-wen-jian-de-mu-lu-bu-ju/index",
+        "netbsd-pkgsrc/di-9-zhang-yi-an-zhuang-wen-jian-de-mu-lu-bu-ju/9.1.-localbase-zhong-de-wen-jian-xi-tong-bu-ju",
+        "netbsd-pkgsrc/di-9-zhang-yi-an-zhuang-wen-jian-de-mu-lu-bu-ju/9.2.-varbase-zhong-de-wen-jian-xi-tong-bu-ju",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/index",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.1.-you-yu-ruan-jian-bao-xiang-guan-de-you-jian-lie-biao-ma",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.2.-ruan-jian-bao-guan-li-gong-ju-pkgtools",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.3.-fei-root-yong-hu-ru-he-shi-yong-pkgsrc",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.4.-huo-qu-distfiles-shi-ru-he-xu-chuan",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.5.-ru-he-cong-pkgsrc-an-zhuang-he-shi-yong-mo-kuai-hua-x-org",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.6.-ru-he-zai-fang-huo-qiang-hou-huo-qu-wen-jian",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.7.-ru-he-cong-https-zhan-dian-huo-qu-wen-jian",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.8.-ru-he-rang-make-fetch-shi-yong-bei-dong-ftp",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.9.-ru-he-yi-ci-huo-qu-quan-bu-distfiles",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.10.-don-t-know-how-to-make-usr-share-tmac-tmac-andoc-shi-shen-me-yi-si",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.11.-could-not-find-bsd-own-mk-shi-shen-me-yi-si",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.12.-pei-he-pkgsrc-shi-yong-sudo-huo-priv",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.13.-ru-he-geng-gai-pei-zhi-wen-jian-de-wei-zhi",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.14.-zi-dong-hua-an-quan-jian-cha",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.15.-wei-shen-me-you-xie-ruan-jian-bao-hu-le-wo-de-cflags",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.16.-ruan-jian-bao-wu-fa-gou-jian-zen-me-ban",
+        "netbsd-pkgsrc/di-10-zhang-chang-jian-wen-ti/10.17.-makefile-appears-to-contain-unresolved-cvs-rcs-merge-conflicts-shi-shen-me-yi-si",
+        "netbsd-pkgsrc/di-er-bu-fen-pkgsrc-kai-fa-zhe-zhi-nan",
+        "netbsd-pkgsrc/di-11-zhang-huo-qu-bang-zhu/index",
+        "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/index",
+        "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.1.-makefile",
+        "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.2.-distinfo",
+        "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.3.-patches",
+        "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.4.-qi-ta-bi-xu-wen-jian",
+        "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.5.-ke-xuan-wen-jian",
+        "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.6.-work",
+        "netbsd-pkgsrc/di-12-zhang-ruan-jian-bao-de-zu-cheng-wen-jian-mu-lu-yu-nei-rong/12.7.-files",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/index",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.1.-jian-jie",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.2.-cheng-xu-wei-zhi",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.3.-gou-jian-guo-cheng-zhong-shi-yong-de-mu-lu",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.4.-yun-xing-yi-ge-jie-duan",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.5.-fetch-jie-duan",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.6.-checksum-jie-duan",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.7.-extract-jie-duan",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.8.-patch-jie-duan",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.9.-tools-jie-duan",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.10.-wrapper-jie-duan",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.11.-configure-jie-duan",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.12.-build-jie-duan",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.13.-test-jie-duan",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.14.-install-jie-duan",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.15.-package-jie-duan",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.16.-qing-li",
+        "netbsd-pkgsrc/di-13-zhang-gou-jian-guo-cheng/13.17.-qi-ta-you-yong-de-mu-biao",
+        "netbsd-pkgsrc/di-14-zhang-cong-ling-chuang-jian-xin-de-pkgsrc-ruan-jian-bao/index",
+        "netbsd-pkgsrc/di-14-zhang-cong-ling-chuang-jian-xin-de-pkgsrc-ruan-jian-bao/14.1.-chang-jian-de-ruan-jian-bao-lei-xing",
+        "netbsd-pkgsrc/di-14-zhang-cong-ling-chuang-jian-xin-de-pkgsrc-ruan-jian-bao/14.2.-shi-li",
+        "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/index",
+        "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.1.-zhu-yi-shi-xiang",
+        "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.2.-makefile-bian-liang",
+        "netbsd-pkgsrc/di-15-zhang-bian-xie-makefile/15.3.-dai-ma-pian-duan",
+        "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/index",
+        "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.1.-quan-ju-mo-ren-xuan-xiang",
+        "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.2.-jiang-ruan-jian-bao-gai-wei-shi-yong-bsd-options-mk",
+        "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.3.-xuan-xiang-ming-cheng",
+        "netbsd-pkgsrc/di-16-zhang-xuan-xiang-chu-li/16.4.-que-ding-yi-lai-xiang-de-xuan-xiang",
+        "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/index",
+        "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.1.-pkgsrc-gou-jian-shi-yong-de-gong-ju",
+        "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.2.-ruan-jian-bao-xu-yao-de-gong-ju",
+        "netbsd-pkgsrc/di-17-zhang-gou-jian-huo-yun-xing-shi-suo-xu-de-gong-ju/17.3.-ping-tai-ti-gong-de-gong-ju",
+        "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/index",
+        "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.1.-jiang-ruan-jian-bao-gai-yong-buildlink3",
+        "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.2.-bian-xie-buildlink3-mk-wen-jian",
+        "netbsd-pkgsrc/di-18-zhang-buildlink-fang-fa/18.3.-bian-xie-builtin-mk-wen-jian",
+        "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/index",
+        "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.1.-rcs-id",
+        "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.2.-ban-zi-dong-sheng-cheng-plist",
+        "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.3.-diao-zheng-make-print-plist-de-shu-chu",
+        "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.4.-plist-zhong-de-bian-liang-ti-huan",
+        "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.5.-shou-ce-ye-ya-suo",
+        "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.6.-yong-plist-src-geng-gai-plist-lai-yuan",
+        "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.7.-ping-tai-xiang-guan-yu-hu-bu-xiang-tong-de-plist",
+        "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.8.-gou-jian-zhuan-yong-de-plist",
+        "netbsd-pkgsrc/di-19-zhang-plist-xiang-guan-wen-ti/19.9.-ruan-jian-bao-zhi-jian-gong-xiang-mu-lu",
+        "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/index",
+        "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.1.-an-zhuang-qian-zhui-zhi-wai-de-wen-jian-yu-mu-lu",
+        "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.2.-pei-zhi-wen-jian",
+        "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.3.-xi-tong-qi-dong-jiao-ben",
+        "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.4.-xi-tong-yong-hu-yu-zu",
+        "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.5.-xi-tong-shell",
+        "netbsd-pkgsrc/di-20-zhang-pkginstall-kuang-jia/20.6.-zi-ti",
+        "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/index",
+        "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.1.-yi-ban-cao-zuo",
+        "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.2.-fetch-jie-duan",
+        "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.3.-configure-jie-duan",
+        "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.4.-bian-cheng-yu-yan",
+        "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.5.-build-jie-duan",
+        "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.6.-install-jie-duan",
+        "netbsd-pkgsrc/di-21-zhang-rang-ruan-jian-bao-zheng-chang-gong-zuo/21.7.-biao-ji-you-wen-ti-de-ruan-jian-bao",
+        "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/index",
+        "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.1.-yuan-ruan-jian-bao",
+        "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.2.-da-bao-gnome-ying-yong-cheng-xu",
+        "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.3.-geng-xin-gnome-dao-xin-ban-ben",
+        "netbsd-pkgsrc/di-22-zhang-gnome-da-bao-yu-yi-zhi/22.4.-bu-ding-zhi-nan",
+        "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/index",
+        "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.1.-ti-jiao-er-jin-zhi-ruan-jian-bao",
+        "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.2.-ti-jiao-yuan-ma-ruan-jian-bao-mian-xiang-fei-netbsd-kai-fa-zhe",
+        "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.3.-tian-jia-geng-xin-huo-shan-chu-ruan-jian-bao-shi-de-yi-ban-zhu-yi-shi-xiang",
+        "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.4.-ti-jiao-xin-xi",
+        "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.5.-ti-jiao-ru-ku-xiang-cvs-tian-jia-ruan-jian-bao",
+        "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.6.-jiang-ruan-jian-bao-geng-xin-dao-xin-ban-ben",
+        "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.7.-zai-pkgsrc-zhong-zhong-ming-ming-ruan-jian-bao",
+        "netbsd-pkgsrc/di-23-zhang-ti-jiao-yu-ru-ku/23.8.-zai-pkgsrc-zhong-yi-dong-ruan-jian-bao",
+        "netbsd-pkgsrc/di-24-zhang-pkgsrc-zheng-ce/index",
+        "netbsd-pkgsrc/di-24-zhang-pkgsrc-zheng-ce/24.1.-geng-xin-shou-xian-de-ruan-jian-bao",
+        "netbsd-pkgsrc/di-25-zhang-chang-jian-wen-ti/index",
+        "netbsd-pkgsrc/di-san-bu-fen-pkgsrc-ji-chu-she-shi-nei-bu-ji-zhi",
+        "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/index",
+        "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.1.-bian-liang-ding-yi-de-han-yi",
+        "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.2.-fang-huan-yu-wei-ran",
+        "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.3.-bian-liang-qiu-zhi",
+        "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.4.-ru-he-zhi-ding-bian-liang",
+        "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.5.-wei-makefile-pian-duan-she-ji-jie-kou",
+        "netbsd-pkgsrc/di-26-zhang-pkgsrc-ji-chu-she-shi-de-she-ji/26.6.-wen-jian-de-jia-zai-shun-xu",
+        "netbsd-pkgsrc/di-27-zhang-hui-gui-ce-shi/index",
+        "netbsd-pkgsrc/di-27-zhang-hui-gui-ce-shi/27.1.-yun-xing-hui-gui-ce-shi",
+        "netbsd-pkgsrc/di-27-zhang-hui-gui-ce-shi/27.2.-tian-jia-xin-de-hui-gui-ce-shi",
+        "netbsd-pkgsrc/di-28-zhang-yi-zhi-pkgsrc/index",
+        "netbsd-pkgsrc/di-28-zhang-yi-zhi-pkgsrc/28.1.-jiang-pkgsrc-yi-zhi-dao-xin-de-cao-zuo-xi-tong",
+        "netbsd-pkgsrc/fu-lu-a-yi-ge-jian-dan-de-shi-li-ruan-jian-bao-bison/index",
+        "netbsd-pkgsrc/fu-lu-a-yi-ge-jian-dan-de-shi-li-ruan-jian-bao-bison/a.1.-files",
+        "netbsd-pkgsrc/fu-lu-a-yi-ge-jian-dan-de-shi-li-ruan-jian-bao-bison/a.2.-gou-jian-an-zhuang-yu-da-bao-de-bu-zhou",
+        "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/index",
+        "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.1.-ji-zhi",
+        "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.2.-zhu-yi-shi-xiang",
+        "netbsd-pkgsrc/fu-lu-b-an-quan-jia-gu/b.3.-shen-ji-xi-tong",
+        "netbsd-pkgsrc/fu-lu-c-gou-jian-ri-zhi/index",
+        "netbsd-pkgsrc/fu-lu-c-gou-jian-ri-zhi/c.1.-gou-jian-figlet",
+        "netbsd-pkgsrc/fu-lu-c-gou-jian-ri-zhi/c.2.-da-bao-figlet",
+        "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/index",
+        "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.1.-distfiles-fen-fa-de-yuan-wen-jian",
+        "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.2.-misc-za-xiang",
+        "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.3.-packages-er-jin-zhi-ruan-jian-bao",
+        "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.4.-reports-pi-liang-gou-jian-bao-gao",
+        "netbsd-pkgsrc/fu-lu-d-pkgsrc-ftp-fu-wu-qi-de-mu-lu-bu-ju/d.5.-current-stable-pkgsrc-20xxqy-yuan-ma-ruan-jian-bao",
+        "netbsd-pkgsrc/fu-lu-e-bang-zhu-zhu-ti/index",
+        "netbsd-pkgsrc/fu-lu-f-pkgsrc-zhi-nan-de-bian-ji-gui-fan/index",
+        "netbsd-pkgsrc/fu-lu-f-pkgsrc-zhi-nan-de-bian-ji-gui-fan/f.1.-make-mu-biao",
+        "netbsd-pkgsrc/fu-lu-f-pkgsrc-zhi-nan-de-bian-ji-gui-fan/f.2.-liu-cheng"
+      ]
+    }
+  ],
+  "title": "pkgsrc 指南",
+  "home": "@/netbsd-pkgsrc/_index.md"
+}

@@ -1,0 +1,79 @@
+# 版权声明
+
+## 适用范围
+
+- **原文与译文**：按四条款 BSD 许可（含广告条款）分发，版权与许可全文见本文件。
+- **项目代码与治理文件**：`tools/`、`AGENTS.md`、`CONTRIBUTING.md`、`TERMINOLOGY.md` 等自有内容按 BSD-2-Clause 分发，全文见 [`LICENSE`](LICENSE)。
+
+## 原文
+
+*NetBSD Internals*（中译名：《NetBSD 内部机制》）
+
+Copyright (c) 2006, 2007, 2008, 2009, 2010 The NetBSD Foundation, Inc. All rights reserved.
+
+上述为书籍本身的版权行，见 `netbsd-internals.xml` 的 `bookinfo`。附录 A.2 所载许可文本另署 Copyright (c) 2005, 2006 The NetBSD Foundation, Inc.，两者均适用于原文。
+
+原文由 The NetBSD Developers 撰写，经 NetBSD www 团队维护，以四条款 BSD 许可发布。
+
+原文来源：
+
+- 仓库模块：NetBSD CVS `htdocs`，路径 `htdocs/docs/internals/en/`
+- 渲染页：<https://www.netbsd.org/docs/internals/en/index.html>
+- 翻译所依据的逐文件修订号与哈希：见 [`upstream/SOURCES.lock.json`](upstream/SOURCES.lock.json)
+
+## 译文
+
+Copyright (c) 2026, FreeBSD 中文社区.
+
+本译本是原文的衍生作品，按与原文相同的四条款 BSD 许可分发。再分发译文时，必须保留上述版权声明、本文件所载完整条款与免责声明，以及来源说明。
+
+## 许可全文
+
+Copyright (c) 2005, 2006 The NetBSD Foundation, Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+3. All advertising materials mentioning features or use of this software
+   must display the following acknowledgement:
+
+   This product includes software developed by the NetBSD Foundation,
+   Inc. and its contributors.
+
+4. Neither the name of The NetBSD Foundation nor the names of its
+   contributors may be used to endorse or promote products derived
+   from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE FOUNDATION OR CONTRIBUTORS
+BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+## 商标
+
+原文的两条商标声明如下（译文）：
+
+- 本指南中使用的所有品牌与产品名称，均为或可能为其各自所有者的商标或注册商标。
+- NetBSD 是 The NetBSD Foundation, Inc. 的注册商标。
+
+## 广告条款致谢
+
+按上述许可第 3 条，任何提及本作品特性或使用情况的广告材料必须展示以下致谢：
+
+> This product includes software developed by the NetBSD Foundation, Inc. and its contributors.

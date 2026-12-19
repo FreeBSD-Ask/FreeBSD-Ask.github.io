@@ -1,0 +1,443 @@
+{
+  "groups": [
+    {
+      "title": "Table of contents",
+      "items": [
+        {
+          "title": "FreeBSD 文章",
+          "children": [],
+          "keys": [
+            "project-articles/README"
+          ],
+          "path": "@/project-articles/_index.md",
+          "key": "project-articles/README"
+        },
+        {
+          "title": "编辑日志",
+          "children": [],
+          "keys": [
+            "project-articles/bian-ji-ri-zhi"
+          ],
+          "path": "@/project-articles/bian-ji-ri-zhi.md",
+          "key": "project-articles/bian-ji-ri-zhi"
+        },
+        {
+          "title": "目录",
+          "children": [],
+          "keys": [
+            "project-articles/mu-lu"
+          ],
+          "path": "@/project-articles/mu-lu.md",
+          "key": "project-articles/mu-lu"
+        },
+        {
+          "title": "vm-bhyve Wiki",
+          "children": [],
+          "keys": [
+            "project-articles/vm-bhyve"
+          ],
+          "path": "@/project-articles/vm-bhyve.md",
+          "key": "project-articles/vm-bhyve"
+        },
+        {
+          "title": "参与 FreeBSD",
+          "children": [],
+          "keys": [
+            "project-articles/wei-freebsd-zuo-gong-xian"
+          ],
+          "path": "@/project-articles/wei-freebsd-zuo-gong-xian.md",
+          "key": "project-articles/wei-freebsd-zuo-gong-xian"
+        },
+        {
+          "title": "提交者指南",
+          "children": [],
+          "keys": [
+            "project-articles/ti-jiao-zhe-zhi-nan"
+          ],
+          "path": "@/project-articles/ti-jiao-zhe-zhi-nan.md",
+          "key": "project-articles/ti-jiao-zhe-zhi-nan"
+        },
+        {
+          "title": "构建 FreeBSD 基本系统软件包仓库",
+          "children": [],
+          "keys": [
+            "project-articles/gou-jian-ni-zi-ji-de-freebsd-geng-xin-fu-wu-qi"
+          ],
+          "path": "@/project-articles/gou-jian-ni-zi-ji-de-freebsd-geng-xin-fu-wu-qi.md",
+          "key": "project-articles/gou-jian-ni-zi-ji-de-freebsd-geng-xin-fu-wu-qi"
+        },
+        {
+          "title": "使用 FreeBSD 开发产品",
+          "children": [],
+          "keys": [
+            "project-articles/shi-yong-freebsd-kai-fa-chan-pin"
+          ],
+          "path": "@/project-articles/shi-yong-freebsd-kai-fa-chan-pin.md",
+          "key": "project-articles/shi-yong-freebsd-kai-fa-chan-pin"
+        },
+        {
+          "title": "FreeBSD 上的打印服务器（CUPS）",
+          "children": [],
+          "keys": [
+            "project-articles/freebsd-shang-de-cups"
+          ],
+          "path": "@/project-articles/freebsd-shang-de-cups.md",
+          "key": "project-articles/freebsd-shang-de-cups"
+        },
+        {
+          "title": "FreeBSD 虚拟内存系统设计要素",
+          "children": [],
+          "keys": [
+            "project-articles/freebsd-xu-ni-ji-xi-tong-she-ji-yao-su"
+          ],
+          "path": "@/project-articles/freebsd-xu-ni-ji-xi-tong-she-ji-yao-su.md",
+          "key": "project-articles/freebsd-xu-ni-ji-xi-tong-she-ji-yao-su"
+        },
+        {
+          "title": "BSD 简介",
+          "children": [],
+          "keys": [
+            "project-articles/jie-shi-bsd"
+          ],
+          "path": "@/project-articles/jie-shi-bsd.md",
+          "key": "project-articles/jie-shi-bsd"
+        },
+        {
+          "title": "桥接过滤器",
+          "children": [],
+          "keys": [
+            "project-articles/filtering-bridges"
+          ],
+          "path": "@/project-articles/filtering-bridges.md",
+          "key": "project-articles/filtering-bridges"
+        },
+        {
+          "title": "字体与 FreeBSD",
+          "children": [],
+          "keys": [
+            "project-articles/zi-ti-yu-freebsd"
+          ],
+          "path": "@/project-articles/zi-ti-yu-freebsd.md",
+          "key": "project-articles/zi-ti-yu-freebsd"
+        },
+        {
+          "title": "面向 FreeBSD 和 UNIX® 的新用户的简介",
+          "children": [],
+          "keys": [
+            "project-articles/zhen-dui-freebsd-he-unix-de-xin-yong-hu"
+          ],
+          "path": "@/project-articles/zhen-dui-freebsd-he-unix-de-xin-yong-hu.md",
+          "key": "project-articles/zhen-dui-freebsd-he-unix-de-xin-yong-hu"
+        },
+        {
+          "title": "FreeBSD 和固态硬盘",
+          "children": [],
+          "keys": [
+            "project-articles/freebsd-he-gu-tai-ying-pan"
+          ],
+          "path": "@/project-articles/freebsd-he-gu-tai-ying-pan.md",
+          "key": "project-articles/freebsd-he-gu-tai-ying-pan"
+        },
+        {
+          "title": "FreeBSD 许可政策",
+          "children": [],
+          "keys": [
+            "project-articles/freebsd-xu-ke-zheng-ce"
+          ],
+          "path": "@/project-articles/freebsd-xu-ke-zheng-ce.md",
+          "key": "project-articles/freebsd-xu-ke-zheng-ce"
+        },
+        {
+          "title": "面向 Linux® 用户的 FreeBSD 快速入门指南",
+          "children": [],
+          "keys": [
+            "project-articles/mian-xiang-linux-yong-hu-de-freebsd-kuai-su-ru-men-zhi-nan"
+          ],
+          "path": "@/project-articles/mian-xiang-linux-yong-hu-de-freebsd-kuai-su-ru-men-zhi-nan.md",
+          "key": "project-articles/mian-xiang-linux-yong-hu-de-freebsd-kuai-su-ru-men-zhi-nan"
+        },
+        {
+          "title": "FreeBSD 发布工程",
+          "children": [],
+          "keys": [
+            "project-articles/freebsd-fa-bu-gong-cheng"
+          ],
+          "path": "@/project-articles/freebsd-fa-bu-gong-cheng.md",
+          "key": "project-articles/freebsd-fa-bu-gong-cheng"
+        },
+        {
+          "title": "FreeBSD 状态报告流程",
+          "children": [],
+          "keys": [
+            "project-articles/freebsd-zhuang-tai-bao-gao-liu-cheng"
+          ],
+          "path": "@/project-articles/freebsd-zhuang-tai-bao-gao-liu-cheng.md",
+          "key": "project-articles/freebsd-zhuang-tai-bao-gao-liu-cheng"
+        },
+        {
+          "title": "FreeBSD 对闰秒的支持",
+          "children": [],
+          "keys": [
+            "project-articles/freebsd-dui-run-miao-de-zhi-chi"
+          ],
+          "path": "@/project-articles/freebsd-dui-run-miao-de-zhi-chi.md",
+          "key": "project-articles/freebsd-dui-run-miao-de-zhi-chi"
+        },
+        {
+          "title": "FreeBSD 邮件列表常见问题",
+          "children": [],
+          "keys": [
+            "project-articles/freebsd-you-jian-lie-biao-chang-jian-wen-ti"
+          ],
+          "path": "@/project-articles/freebsd-you-jian-lie-biao-chang-jian-wen-ti.md",
+          "key": "project-articles/freebsd-you-jian-lie-biao-chang-jian-wen-ti"
+        },
+        {
+          "title": "如何从 FreeBSD-questions 邮件列表中获得最佳结果",
+          "children": [],
+          "keys": [
+            "project-articles/ru-he-cong-freebsdquestions-you-jian-lie-biao-zhong-huo-de-zui-jia-jie-guo"
+          ],
+          "path": "@/project-articles/ru-he-cong-freebsdquestions-you-jian-lie-biao-zhong-huo-de-zui-jia-jie-guo.md",
+          "key": "project-articles/ru-he-cong-freebsdquestions-you-jian-lie-biao-zhong-huo-de-zui-jia-jie-guo"
+        },
+        {
+          "title": "在个人计算机上实现 UFS 日志功能",
+          "children": [],
+          "keys": [
+            "project-articles/zai-tai-ji-shang-shi-xian-ufs-ri-zhi-gong-neng"
+          ],
+          "path": "@/project-articles/zai-tai-ji-shang-shi-xian-ufs-ri-zhi-gong-neng.md",
+          "key": "project-articles/zai-tai-ji-shang-shi-xian-ufs-ri-zhi-gong-neng"
+        },
+        {
+          "title": "对 FreeBSD 中 IPsec 功能的独立验证",
+          "children": [],
+          "keys": [
+            "project-articles/dui-freebsd-zhong-ipsec-gong-neng-de-du-li-yan-zheng"
+          ],
+          "path": "@/project-articles/dui-freebsd-zhong-ipsec-gong-neng-de-du-li-yan-zheng.md",
+          "key": "project-articles/dui-freebsd-zhong-ipsec-gong-neng-de-du-li-yan-zheng"
+        },
+        {
+          "title": "NanoBSD 简介",
+          "children": [],
+          "keys": [
+            "project-articles/nanobsd-jian-jie"
+          ],
+          "path": "@/project-articles/nanobsd-jian-jie.md",
+          "key": "project-articles/nanobsd-jian-jie"
+        },
+        {
+          "title": "LDAP 身份验证",
+          "children": [],
+          "keys": [
+            "project-articles/ldap-shen-fen-yan-zheng"
+          ],
+          "path": "@/project-articles/ldap-shen-fen-yan-zheng.md",
+          "key": "project-articles/ldap-shen-fen-yan-zheng"
+        },
+        {
+          "title": "FreeBSD 中的 Linux® 仿真",
+          "children": [],
+          "keys": [
+            "project-articles/freebsd-zhong-de-linux-fang-zhen"
+          ],
+          "path": "@/project-articles/freebsd-zhong-de-linux-fang-zhen.md",
+          "key": "project-articles/freebsd-zhong-de-linux-fang-zhen"
+        },
+        {
+          "title": "旧版 FreeBSD 发布工程",
+          "children": [],
+          "keys": [
+            "project-articles/jiu-gongcheng"
+          ],
+          "path": "@/project-articles/jiu-gongcheng.md",
+          "key": "project-articles/jiu-gongcheng"
+        },
+        {
+          "title": "镜像 FreeBSD",
+          "children": [],
+          "keys": [
+            "project-articles/jing-xiang-freebsd"
+          ],
+          "path": "@/project-articles/jing-xiang-freebsd.md",
+          "key": "project-articles/jing-xiang-freebsd"
+        },
+        {
+          "title": "可插拔认证模块（PAM）",
+          "children": [],
+          "keys": [
+            "project-articles/ke-cha-ba-ren-zheng-mo-kuai-pam"
+          ],
+          "path": "@/project-articles/ke-cha-ba-ren-zheng-mo-kuai-pam.md",
+          "key": "project-articles/ke-cha-ba-ren-zheng-mo-kuai-pam"
+        },
+        {
+          "title": "Port 导师指南",
+          "children": [],
+          "keys": [
+            "project-articles/port-dao-shi-zhi-nan"
+          ],
+          "path": "@/project-articles/port-dao-shi-zhi-nan.md",
+          "key": "project-articles/port-dao-shi-zhi-nan"
+        },
+        {
+          "title": "BSD 中的实用 rc.d 脚本编程",
+          "children": [],
+          "keys": [
+            "project-articles/bsd-zhong-de-shi-yong-rc.d-jiao-ben-bian-cheng"
+          ],
+          "path": "@/project-articles/bsd-zhong-de-shi-yong-rc.d-jiao-ben-bian-cheng.md",
+          "key": "project-articles/bsd-zhong-de-shi-yong-rc.d-jiao-ben-bian-cheng"
+        },
+        {
+          "title": "问题报告处理指南",
+          "children": [],
+          "keys": [
+            "project-articles/wen-ti-bao-gao-chu-li-zhi-nan"
+          ],
+          "path": "@/project-articles/wen-ti-bao-gao-chu-li-zhi-nan.md",
+          "key": "project-articles/wen-ti-bao-gao-chu-li-zhi-nan"
+        },
+        {
+          "title": "在没有远程控制台的情况下远程安装 FreeBSD 操作系统",
+          "children": [],
+          "keys": [
+            "project-articles/zai-mei-you-yuan-cheng-kong-zhi-tai-de-qing-kuang-xia-yuan-cheng-an-zhuang-freebsd-cao-zuo-xi-tong"
+          ],
+          "path": "@/project-articles/zai-mei-you-yuan-cheng-kong-zhi-tai-de-qing-kuang-xia-yuan-cheng-an-zhuang-freebsd-cao-zuo-xi-tong.md",
+          "key": "project-articles/zai-mei-you-yuan-cheng-kong-zhi-tai-de-qing-kuang-xia-yuan-cheng-an-zhuang-freebsd-cao-zuo-xi-tong"
+        },
+        {
+          "title": "串口和 UART 教程",
+          "children": [],
+          "keys": [
+            "project-articles/chuan-xing-he-uart-jiao-cheng"
+          ],
+          "path": "@/project-articles/chuan-xing-he-uart-jiao-cheng.md",
+          "key": "project-articles/chuan-xing-he-uart-jiao-cheng"
+        },
+        {
+          "title": "vinum 卷管理器",
+          "children": [],
+          "keys": [
+            "project-articles/vinum-juan-guan-li-qi"
+          ],
+          "path": "@/project-articles/vinum-juan-guan-li-qi.md",
+          "key": "project-articles/vinum-juan-guan-li-qi"
+        },
+        {
+          "title": "使用 FreeBSD 源代码树中的语言服务器进行开发",
+          "children": [],
+          "keys": [
+            "project-articles/shi-yong-freebsd-yuan-dai-ma-shu-zhong-de-yu-yan-fu-wu-qi-jin-xing-kai-fa"
+          ],
+          "path": "@/project-articles/shi-yong-freebsd-yuan-dai-ma-shu-zhong-de-yu-yan-fu-wu-qi-jin-xing-kai-fa.md",
+          "key": "project-articles/shi-yong-freebsd-yuan-dai-ma-shu-zhong-de-yu-yan-fu-wu-qi-jin-xing-kai-fa"
+        },
+        {
+          "title": "IPsec VPN",
+          "children": [],
+          "keys": [
+            "project-articles/ipsec-vpn"
+          ],
+          "path": "@/project-articles/ipsec-vpn.md",
+          "key": "project-articles/ipsec-vpn"
+        },
+        {
+          "title": "为什么要为开源项目选用类 BSD 许可证？",
+          "children": [],
+          "keys": [
+            "project-articles/wei-shen-me-yao-wei-kai-yuan-xiang-mu-xuan-yong-lei-bsd-xu-ke-zheng"
+          ],
+          "path": "@/project-articles/wei-shen-me-yao-wei-kai-yuan-xiang-mu-xuan-yong-lei-bsd-xu-ke-zheng.md",
+          "key": "project-articles/wei-shen-me-yao-wei-kai-yuan-xiang-mu-xuan-yong-lei-bsd-xu-ke-zheng"
+        },
+        {
+          "title": "编写 GEOM 类",
+          "children": [],
+          "keys": [
+            "project-articles/bian-xie-geom-class"
+          ],
+          "path": "@/project-articles/bian-xie-geom-class.md",
+          "key": "project-articles/bian-xie-geom-class"
+        },
+        {
+          "title": "编写 FreeBSD 问题报告",
+          "children": [],
+          "keys": [
+            "project-articles/bian-xie-freebsd-wen-ti-bao-gao"
+          ],
+          "path": "@/project-articles/bian-xie-freebsd-wen-ti-bao-gao.md",
+          "key": "project-articles/bian-xie-freebsd-wen-ti-bao-gao"
+        },
+        {
+          "title": "x86 汇编语言",
+          "children": [],
+          "keys": [
+            "project-articles/x86-hui-bian-yu-yan"
+          ],
+          "path": "@/project-articles/x86-hui-bian-yu-yan.md",
+          "key": "project-articles/x86-hui-bian-yu-yan"
+        },
+        {
+          "title": "构建你自己的旧版 FreeBSD 更新服务器",
+          "children": [],
+          "keys": [
+            "project-articles/gou-jian-ni-zi-ji-de-jiu-ban-freebsd-geng-xin-fu-wu-qi"
+          ],
+          "path": "@/project-articles/gou-jian-ni-zi-ji-de-jiu-ban-freebsd-geng-xin-fu-wu-qi.md",
+          "key": "project-articles/gou-jian-ni-zi-ji-de-jiu-ban-freebsd-geng-xin-fu-wu-qi"
+        }
+      ],
+      "keys": [
+        "project-articles/README",
+        "project-articles/bian-ji-ri-zhi",
+        "project-articles/mu-lu",
+        "project-articles/vm-bhyve",
+        "project-articles/wei-freebsd-zuo-gong-xian",
+        "project-articles/ti-jiao-zhe-zhi-nan",
+        "project-articles/gou-jian-ni-zi-ji-de-freebsd-geng-xin-fu-wu-qi",
+        "project-articles/shi-yong-freebsd-kai-fa-chan-pin",
+        "project-articles/freebsd-shang-de-cups",
+        "project-articles/freebsd-xu-ni-ji-xi-tong-she-ji-yao-su",
+        "project-articles/jie-shi-bsd",
+        "project-articles/filtering-bridges",
+        "project-articles/zi-ti-yu-freebsd",
+        "project-articles/zhen-dui-freebsd-he-unix-de-xin-yong-hu",
+        "project-articles/freebsd-he-gu-tai-ying-pan",
+        "project-articles/freebsd-xu-ke-zheng-ce",
+        "project-articles/mian-xiang-linux-yong-hu-de-freebsd-kuai-su-ru-men-zhi-nan",
+        "project-articles/freebsd-fa-bu-gong-cheng",
+        "project-articles/freebsd-zhuang-tai-bao-gao-liu-cheng",
+        "project-articles/freebsd-dui-run-miao-de-zhi-chi",
+        "project-articles/freebsd-you-jian-lie-biao-chang-jian-wen-ti",
+        "project-articles/ru-he-cong-freebsdquestions-you-jian-lie-biao-zhong-huo-de-zui-jia-jie-guo",
+        "project-articles/zai-tai-ji-shang-shi-xian-ufs-ri-zhi-gong-neng",
+        "project-articles/dui-freebsd-zhong-ipsec-gong-neng-de-du-li-yan-zheng",
+        "project-articles/nanobsd-jian-jie",
+        "project-articles/ldap-shen-fen-yan-zheng",
+        "project-articles/freebsd-zhong-de-linux-fang-zhen",
+        "project-articles/jiu-gongcheng",
+        "project-articles/jing-xiang-freebsd",
+        "project-articles/ke-cha-ba-ren-zheng-mo-kuai-pam",
+        "project-articles/port-dao-shi-zhi-nan",
+        "project-articles/bsd-zhong-de-shi-yong-rc.d-jiao-ben-bian-cheng",
+        "project-articles/wen-ti-bao-gao-chu-li-zhi-nan",
+        "project-articles/zai-mei-you-yuan-cheng-kong-zhi-tai-de-qing-kuang-xia-yuan-cheng-an-zhuang-freebsd-cao-zuo-xi-tong",
+        "project-articles/chuan-xing-he-uart-jiao-cheng",
+        "project-articles/vinum-juan-guan-li-qi",
+        "project-articles/shi-yong-freebsd-yuan-dai-ma-shu-zhong-de-yu-yan-fu-wu-qi-jin-xing-kai-fa",
+        "project-articles/ipsec-vpn",
+        "project-articles/wei-shen-me-yao-wei-kai-yuan-xiang-mu-xuan-yong-lei-bsd-xu-ke-zheng",
+        "project-articles/bian-xie-geom-class",
+        "project-articles/bian-xie-freebsd-wen-ti-bao-gao",
+        "project-articles/x86-hui-bian-yu-yan",
+        "project-articles/gou-jian-ni-zi-ji-de-jiu-ban-freebsd-geng-xin-fu-wu-qi"
+      ]
+    }
+  ],
+  "title": "FreeBSD 项目文章",
+  "home": "@/project-articles/_index.md"
+}
