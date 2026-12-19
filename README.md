@@ -9,26 +9,25 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 
 ## 与主题的关系
 
-站点外壳（模板、样式、搜索、转换器）来自子模块 `themes/zola-vitepress-theme`，该仓库不包含任何 FreeBSD 专属内容。凡是站点自己的信息——标题、描述、导航、社交链接、站点图标、统计代码与首页正文——都写在根目录的 `theme.toml` 里，由主题的多文档构建器（`gitbook2zola build --config`）读取，最终生成为 `demo/zola.toml` 的 `[extra]`。
+站点外壳（模板、样式、搜索、转换器）来自子模块 `themes/zola-vitepress-theme`，该仓库不包含任何 FreeBSD 专属内容。凡是站点自己的信息——标题、描述、导航、社交链接、站点图标、统计代码与首页正文——都写在根目录的 `site.toml`（项目配置）里，由主题的多文档构建器（`gitbook2zola build --config`）读取，最终生成为 `demo/zola.toml` 的 `[extra]`。
 
-换主题或换部署壳时，只需要改 `theme.toml` 与 `docs.json`，不需要改主题仓库。
+项目配置与主题配置分离：主题的模板默认值与全部主题选项在主题仓库的 `theme.toml`，本项目的 `site.toml` 顶层只写站点身份与构建输入，主题选项的覆盖写在 `[extra]` 表里（当前只有 `site_title`、`logo`、`favicon`、`pagefind = true` 与站点自己的 `not_found`；其余继承主题默认值）。换主题或换部署壳时，只需要改 `site.toml` 与 `docs.json`，不需要改主题仓库。
 
 ## 目录
 
 | 路径 | 作用 |
 | ---- | ---- |
 | `docs.json` | 参与聚合的文档清单（`slug`、目录、标题、仓库、静态资源模式） |
-| `theme.toml` | 站点级主题配置：标题、描述、导航、社交链接、站点图标、统计与首页正文 |
+| `site.toml` | 项目配置：站点身份、导航、社交链接、统计与首页正文；主题选项覆盖写在 `[extra]` |
 | `sources/<dir>/` | 各文档仓库的源码，全部登记为 git 子模块 |
-| `themes/zola-vitepress-theme/` | 主题子模块：转换器、Zola 模板、Sass 与 Pagefind 搜索 |
+| `themes/zola-vitepress-theme/` | 主题子模块：转换器、Zola 模板、Sass、Pagefind 搜索与统一的安装/构建脚本 |
 | `static/` | 站点品牌资源（`logo.svg`、`favicon.ico`），构建时复制进生成站点的 `static/` |
 | 主题的 `gitbook2zola` | 按 `docs.json` 逐本调用主题的转换器，合并内容并生成 `demo/`；本仓库不再有自己的构建脚本 |
-| `bin/` 其余脚本 | `install-zola.sh`、`install-pagefind.sh` 与 `vercel-build.sh`，只依赖 Zola 与 Pagefind 独立二进制 |
 | `pages/` | GitHub Pages 的跳转页（根路径与 404 深链接） |
-| `vercel.json` | Vercel 构建配置：自备 Zola 0.23.6 musl 二进制，输出 `demo/public` |
+| `vercel.json` | Vercel 构建配置：调用主题的 `scripts/install-zola.sh`、`scripts/install-pagefind.sh` 与 `scripts/build-site.sh`，输出 `demo/public` |
 | `demo/` | 生成的 Zola 站点源码，由工作流重建并推送到 `zola-site` 分支 |
 
-统计配置（Google Analytics 的加载脚本与配置 ID）只存在于 `theme.toml`，本文档与其他仓库不再重复记录具体值。
+统计配置（Google Analytics 的加载脚本与配置 ID）只存在于 `site.toml`，本文档与其他仓库不再重复记录具体值。
 
 ## 收录的文档
 
@@ -74,7 +73,7 @@ cargo run --release --manifest-path themes/zola-vitepress-theme/tools/Cargo.toml
   --config docs.json --sources sources --output demo \
   --base-url https://doc.bsdcn.org \
   --theme-path themes/zola-vitepress-theme \
-  --site-config theme.toml
+  --site-config site.toml
 cd demo
 sh build.sh
 ```
@@ -85,11 +84,11 @@ sh build.sh
 
 ### `sync_deploy.yml` —— 同步文档并重新生成站点
 
-- **触发**：影响站点生成的改动（`.gitmodules`、`docs.json`、`theme.toml`、`vercel.json`、`bin/`、`static/`、`sources/`、`themes/`）、每 30 分钟的定时任务，以及手动 `workflow_dispatch`。
+- **触发**：影响站点生成的改动（`.gitmodules`、`docs.json`、`site.toml`、`vercel.json`、`static/`、`sources/`、`themes/`）、每 30 分钟的定时任务，以及手动 `workflow_dispatch`。
 - **同步作业**（`sync`）：逐个子模块 `fetch` 后按 `.gitmodules` 配置的跟踪分支强制检出；只把发生变动的子模块指针提交并以 `github-actions[bot]` 推送到 `main`，没有变动就不产生提交。`main` 始终记录实际参与构建的主题与文档提交。
 - **构建作业**（`build`）：检出同步作业输出的提交（非 `main` 的手动触发回退到 `github.sha`），直接使用其中已提交的子模块指针，用主题的 Rust 构建器生成 `demo/`；`zola check` 与 `sh build.sh` 通过后删除主题符号链接并上传站点源码（不含 `public/`）。该作业不持有写入凭据。构建作业在每次触发时都无条件执行，因此上次构建失败后，下一次定时运行即使没有新的子模块变动也会重试。
-- **发布作业**（`publish`）：独立作业，只下载制品并把 `demo/`、`bin/`、`vercel.json` 强推到 `zola-site` 分支；令牌只在最后一次 `git push` 出现。主题以子模块 gitlink 记录在部署分支的 `demo/themes/zola-vitepress-theme`，不再复制主题文件。部署分支每次用单个提交覆盖，提交说明记录本次使用的主仓库、主题与各文档提交号；生成的树与当前部署分支一致时，若上次 Vercel 部署为 `success` 则跳过推送，若为 `failure`/`error` 则用相同树重推一个新提交以触发重试。
-- **发布**：Vercel 的生产分支是 `zola-site`。`bin/install-zola.sh` 下载 Zola 0.23.6 的 musl 二进制（校验 sha256），`bin/vercel-build.sh` 执行 `zola build`、复制 `/feed.rss` 别名并用 Pagefind 1.6.0 建索引——构建阶段不安装 Bun、Node.js 或 Python。Vercel 检出时会初始化部署分支里的主题子模块，并检出到 gitlink 指定的提交。
+- **发布作业**（`publish`）：独立作业，只下载制品并把 `demo/` 与 `vercel.json` 强推到 `zola-site` 分支；令牌只在最后一次 `git push` 出现。主题以子模块 gitlink 记录在部署分支的 `demo/themes/zola-vitepress-theme`，不再复制主题文件。部署分支每次用单个提交覆盖，提交说明记录本次使用的主仓库、主题与各文档提交号；生成的树与当前部署分支一致时，若上次 Vercel 部署为 `success` 则跳过推送，若为 `failure`/`error` 则用相同树重推一个新提交以触发重试。
+- **发布**：Vercel 的生产分支是 `zola-site`。`vercel.json` 的安装命令调用主题子模块的 `scripts/install-zola.sh`（Zola 0.23.6 musl，校验 sha256）与 `scripts/install-pagefind.sh`（Pagefind 1.6.0 扩展版），构建命令调用 `scripts/build-site.sh` 执行 `zola build`、复制 `/feed.rss` 别名并用 Pagefind 建索引——构建阶段不安装 Bun、Node.js 或 Python。Vercel 检出时会初始化部署分支里的主题子模块，并检出到 gitlink 指定的提交。
 - **非 `main` 的手动触发**：跳过同步作业，按所选 ref 已提交的子模块指针只跑构建作业，不发布；并发组按分支区分。
 
 ### `pages.yml` —— GitHub Pages 跳转

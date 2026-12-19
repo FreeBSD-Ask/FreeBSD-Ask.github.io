@@ -7,9 +7,8 @@ on:
       # 站点生成与部署的全部输入。
       - .gitmodules
       - docs.json
-      - theme.toml
+      - site.toml
       - vercel.json
-      - bin/**
       - static/**
       - sources/**
       - themes/**
@@ -20,7 +19,8 @@ on:
   workflow_dispatch:
 
 # 发布由 Vercel 的 Git 集成完成：生产分支是 zola-site，Vercel 按该分支上的
-# vercel.json 只用 musl 版 Zola 与 Pagefind 构建 demo/，不安装 Bun/Node.js。
+# vercel.json 调用主题子模块里的安装与构建脚本，只用 musl 版 Zola 与 Pagefind
+# 构建 demo/，不安装 Bun/Node.js。
 # 本工作流先把主题与全部文档的指针提交到 main，再基于该提交重新生成 demo/，
 # 校验通过后发布到 zola-site 分支；main 只保留书稿、配置与子模块指针。
 # 聚合站约 1.1 GB，超过 GitHub Pages 的 1 GB 上限，因此不使用 Pages。
@@ -201,15 +201,13 @@ jobs:
         with:
           toolchain: 1.100.1
       - name: Install Pagefind
-        run: bash bin/install-pagefind.sh
+        run: bash themes/zola-vitepress-theme/scripts/install-pagefind.sh
       - name: Build the multi-document site
         env:
           BASE_URL: https://doc.bsdcn.org
         run: |
           # The builder is the Rust binary that ships with the theme; this
-          # workflow installs no Node, Bun or Python. The per-page inline font
-          # subset is off until the Rust subsetter lands, so the pages keep
-          # the subset preloads.
+          # workflow installs no Node, Bun or Python.
           cargo run --release \
             --manifest-path themes/zola-vitepress-theme/tools/Cargo.toml \
             -p gitbook2zola -- build \
@@ -218,9 +216,8 @@ jobs:
             --output demo \
             --base-url "$BASE_URL" \
             --theme-path themes/zola-vitepress-theme \
-            --site-config theme.toml \
-            --site-assets static \
-            --no-critical-fonts
+            --site-config site.toml \
+            --site-assets static
       - name: Check internal links
         working-directory: demo
         run: zola check --skip-external-links
@@ -296,15 +293,13 @@ jobs:
           set -euo pipefail
           remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
-          # 部署分支只放站点源码、构建脚本与 vercel.json。单提交覆盖，避免
+          # 部署分支只放站点源码与 vercel.json。单提交覆盖，避免
           # 470 MB 的历史让仓库膨胀；回滚走 Vercel 的 Deployments 列表。
           publish="$RUNNER_TEMP/publish"
           rm -rf "$publish"
-          mkdir -p "$publish/bin"
           cp -r demo "$publish/demo"
           rm -rf "$publish/demo/public" "$publish/demo/.build" "$publish/demo/themes"
           mkdir -p "$publish/demo/themes"
-          cp bin/install-zola.sh bin/install-pagefind.sh bin/vercel-build.sh "$publish/bin/"
           cp vercel.json "$publish/vercel.json"
 
           # 主题在部署分支里登记为子模块：检出到与本次构建相同的提交，

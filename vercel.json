@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "bash bin/install-zola.sh",
-  "buildCommand": "bash bin/vercel-build.sh",
+  "installCommand": "INSTALL_DIR=\"$PWD/.local/bin\" bash demo/themes/zola-vitepress-theme/scripts/install-zola.sh && INSTALL_DIR=\"$PWD/.local/bin\" bash demo/themes/zola-vitepress-theme/scripts/install-pagefind.sh",
+  "buildCommand": "PATH=\"$PWD/.local/bin:$PATH\" sh demo/themes/zola-vitepress-theme/scripts/build-site.sh demo",
   "outputDirectory": "demo/public",
   "cleanUrls": false,
   "trailingSlash": true,
@@ -57,30 +57,21 @@
     },
     {
       "source": "/main.css",
+      "has": [{ "type": "query", "key": "h" }],
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },
     {
-      "source": "/css/fonts.css",
+      "source": "/css/(.*)",
+      "has": [{ "type": "query", "key": "h" }],
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },
     {
-      "source": "/js/theme.js",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
-    },
-    {
-      "source": "/js/search.js",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
-    },
-    {
-      "source": "/js/medium-zoom.min.js",
+      "source": "/js/(.*)",
+      "has": [{ "type": "query", "key": "h" }],
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]

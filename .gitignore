@@ -4,8 +4,8 @@
 
 ### Linux ###
 *~
-# demo/ 是 bin/build.ts 的生成目录（content、static、zola.toml 全部由
-# docs.json 与 theme.toml 推导）。它从不入库：入库后每本书的每一次改动都
+# demo/ 是 gitbook2zola 的生成目录（content、static、zola.toml 全部由
+# docs.json、site.toml 与主题推导）。它从不入库：入库后每本书的每一次改动都
 # 会以几千个生成文件的形式出现在 diff 里，且与源书稿产生两份真相。
 demo/
 /zola
