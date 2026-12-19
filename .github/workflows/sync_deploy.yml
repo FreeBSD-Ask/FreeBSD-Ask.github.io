@@ -297,6 +297,7 @@ jobs:
           # 470 MB 的历史让仓库膨胀；回滚走 Vercel 的 Deployments 列表。
           publish="$RUNNER_TEMP/publish"
           rm -rf "$publish"
+          mkdir -p "$publish"
           cp -r demo "$publish/demo"
           rm -rf "$publish/demo/public" "$publish/demo/.build" "$publish/demo/themes"
           mkdir -p "$publish/demo/themes"
