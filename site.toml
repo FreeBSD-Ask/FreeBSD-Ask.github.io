@@ -2,13 +2,16 @@
 #
 # 与主题配置文件分离：主题的模板默认值在 themes/zola-vitepress-theme/theme.toml，
 # 本文件只保存 FreeBSD 中文社区自己的项目值。顶层写站点身份与构建输入；
-# 主题选项的覆盖写在文件末尾的 [extra] 表里，未写出的主题选项不会写进生成的
-# demo/zola.toml，由 Zola 递归合并主题 theme.toml 的默认值。
+# 主题选项的覆盖写在文件末尾的 [extra] 表里，[extra] 的键由构建器通用透传到
+# 生成站点的 [extra]（含嵌套表与主题以后新增的选项），未写出的键由 Zola 递归
+# 合并主题 theme.toml 的默认值。需要的 Zola 顶层设置覆盖可在可选的 [zola] 表里写
+# （minify_html、feed_limit、markdown.highlighting 等，按白名单校验）。
 #
-# 构建器把本文件写成生成站点 demo/zola.toml 的 [extra]。docs.json 里 27 篇文档的
-# group 字段生成顶栏第二行的图书分类导航（包括 FreeBSD 从入门到跑路、FreeBSD
-# 期刊、FreeBSD 文档、文章与书籍、DragonFlyBSD/OpenBSD 文档、NetBSD 文档），
-# 首页不再重复列举书目。
+# 站点品牌资源目录 static/ 由构建器的 --site-assets 整目录安全复制到生成站点
+# static/ 根；图标文件名由本文件 [extra] 的 logo/favicon 显式指定，构建器不猜。
+# docs.json 里 27 篇文档的 group 字段生成顶栏第二行的图书分类导航（包括 FreeBSD
+# 从入门到跑路、FreeBSD 期刊、FreeBSD 文档、文章与书籍、DragonFlyBSD/OpenBSD
+# 文档、NetBSD 文档），首页不再重复列举书目。
 
 title = "FreeBSD 中文文档"
 description = "FreeBSD 中文社区文档团队维护的文档"

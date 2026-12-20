@@ -11,7 +11,7 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 
 站点外壳（模板、样式、搜索、转换器）来自子模块 `themes/zola-vitepress-theme`，该仓库不包含任何 FreeBSD 专属内容。凡是站点自己的信息——标题、描述、导航、社交链接、站点图标、统计代码与首页正文——都写在根目录的 `site.toml`（项目配置）里，由主题的多文档构建器（`gitbook2zola build --config`）读取，最终生成为 `demo/zola.toml` 的 `[extra]`。
 
-项目配置与主题配置分离：主题的模板默认值与全部主题选项在主题仓库的 `theme.toml`，本项目的 `site.toml` 顶层只写站点身份与构建输入，主题选项的覆盖写在 `[extra]` 表里（当前只有 `site_title`、`logo`、`favicon`、`pagefind = true` 与站点自己的 `not_found`；其余继承主题默认值）。换主题或换部署壳时，只需要改 `site.toml` 与 `docs.json`，不需要改主题仓库。
+项目配置与主题配置分离：主题的模板默认值与全部主题选项在主题仓库的 `theme.toml`，本项目的 `site.toml` 顶层只写站点身份与构建输入，主题选项的覆盖写在 `[extra]` 表里（当前只有 `site_title`、`logo`、`favicon`、`pagefind = true` 与站点自己的 `not_found`；其余继承主题默认值）。`[extra]` 是通用透传表：以后主题新增的选项、`i18n`、`language_names`、`font_preload` 等嵌套表都可以直接写在这里，不需要改转换器；需要覆盖 Zola 顶层设置（`minify_html`、`feed_limit`、`markdown.highlighting` 等）时在 `site.toml` 增加可选的 `[zola]` 表。站点品牌文件放在 `static/`，由 `--site-assets static` 整目录安全复制到生成站点的 `static/` 根（拒绝符号链接与越界路径），图标名由 `[extra]` 的 `logo`/`favicon` 显式指定。换主题或换部署壳时，只需要改 `site.toml` 与 `docs.json`，不需要改主题仓库。
 
 ## 目录
 
@@ -21,7 +21,7 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 | `site.toml` | 项目配置：站点身份、导航、社交链接、统计与首页正文；主题选项覆盖写在 `[extra]` |
 | `sources/<dir>/` | 各文档仓库的源码，全部登记为 git 子模块 |
 | `themes/zola-vitepress-theme/` | 主题子模块：转换器、Zola 模板、Sass、Pagefind 搜索与统一的安装/构建脚本 |
-| `static/` | 站点品牌资源（`logo.svg`、`favicon.ico`），构建时复制进生成站点的 `static/` |
+| `static/` | 站点品牌资源（`logo.svg`、`favicon.ico`）；`--site-assets` 整目录复制进生成站点的 `static/` 根 |
 | 主题的 `gitbook2zola` | 按 `docs.json` 逐本调用主题的转换器，合并内容并生成 `demo/`；本仓库不再有自己的构建脚本 |
 | `pages/` | GitHub Pages 的跳转页（根路径与 404 深链接） |
 | `vercel.json` | Vercel 构建配置：调用主题的 `scripts/install-zola.sh`、`scripts/install-pagefind.sh` 与 `scripts/build-site.sh`，输出 `demo/public` |
@@ -73,7 +73,8 @@ cargo run --release --manifest-path themes/zola-vitepress-theme/tools/Cargo.toml
   --config docs.json --sources sources --output demo \
   --base-url https://doc.bsdcn.org \
   --theme-path themes/zola-vitepress-theme \
-  --site-config site.toml
+  --site-config site.toml \
+  --site-assets static
 cd demo
 sh build.sh
 ```
