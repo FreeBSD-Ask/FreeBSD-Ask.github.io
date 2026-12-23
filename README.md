@@ -15,7 +15,7 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 # .github/workflows/sync_deploy.yml
 jobs:
   deploy:
-    uses: FreeBSD-Ask/zola-vitepress-theme/.github/workflows/deploy-multidoc.yml@v1
+    uses: FreeBSD-Ask/zola-vitepress-theme/.github/workflows/deploy-multidoc.yml@ec4d4e828b70b2b91a85d5f1263b90237e647201 # v1.0.3
     with:
       base-url: https://doc.bsdcn.org
       site-config: site.toml
@@ -29,6 +29,29 @@ jobs:
 3. **发布**：独立作业，把 `demo/` 与 `vercel.json` 强推到 `zola-site`；主题以子模块 gitlink 记录在部署分支，Vercel 检出时自动初始化。生成的树与部署分支一致时，上次 Vercel 为 `success` 则跳过，为 `failure`/`error` 则重推同树新提交以重试。
 
 构建与发布阶段都不安装 Node、Bun、Python；Zola、Pagefind 与转换器都是主题仓库校验过 SHA-256 的固定版本二进制。
+
+### 固定工作流版本
+
+`uses:` 固定到主题仓库 `v1.0.3` 的完整提交 SHA `ec4d4e828b70b2b91a85d5f1263b90237e647201`，行尾注释记录对应版本。原因有两点：
+
+- 可复用工作流是外部代码，标签（包括 `v1` 与 `v1.x.y`）在服务端都可以被移动；只有 40 位提交 SHA 与实际执行的工作流文件一一对应，可以避免标签被移动或误指带来的供应链风险。
+- GitHub 代码扫描的 `actions/unpinned-tag` 规则只接受完整提交 SHA，写成 `@v1` 会持续产生告警。
+
+固定的 SHA 约束的是可复用工作流文件本身（触发条件、权限、同步/构建/发布步骤及其引用的 Action）；站点实际使用的主题代码来自 `themes/zola-vitepress-theme` 子模块，仍由同步作业按 `.gitmodules` 的 `branch = main` 每 30 分钟跟随上游 `main`。因此主题模板、样式与构建脚本的更新随子模块同步生效，不需要为日常发版修改 SHA；只有新版本改动了可复用工作流本身（步骤、权限、输入）或需要采用其中的修复时，才按下面的步骤升级。
+
+升级步骤：
+
+1. 在主题仓库的 Releases 页面或 `CHANGELOG.md` 选定目标版本 `vX.Y.Z`。
+2. 解析并核对发布标签对应的完整提交 SHA（`gh api` 的 `commits/<ref>` 会把标签解析为提交，对轻量标签与附注标签都适用）：
+
+   ```sh
+   gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/v1.0.3 --jq .sha
+   # ec4d4e828b70b2b91a85d5f1263b90237e647201
+   ```
+
+   把 `v1.0.3` 换成目标版本，确认输出与主题仓库 Tags 页面一致；也可以用 `git ls-remote https://github.com/FreeBSD-Ask/zola-vitepress-theme.git refs/tags/<版本>` 复核。
+3. 修改 `.github/workflows/sync_deploy.yml` 中 `uses:` 的 40 位 SHA 与行尾 `# vX.Y.Z` 注释，提交并推送。
+4. 在 Actions 手动运行一次“同步文档并重新生成站点”（`workflow_dispatch`）确认构建与发布通过；推送后代码扫描会重新分析，告警随之关闭。
 
 ## 添加一本书
 
