@@ -4,7 +4,7 @@
   "installCommand": "INSTALL_DIR=\"$PWD/.local/bin\" bash demo/themes/zola-vitepress-theme/scripts/install-zola.sh && INSTALL_DIR=\"$PWD/.local/bin\" bash demo/themes/zola-vitepress-theme/scripts/install-pagefind.sh",
   "buildCommand": "PATH=\"$PWD/.local/bin:$PATH\" sh demo/themes/zola-vitepress-theme/scripts/build-site.sh demo",
   "outputDirectory": "demo/public",
-  "cleanUrls": false,
+  "cleanUrls": true,
   "trailingSlash": true,
   "headers": [
     {
