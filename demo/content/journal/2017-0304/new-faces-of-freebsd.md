@@ -1,0 +1,64 @@
++++
+title = "FreeBSD 新面孔"
+template = "page.html"
+weight = 510
+date = 2026-12-20T02:21:25+08:00
+[extra]
+edit_link = "https://github.com/FreeBSD-Ask/freebsd-journal-cn/edit/main/2017-0304/new-faces-of-freebsd.md"
+nav_key = "journal/2017-0304/new-faces-of-freebsd.md"
+edit_path = "2017-0304/new-faces-of-freebsd.md"
+updated = "2026-12-20T02:21:25+08:00"
+prev = { title = "SVN 动态", path = "@/journal/2017-0304/svn-update.md" }
+next = { title = "活动日历", path = "@/journal/2017-0304/events-calendar.md" }
+font_preload = [5, 6, 8, 9, 12, 13, 27, 28, 29, 30, 257]
+critical_text = "FreeBSD 新面孔\nFreeBSD 新面孔 原文：New Faces of FreeBSD 作者： Dru Lavigne 本专栏旨在聚焦近期获得提交权限的贡献者，并向 FreeBSD 社区介绍他们。本月聚焦的是 Johannes Dieterich 和 Mahdi Mokhtari，他们分别于 1 月和 2 月成为 Ports 提交者。 Johannes Dieterich 请介绍一下你自己、背景和兴趣。 Johannes： 我是科班出身的计算化学家。我们这个领域为高性能计算（HPC）装置开发模拟代码，以研究化学过程。这些过程涉及的物理规律决定了适用何种理论层级——从牛顿力学到不同层次的量子力学方法皆有可能。我个人的研究课题之一是为化学优化问题开发全局优化技术。目前我在普林斯顿大学任研究员。方法开发始终是我的热爱，高效的实现则让我着迷。不写代码或不写作的时候，你会在肌肉车里或者在美国的户外探险中找到我。 你最早是怎么了解到 FreeBSD 的？FreeBSD 哪点吸引你？ Johannes： 大学期间我靠做系统管理员（SuSE 和 Debian）赚钱。我对这些系统有些失望，想知道是否有更适合我个人电脑的替代品，于是接触到了 FreeBSD。我最终从零售商那里订购了一张 FreeBSD 6.1 CD，并买了 Greg Lehey 的《The Complete FreeBSD》和 Dru Lavigne\nFreeBSD 新面孔\nJohannes Dieterich\n请介绍一下你自己、背景和兴趣。\n你最早是怎么了解到 FreeBSD 的？FreeBSD 哪点吸引你？\n你是怎么成为提交者的？\n加入 FreeBSD 项目以来你的体验如何？对想成为 FreeBSD 提交者的读者有什么建议？\nMahdi Mokhtari\n请介绍一下你自己、背景和兴趣。\n你最早是怎么了解到 FreeBSD 的？FreeBSD 哪点吸引你？\n你是怎么成为提交者的？\n加入 FreeBSD 项目以来你的体验如何？对想成为 FreeBSD 提交者的读者有什么建议？\nFreeBSD 期刊\n编辑日志\n目录\n基金会来信\n活动日历\n读者来信：痛苦的抉择\n用 Sylve 整合家庭实验室\n使用 FreeBSD 计算资源开展云运维\n用户空间中的 USB\n在 FreeBSD 上进行可审计的凭证泄露检查，无需发送完整密码\nEuroBSDCon 参会报告\n基金会来信\n活动日历\n使用 CHERI 调试\nFreeBSD 上的现代 Java\n来吧，友好的 SBOM\nFreeBSD WiFi 开发第三部分：调试\n打包、CloudInit，以及重温“好的、坏的和丑陋的”\n读者来信\n基金会来信"
++++
+# FreeBSD 新面孔 {#freebsd-新面孔}
+
+- 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2017/04/New-Faces-of-FreeBSD.pdf)
+- 作者：**Dru Lavigne**
+
+本专栏旨在聚焦近期获得提交权限的贡献者，并向 FreeBSD 社区介绍他们。本月聚焦的是 Johannes Dieterich 和 Mahdi Mokhtari，他们分别于 1 月和 2 月成为 Ports 提交者。
+
+## Johannes Dieterich {#johannes-dieterich}
+
+### 请介绍一下你自己、背景和兴趣。 {#请介绍一下你自己、背景和兴趣。}
+
+**Johannes：** 我是科班出身的计算化学家。我们这个领域为高性能计算（HPC）装置开发模拟代码，以研究化学过程。这些过程涉及的物理规律决定了适用何种理论层级——从牛顿力学到不同层次的量子力学方法皆有可能。我个人的研究课题之一是为化学优化问题开发全局优化技术。目前我在普林斯顿大学任研究员。方法开发始终是我的热爱，高效的实现则让我着迷。不写代码或不写作的时候，你会在肌肉车里或者在美国的户外探险中找到我。
+
+### 你最早是怎么了解到 FreeBSD 的？FreeBSD 哪点吸引你？ {#你最早是怎么了解到-freebsd-的-freebsd-哪点吸引你}
+
+**Johannes：** 大学期间我靠做系统管理员（SuSE 和 Debian）赚钱。我对这些系统有些失望，想知道是否有更适合我个人电脑的替代品，于是接触到了 FreeBSD。我最终从零售商那里订购了一张 FreeBSD 6.1 CD，并买了 Greg Lehey 的《The Complete FreeBSD》和 Dru Lavigne 的《BSD Hacks》，这两本书都极为出色。经过一段曲折的学习，期间大量 Ports 需要重新编译，X11 也频频崩坏，之后 FreeBSD 成了我的主力系统。FreeBSD 过去和现在用起来都很透明顺畅，对开发者非常友好，并自带庞大的 Ports 树。《FreeBSD 手册》对初学者而言是绝佳资源，我也发现社区非常友善且专业。
+
+### 你是怎么成为提交者的？ {#你是怎么成为提交者的}
+
+**Johannes：** 我来自 HPC 领域，而 GPU 加速在几年间一直是最重要的话题之一。在这方面，FreeBSD 仍远远落后于竞争对手。这个问题的影响超出了 FreeBSD 作为 HPC 系统这一用途（这几乎不太可能），还波及把它用作 HPC 开发平台，甚至只是启用主流加速应用。我参与了一些试图改善这一状况的工作，尤其是针对 AMD GPU 的部分，原以为修几个 Port 就能了事。当然，最终工作量比预想大得多，且仍在推进。不过我有幸结识并与一群杰出的人合作，学到了很多。这让我获得了提交权限，也激励我更进一步。我的目标是尽自己的一份力，确保 FreeBSD 仍是最佳的（HPC）开发系统，正如 2006 年我安装 6.1-RELEASE 时那样。
+
+> “选一个你在意、认为尚有不足的 FreeBSD 领域，去改进它。要做的事很多，时间却很少。不要羞于求助。”
+> ——JOHANNES
+
+### 加入 FreeBSD 项目以来你的体验如何？对想成为 FreeBSD 提交者的读者有什么建议？ {#加入-freebsd-项目以来你的体验如何-对想成为-freebsd-提交者的读者有什么建议}
+
+**Johannes：** 我的体验确实非常好。我发现开发者无论私下交流、闭门讨论还是面对面，都很专业。迎接我的种种积极反馈令我受宠若惊。我资历很浅，读者对我的建议要有所保留地看待：我会说，选一个你在意、认为尚有不足的 FreeBSD 领域，去改进它。要做的事很多，时间却很少。不要羞于求助。
+
+## Mahdi Mokhtari {#mahdi-mokhtari}
+
+### 请介绍一下你自己、背景和兴趣。 {#请介绍一下你自己、背景和兴趣。-1}
+
+**Mahdi：** 我是 Mahdi Mokhtari，朋友们叫我 MMokhi。我在高中的一门机器人课上开始接触编程，学了 C；大约半年后，我开始同时学 C++。之后我被 GNU/Linux 吸引，紧接着就对在 FreeBSD 上开发产生了兴趣。
+
+### 你最早是怎么了解到 FreeBSD 的？FreeBSD 哪点吸引你？ {#你最早是怎么了解到-freebsd-的-freebsd-哪点吸引你-1}
+
+**Mahdi：** 与许多人不同——我大概是在场最年轻的人（甚至比 Beastie 还年轻）——我不是经历过 20 世纪 90 年代的老派 Unix 人。我在做兼职研发开发者时，从一位同事那里听说了 BSD。当时是在拿 FreeBSD 和 Linux 作比较，我因此更加好奇。我开始搜索并向更多人请教，发现了 FreeBSD 那个乐于助人的社区——起初是在 IRC 上。我开始问许许多多的问题，从简单的使用技巧，到内核 pf 模块上 mbuf 的特定宏的功能。IRC 上的人一一作答，我觉得自己需要换掉笔记本上的操作系统。
+
+### 你是怎么成为提交者的？ {#你是怎么成为提交者的-1}
+
+**Mahdi：** 我先说说自己是怎么成为贡献者的。在我与这个操作系统及其周边社区结缘之后，我想成为其中一员。除了使用它，我还想开发它！于是我问其他提交者该怎么做。当时看来像是套话，但现在我完全理解我得到的回答：“做你喜欢做、也需要做的事，过一段时间就会有人联系你加入。”那之后，我用学到的概念做实验，尝试把 Linux 应用移植到 FreeBSD，定制内核并为它写模块。有一天，我在为 FreeBSD 移植 MySQL 5.7。我掌握了足够的 C/C++/CMake/MySQL 知识，能看懂并按需修改代码，做这个 Port 纯粹出于好奇。我也在 Ports 邮件列表上看到了对这个 Port 的需求，于是提交了一个 PR（<https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=204607>）。在 brnrd@ 的帮助下，我成功完成了第一个 Port 并接下了维护权。这是我的起点。此后我学得更多，专注于自己热爱的方向，试着为项目出力：无论是自己所谓的专长，还是自己想学的东西。是的，这个乌托邦真的存在！大约两年后，我仍然享受着“帮助 -> 学习 -> 帮助”的循环。feld@ 联系了我，问我是否愿意学些别的东西并直接提交自己的改动。我热情地回答：“好耶。”
+
+### 加入 FreeBSD 项目以来你的体验如何？对想成为 FreeBSD 提交者的读者有什么建议？ {#加入-freebsd-项目以来你的体验如何-对想成为-freebsd-提交者的读者有什么建议-1}
+
+**Mahdi：** 从我问出第一个问题起，体验就一直很棒。大多数时候，大家都愿意在 PR 上帮你。记住，他们都有本职工作，有时需要稍作等待。如果你想学习，FreeBSD 是绝佳去处。对感兴趣的读者，我想说：继续做你热爱的事，它会让你和他人都受益。需要的只是时间、耐心和兴趣。请相信大家会欣赏你的工作，总有一天你会被“惩罚”获得那个提交权限。
+
+---
+
+**DRU LAVIGNE** 是 FreeBSD 项目的文档提交者，BSD 认证小组主席。

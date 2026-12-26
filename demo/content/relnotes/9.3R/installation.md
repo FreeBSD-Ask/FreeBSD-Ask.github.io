@@ -1,0 +1,86 @@
++++
+title = "FreeBSD 9.3-RELEASE 安装说明"
+template = "page.html"
+weight = 254
+date = 2026-12-17T11:16:43+08:00
+[extra]
+edit_link = "https://github.com/FreeBSD-Ask/FreeBSD-relnotes-CN/edit/main/9.3R/installation.md"
+nav_key = "relnotes/9.3R/installation.md"
+edit_path = "9.3R/installation.md"
+updated = "2026-12-17T11:16:43+08:00"
+prev = { title = "FreeBSD 9.3-RELEASE 发行公告", path = "@/relnotes/9.3R/announce.md" }
+next = { title = "FreeBSD 9.3-RELEASE 硬件兼容列表", path = "@/relnotes/9.3R/hardware.md" }
+font_preload = [5, 6, 7, 9, 13, 27, 28, 29, 30, 257]
+critical_text = "FreeBSD 9.3-RELEASE 安装说明\nFreeBSD 9.3 RELEASE 安装说明 摘要 本文简要说明如何安装 FreeBSD 9.3 RELEASE，以及如何升级运行旧版本的系统。 安装 FreeBSD FreeBSD 手册的安装 FreeBSD章节提供了关于安装程序本身的更详细信息，包括带截图的引导式演练。 升级 FreeBSD 如果要从旧版 FreeBSD 升级，请仔细阅读发行说明中的升级部分，注意其中的不兼容之处。 从源码升级 基于源代码的更新步骤请参阅“同步源代码”和“重新构建 world”。 使用 SVN 时请使用 分支，后续的安全公告或勘误通知都将应用在该分支上。 使用 FreeBSD Update 升级 freebsd update(8) 工具支持二进制升级运行旧版 FreeBSD 的 i386 和 amd64 系统。运行 、 、 或 的系统可按如下步骤升级： 首先，确保当前系统是最新的；最近对 freebsd update(8) 做了一项更改（勘误通知 FreeBSD EN 12:01.freebsd update），升级到 FreeBSD 9.3 RELEASE 需要这项更改。 现在，freebsd update(8) 工具可以获取属于 9.3 RELEASE 的文件。在此过程中，freebsd update(8) 会请求协助合并配置文件。 由于 FreeBSD 在发行介质上的打包方式发生变化，\nFreeBSD 9.3-RELEASE 安装说明\n摘要\n安装 FreeBSD\n升级 FreeBSD\n从源码升级\n使用 FreeBSD Update 升级\nfreebsd-update fetch\nfreebsd-update install\nfreebsd-update upgrade -r 9.3-RELEASE\nfreebsd-update install\nshutdown -r now\nfreebsd-update install\nfreebsd-update install\nshutdown -r now\nFreeBSD 发行说明\n编辑日志\n目录\nFreeBSD 15.2-RELEASE 发行说明\nFreeBSD 15.2-RELEASE 发行公告\nFreeBSD 15.2-RELEASE 升级说明\nFreeBSD 15.2-RELEASE 硬件兼容列表\nFreeBSD 15.2-RELEASE 自述文件\nFreeBSD 15.2-RELEASE 勘误\nFreeBSD 15.2-RELEASE 签名校验文件\nFreeBSD 15.2-RELEASE 发布计划\nFreeBSD 15.2-RELEASE EC2 修补版 AMI\nFreeBSD 15.2-RELEASE EC2 AMI\nFreeBSD 15.1-RELEASE 发行说明\nFreeBSD 15.1-RELEASE 发行公告\nFreeBSD 15.1-RELEASE 升级说明\nFreeBSD 15.1-RELEASE 硬件兼容列表\nFreeBSD 15.1-RELEASE 自述文件\nFreeBSD 15.1-RELEASE 勘误\nFreeBSD 15.1-RELEASE 签名校验文件"
++++
+# FreeBSD 9.3-RELEASE 安装说明 {#freebsd-9-3-release-安装说明}
+
+## 摘要 {#摘要}
+
+本文简要说明如何安装 FreeBSD 9.3-RELEASE，以及如何升级运行旧版本的系统。
+
+## 安装 FreeBSD {#安装-freebsd}
+
+FreeBSD 手册的[安装 FreeBSD](https://docs.freebsd.org/en/books/handbook/#bsdinstall)章节提供了关于安装程序本身的更详细信息，包括带截图的引导式演练。
+
+## 升级 FreeBSD {#升级-freebsd}
+
+如果要从旧版 FreeBSD 升级，请仔细阅读[发行说明中的升级部分](https://www.freebsd.org/releases/9.3R/relnotes.html#upgrade)，注意其中的不兼容之处。
+
+## 从源码升级 {#从源码升级}
+
+基于源代码的更新步骤请参阅“同步源代码”和“重新构建 world”。
+
+使用 SVN 时请使用 `releng/9.3` 分支，后续的安全公告或勘误通知都将应用在该分支上。
+
+## 使用 FreeBSD Update 升级 {#使用-freebsd-update-升级}
+
+[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 工具支持二进制升级运行旧版 FreeBSD 的 i386 和 amd64 系统。运行 `8.4-RELEASE`、`9.[12]-RELEASE`、`9.3-BETA*` 或 `9.3-RC*` 的系统可按如下步骤升级：
+
+首先，确保当前系统是最新的；最近对 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 做了一项更改（勘误通知 [FreeBSD-EN-12:01.freebsd-update](https://security.freebsd.org/advisories/FreeBSD-EN-12:01.freebsd-update.asc)），升级到 FreeBSD 9.3-RELEASE 需要这项更改。
+
+```sh,label=sh
+# freebsd-update fetch
+# freebsd-update install
+```
+
+现在，[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 工具可以获取属于 9.3-RELEASE 的文件。在此过程中，[freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 会请求协助合并配置文件。
+
+```sh,label=sh
+# freebsd-update upgrade -r 9.3-RELEASE
+```
+
+由于 FreeBSD 在发行介质上的打包方式发生变化，如果从 FreeBSD 8.x 升级，此过程中可能出现两个问题：
+
+1. FreeBSD 内核此前可能位于 **/boot/kernel** 或 **/boot/GENERIC**，现在只出现在 **/boot/kernel**。因此，**/boot/GENERIC** 中的任何内核都将被删除。请仔细阅读 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 打印的输出，并在继续之前确认更新后的内核将被放入 **/boot/kernel**。
+2. **/usr/src** 中的 FreeBSD 源代码树（如果存在）将被删除。（通常 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 工具会更新源代码树，但在这种情况下，发行版打包方式的变化导致 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 工具无法识别旧发行版的源代码树与新发行版的源代码树对应 FreeBSD 的同一部分。）
+
+```sh,label=sh
+# freebsd-update install
+```
+
+在更新非内核组件之前，必须先重启系统，以使用新安装的内核。
+
+```sh,label=sh
+# shutdown -r now
+```
+
+重启后，需要再次运行 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 以安装新的用户态组件：
+
+```sh,label=sh
+# freebsd-update install
+```
+
+此时，从 FreeBSD 8.4-RELEASE 或更早版本升级的用户会收到 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 的提示，要求重新编译所有第三方应用程序（例如从 Ports 树安装的 Port），原因是系统库已更新。
+
+在更新已安装的第三方应用程序后（同样，仅在 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html) 输出消息表明需要这样做时），再次运行 [freebsd-update(8)](https://man.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&format=html)，以便删除旧的（不再使用的）系统库：
+
+```sh,label=sh
+# freebsd-update install
+```
+
+最后，重启进入 9.3-RELEASE：
+
+```sh,label=sh
+# shutdown -r now
+```

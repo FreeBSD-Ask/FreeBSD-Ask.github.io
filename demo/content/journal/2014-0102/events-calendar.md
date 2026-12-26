@@ -1,0 +1,61 @@
++++
+title = "活动日历"
+template = "page.html"
+weight = 704
+date = 2026-12-17T22:02:05+08:00
+[extra]
+edit_link = "https://github.com/FreeBSD-Ask/freebsd-journal-cn/edit/main/2014-0102/events-calendar.md"
+nav_key = "journal/2014-0102/events-calendar.md"
+edit_path = "2014-0102/events-calendar.md"
+updated = "2026-12-17T22:02:05+08:00"
+prev = { title = "FreeBSD 与商业工作负载：NYI 的托管服务", path = "@/journal/2014-0102/freebsd-and-commercial-workloads-managed-services-at-nyi.md" }
+next = { title = "FreeBSD 10 中的 Clang", path = "@/journal/2014-0102/clang-in-10.md" }
+font_preload = [5, 6, 9, 12, 13, 27, 28, 29, 30, 31, 257]
+critical_text = "活动日历\n活动日历 原文：Events Calendar 作者： Dru Lavigne 2014 年第一季度安排了若干 BSD 相关会议，详见下文。这些活动和本地用户组聚会的更多信息，可访问 。新年快乐！ FOSDEM 2014 年 2 月 1–2 日 比利时布鲁塞尔 FOSDEM 2014 将在 ULB Campus Solbosch 举行。该活动免费入场，并设有专门的 BSD 开发者会议室，用于 BSD 相关的演讲。活动期间还会举办 BSDA 认证考试。 NYCBSDCon 2014 年 2 月 8 日 纽约市 NYC BSD 用户组（NYCBUG）将再次在纽约举办为期一天的会议。地点位于 Suspenders Bar and Restaurant（111 Broadway）。今年会议主题为“生产环境中的 BSD”。与往届 NYCBSDCon 一样，费用将保持亲民，确保活动可及，并充满一系列反映 BSD 生生不息现实的会议与讨论。 SCALE 12x 2014 年 2 月 21–23 日 加州洛杉矶 第 12 届南加州 Linux 博览会（SCALE）将在洛杉矶机场希尔顿酒店举行。这是对 BSD 友好的活动，将包括 PC BSD 和 FreeNAS 的演讲，展区内设有 FreeBSD 展位。活动还将在 2 月 23 日举办 BSDA 认证考试。会议注册费为 60 美元。 AsiaBSD\n活动日历\nFOSDEM\nNYCBSDCon\nSCALE 12x\nAsiaBSDCon\nFreeBSD 期刊\n编辑日志\n目录\n基金会来信\n活动日历\n读者来信：痛苦的抉择\n用 Sylve 整合家庭实验室\n使用 FreeBSD 计算资源开展云运维\n用户空间中的 USB\n在 FreeBSD 上进行可审计的凭证泄露检查，无需发送完整密码\nEuroBSDCon 参会报告\n基金会来信\n活动日历\n使用 CHERI 调试\nFreeBSD 上的现代 Java\n来吧，友好的 SBOM\nFreeBSD WiFi 开发第三部分：调试\n打包、CloudInit，以及重温“好的、坏的和丑陋的”\n读者来信\n基金会来信"
++++
+# 活动日历 {#活动日历}
+
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2014/01/Events-Calendar.pdf)
+- 作者：**Dru Lavigne**
+
+2014 年第一季度安排了若干 BSD 相关会议，详见下文。这些活动和本地用户组聚会的更多信息，可访问 <https://bsdevents.org/>。新年快乐！
+
+## FOSDEM {#fosdem}
+
+2014 年 2 月 1–2 日
+
+比利时布鲁塞尔
+
+<https://fosdem.org/2014/>
+
+FOSDEM 2014 将在 ULB Campus Solbosch 举行。该活动免费入场，并设有专门的 BSD 开发者会议室，用于 BSD 相关的演讲。活动期间还会举办 BSDA 认证考试。
+
+## NYCBSDCon {#nycbsdcon}
+
+2014 年 2 月 8 日
+
+纽约市
+
+<http://www.nycbsdcon.org>
+
+NYC BSD 用户组（NYCBUG）将再次在纽约举办为期一天的会议。地点位于 Suspenders Bar and Restaurant（111 Broadway）。今年会议主题为“生产环境中的 BSD”。与往届 NYCBSDCon 一样，费用将保持亲民，确保活动可及，并充满一系列反映 BSD 生生不息现实的会议与讨论。
+
+## SCALE 12x {#scale-12x}
+
+2014 年 2 月 21–23 日
+
+加州洛杉矶
+
+<http://www.socallinuxexpo.org/scale12x>
+
+第 12 届南加州 Linux 博览会（SCALE）将在洛杉矶机场希尔顿酒店举行。这是对 BSD 友好的活动，将包括 PC-BSD 和 FreeNAS 的演讲，展区内设有 FreeBSD 展位。活动还将在 2 月 23 日举办 BSDA 认证考试。会议注册费为 60 美元。
+
+## AsiaBSDCon {#asiabsdcon}
+
+2014 年 3 月 13–16 日
+
+日本东京
+
+<http://2014.asiabsdcon.org/>
+
+AsiaBSDCon 2014 将在东京理科大学举行。会议提供教程与演讲，并发布会议论文集。活动期间还举办 FreeBSD 开发者峰会和厂商峰会。本届活动将首次推出日语版 BSDA 认证考试。

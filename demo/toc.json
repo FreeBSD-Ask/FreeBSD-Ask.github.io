@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "title": "FreeBSD 从入门到跑路",
+      "link": "@/book/_index.md"
+    },
+    {
+      "title": "FreeBSD 期刊",
+      "link": "@/journal/_index.md"
+    },
+    {
+      "title": "FreeBSD 状态报告",
+      "link": "@/status/_index.md"
+    },
+    {
+      "title": "FreeBSD 发行说明",
+      "link": "@/relnotes/_index.md"
+    },
+    {
+      "title": "FreeBSD 手册",
+      "link": "@/handbook/_index.md"
+    },
+    {
+      "title": "FreeBSD 文档项目新贡献者入门",
+      "link": "@/fdp-primer/_index.md"
+    },
+    {
+      "title": "FreeBSD 项目模型：开发模式",
+      "link": "@/dev-model/_index.md"
+    },
+    {
+      "title": "FreeBSD Port 开发者手册",
+      "link": "@/porter/_index.md"
+    },
+    {
+      "title": "FreeBSD 开发者手册",
+      "link": "@/developers-handbook/_index.md"
+    },
+    {
+      "title": "FreeBSD 架构手册",
+      "link": "@/arch/_index.md"
+    },
+    {
+      "title": "FreeBSD 项目文章",
+      "link": "@/project-articles/_index.md"
+    },
+    {
+      "title": "FreeBSD 项目书籍",
+      "link": "@/shu-ji/_index.md"
+    },
+    {
+      "title": "4.3 BSD UNIX 操作系统设计与实现",
+      "link": "@/bsd43/_index.md"
+    },
+    {
+      "title": "UNIX 四分之一世纪",
+      "link": "@/quarter/_index.md"
+    },
+    {
+      "title": "Unix 痛恨者手册",
+      "link": "@/unix-haters/_index.md"
+    },
+    {
+      "title": "UNIX 生活",
+      "link": "@/lifewithunix/_index.md"
+    },
+    {
+      "title": "网络文章集锦",
+      "link": "@/articles/_index.md"
+    },
+    {
+      "title": "OpenZFS 文档",
+      "link": "@/openzfs/_index.md"
+    },
+    {
+      "title": "树莓派中文文档",
+      "link": "@/rpicn/_index.md"
+    },
+    {
+      "title": "UEFI/BIOS 注解",
+      "link": "@/uefi/_index.md"
+    },
+    {
+      "title": "BSD 家族导论",
+      "link": "@/family/_index.md"
+    },
+    {
+      "title": "OpenBSD 手册",
+      "link": "@/openbsd/_index.md"
+    },
+    {
+      "title": "DragonFlyBSD 中文文档",
+      "link": "@/dragonflybsd/_index.md"
+    },
+    {
+      "title": "NetBSD 指南",
+      "link": "@/netbsd-guide/_index.md"
+    },
+    {
+      "title": "NetBSD 文档：常见问题与操作指南",
+      "link": "@/netbsd-faq/_index.md"
+    },
+    {
+      "title": "NetBSD 内部机制",
+      "link": "@/netbsd-internals/_index.md"
+    },
+    {
+      "title": "pkgsrc 指南",
+      "link": "@/netbsd-pkgsrc/_index.md"
+    }
+  ]
+}

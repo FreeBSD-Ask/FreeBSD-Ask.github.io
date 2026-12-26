@@ -1,0 +1,82 @@
++++
+title = "FreeBSD 2.2.8-RELEASE 发行公告"
+template = "page.html"
+weight = 802
+date = 2026-12-17T11:16:43+08:00
+[extra]
+edit_link = "https://github.com/FreeBSD-Ask/FreeBSD-relnotes-CN/edit/main/2.2.8R/announce.md"
+nav_key = "relnotes/2.2.8R/announce.md"
+edit_path = "2.2.8R/announce.md"
+updated = "2026-12-17T11:16:43+08:00"
+prev = { title = "FreeBSD 2.2.8-RELEASE 发行说明", path = "@/relnotes/2.2.8R/notes.md" }
+next = { title = "FreeBSD 2.2.8-RELEASE 勘误", path = "@/relnotes/2.2.8R/errata.md" }
+font_preload = [5, 6, 7, 9, 13, 27, 28, 29, 30, 257]
+critical_text = "FreeBSD 2.2.8-RELEASE 发行公告\nFreeBSD 2.2.8 RELEASE 发行公告 日期： Sun, 29 Nov 1998 20:00:25 0700 发件人： “Jordan K. Hubbard” 主题： FreeBSD 2.2.8 现已发布！ 一如既往，我很荣幸地宣布 FreeBSD 2.2.8 发布，这是我们 2.2 stable 分支的最新也是最后一个版本。我们鼓励那些仍在运行 2.1.x 并希望升级到 2.2 技术的用户现在就升级，因为 2.2 stable 分支已进入维护模式。我们修复了 2.2.7 中的若干问题，更多信息请参阅发行说明。 FreeBSD 2.2.8 RELEASE 可在 ftp.FreeBSD.org 以及全球各地的 FTP 镜像站点获取。也可以从 Walnut Creek CDROM 订购 CD，不久后将作为 4 张 CD 的套装发货，其中包含大量程序员和普通用户都会感兴趣的额外内容。 重要提示 ：这套 CD 销售的全部利润都将用于支持 FreeBSD 项目！ FreeBSD 的官方 FTP 发行站点是： ftp://ftp.FreeBSD.org/pub/FreeBSD 或通过以下网页访问： 以及 Walnut Creek CDROM 的 CD ROM： Walnut Creek CDROM 4041 Pike Lane, F Concord CA, 94520 USA 电\nFreeBSD 2.2.8-RELEASE 发行公告\nFreeBSD 发行说明\n编辑日志\n目录\nFreeBSD 15.2-RELEASE 发行说明\nFreeBSD 15.2-RELEASE 发行公告\nFreeBSD 15.2-RELEASE 升级说明\nFreeBSD 15.2-RELEASE 硬件兼容列表\nFreeBSD 15.2-RELEASE 自述文件\nFreeBSD 15.2-RELEASE 勘误\nFreeBSD 15.2-RELEASE 签名校验文件\nFreeBSD 15.2-RELEASE 发布计划\nFreeBSD 15.2-RELEASE EC2 修补版 AMI\nFreeBSD 15.2-RELEASE EC2 AMI\nFreeBSD 15.1-RELEASE 发行说明\nFreeBSD 15.1-RELEASE 发行公告\nFreeBSD 15.1-RELEASE 升级说明\nFreeBSD 15.1-RELEASE 硬件兼容列表\nFreeBSD 15.1-RELEASE 自述文件\nFreeBSD 15.1-RELEASE 勘误\nFreeBSD 15.1-RELEASE 签名校验文件"
++++
+# FreeBSD 2.2.8-RELEASE 发行公告 {#freebsd-2-2-8-release-发行公告}
+
+**日期：** Sun, 29 Nov 1998 20:00:25 -0700
+
+**发件人：** “Jordan K. Hubbard” <jkh@time.cdrom.com>
+
+**主题：** FreeBSD 2.2.8 现已发布！
+
+一如既往，我很荣幸地宣布 FreeBSD 2.2.8 发布，这是我们 2.2-stable 分支的最新也是最后一个版本。我们鼓励那些仍在运行 2.1.x 并希望升级到 2.2 技术的用户现在就升级，因为 2.2-stable 分支已进入维护模式。我们修复了 2.2.7 中的若干问题，更多信息请参阅[发行说明](@/relnotes/2.2.8R/notes.md)。
+
+FreeBSD 2.2.8-RELEASE 可在 [ftp.FreeBSD.org](ftp://ftp.FreeBSD.org/pub/FreeBSD) 以及全球各地的 [FTP 镜像站点](https://docs.freebsd.org/en/books/handbook/mirrors/)获取。也可以从 [Walnut Creek CDROM](http://www.cdrom.com/) 订购 CD，不久后将作为 4 张 CD 的套装发货，其中包含大量程序员和普通用户都会感兴趣的额外内容。
+
+**重要提示**：这套 CD 销售的全部利润都将用于支持 FreeBSD 项目！
+
+FreeBSD 的官方 FTP 发行站点是：
+
+[ftp://ftp.FreeBSD.org/pub/FreeBSD](ftp://ftp.FreeBSD.org/pub/FreeBSD)
+
+或通过以下网页访问：
+
+<http://www.cdrom.com/pub/FreeBSD>
+
+以及 Walnut Creek CDROM 的 CD-ROM：
+
+**Walnut Creek CDROM**
+
+4041 Pike Lane, #F
+
+Concord CA, 94520 USA
+
+**电话**：+1 925 674-0783
+
+**传真**：+1 925 674-0821
+
+**技术支持**：+1 925 603-1234
+
+**电子邮件**：<info@cdrom.com>
+
+**网址**：<http://www.cdrom.com/>
+
+如果你在日本，关于订购 2.2.8 产品（本地化版本或英文版）的信息，请参阅 [Pacific HiTech](http://www.pht.co.jp/)。Pacific HiTech 现在是 Walnut Creek CDROM 在日本销售 FreeBSD 的关联公司。
+
+此外，FreeBSD 还可通过匿名 FTP 从以下国家和地区的[镜像站点](https://docs.freebsd.org/en/books/handbook/mirrors/)获取：阿根廷、澳大利亚、巴西、保加利亚、加拿大、捷克、丹麦、爱沙尼亚、芬兰、法国、德国、中国香港、匈牙利、冰岛、爱尔兰、以色列、日本、韩国、拉脱维亚、马来西亚、荷兰、波兰、葡萄牙、罗马尼亚、俄罗斯、斯洛文尼亚、南非、西班牙、瑞典、中国台湾、泰国、乌克兰和英国（很可能还有几个我甚至从未听说过的国家 :)）。
+
+在尝试中央 FTP 站点之前，请先访问以下地址查看你所在地区的镜像站点：
+
+`ftp://ftp.<yourdomain>.freebsd.org/pub/FreeBSD`
+
+任何额外的镜像站点都将标记为 ftp2、ftp3，依此类推。
+
+FreeBSD 最新版本的出口受限代码（2.0C 或更高版本）（eBones 和 secure）也可在以下位置获取。如果你在美国或加拿大境外，请从以下境外发行站点之一获取 secure（DES）和 eBones（Kerberos）：
+
+**南非**
+
+[ftp://ftp.internat.FreeBSD.ORG/pub/FreeBSD](ftp://ftp.internat.FreeBSD.ORG/pub/FreeBSD)
+
+[ftp://ftp2.internat.FreeBSD.ORG/pub/FreeBSD](ftp://ftp2.internat.FreeBSD.ORG/pub/FreeBSD)
+
+**巴西**
+
+[ftp://ftp.br.FreeBSD.ORG/pub/FreeBSD](ftp://ftp.br.FreeBSD.ORG/pub/FreeBSD)
+
+**芬兰**
+
+[ftp://nic.funet.fi/pub/unix/FreeBSD/eurocrypt](ftp://nic.funet.fi/pub/unix/FreeBSD/eurocrypt)
+
+[发行版首页](https://www.freebsd.org/releases/)

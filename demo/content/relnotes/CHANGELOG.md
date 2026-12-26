@@ -1,0 +1,41 @@
++++
+title = "编辑日志"
+template = "page.html"
+weight = 2
+date = 2026-12-17T11:16:43+08:00
+[extra]
+edit_link = "https://github.com/FreeBSD-Ask/FreeBSD-relnotes-CN/edit/main/CHANGELOG.md"
+nav_key = "relnotes/CHANGELOG.md"
+edit_path = "CHANGELOG.md"
+updated = "2026-12-17T11:16:43+08:00"
+prev = { title = "FreeBSD 发行说明", path = "@/relnotes/_index.md" }
+next = { title = "目录", path = "@/relnotes/mu-lu.md" }
+font_preload = [5, 6, 7, 9, 13, 27, 28, 29, 30, 31, 257]
+critical_text = "编辑日志\n编辑日志 2026.12.17 欧化汉语第二轮（按版本段三线并行：1.x–8.x、9.x–12.x、13.x–15.x）：继续拆除倒装与欧化句式，共 413 个文件 1325 行（增删相等，AGENTS.md 新增判定口径除外）。典型改写：作为使用 dvd1 镜像的示例→以使用 dvd1 镜像为例、作为一个主要由志愿者推动的项目，FreeBSD 项目→FreeBSD 项目主要依靠志愿者推动、集成 RAID 镜像可用于这些控制器的支持充其量是有限的→这些控制器提供的集成 RAID 镜像支持充其量也很有限、对于所有受支持的 SCSI 控制器，都完全支持…→所有受支持的 SCSI 控制器都完整支持…、系统配置通过保留并恢复…而得以保留→通过保留并恢复…，可以保留系统配置、执行将被记录→现在会记录执行过程。术语定案同步落地： → （464 处，含小节标题「Ports 与软件包基础设施」）、英文 → （218 处）、 → （73 行，含 小节标题）、真 Port 名 → （11 处，硬件 Dual Port / Quad Port / 8 Port 一律不动）。复核：重扫描命中 10861→9545（对…进行 317→181、进行+动词 469→76、通过…进行 223→51、在…中 745→625、作为…的 778→693）；改动前后 URL 集合与版本号集合完全一致，代码围栏 0 处改动\n编辑日志\nFreeBSD 发行说明\n编辑日志\n目录\nFreeBSD 15.2-RELEASE 发行说明\nFreeBSD 15.2-RELEASE 发行公告\nFreeBSD 15.2-RELEASE 升级说明\nFreeBSD 15.2-RELEASE 硬件兼容列表\nFreeBSD 15.2-RELEASE 自述文件\nFreeBSD 15.2-RELEASE 勘误\nFreeBSD 15.2-RELEASE 签名校验文件\nFreeBSD 15.2-RELEASE 发布计划\nFreeBSD 15.2-RELEASE EC2 修补版 AMI\nFreeBSD 15.2-RELEASE EC2 AMI\nFreeBSD 15.1-RELEASE 发行说明\nFreeBSD 15.1-RELEASE 发行公告\nFreeBSD 15.1-RELEASE 升级说明\nFreeBSD 15.1-RELEASE 硬件兼容列表\nFreeBSD 15.1-RELEASE 自述文件\nFreeBSD 15.1-RELEASE 勘误\nFreeBSD 15.1-RELEASE 签名校验文件"
++++
+# 编辑日志 {#编辑日志}
+
+- 2026.12.17 欧化汉语第二轮（按版本段三线并行：1.x–8.x、9.x–12.x、13.x–15.x）：继续拆除倒装与欧化句式，共 413 个文件 1325 行（增删相等，AGENTS.md 新增判定口径除外）。典型改写：作为使用 dvd1 镜像的示例→以使用 dvd1 镜像为例、作为一个主要由志愿者推动的项目，FreeBSD 项目→FreeBSD 项目主要依靠志愿者推动、集成 RAID 镜像可用于这些控制器的支持充其量是有限的→这些控制器提供的集成 RAID 镜像支持充其量也很有限、对于所有受支持的 SCSI 控制器，都完全支持…→所有受支持的 SCSI 控制器都完整支持…、系统配置通过保留并恢复…而得以保留→通过保留并恢复…，可以保留系统配置、执行将被记录→现在会记录执行过程。术语定案同步落地：`Ports 集合`→`Ports`（464 处，含小节标题「Ports 与软件包基础设施」）、英文 `Ports Collection`→`Ports`（218 处）、`贡献软件`→`基本系统第三方软件`（73 行，含 `## 贡献软件` 小节标题）、真 Port 名 `xx Port`→`Port xx`（11 处，硬件 Dual Port / Quad Port / 8 Port 一律不动）。复核：重扫描命中 10861→9545（对…进行 317→181、进行+动词 469→76、通过…进行 223→51、在…中 745→625、作为…的 778→693）；改动前后 URL 集合与版本号集合完全一致，代码围栏 0 处改动，413 个文件 markdownlint 0 问题，拉丁字母与汉字之间无新增空格违规。
+- 2026.12.17 欧化汉语清理第一轮：拆除“进行 / 予以 / 加以 / 以便于 / 将会”等虚化动词与欧化结构，逐条对照英文原文改写，共 279 个文件 602 行（增删各 602 行，行数未变）。典型改写：在可从 USB 启动的机器上进行安装→在可从 USB 启动的机器上安装、进行安装时→安装时、对运行旧版 FreeBSD 的 i386 和 amd64 系统进行二进制升级→二进制升级运行旧版 FreeBSD 的 i386 和 amd64 系统、此时应进行检查→此时应检查、考虑进行升级的管理员被鼓励…→建议打算升级的管理员…、作为 Tier-1 架构予以支持→作为 Tier-1 架构支持、以便于统一管理→以便统一管理、控制器会自动完成配置→控制器会自动配置、对磁盘进行临时变更→临时改动磁盘。新增 `script/_work/euro_check`（Rust，规则驱动的逐行候选扫描，跳过代码块）与 `script/_work/euro_fix`（Rust，行内子串精确替换，默认试运行、`--apply` 才写盘）。复核：重扫描命中由 10861 降至 10286（进行+动词 469→83、通过…进行 223→138、将会 23→11、以便于 13→1）；279 个文件 markdownlint 0 问题；增删行数严格相等。
+- 2026.12.17 统一 `pkgbase` 术语：英文的描述性说法 `base system packages` / `packaged base system` 全书统一为 `pkgbase（基本系统软件包）`，同一文件首次出现加括注、其后只写 `pkgbase`，共修改 10 个文件 18 处（14.4R、15.0R、15.1R、15.2R）；`15.1R/upgrading.md`、`15.2R/upgrading.md` 的小节标题与锚点由“通过基本系统软件包升级”改为“通过 pkgbase 升级”；安全公告表格中描述构建失败的 “Base packages” 仍译“基本系统软件包”；AGENTS.md 术语表增补该口径。markdownlint 0 问题。
+- 2026.12.16 发行日期统一上移到 SUMMARY.md 的发行版分组行：93 个 `* FreeBSD <版本>-RELEASE（YYYY 年 M 月 D 日）`，日期取自 freebsd.org 的 `shared/releases.adoc`（1.0 至 15.2 全覆盖，早期版本官网仅精确到月）；129 个 `.md` 文件 H1 中重复的日期同步移除，`mu-lu.md` 按 `mulu.yml` 规则重新生成；顺带更正 13.3-RELEASE（2024 年 3 月 5 日）与 2.1.6-RELEASE（1996 年 12 月）两处与官网不符的日期；删除尚未发布的 14.6-RELEASE 分组及其 6 个文件（`14.6R/`），AGENTS.md 相应改为“尚未正式发布的版本不建目录”。markdownlint 0 问题。
+- 2026.12.16 更新 README：未来发布计划表补全为官网最新 7 行（新增 2028 年 15.4、16.1、15.5、16.2，14.6 标注“目标计划”）；删除从提交者指南整章搬入的“21. 多架构支持”（95 行），代以一条指向提交者指南的说明；平台表“预计 16.x”改为“16.x”并重排分隔行；tinderbox 的“镜像实时构建状态”改为“软件包构建状态”，参考链接补入全书目录 `mu-lu.md`；译者说明点明 15.2 于 2026 年 12 月 15 日发布；删除文末重复的许可证声明句；AGENTS.md 增补 README 发布计划表与官网同步的核对规则。markdownlint 0 问题。
+- 2026.12.16 分批补译全书 hardware 描述性条目（8 批）：5.x–6.x、7.x–9.x、10.x–15.x 的引导句、混合行括号说明与规格条目共 692 行；型号、厂商名、芯片型号与表格数据保留英文；AGENTS.md 同步增补“hardware 文档”细则；8 批均单独提交并推送，markdownlint 0 问题。
+- 2026.12.16 补全早期 hardware 描述性条目：5.1R alpha/pc98、5.3R–5.5R、6.2R–6.4R 与 4.8R–4.10R 的 SCSI、网卡、串口、音频与输入设备引导句及规格条目逐条译出（290 行），型号与厂商名保留英文，列表项与既有“串行鼠标及兼容设备”“USB 闪存盘”等译法统一。
+- 2026.12.16 8.x 与 13.x 补做复查：8.0R–8.4R 的 hardware 与 relnotes-detailed、13.0R–13.5R 全目录逐节抽读并与原文核对，结构、事实与技术细节均无误；统一“摄像机／相机和视频”为“摄像头与视频采集设备”（14 处），补译纯描述性英文列表项（“Many on-board network interfaces on Intel motherboards”“On-board IDE controller”“uses ECC”等）与“expansion:/memory:”标签共 270 处；8.4R 列表项间的松散空行属既有风格，保留。
+- 2026.12.16 删除全书页内目录：168 个正文文件的 168 个“目录”小节整块移除（`## 目录`、`### 目录`、`**目录**`、裸“目录”及 AsciiDoc 编号链接列表，共 2948 行），正文页内交叉引用保留，`mu-lu.md` 全书目录页不动。新增 `script/_work/strip_toc`（Rust，默认 dry-run、`--apply` 写盘）；AGENTS.md 增补“页内目录（TOC）”规则；全书 markdownlint 0 问题。
+- 2026.12.16 同步 `freebsd-doc` 发布日更新（15.2-RELEASE 于 2026 年 12 月 15 日发布）：新增 15.2R 发行公告（全部 196 条校验和与原文逐行一致）与 EC2 两个 AMI 页面（各 512 条，逐行核对）；发行说明补入基本系统软件包转为正式安装方式、`pdopenpid(2)`/`pdptrace(2)`/`pddupfd(2)` 系统调用、拆分出的“内核安全变更”小节与 `-fstack-protector-strong` 默认启用，并修正 4 处 gitref；签名校验文件与发布计划改为 RELEASE 状态；README 生命周期表补入 `releng/15.2`。英文原文把三个新系统调用写作 `pdptrace(2)` 重复、遗漏 `pdopenpid(2)`，译文按三条 gitref 的提交标题核实后译出。
+- 2026.12.16 复核与补遗：全书结构复核（逐文件比对列表项与标题数）0 缺口；5.2R、5.2.1R、5.3R 共 18 个安装说明补齐 FTP 被动模式与 HTTP 代理两节；5.4R、5.1R、4.8R、6.2R 等 Alpha 机型特性列表与 10.x–13.x 硬件描述逐条译出；`<[邮箱](mailto:…)>` 形式的尖括号残留 530 处全部清除（4.6.2R、4.7R、4.8R 的页脚与发布团队表逐一修正）；`>**注意**` 提示块补空格 52 处；小写 `port` 统一为 `Port`；4.6.2R 的 `relnotes-alpha.md` 由仅一行标题全量重译。
+- 2026.12.14 递归校对：统一“内存泄漏”“引导菜单”“节点”等术语，逐个规范裸 man 页引用为链接，修正若干语法与直译问题；全书 markdownlint 0 问题。
+- 2026.12.14 94 个发行版（1.0–15.2）全量重译完成。目录与 slug 与 `freebsd-doc` 的 `website/content/en/releases/` 一一对应；早期文档的旧 docgen HTML 全部转为等价 Markdown；全书 833 个条目均通过 markdownlint，公告校验和（6041 条）与英文原文逐条一致。`pkgbase`、`Jail`、`Port`/`Ports` 按要求保留英文。
+- 2026.12.12 按发行版逐版全量重译（以 `freebsd-doc` 的 AsciiDoc 原文为准）：15.x、14.x 全部完成；13.0R、12.x 全部、11.4R、10.x 全部、9.0R–9.3R、8.2R–8.4R 完成；其余版本分批进行中。早期文档中的旧 docgen HTML 一律转换为等价 Markdown。`pkgbase`、`Jail`、`Port`/`Ports` 按要求保留英文。
+- 2026.12.11 目录与 slug 全量对齐 en：`relnotes.md`、`announce.md`、`hardware-<架构>.md`、`installation-<架构>.md`、`errata_policy.md` 等；新增 14.6R、15.2R 目录；按 freebsd.org/releases 顺序重建 SUMMARY.md（94 个发行版、833 个条目），补齐 152 个缺失文档占位；启动 1.0–15.2 全量重译；
+- 2026.7.9“FreeBSD 4.x 发行说明”升序校对完成（4.0、4.1、4.1.1、4.2、4.3、4.4-i386、4.5-i386、4.6-i386、4.6.2-i386、4.7-i386、4.8、4.9、4.10、4.11）；
+- 2026.7.9“FreeBSD 2.x/3.x 发行说明”升序校对完成（2.0、2.0.5、2.1、2.1.5、2.1.6、2.1.7、2.2、2.2.1、2.2.2、2.2.5、2.2.6、2.2.7、2.2.8、3.0、3.1、3.2、3.3、3.4、3.5）；
+- 2026.7.8“FreeBSD 1.x 发行说明”升序校对完成（1.0、1.1、1.1.5、1.1.5.1）；
+- 2026.3.10“FreeBSD 14.4-RELEASE 发行说明”校对完成；
+- 2025.11.24 格式化全文
+- 2024.11.30“FreeBSD 14.2-RELEASE 发行说明”校对完成；
+- 2024.11.10“FreeBSD 13.3-RELEASE 发行说明”校对完成；
+- 2024.8.6“FreeBSD 14.1-RELEASE 发行说明”校对完成；
+- 2024.7.5 机器翻译完成；

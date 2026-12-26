@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "book": "developers-handbook",
+  "title": "FreeBSD 开发者手册",
+  "home": "@/developers-handbook/_index.md",
+  "groups": [
+    {
+      "title": "Table of contents",
+      "keys": [
+        "developers-handbook/_index.md",
+        "developers-handbook/mu-lu.md",
+        "developers-handbook/freebsd-kai-fa-zhe-shou-ce/shang-biao.md",
+        "developers-handbook/freebsd-kai-fa-zhe-shou-ce/gai-shu.md",
+        "developers-handbook/di-yi-bu-fen-ji-chu/di-1-zhang-jian-jie.md",
+        "developers-handbook/di-yi-bu-fen-ji-chu/di-2-zhang-bian-cheng-gong-ju.md",
+        "developers-handbook/di-yi-bu-fen-ji-chu/di-3-zhang-an-quan-bian-cheng.md",
+        "developers-handbook/di-yi-bu-fen-ji-chu/di-4-zhang-ben-di-hua-he-guo-ji-hua-l10n-he-i18n.md",
+        "developers-handbook/di-yi-bu-fen-ji-chu/di-5-zhang-yuan-dai-ma-shu-zhun-ze-yu-gui-fan.md",
+        "developers-handbook/di-yi-bu-fen-ji-chu/di-6-zhang-hui-gui-ce-shi-yu-xing-neng-ce-shi.md",
+        "developers-handbook/di-er-bu-fen-jin-cheng-jian-tong-xin/di-7-zhang-socket.md",
+        "developers-handbook/di-er-bu-fen-jin-cheng-jian-tong-xin/di-8-zhang-ipv6-nei-bu-shi-xian.md",
+        "developers-handbook/di-san-bu-fen-nei-he/di-9-zhang-gou-jian-he-an-zhuang-freebsd-nei-he.md",
+        "developers-handbook/di-san-bu-fen-nei-he/di-10-zhang-nei-he-tiao-shi.md",
+        "developers-handbook/di-si-bu-fen-fu-lu/can-kao-wen-xian.md"
+      ],
+      "root": true,
+      "items": [
+        {
+          "title": "FreeBSD 开发者手册",
+          "path": "@/developers-handbook/_index.md",
+          "key": "developers-handbook/_index.md",
+          "keys": [
+            "developers-handbook/_index.md"
+          ]
+        },
+        {
+          "title": "目录",
+          "path": "@/developers-handbook/mu-lu.md",
+          "key": "developers-handbook/mu-lu.md",
+          "keys": [
+            "developers-handbook/mu-lu.md"
+          ]
+        },
+        {
+          "title": "FreeBSD 开发者手册",
+          "keys": [
+            "developers-handbook/freebsd-kai-fa-zhe-shou-ce/shang-biao.md",
+            "developers-handbook/freebsd-kai-fa-zhe-shou-ce/gai-shu.md"
+          ],
+          "children": [
+            {
+              "title": "商标",
+              "path": "@/developers-handbook/freebsd-kai-fa-zhe-shou-ce/shang-biao.md",
+              "key": "developers-handbook/freebsd-kai-fa-zhe-shou-ce/shang-biao.md",
+              "keys": [
+                "developers-handbook/freebsd-kai-fa-zhe-shou-ce/shang-biao.md"
+              ]
+            },
+            {
+              "title": "概述",
+              "path": "@/developers-handbook/freebsd-kai-fa-zhe-shou-ce/gai-shu.md",
+              "key": "developers-handbook/freebsd-kai-fa-zhe-shou-ce/gai-shu.md",
+              "keys": [
+                "developers-handbook/freebsd-kai-fa-zhe-shou-ce/gai-shu.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第一部分 基础",
+          "keys": [
+            "developers-handbook/di-yi-bu-fen-ji-chu/di-1-zhang-jian-jie.md",
+            "developers-handbook/di-yi-bu-fen-ji-chu/di-2-zhang-bian-cheng-gong-ju.md",
+            "developers-handbook/di-yi-bu-fen-ji-chu/di-3-zhang-an-quan-bian-cheng.md",
+            "developers-handbook/di-yi-bu-fen-ji-chu/di-4-zhang-ben-di-hua-he-guo-ji-hua-l10n-he-i18n.md",
+            "developers-handbook/di-yi-bu-fen-ji-chu/di-5-zhang-yuan-dai-ma-shu-zhun-ze-yu-gui-fan.md",
+            "developers-handbook/di-yi-bu-fen-ji-chu/di-6-zhang-hui-gui-ce-shi-yu-xing-neng-ce-shi.md"
+          ],
+          "children": [
+            {
+              "title": "第 1 章 简介",
+              "path": "@/developers-handbook/di-yi-bu-fen-ji-chu/di-1-zhang-jian-jie.md",
+              "key": "developers-handbook/di-yi-bu-fen-ji-chu/di-1-zhang-jian-jie.md",
+              "keys": [
+                "developers-handbook/di-yi-bu-fen-ji-chu/di-1-zhang-jian-jie.md"
+              ]
+            },
+            {
+              "title": "第 2 章 编程工具",
+              "path": "@/developers-handbook/di-yi-bu-fen-ji-chu/di-2-zhang-bian-cheng-gong-ju.md",
+              "key": "developers-handbook/di-yi-bu-fen-ji-chu/di-2-zhang-bian-cheng-gong-ju.md",
+              "keys": [
+                "developers-handbook/di-yi-bu-fen-ji-chu/di-2-zhang-bian-cheng-gong-ju.md"
+              ]
+            },
+            {
+              "title": "第 3 章 安全编程",
+              "path": "@/developers-handbook/di-yi-bu-fen-ji-chu/di-3-zhang-an-quan-bian-cheng.md",
+              "key": "developers-handbook/di-yi-bu-fen-ji-chu/di-3-zhang-an-quan-bian-cheng.md",
+              "keys": [
+                "developers-handbook/di-yi-bu-fen-ji-chu/di-3-zhang-an-quan-bian-cheng.md"
+              ]
+            },
+            {
+              "title": "第 4 章 本地化和国际化——L10N 和 I18N",
+              "path": "@/developers-handbook/di-yi-bu-fen-ji-chu/di-4-zhang-ben-di-hua-he-guo-ji-hua-l10n-he-i18n.md",
+              "key": "developers-handbook/di-yi-bu-fen-ji-chu/di-4-zhang-ben-di-hua-he-guo-ji-hua-l10n-he-i18n.md",
+              "keys": [
+                "developers-handbook/di-yi-bu-fen-ji-chu/di-4-zhang-ben-di-hua-he-guo-ji-hua-l10n-he-i18n.md"
+              ]
+            },
+            {
+              "title": "第 5 章 源代码树准则与规范",
+              "path": "@/developers-handbook/di-yi-bu-fen-ji-chu/di-5-zhang-yuan-dai-ma-shu-zhun-ze-yu-gui-fan.md",
+              "key": "developers-handbook/di-yi-bu-fen-ji-chu/di-5-zhang-yuan-dai-ma-shu-zhun-ze-yu-gui-fan.md",
+              "keys": [
+                "developers-handbook/di-yi-bu-fen-ji-chu/di-5-zhang-yuan-dai-ma-shu-zhun-ze-yu-gui-fan.md"
+              ]
+            },
+            {
+              "title": "第 6 章 回归测试与性能测试",
+              "path": "@/developers-handbook/di-yi-bu-fen-ji-chu/di-6-zhang-hui-gui-ce-shi-yu-xing-neng-ce-shi.md",
+              "key": "developers-handbook/di-yi-bu-fen-ji-chu/di-6-zhang-hui-gui-ce-shi-yu-xing-neng-ce-shi.md",
+              "keys": [
+                "developers-handbook/di-yi-bu-fen-ji-chu/di-6-zhang-hui-gui-ce-shi-yu-xing-neng-ce-shi.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第二部分 进程间通信",
+          "keys": [
+            "developers-handbook/di-er-bu-fen-jin-cheng-jian-tong-xin/di-7-zhang-socket.md",
+            "developers-handbook/di-er-bu-fen-jin-cheng-jian-tong-xin/di-8-zhang-ipv6-nei-bu-shi-xian.md"
+          ],
+          "children": [
+            {
+              "title": "第 7 章 套接字",
+              "path": "@/developers-handbook/di-er-bu-fen-jin-cheng-jian-tong-xin/di-7-zhang-socket.md",
+              "key": "developers-handbook/di-er-bu-fen-jin-cheng-jian-tong-xin/di-7-zhang-socket.md",
+              "keys": [
+                "developers-handbook/di-er-bu-fen-jin-cheng-jian-tong-xin/di-7-zhang-socket.md"
+              ]
+            },
+            {
+              "title": "第 8 章 IPv6 内部实现",
+              "path": "@/developers-handbook/di-er-bu-fen-jin-cheng-jian-tong-xin/di-8-zhang-ipv6-nei-bu-shi-xian.md",
+              "key": "developers-handbook/di-er-bu-fen-jin-cheng-jian-tong-xin/di-8-zhang-ipv6-nei-bu-shi-xian.md",
+              "keys": [
+                "developers-handbook/di-er-bu-fen-jin-cheng-jian-tong-xin/di-8-zhang-ipv6-nei-bu-shi-xian.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第三部分 内核",
+          "keys": [
+            "developers-handbook/di-san-bu-fen-nei-he/di-9-zhang-gou-jian-he-an-zhuang-freebsd-nei-he.md",
+            "developers-handbook/di-san-bu-fen-nei-he/di-10-zhang-nei-he-tiao-shi.md"
+          ],
+          "children": [
+            {
+              "title": "第 9 章 构建和安装 FreeBSD 内核",
+              "path": "@/developers-handbook/di-san-bu-fen-nei-he/di-9-zhang-gou-jian-he-an-zhuang-freebsd-nei-he.md",
+              "key": "developers-handbook/di-san-bu-fen-nei-he/di-9-zhang-gou-jian-he-an-zhuang-freebsd-nei-he.md",
+              "keys": [
+                "developers-handbook/di-san-bu-fen-nei-he/di-9-zhang-gou-jian-he-an-zhuang-freebsd-nei-he.md"
+              ]
+            },
+            {
+              "title": "第 10 章 内核调试",
+              "path": "@/developers-handbook/di-san-bu-fen-nei-he/di-10-zhang-nei-he-tiao-shi.md",
+              "key": "developers-handbook/di-san-bu-fen-nei-he/di-10-zhang-nei-he-tiao-shi.md",
+              "keys": [
+                "developers-handbook/di-san-bu-fen-nei-he/di-10-zhang-nei-he-tiao-shi.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第四部分 附录",
+          "keys": [
+            "developers-handbook/di-si-bu-fen-fu-lu/can-kao-wen-xian.md"
+          ],
+          "children": [
+            {
+              "title": "参考文献",
+              "path": "@/developers-handbook/di-si-bu-fen-fu-lu/can-kao-wen-xian.md",
+              "key": "developers-handbook/di-si-bu-fen-fu-lu/can-kao-wen-xian.md",
+              "keys": [
+                "developers-handbook/di-si-bu-fen-fu-lu/can-kao-wen-xian.md"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

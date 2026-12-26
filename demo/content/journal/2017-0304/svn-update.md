@@ -1,0 +1,44 @@
++++
+title = "SVN 动态"
+template = "page.html"
+weight = 509
+date = 2026-12-20T03:38:32+08:00
+[extra]
+edit_link = "https://github.com/FreeBSD-Ask/freebsd-journal-cn/edit/main/2017-0304/svn-update.md"
+nav_key = "journal/2017-0304/svn-update.md"
+edit_path = "2017-0304/svn-update.md"
+updated = "2026-12-20T03:38:32+08:00"
+prev = { title = "FreeBSD 上的 Puppet", path = "@/journal/2017-0304/puppet-on-freebsd.md" }
+next = { title = "FreeBSD 新面孔", path = "@/journal/2017-0304/new-faces-of-freebsd.md" }
+font_preload = [5, 6, 7, 9, 12, 13, 27, 28, 29, 30, 257]
+critical_text = "SVN 动态\nSVN 动态 原文：svn Update 作者： Steven Kreuzer 拥有可重现构建系统的目标相当简单：编译某段源代码时，所产出的二进制文件应当与过去或未来编译出的任何二进制文件完全一致。可重现构建最大的好处，是你可以确信在生产环境运行的任何代码都如你所期望的那样。但它还带来诸多其他好处，比如大幅提升缓存共享，从而缩短构建时间，甚至能解决开发者必须维护加密密钥以签名代码、或信任构建二进制文件所用机器这类复杂问题。开发者早在 2013 年就开始为支持可重现构建做些工作，过去几个月里，我们看到若干提交让这项工作更接近完成。本期专栏，我决定着重介绍几项大小不一的改动，借以展示如此复杂的开发项目所投入的功夫。这类项目对最终用户而言往往不可见，但正是这类任务帮助构建出如此健壮且可验证的系统。 添加 src.conf(5) 选项以禁用内核元数据。 启用 时以可复现方式构建 loader。 移除选项 以使 iasl(8) 可复现。 在 vchi 驱动中以硬编码字符串替换不可复现的 / 。 避免在 mlx 驱动中使用 以使构建可复现。 移除 以确保 bhnd(4) 输出确定性。 在 中添加选项 ，仅对未修改的 src 树包含元数据。 在 中添加选项以消除内核构建元数据。 使 的输出可复现。 在 man 手册页中使用 changelog 日期而非文件修改日期。 将 UEFI boot lo\nSVN 动态\nFreeBSD 期刊\n编辑日志\n目录\n基金会来信\n活动日历\n读者来信：痛苦的抉择\n用 Sylve 整合家庭实验室\n使用 FreeBSD 计算资源开展云运维\n用户空间中的 USB\n在 FreeBSD 上进行可审计的凭证泄露检查，无需发送完整密码\nEuroBSDCon 参会报告\n基金会来信\n活动日历\n使用 CHERI 调试\nFreeBSD 上的现代 Java\n来吧，友好的 SBOM\nFreeBSD WiFi 开发第三部分：调试\n打包、CloudInit，以及重温“好的、坏的和丑陋的”\n读者来信\n基金会来信"
++++
+# SVN 动态 {#svn-动态}
+
+- 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2017/04/svn-Update.pdf)
+- 作者：**Steven Kreuzer**
+
+拥有可重现构建系统的目标相当简单：编译某段源代码时，所产出的二进制文件应当与过去或未来编译出的任何二进制文件完全一致。可重现构建最大的好处，是你可以确信在生产环境运行的任何代码都如你所期望的那样。但它还带来诸多其他好处，比如大幅提升缓存共享，从而缩短构建时间，甚至能解决开发者必须维护加密密钥以签名代码、或信任构建二进制文件所用机器这类复杂问题。开发者早在 2013 年就开始为支持可重现构建做些工作，过去几个月里，我们看到若干提交让这项工作更接近完成。本期专栏，我决定着重介绍几项大小不一的改动，借以展示如此复杂的开发项目所投入的功夫。这类项目对最终用户而言往往不可见，但正是这类任务帮助构建出如此健壮且可验证的系统。
+
+- 添加 `WITH_REPRODUCIBLE_BUILD` **src.conf(5)** 选项以禁用内核元数据。<https://svnweb.freebsd.org/changeset/base/310128>
+- 启用 `WITH_REPRODUCIBLE_BUILD` 时以可复现方式构建 loader。<https://svnweb.freebsd.org/changeset/base/310268>
+- 移除选项 `-vd` 以使 **iasl(8)** 可复现。<https://svnweb.freebsd.org/changeset/base/311529>
+- 在 vchi 驱动中以硬编码字符串替换不可复现的 `__DATE__`/`__TIME__`。<https://svnweb.freebsd.org/changeset/base/310560>
+- 避免在 mlx 驱动中使用 `__DATE__` 以使构建可复现。<https://svnweb.freebsd.org/changeset/base/310425>
+- 移除 `srand()` 以确保 **bhnd(4)** 输出确定性。<https://svnweb.freebsd.org/changeset/base/310371>
+- 在 `newvers.sh` 中添加选项 `-R`，仅对未修改的 src 树包含元数据。<https://svnweb.freebsd.org/changeset/base/310273>
+- 在 `newvers.sh` 中添加选项以消除内核构建元数据。<https://svnweb.freebsd.org/changeset/base/310112>
+- 使 `makewhatis` 的输出可复现。<https://svnweb.freebsd.org/changeset/base/307003>
+- 在 man 手册页中使用 changelog 日期而非文件修改日期。<https://svnweb.freebsd.org/changeset/base/306740>
+- 将 UEFI boot loader 的 PE/COFF 时间戳设为已知值以支持可重现构建。<https://svnweb.freebsd.org/changeset/base/305160>
+
+然而，可重现构建并非本月 src 树中唯一令人兴奋的变更。LLVM 3.9.1 也已导入，整个 FreeBSD 用户空间加内核都成功用 LLVM 的 LLD 完成了链接（另有一个修复 18 年旧 bug 的 FreeBSD 补丁待提交）。
+
+- 将 clang、llvm、lld、lldb、compiler-rt 和 libc++ 升级至 3.9.1 release。<https://svnweb.freebsd.org/changeset/base/310194>
+- btxldr：处理所有 PT_LOAD 段，而非仅前两个。<https://svnweb.freebsd.org/changeset/base/310702>
+
+最后，Amazon 宣布已在 15 个区域的 EC2 上推出 IPv6 支持，未来的 FreeBSD 发行版将默认在 EC2 上支持 IPv6。现有 EC2 实例也可支持 IPv6，但需要你运行几条简单的命令。
+
+---
+
+**STEVEN KREUZER** 是 FreeBSD 开发者和 Unix 系统管理员，对复古计算和风冷大众汽车感兴趣。他与妻子、女儿和狗住在纽约皇后区。

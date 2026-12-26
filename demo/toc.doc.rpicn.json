@@ -1,0 +1,636 @@
+{
+  "version": 1,
+  "book": "rpicn",
+  "title": "树莓派中文文档",
+  "home": "@/rpicn/_index.md",
+  "groups": [
+    {
+      "title": "Table of contents",
+      "keys": [
+        "rpicn/_index.md",
+        "rpicn/mu-lu.md",
+        "rpicn/qian-yan/ci-hui-biao.md",
+        "rpicn/CHANGELOG.md",
+        "rpicn/qian-yan/guan-yu-wo-men.md",
+        "rpicn/qian-yan/ban-quan-shuo-ming.md",
+        "rpicn/shu-mei-pai/ru-men.md",
+        "rpicn/shu-mei-pai/raspberry-pi-os.md",
+        "rpicn/shu-mei-pai/xi-tong-pei-zhi.md",
+        "rpicn/shu-mei-pai/config.txt.md",
+        "rpicn/shu-mei-pai/linux-nei-he.md",
+        "rpicn/shu-mei-pai/yuan-cheng-fang-wen.md",
+        "rpicn/shu-mei-pai/she-xiang-tou-ruan-jian.md",
+        "rpicn/shu-mei-pai/ren-gong-zhi-neng-ruan-jian.md",
+        "rpicn/shu-mei-pai/shu-mei-pai-ying-jian.md",
+        "rpicn/shu-mei-pai/jing-dian-dan-ban-ji-suan-ji.md",
+        "rpicn/shu-mei-pai/ling-dian-xing-hao.md",
+        "rpicn/shu-mei-pai/jian-pan-ji-suan-ji.md",
+        "rpicn/shu-mei-pai/ji-suan-mo-kuai-ying-jian.md",
+        "rpicn/shu-mei-pai/chu-li-qi.md",
+        "rpicn/shu-mei-pai/io-kong-zhi-qi.md",
+        "rpicn/shu-mei-pai/ruan-jian-lai-yuan.md",
+        "rpicn/shu-mei-pai/jiu-ban-config.txt-can-shu.md",
+        "rpicn/pei-jian/sd-ka.md",
+        "rpicn/pei-jian/ssd.md",
+        "rpicn/pei-jian/ssd-tao-jian.md",
+        "rpicn/pei-jian/m.2-hat+.md",
+        "rpicn/pei-jian/xian-shi-qi.md",
+        "rpicn/pei-jian/chu-mo-xian-shi-ping-2.md",
+        "rpicn/pei-jian/raspberry-pi-monitor.md",
+        "rpicn/pei-jian/she-xiang-tou.md",
+        "rpicn/pei-jian/ai-she-xiang-tou.md",
+        "rpicn/pei-jian/jian-pan-he-shu-biao.md",
+        "rpicn/pei-jian/usb-pei-jian.md",
+        "rpicn/pei-jian/build-hat.md",
+        "rpicn/pei-jian/chuan-gan-qi-kuo-zhan-ban-sense-hat.md",
+        "rpicn/pei-jian/ren-gong-zhi-neng-tao-jian-ai-kit.md",
+        "rpicn/pei-jian/ai-hat.md",
+        "rpicn/pei-jian/shu-mei-pai-yin-pin-kuo-zhan-ban-raspberry-pi-audio-board.md",
+        "rpicn/pei-jian/dian-shi-kuo-zhan-ban-tv-hat.md",
+        "rpicn/pei-jian/cm5-bian-cheng-zhi-ju.md",
+        "rpicn/pei-jian/zhi-neng-xian-shi-mo-kuai.md",
+        "rpicn/pei-jian/bao-hu-ke.md",
+        "rpicn/wei-kong-zhi-qi/wu-xian-dian-mo-kuai.md",
+        "rpicn/wei-kong-zhi-qi/rp2040.md",
+        "rpicn/wei-kong-zhi-qi/shu-mei-pai-pico-he-pico-w.md",
+        "rpicn/wei-kong-zhi-qi/shu-mei-pai-tiao-shi-tao-jian-raspberry-pi-debug-probe.md",
+        "rpicn/wei-kong-zhi-qi/micropython.md",
+        "rpicn/wei-kong-zhi-qi/c-c++-sdk.md",
+        "rpicn/fu-wu/shu-mei-pai-zhang-hao-raspberry-pi-id.md",
+        "rpicn/fu-wu/shu-mei-pai-yuan-cheng-fang-wen-raspberry-pi-connect.md",
+        "rpicn/fu-wu/shu-mei-pai-connect-qi-ye-ban.md",
+        "rpicn/fu-wu/shu-mei-pai-shu-jia.md",
+        "rpicn/an-quan/an-quan-gai-shu.md",
+        "rpicn/an-quan/an-quan-jia-gou.md",
+        "rpicn/an-quan/an-quan-qi-dong-pei-zhi-qi.md",
+        "rpicn/an-quan/yun-ying-an-quan.md",
+        "rpicn/an-quan/ufw-fang-huo-qiang.md"
+      ],
+      "root": true,
+      "items": [
+        {
+          "title": "Raspberry Pi 树莓派中文文档",
+          "path": "@/rpicn/_index.md",
+          "key": "rpicn/_index.md",
+          "keys": [
+            "rpicn/_index.md"
+          ]
+        },
+        {
+          "title": "目录",
+          "path": "@/rpicn/mu-lu.md",
+          "key": "rpicn/mu-lu.md",
+          "keys": [
+            "rpicn/mu-lu.md"
+          ]
+        },
+        {
+          "title": "前言",
+          "keys": [
+            "rpicn/qian-yan/ci-hui-biao.md",
+            "rpicn/CHANGELOG.md",
+            "rpicn/qian-yan/guan-yu-wo-men.md",
+            "rpicn/qian-yan/ban-quan-shuo-ming.md"
+          ],
+          "children": [
+            {
+              "title": "词汇表",
+              "path": "@/rpicn/qian-yan/ci-hui-biao.md",
+              "key": "rpicn/qian-yan/ci-hui-biao.md",
+              "keys": [
+                "rpicn/qian-yan/ci-hui-biao.md"
+              ]
+            },
+            {
+              "title": "编辑日志",
+              "path": "@/rpicn/CHANGELOG.md",
+              "key": "rpicn/CHANGELOG.md",
+              "keys": [
+                "rpicn/CHANGELOG.md"
+              ]
+            },
+            {
+              "title": "关于我们",
+              "path": "@/rpicn/qian-yan/guan-yu-wo-men.md",
+              "key": "rpicn/qian-yan/guan-yu-wo-men.md",
+              "keys": [
+                "rpicn/qian-yan/guan-yu-wo-men.md"
+              ]
+            },
+            {
+              "title": "版权说明",
+              "path": "@/rpicn/qian-yan/ban-quan-shuo-ming.md",
+              "key": "rpicn/qian-yan/ban-quan-shuo-ming.md",
+              "keys": [
+                "rpicn/qian-yan/ban-quan-shuo-ming.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "树莓派",
+          "keys": [
+            "rpicn/shu-mei-pai/ru-men.md",
+            "rpicn/shu-mei-pai/raspberry-pi-os.md",
+            "rpicn/shu-mei-pai/xi-tong-pei-zhi.md",
+            "rpicn/shu-mei-pai/config.txt.md",
+            "rpicn/shu-mei-pai/linux-nei-he.md",
+            "rpicn/shu-mei-pai/yuan-cheng-fang-wen.md",
+            "rpicn/shu-mei-pai/she-xiang-tou-ruan-jian.md",
+            "rpicn/shu-mei-pai/ren-gong-zhi-neng-ruan-jian.md",
+            "rpicn/shu-mei-pai/shu-mei-pai-ying-jian.md",
+            "rpicn/shu-mei-pai/jing-dian-dan-ban-ji-suan-ji.md",
+            "rpicn/shu-mei-pai/ling-dian-xing-hao.md",
+            "rpicn/shu-mei-pai/jian-pan-ji-suan-ji.md",
+            "rpicn/shu-mei-pai/ji-suan-mo-kuai-ying-jian.md",
+            "rpicn/shu-mei-pai/chu-li-qi.md",
+            "rpicn/shu-mei-pai/io-kong-zhi-qi.md",
+            "rpicn/shu-mei-pai/ruan-jian-lai-yuan.md",
+            "rpicn/shu-mei-pai/jiu-ban-config.txt-can-shu.md"
+          ],
+          "children": [
+            {
+              "title": "入门",
+              "path": "@/rpicn/shu-mei-pai/ru-men.md",
+              "key": "rpicn/shu-mei-pai/ru-men.md",
+              "keys": [
+                "rpicn/shu-mei-pai/ru-men.md"
+              ]
+            },
+            {
+              "title": "树莓派系统（Raspberry Pi OS）",
+              "path": "@/rpicn/shu-mei-pai/raspberry-pi-os.md",
+              "key": "rpicn/shu-mei-pai/raspberry-pi-os.md",
+              "keys": [
+                "rpicn/shu-mei-pai/raspberry-pi-os.md"
+              ]
+            },
+            {
+              "title": "系统配置",
+              "path": "@/rpicn/shu-mei-pai/xi-tong-pei-zhi.md",
+              "key": "rpicn/shu-mei-pai/xi-tong-pei-zhi.md",
+              "keys": [
+                "rpicn/shu-mei-pai/xi-tong-pei-zhi.md"
+              ]
+            },
+            {
+              "title": "config.txt",
+              "path": "@/rpicn/shu-mei-pai/config.txt.md",
+              "key": "rpicn/shu-mei-pai/config.txt.md",
+              "keys": [
+                "rpicn/shu-mei-pai/config.txt.md"
+              ]
+            },
+            {
+              "title": "Linux 内核",
+              "path": "@/rpicn/shu-mei-pai/linux-nei-he.md",
+              "key": "rpicn/shu-mei-pai/linux-nei-he.md",
+              "keys": [
+                "rpicn/shu-mei-pai/linux-nei-he.md"
+              ]
+            },
+            {
+              "title": "远程访问",
+              "path": "@/rpicn/shu-mei-pai/yuan-cheng-fang-wen.md",
+              "key": "rpicn/shu-mei-pai/yuan-cheng-fang-wen.md",
+              "keys": [
+                "rpicn/shu-mei-pai/yuan-cheng-fang-wen.md"
+              ]
+            },
+            {
+              "title": "摄像头软件",
+              "path": "@/rpicn/shu-mei-pai/she-xiang-tou-ruan-jian.md",
+              "key": "rpicn/shu-mei-pai/she-xiang-tou-ruan-jian.md",
+              "keys": [
+                "rpicn/shu-mei-pai/she-xiang-tou-ruan-jian.md"
+              ]
+            },
+            {
+              "title": "人工智能软件",
+              "path": "@/rpicn/shu-mei-pai/ren-gong-zhi-neng-ruan-jian.md",
+              "key": "rpicn/shu-mei-pai/ren-gong-zhi-neng-ruan-jian.md",
+              "keys": [
+                "rpicn/shu-mei-pai/ren-gong-zhi-neng-ruan-jian.md"
+              ]
+            },
+            {
+              "title": "树莓派硬件",
+              "path": "@/rpicn/shu-mei-pai/shu-mei-pai-ying-jian.md",
+              "key": "rpicn/shu-mei-pai/shu-mei-pai-ying-jian.md",
+              "keys": [
+                "rpicn/shu-mei-pai/shu-mei-pai-ying-jian.md"
+              ]
+            },
+            {
+              "title": "经典型单板计算机",
+              "path": "@/rpicn/shu-mei-pai/jing-dian-dan-ban-ji-suan-ji.md",
+              "key": "rpicn/shu-mei-pai/jing-dian-dan-ban-ji-suan-ji.md",
+              "keys": [
+                "rpicn/shu-mei-pai/jing-dian-dan-ban-ji-suan-ji.md"
+              ]
+            },
+            {
+              "title": "Zero 型号",
+              "path": "@/rpicn/shu-mei-pai/ling-dian-xing-hao.md",
+              "key": "rpicn/shu-mei-pai/ling-dian-xing-hao.md",
+              "keys": [
+                "rpicn/shu-mei-pai/ling-dian-xing-hao.md"
+              ]
+            },
+            {
+              "title": "键盘计算机",
+              "path": "@/rpicn/shu-mei-pai/jian-pan-ji-suan-ji.md",
+              "key": "rpicn/shu-mei-pai/jian-pan-ji-suan-ji.md",
+              "keys": [
+                "rpicn/shu-mei-pai/jian-pan-ji-suan-ji.md"
+              ]
+            },
+            {
+              "title": "计算模块硬件",
+              "path": "@/rpicn/shu-mei-pai/ji-suan-mo-kuai-ying-jian.md",
+              "key": "rpicn/shu-mei-pai/ji-suan-mo-kuai-ying-jian.md",
+              "keys": [
+                "rpicn/shu-mei-pai/ji-suan-mo-kuai-ying-jian.md"
+              ]
+            },
+            {
+              "title": "处理器",
+              "path": "@/rpicn/shu-mei-pai/chu-li-qi.md",
+              "key": "rpicn/shu-mei-pai/chu-li-qi.md",
+              "keys": [
+                "rpicn/shu-mei-pai/chu-li-qi.md"
+              ]
+            },
+            {
+              "title": "I/O 控制器",
+              "path": "@/rpicn/shu-mei-pai/io-kong-zhi-qi.md",
+              "key": "rpicn/shu-mei-pai/io-kong-zhi-qi.md",
+              "keys": [
+                "rpicn/shu-mei-pai/io-kong-zhi-qi.md"
+              ]
+            },
+            {
+              "title": "软件来源",
+              "path": "@/rpicn/shu-mei-pai/ruan-jian-lai-yuan.md",
+              "key": "rpicn/shu-mei-pai/ruan-jian-lai-yuan.md",
+              "keys": [
+                "rpicn/shu-mei-pai/ruan-jian-lai-yuan.md"
+              ]
+            },
+            {
+              "title": "旧版 config.txt 参数",
+              "path": "@/rpicn/shu-mei-pai/jiu-ban-config.txt-can-shu.md",
+              "key": "rpicn/shu-mei-pai/jiu-ban-config.txt-can-shu.md",
+              "keys": [
+                "rpicn/shu-mei-pai/jiu-ban-config.txt-can-shu.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "配件",
+          "keys": [
+            "rpicn/pei-jian/sd-ka.md",
+            "rpicn/pei-jian/ssd.md",
+            "rpicn/pei-jian/ssd-tao-jian.md",
+            "rpicn/pei-jian/m.2-hat+.md",
+            "rpicn/pei-jian/xian-shi-qi.md",
+            "rpicn/pei-jian/chu-mo-xian-shi-ping-2.md",
+            "rpicn/pei-jian/raspberry-pi-monitor.md",
+            "rpicn/pei-jian/she-xiang-tou.md",
+            "rpicn/pei-jian/ai-she-xiang-tou.md",
+            "rpicn/pei-jian/jian-pan-he-shu-biao.md",
+            "rpicn/pei-jian/usb-pei-jian.md",
+            "rpicn/pei-jian/build-hat.md",
+            "rpicn/pei-jian/chuan-gan-qi-kuo-zhan-ban-sense-hat.md",
+            "rpicn/pei-jian/ren-gong-zhi-neng-tao-jian-ai-kit.md",
+            "rpicn/pei-jian/ai-hat.md",
+            "rpicn/pei-jian/shu-mei-pai-yin-pin-kuo-zhan-ban-raspberry-pi-audio-board.md",
+            "rpicn/pei-jian/dian-shi-kuo-zhan-ban-tv-hat.md",
+            "rpicn/pei-jian/cm5-bian-cheng-zhi-ju.md",
+            "rpicn/pei-jian/zhi-neng-xian-shi-mo-kuai.md",
+            "rpicn/pei-jian/bao-hu-ke.md"
+          ],
+          "children": [
+            {
+              "title": "SD 卡",
+              "path": "@/rpicn/pei-jian/sd-ka.md",
+              "key": "rpicn/pei-jian/sd-ka.md",
+              "keys": [
+                "rpicn/pei-jian/sd-ka.md"
+              ]
+            },
+            {
+              "title": "SSD",
+              "path": "@/rpicn/pei-jian/ssd.md",
+              "key": "rpicn/pei-jian/ssd.md",
+              "keys": [
+                "rpicn/pei-jian/ssd.md"
+              ]
+            },
+            {
+              "title": "SSD 套件",
+              "path": "@/rpicn/pei-jian/ssd-tao-jian.md",
+              "key": "rpicn/pei-jian/ssd-tao-jian.md",
+              "keys": [
+                "rpicn/pei-jian/ssd-tao-jian.md"
+              ]
+            },
+            {
+              "title": "M.2 HAT+",
+              "path": "@/rpicn/pei-jian/m.2-hat+.md",
+              "key": "rpicn/pei-jian/m.2-hat+.md",
+              "keys": [
+                "rpicn/pei-jian/m.2-hat+.md"
+              ]
+            },
+            {
+              "title": "显示屏",
+              "path": "@/rpicn/pei-jian/xian-shi-qi.md",
+              "key": "rpicn/pei-jian/xian-shi-qi.md",
+              "keys": [
+                "rpicn/pei-jian/xian-shi-qi.md"
+              ]
+            },
+            {
+              "title": "触摸显示屏 2",
+              "path": "@/rpicn/pei-jian/chu-mo-xian-shi-ping-2.md",
+              "key": "rpicn/pei-jian/chu-mo-xian-shi-ping-2.md",
+              "keys": [
+                "rpicn/pei-jian/chu-mo-xian-shi-ping-2.md"
+              ]
+            },
+            {
+              "title": "显示器",
+              "path": "@/rpicn/pei-jian/raspberry-pi-monitor.md",
+              "key": "rpicn/pei-jian/raspberry-pi-monitor.md",
+              "keys": [
+                "rpicn/pei-jian/raspberry-pi-monitor.md"
+              ]
+            },
+            {
+              "title": "摄像头",
+              "path": "@/rpicn/pei-jian/she-xiang-tou.md",
+              "key": "rpicn/pei-jian/she-xiang-tou.md",
+              "keys": [
+                "rpicn/pei-jian/she-xiang-tou.md"
+              ]
+            },
+            {
+              "title": "AI 摄像头",
+              "path": "@/rpicn/pei-jian/ai-she-xiang-tou.md",
+              "key": "rpicn/pei-jian/ai-she-xiang-tou.md",
+              "keys": [
+                "rpicn/pei-jian/ai-she-xiang-tou.md"
+              ]
+            },
+            {
+              "title": "键盘和鼠标",
+              "path": "@/rpicn/pei-jian/jian-pan-he-shu-biao.md",
+              "key": "rpicn/pei-jian/jian-pan-he-shu-biao.md",
+              "keys": [
+                "rpicn/pei-jian/jian-pan-he-shu-biao.md"
+              ]
+            },
+            {
+              "title": "USB 配件",
+              "path": "@/rpicn/pei-jian/usb-pei-jian.md",
+              "key": "rpicn/pei-jian/usb-pei-jian.md",
+              "keys": [
+                "rpicn/pei-jian/usb-pei-jian.md"
+              ]
+            },
+            {
+              "title": "Build 扩展板（Build HAT）",
+              "path": "@/rpicn/pei-jian/build-hat.md",
+              "key": "rpicn/pei-jian/build-hat.md",
+              "keys": [
+                "rpicn/pei-jian/build-hat.md"
+              ]
+            },
+            {
+              "title": "传感器扩展板（Sense HAT）",
+              "path": "@/rpicn/pei-jian/chuan-gan-qi-kuo-zhan-ban-sense-hat.md",
+              "key": "rpicn/pei-jian/chuan-gan-qi-kuo-zhan-ban-sense-hat.md",
+              "keys": [
+                "rpicn/pei-jian/chuan-gan-qi-kuo-zhan-ban-sense-hat.md"
+              ]
+            },
+            {
+              "title": "人工智能套件（AI Kit）",
+              "path": "@/rpicn/pei-jian/ren-gong-zhi-neng-tao-jian-ai-kit.md",
+              "key": "rpicn/pei-jian/ren-gong-zhi-neng-tao-jian-ai-kit.md",
+              "keys": [
+                "rpicn/pei-jian/ren-gong-zhi-neng-tao-jian-ai-kit.md"
+              ]
+            },
+            {
+              "title": "AI HAT+（AI HATs）",
+              "path": "@/rpicn/pei-jian/ai-hat.md",
+              "key": "rpicn/pei-jian/ai-hat.md",
+              "keys": [
+                "rpicn/pei-jian/ai-hat.md"
+              ]
+            },
+            {
+              "title": "树莓派音频扩展板（Raspberry Pi Audio Board）",
+              "path": "@/rpicn/pei-jian/shu-mei-pai-yin-pin-kuo-zhan-ban-raspberry-pi-audio-board.md",
+              "key": "rpicn/pei-jian/shu-mei-pai-yin-pin-kuo-zhan-ban-raspberry-pi-audio-board.md",
+              "keys": [
+                "rpicn/pei-jian/shu-mei-pai-yin-pin-kuo-zhan-ban-raspberry-pi-audio-board.md"
+              ]
+            },
+            {
+              "title": "电视扩展板（TV HAT）",
+              "path": "@/rpicn/pei-jian/dian-shi-kuo-zhan-ban-tv-hat.md",
+              "key": "rpicn/pei-jian/dian-shi-kuo-zhan-ban-tv-hat.md",
+              "keys": [
+                "rpicn/pei-jian/dian-shi-kuo-zhan-ban-tv-hat.md"
+              ]
+            },
+            {
+              "title": "CM5 编程治具",
+              "path": "@/rpicn/pei-jian/cm5-bian-cheng-zhi-ju.md",
+              "key": "rpicn/pei-jian/cm5-bian-cheng-zhi-ju.md",
+              "keys": [
+                "rpicn/pei-jian/cm5-bian-cheng-zhi-ju.md"
+              ]
+            },
+            {
+              "title": "智能显示模块",
+              "path": "@/rpicn/pei-jian/zhi-neng-xian-shi-mo-kuai.md",
+              "key": "rpicn/pei-jian/zhi-neng-xian-shi-mo-kuai.md",
+              "keys": [
+                "rpicn/pei-jian/zhi-neng-xian-shi-mo-kuai.md"
+              ]
+            },
+            {
+              "title": "Bumper 保护壳",
+              "path": "@/rpicn/pei-jian/bao-hu-ke.md",
+              "key": "rpicn/pei-jian/bao-hu-ke.md",
+              "keys": [
+                "rpicn/pei-jian/bao-hu-ke.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "微控制器",
+          "keys": [
+            "rpicn/wei-kong-zhi-qi/wu-xian-dian-mo-kuai.md",
+            "rpicn/wei-kong-zhi-qi/rp2040.md",
+            "rpicn/wei-kong-zhi-qi/shu-mei-pai-pico-he-pico-w.md",
+            "rpicn/wei-kong-zhi-qi/shu-mei-pai-tiao-shi-tao-jian-raspberry-pi-debug-probe.md",
+            "rpicn/wei-kong-zhi-qi/micropython.md",
+            "rpicn/wei-kong-zhi-qi/c-c++-sdk.md"
+          ],
+          "children": [
+            {
+              "title": "无线电模块",
+              "path": "@/rpicn/wei-kong-zhi-qi/wu-xian-dian-mo-kuai.md",
+              "key": "rpicn/wei-kong-zhi-qi/wu-xian-dian-mo-kuai.md",
+              "keys": [
+                "rpicn/wei-kong-zhi-qi/wu-xian-dian-mo-kuai.md"
+              ]
+            },
+            {
+              "title": "微控制器芯片",
+              "path": "@/rpicn/wei-kong-zhi-qi/rp2040.md",
+              "key": "rpicn/wei-kong-zhi-qi/rp2040.md",
+              "keys": [
+                "rpicn/wei-kong-zhi-qi/rp2040.md"
+              ]
+            },
+            {
+              "title": "Pico 系列微控制器",
+              "path": "@/rpicn/wei-kong-zhi-qi/shu-mei-pai-pico-he-pico-w.md",
+              "key": "rpicn/wei-kong-zhi-qi/shu-mei-pai-pico-he-pico-w.md",
+              "keys": [
+                "rpicn/wei-kong-zhi-qi/shu-mei-pai-pico-he-pico-w.md"
+              ]
+            },
+            {
+              "title": "树莓派调试套件（Raspberry Pi Debug Probe）",
+              "path": "@/rpicn/wei-kong-zhi-qi/shu-mei-pai-tiao-shi-tao-jian-raspberry-pi-debug-probe.md",
+              "key": "rpicn/wei-kong-zhi-qi/shu-mei-pai-tiao-shi-tao-jian-raspberry-pi-debug-probe.md",
+              "keys": [
+                "rpicn/wei-kong-zhi-qi/shu-mei-pai-tiao-shi-tao-jian-raspberry-pi-debug-probe.md"
+              ]
+            },
+            {
+              "title": "MicroPython",
+              "path": "@/rpicn/wei-kong-zhi-qi/micropython.md",
+              "key": "rpicn/wei-kong-zhi-qi/micropython.md",
+              "keys": [
+                "rpicn/wei-kong-zhi-qi/micropython.md"
+              ]
+            },
+            {
+              "title": "C/C++ SDK",
+              "path": "@/rpicn/wei-kong-zhi-qi/c-c++-sdk.md",
+              "key": "rpicn/wei-kong-zhi-qi/c-c++-sdk.md",
+              "keys": [
+                "rpicn/wei-kong-zhi-qi/c-c++-sdk.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "服务",
+          "keys": [
+            "rpicn/fu-wu/shu-mei-pai-zhang-hao-raspberry-pi-id.md",
+            "rpicn/fu-wu/shu-mei-pai-yuan-cheng-fang-wen-raspberry-pi-connect.md",
+            "rpicn/fu-wu/shu-mei-pai-connect-qi-ye-ban.md",
+            "rpicn/fu-wu/shu-mei-pai-shu-jia.md"
+          ],
+          "children": [
+            {
+              "title": "树莓派账号（Raspberry Pi ID）",
+              "path": "@/rpicn/fu-wu/shu-mei-pai-zhang-hao-raspberry-pi-id.md",
+              "key": "rpicn/fu-wu/shu-mei-pai-zhang-hao-raspberry-pi-id.md",
+              "keys": [
+                "rpicn/fu-wu/shu-mei-pai-zhang-hao-raspberry-pi-id.md"
+              ]
+            },
+            {
+              "title": "树莓派 Connect",
+              "path": "@/rpicn/fu-wu/shu-mei-pai-yuan-cheng-fang-wen-raspberry-pi-connect.md",
+              "key": "rpicn/fu-wu/shu-mei-pai-yuan-cheng-fang-wen-raspberry-pi-connect.md",
+              "keys": [
+                "rpicn/fu-wu/shu-mei-pai-yuan-cheng-fang-wen-raspberry-pi-connect.md"
+              ]
+            },
+            {
+              "title": "树莓派 Connect 企业版",
+              "path": "@/rpicn/fu-wu/shu-mei-pai-connect-qi-ye-ban.md",
+              "key": "rpicn/fu-wu/shu-mei-pai-connect-qi-ye-ban.md",
+              "keys": [
+                "rpicn/fu-wu/shu-mei-pai-connect-qi-ye-ban.md"
+              ]
+            },
+            {
+              "title": "书架（Bookshelf）",
+              "path": "@/rpicn/fu-wu/shu-mei-pai-shu-jia.md",
+              "key": "rpicn/fu-wu/shu-mei-pai-shu-jia.md",
+              "keys": [
+                "rpicn/fu-wu/shu-mei-pai-shu-jia.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "安全",
+          "keys": [
+            "rpicn/an-quan/an-quan-gai-shu.md",
+            "rpicn/an-quan/an-quan-jia-gou.md",
+            "rpicn/an-quan/an-quan-qi-dong-pei-zhi-qi.md",
+            "rpicn/an-quan/yun-ying-an-quan.md",
+            "rpicn/an-quan/ufw-fang-huo-qiang.md"
+          ],
+          "children": [
+            {
+              "title": "安全概述",
+              "path": "@/rpicn/an-quan/an-quan-gai-shu.md",
+              "key": "rpicn/an-quan/an-quan-gai-shu.md",
+              "keys": [
+                "rpicn/an-quan/an-quan-gai-shu.md"
+              ]
+            },
+            {
+              "title": "安全架构",
+              "path": "@/rpicn/an-quan/an-quan-jia-gou.md",
+              "key": "rpicn/an-quan/an-quan-jia-gou.md",
+              "keys": [
+                "rpicn/an-quan/an-quan-jia-gou.md"
+              ]
+            },
+            {
+              "title": "安全启动配置器",
+              "path": "@/rpicn/an-quan/an-quan-qi-dong-pei-zhi-qi.md",
+              "key": "rpicn/an-quan/an-quan-qi-dong-pei-zhi-qi.md",
+              "keys": [
+                "rpicn/an-quan/an-quan-qi-dong-pei-zhi-qi.md"
+              ]
+            },
+            {
+              "title": "运营安全",
+              "path": "@/rpicn/an-quan/yun-ying-an-quan.md",
+              "key": "rpicn/an-quan/yun-ying-an-quan.md",
+              "keys": [
+                "rpicn/an-quan/yun-ying-an-quan.md"
+              ]
+            },
+            {
+              "title": "使用 UFW 的防火墙",
+              "path": "@/rpicn/an-quan/ufw-fang-huo-qiang.md",
+              "key": "rpicn/an-quan/ufw-fang-huo-qiang.md",
+              "keys": [
+                "rpicn/an-quan/ufw-fang-huo-qiang.md"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

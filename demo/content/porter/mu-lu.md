@@ -1,0 +1,363 @@
++++
+title = "目录"
+template = "page.html"
+weight = 5
+date = 2026-12-12T17:35:49Z
+[extra]
+edit_link = "https://github.com/FreeBSD-Ask/porter-handbook/edit/main/mu-lu.md"
+nav_key = "porter/mu-lu.md"
+edit_path = "mu-lu.md"
+updated = "2026-12-12T17:35:49Z"
+prev = { title = "FreeBSD Port 开发者手册", path = "@/porter/freebsd-kai-fa-zhe-shou-ce.md" }
+next = { title = "1.1.简介", path = "@/porter/di-1-zhang-jian-jie.md" }
+font_preload = [5, 6, 7, 9, 13, 27, 28, 29, 30, 257]
+critical_text = "目录\n目录 FreeBSD Port 开发者手册 编辑日志 译者说明 FreeBSD Port 开发者手册 目录 第 1 章 简介 1.1.简介 第 2 章 制作新的 Port 2.1.制作新的 Port 第 3 章 简单的 Port 3.1.编写 Makefile 3.2.编写描述文件 3.3.创建校验和文件 3.4.测试 Port 3.5.用 portlint 来检查 Port 3.6.提交新的 Port 第 4 章 复杂的 Port 4.1.Port 工作原理 4.2.获取源代码 4.3.修改 Port 4.4.打补丁 4.5.配置 4.6.处理用户输入 第 5 章 配置 Makefile 5.1.原始来源 5.2.命名 5.3.归类 5.4.源代码包文件 5.5.维护者（MAINTAINER） 5.6.一句话说明（COMMENT） 5.7.项目网站 5.8.许可证 5.9.PORTSCOUT 5.10.依赖 5.11.从属 Port 和 MASTERDIR 5.12.man 手册 5.13.info 文件 5.14.Makefile 参数 5.15.特殊的工作目录 5.16.解决冲突 5.17.安装文件 5.18.使用 BINARY\\ ALIAS 来重命名命令，而不是在编译中打补丁 第 6 章 特殊情况 6.1.拆分长文件 6.2.暂存 6.3.捆绑库 6.4.共享库 6.5.带\n目录\n第 1 章 简介\n第 2 章 制作新的 Port\n第 3 章 简单的 Port\n第 4 章 复杂的 Port\n第 5 章 配置 Makefile\n第 6 章 特殊情况\n第 7 章 Flavors\n第 8 章 高级 pkg-plist 实践\n第 9 章 pkg-\\*\n第 10 章 测试 port\n第 11 章 升级 port\n第 12 章 安全\n第 13 章 该做什么和不该做什么\n第 14 章 一个示例 Makefile\n第 15 章 在 Port Makefile 中变量的顺序\n第 16 章 保持更新\n第 17 章 使用 USES 宏\n第 18 章 `__FreeBSD_version` 的值\nFreeBSD Port 开发者手册\n编辑日志\n译者说明\nFreeBSD Port 开发者手册\n目录\n1.1.简介\n2.1.制作新的 Port\n3.1.编写 Makefile\n3.2.编写描述文件\n3.3.创建校验和文件\n3.4.测试 Port\n3.5.用 portlint 来检查 Port\n3.6.提交新的 Port\n4.1.Port 工作原理\n4.2.获取源代码\n4.3.修改 Port\n4.4.打补丁\n4.5.配置\n4.6.处理用户输入\n5.1.原始来源"
++++
+# 目录 {#目录}
+
+* [FreeBSD Port 开发者手册](@/porter/_index.md)
+* [编辑日志](@/porter/bian-ji-ri-zhi.md)
+* [译者说明](@/porter/yi-zhe-shuo-ming.md)
+* [FreeBSD Port 开发者手册](@/porter/freebsd-kai-fa-zhe-shou-ce.md)
+* [目录](@/porter/mu-lu.md)
+
+## 第 1 章 简介 {#第-1-章-简介}
+
+* [1.1.简介](@/porter/di-1-zhang-jian-jie.md)
+
+## 第 2 章 制作新的 Port {#第-2-章-制作新的-port}
+
+* [2.1.制作新的 Port](@/porter/di-2-zhang-zhi-zuo-xin-de-port.md)
+
+## 第 3 章 简单的 Port {#第-3-章-简单的-port}
+
+* [3.1.编写 Makefile](@/porter/di-3-zhang-jian-dan-de-port/3.1.-bian-xie-makefile.md)
+* [3.2.编写描述文件](@/porter/di-3-zhang-jian-dan-de-port/3.2.-bian-xie-miao-shu-wen-jian.md)
+* [3.3.创建校验和文件](@/porter/di-3-zhang-jian-dan-de-port/3.3.-chuang-jian-xiao-yan-he-wen-jian.md)
+* [3.4.测试 Port](@/porter/di-3-zhang-jian-dan-de-port/3.4.-ce-shi-port.md)
+* [3.5.用 portlint 来检查 Port](@/porter/di-3-zhang-jian-dan-de-port/3.5.-yong-portlint-lai-jian-cha-port.md)
+* [3.6.提交新的 Port](@/porter/di-3-zhang-jian-dan-de-port/3.6.-ti-jiao-xin-de-port.md)
+
+## 第 4 章 复杂的 Port {#第-4-章-复杂的-port}
+
+* [4.1.Port 工作原理](@/porter/di-4-zhang-fu-za-de-port/4.1.-ta-shi-zen-mo-yun-zuo-de.md)
+* [4.2.获取源代码](@/porter/di-4-zhang-fu-za-de-port/4.2.-huo-qu-yuan-dai-ma.md)
+* [4.3.修改 Port](@/porter/di-4-zhang-fu-za-de-port/4.3.-xiu-gai-port.md)
+* [4.4.打补丁](@/porter/di-4-zhang-fu-za-de-port/4.4.-da-bu-ding.md)
+* [4.5.配置](@/porter/di-4-zhang-fu-za-de-port/4.5.-pei-zhi.md)
+* [4.6.处理用户输入](@/porter/di-4-zhang-fu-za-de-port/4.6.-chu-li-yong-hu-shu-ru.md)
+
+## 第 5 章 配置 Makefile {#第-5-章-配置-makefile}
+
+* [5.1.原始来源](@/porter/di-5-zhang-pei-zhi-makefile/5.1.-zuo-zhe-fa-bu-de-dai-ma.md)
+* [5.2.命名](@/porter/di-5-zhang-pei-zhi-makefile/5.2.-ming-ming.md)
+* [5.3.归类](@/porter/di-5-zhang-pei-zhi-makefile/5.3.-gui-lei.md)
+* [5.4.源代码包文件](@/porter/di-5-zhang-pei-zhi-makefile/5.4.-yuan-dai-ma-bao-wen-jian.md)
+* [5.5.维护者（MAINTAINER）](@/porter/di-5-zhang-pei-zhi-makefile/5.5.-wei-hu-zhe-maintainer.md)
+* [5.6.一句话说明（COMMENT）](@/porter/di-5-zhang-pei-zhi-makefile/5.6.-yi-ju-hua-shuo-ming-comment.md)
+* [5.7.项目网站](@/porter/di-5-zhang-pei-zhi-makefile/5.7.-xiang-mu-wang-zhan.md)
+* [5.8.许可证](@/porter/di-5-zhang-pei-zhi-makefile/5.8.-xu-ke-zheng.md)
+* [5.9.PORTSCOUT](@/porter/di-5-zhang-pei-zhi-makefile/5.9.portscout.md)
+* [5.10.依赖](@/porter/di-5-zhang-pei-zhi-makefile/5.10.-yi-lai.md)
+* [5.11.从属 Port 和 MASTERDIR](@/porter/di-5-zhang-pei-zhi-makefile/5.11.-cong-shu-port-he-masterdir.md)
+* [5.12.man 手册](@/porter/di-5-zhang-pei-zhi-makefile/5.12.man-shou-ce.md)
+* [5.13.info 文件](@/porter/di-5-zhang-pei-zhi-makefile/5.13.info-wen-jian.md)
+* [5.14.Makefile 参数](@/porter/di-5-zhang-pei-zhi-makefile/5.14.makefile-can-shu.md)
+* [5.15.特殊的工作目录](@/porter/di-5-zhang-pei-zhi-makefile/5.15.-te-shu-de-gong-zuo-mu-lu.md)
+* [5.16.解决冲突](@/porter/di-5-zhang-pei-zhi-makefile/5.16.-jie-jue-chong-tu.md)
+* [5.17.安装文件](@/porter/di-5-zhang-pei-zhi-makefile/5.17.-an-zhuang-wen-jian.md)
+* [5.18.使用 BINARY\_ALIAS 来重命名命令，而不是在编译中打补丁](@/porter/di-5-zhang-pei-zhi-makefile/5.18.-shi-yong-binaryalias-lai-zhong-ming-ming-ming-ling-er-bu-shi-zai-bian-yi-zhong-da-bu-ding.md)
+
+## 第 6 章 特殊情况 {#第-6-章-特殊情况}
+
+* [6.1.拆分长文件](@/porter/di-6-zhang-te-shu-qing-kuang/6.1.-chai-fen-chang-wen-jian.md)
+* [6.2.暂存](@/porter/di-6-zhang-te-shu-qing-kuang/6.2.-zan-cun.md)
+* [6.3.捆绑库](@/porter/di-6-zhang-te-shu-qing-kuang/6.3.-kun-bang-ku.md)
+* [6.4.共享库](@/porter/di-6-zhang-te-shu-qing-kuang/6.4.-gong-xiang-ku.md)
+* [6.5.带分发限制或法律问题的 Port](@/porter/di-6-zhang-te-shu-qing-kuang/6.5.-dai-fen-fa-xian-zhi-huo-fa-lv-wen-ti-de-port.md)
+* [6.6.构建机制](@/porter/di-6-zhang-te-shu-qing-kuang/6.6.-gou-jian-ji-zhi.md)
+* [6.7.使用 GNU Autotools](@/porter/di-6-zhang-te-shu-qing-kuang/6.7.-shi-yong-gnu-autotools.md)
+* [6.8.使用 GNU gettext](@/porter/di-6-zhang-te-shu-qing-kuang/6.8.-shi-yong-gnu-gettext.md)
+* [6.9.使用 Perl](@/porter/di-6-zhang-te-shu-qing-kuang/6.9.-shi-yong-perl.md)
+* [6.10.使用 X11](@/porter/di-6-zhang-te-shu-qing-kuang/6.10.-shi-yong-x11.md)
+* [6.11.使用 GNOME](@/porter/di-6-zhang-te-shu-qing-kuang/6.11.-shi-yong-gnome.md)
+* [6.12.GNOME 组件](@/porter/di-6-zhang-te-shu-qing-kuang/6.12.-gnome-zu-jian.md)
+* [6.13.使用 Qt](@/porter/di-6-zhang-te-shu-qing-kuang/6.13.-shi-yong-qt.md)
+* [6.14.使用 KDE](@/porter/di-6-zhang-te-shu-qing-kuang/6.14.-shi-yong-kde.md)
+* [6.15.使用 LXQt](@/porter/di-6-zhang-te-shu-qing-kuang/6.15.-shi-yong-lxqt.md)
+* [6.16.使用 Java](@/porter/di-6-zhang-te-shu-qing-kuang/6.16.-shi-yong-java.md)
+* [6.17.Web 应用、Apache 和 PHP](@/porter/di-6-zhang-te-shu-qing-kuang/6.17.-web-ying-yong-apache-he-php.md)
+* [6.18.使用 Python](@/porter/di-6-zhang-te-shu-qing-kuang/6.18.-shi-yong-python.md)
+* [6.19.使用 Tcl/Tk](@/porter/di-6-zhang-te-shu-qing-kuang/6.19.-shi-yong-tcltk.md)
+* [6.20.使用 SDL](@/porter/di-6-zhang-te-shu-qing-kuang/6.20.-shi-yong-sdl.md)
+* [6.21.使用 wxWidgets](@/porter/di-6-zhang-te-shu-qing-kuang/6.21.-shi-yong-wxwidgets.md)
+* [6.22.使用 Lua](@/porter/di-6-zhang-te-shu-qing-kuang/6.22.-shi-yong-lua.md)
+* [6.23.使用 Guile](@/porter/di-6-zhang-te-shu-qing-kuang/6.23.-shi-yong-guile.md)
+* [6.24.使用 iconv](@/porter/di-6-zhang-te-shu-qing-kuang/6.24.-shi-yong-iconv.md)
+* [6.25.使用 Xfce](@/porter/di-6-zhang-te-shu-qing-kuang/6.25.-shi-yong-xfce.md)
+* [6.26.使用 Budgie](@/porter/di-6-zhang-te-shu-qing-kuang/6.26.-shi-yong-budgie.md)
+* [6.27.使用数据库](@/porter/di-6-zhang-te-shu-qing-kuang/6.27.-shi-yong-shu-ju-ku.md)
+* [6.28.启动和停止服务（rc 脚本）](@/porter/di-6-zhang-te-shu-qing-kuang/6.28.-qi-dong-he-ting-zhi-fu-wu-rc-jiao-ben.md)
+* [6.29.添加用户和组](@/porter/di-6-zhang-te-shu-qing-kuang/6.29.-tian-jia-yong-hu-he-zu.md)
+* [6.30.依赖内核源码的 Port](@/porter/di-6-zhang-te-shu-qing-kuang/6.30.-yi-lai-nei-he-yuan-ma-de-port.md)
+* [6.31.Go 库](@/porter/di-6-zhang-te-shu-qing-kuang/6.31.-go-ku.md)
+* [6.32.Haskell 库](@/porter/di-6-zhang-te-shu-qing-kuang/6.32.-haskell-ku.md)
+* [6.33.Shell 补全文件](@/porter/di-6-zhang-te-shu-qing-kuang/6.33.-shell-bu-quan-wen-jian.md)
+
+## 第 7 章 Flavors {#第-7-章-flavors}
+
+* [7.1.Flavors 简介](@/porter/di-7-zhang-flavors/7.1.-flavors-jian-jie.md)
+* [7.2.使用 FLAVORS](@/porter/di-7-zhang-flavors/7.2.-shi-yong-flavors.md)
+* [7.3.USES=php 和 Flavors](@/porter/di-7-zhang-flavors/7.3.usesphp-he-flavors.md)
+* [7.4.USES=python 和 Flavors](@/porter/di-7-zhang-flavors/7.4.usespython-he-flavors.md)
+* [7.5.USES=lua 和 Flavors](@/porter/di-7-zhang-flavors/7.5.useslua-he-flavors.md)
+* [7.6.USES=guile 和 Flavors](@/porter/di-7-zhang-flavors/7.6.guile-he-flavors.md)
+
+## 第 8 章 高级 pkg-plist 实践 {#第-8-章-高级-pkg-plist-实践}
+
+* [8.1.根据 make 变量对 pkg-plist 进行修改](@/porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.1.-gen-ju-make-bian-liang-dui-pkgplist-jin-hang-xiu-gai.md)
+* [8.2.空目录](@/porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.2.-kong-mu-lu.md)
+* [8.3.配置文件](@/porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.3.-pei-zhi-wen-jian.md)
+* [8.4.动态与静态软件包列表](@/porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.4.-dong-tai-yu-jing-tai-ruan-jian-bao-lie-biao.md)
+* [8.5.自动创建软件包列表](@/porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.5.-zi-dong-chuang-jian-ruan-jian-bao-lie-biao.md)
+* [8.6.用关键词扩展软件包列表](@/porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.6.-yong-guan-jian-ci-kuo-zhan-ruan-jian-bao-lie-biao.md)
+
+## 第 9 章 pkg-\* {#第-9-章-pkg}
+
+* [9.1.pkg-message（安装二进制包时显示的消息文件）](@/porter/di-9-zhang-pkg/9.1.pkgmessage-an-zhuang-er-jin-zhi-bao-shi-xian-shi-de-xiao-xi-wen-jian.md)
+* [9.2.pkg-install、pkg-pre-install 和 pkg-post-install（安装二进制包时执行的脚本文件）](@/porter/di-9-zhang-pkg/9.2.-pkginstall-an-zhuang-er-jin-zhi-bao-shi-zhi-hang-de-jiao-ben-wen-jian.md)
+* [9.3.pkg-deinstall、pkg-pre-deinstall 和 pkg-post-deinstall（卸载时执行的脚本文件）](@/porter/di-9-zhang-pkg/9.3.pkgdeinstall-xie-zai-shi-zhi-hang-de-jiao-ben-wen-jian.md)
+* [9.4.修改 pkg-* 文件的名字](@/porter/di-9-zhang-pkg/9.4.-xiu-gai-pkg-wen-jian-de-ming-zi.md)
+* [9.5.使用 SUB_FILES 和 SUB_LIST](@/porter/di-9-zhang-pkg/9.5.-shi-yong-subfiles-he-sublist.md)
+
+## 第 10 章 测试 port {#第-10-章-测试-port}
+
+* [10.1.运行 make describe](@/porter/di-10-zhang-ce-shi-port/10.1.-yun-hang-make-describe.md)
+* [10.2.运行 make test](@/porter/di-10-zhang-ce-shi-port/10.2-yun-hang-make-test.md)
+* [10.3.Portclippy / Portfmt](@/porter/di-10-zhang-ce-shi-port/10.3.portclippy-portfmt.md)
+* [10.4.Portlint](@/porter/di-10-zhang-ce-shi-port/10.4.portlint.md)
+* [10.5.Port 工具](@/porter/di-10-zhang-ce-shi-port/10.5.porttools.md)
+* [10.6.PREFIX 和 DESTDIR](@/porter/di-10-zhang-ce-shi-port/10.6.prefix-he-destdir.md)
+* [10.7.Poudriere](@/porter/di-10-zhang-ce-shi-port/10.7.poudriere.md)
+* [10.8.调试 port](@/porter/di-10-zhang-ce-shi-port/10.8.tiao-shi-port.md)
+
+## 第 11 章 升级 port {#第-11-章-升级-port}
+
+* [11.1.使用 Git 制作补丁](@/porter/di-11-zhang-sheng-ji-port/11.1.-shi-yong-git-zhi-zuo-bu-ding.md)
+* [11.2.UPDATING 和 MOVED](@/porter/di-11-zhang-sheng-ji-port/11.2.updating-he-moved.md)
+
+## 第 12 章 安全 {#第-12-章-安全}
+
+* [12.1.安全为何如此重要](@/porter/di-12-zhang-an-quan/12.1.-wei-he-an-quan-ru-ci-zhong-yao.md)
+* [12.2.修复安全漏洞](@/porter/di-12-zhang-an-quan/12.2.-xiu-fu-an-quan-lou-dong.md)
+* [12.3.向社区通报情况](@/porter/di-12-zhang-an-quan/12.3.-rang-she-qu-le-jie-qing-kuang.md)
+
+## 第 13 章 该做什么和不该做什么 {#第-13-章-该做什么和不该做什么}
+
+* [13.1.引言](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.1.-yin-yan.md)
+* [13.2.WRKDIR](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.2.-wrkdir.md)
+* [13.3.WRKDIRPREFIX](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.3.-wrkdirprefix.md)
+* [13.4.区分操作系统与操作系统版本](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.4.-qu-fen-cao-zuo-xi-tong-yu-cao-zuo-xi-tong-ban-ben.md)
+* [13.5.在 bsd.port.mk 之后编写内容](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.5.-zai-bsdportmk-zhi-hou-bian-xie-nei-rong.md)
+* [13.6.在包装脚本中使用 exec 语句](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.6.-zai-bao-zhuang-jiao-ben-zhong-shi-yong-exec-yu-ju.md)
+* [13.7.做事要合理](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.7.-zuo-shi-yao-he-li.md)
+* [13.8.同时尊重 CC 和 CXX](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.8.-tong-shi-zun-zhong-cc-he-cxx.md)
+* [13.9.尊重 CFLAGS](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.9.-zun-zhong-cflags.md)
+* [13.10.详细构建日志](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.10.-xiang-xi-gou-jian-ri-zhi.md)
+* [13.11.反馈](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.11.-fan-kui.md)
+* [13.12.README.html](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.12.-readmehtml.md)
+* [13.13.用 BROKEN、FORBIDDEN 或 IGNORE 标记 Port 为不可安装](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.13.-yong-broken-forbidden-huo-ignore-biao-ji-port-wei-bu-ke-an-zhuang.md)
+* [13.14.架构方面的注意事项](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.14.-jia-gou-fang-mian-de-zhu-yi-shi-xiang.md)
+* [13.15.用 DEPRECATED 或 EXPIRATION_DATE 标记 Port 待移除](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.15.-yong-deprecated-huo-expirationdate-biao-ji-port-dai-yi-chu.md)
+* [13.16.避免使用 .error 结构](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.16.-bi-mian-shi-yong-error-jie-gou.md)
+* [13.17.sysctl 的用法](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.17.-sysctl-de-yong-fa.md)
+* [13.18.重新生成 distfile](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.18.-chong-xin-sheng-cheng-distfile.md)
+* [13.19.遵循 POSIX 标准](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.19.-zun-xun-posix-biao-zhun.md)
+* [13.20.杂项](@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.20.-za-xiang.md)
+
+## 第 14 章 一个示例 Makefile {#第-14-章-一个示例-makefile}
+
+* [第 14 章 一个示例 Makefile](@/porter/di-14-zhang-makefile-shi-li.md)
+
+## 第 15 章 在 Port Makefile 中变量的顺序 {#第-15-章-在-port-makefile-中变量的顺序}
+
+* [15.1.PORTNAME 块](@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.1.-portname-kuai.md)
+* [15.2.PATCHFILES 块](@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.2.-patchfiles-kuai.md)
+* [15.3.MAINTAINER 块](@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.3.-maintainer-kuai.md)
+* [15.4.LICENSE 块](@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.4.-license-kuai.md)
+* [15.5.通用的 BROKEN/IGNORE/DEPRECATED 消息](@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.5.-tong-yong-de-brokenignoredeprecated-xiao-xi.md)
+* [15.6.依赖块](@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.6.-yi-lai-kuai.md)
+* [15.7.Flavors](@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.7.-flavors.md)
+* [15.8.USES 和 USE_x](@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.8.-uses-he-usex.md)
+* [15.9.标准的 bsd.port.mk 变量](@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.9.-biao-zhun-de-bsdportmk-bian-liang.md)
+* [15.10.选项与辅助变量](@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.10.-xuan-xiang-yu-fu-zhu-bian-liang.md)
+* [15.11.其余变量](@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.11.-qi-yu-bian-liang.md)
+* [15.12.目标（targets）](@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.12.-mu-biao-targets.md)
+
+## 第 16 章 保持更新 {#第-16-章-保持更新}
+
+* [16.1.FreshPorts](@/porter/di-16-zhang-bao-chi-tong-bu/16.1.-freshports.md)
+* [16.2.源码仓库的 Web 界面](@/porter/di-16-zhang-bao-chi-tong-bu/16.2.-yuan-ma-cang-ku-de-web-jie-mian.md)
+* [16.3.FreeBSD Ports 邮件列表](@/porter/di-16-zhang-bao-chi-tong-bu/16.3.-freebsd-ports-you-jian-lie-biao.md)
+* [16.4.FreeBSD Port 构建集群](@/porter/di-16-zhang-bao-chi-tong-bu/16.4.-freebsd-port-gou-jian-ji-qun.md)
+* [16.5.Portscout：FreeBSD Ports distfile 扫描器](@/porter/di-16-zhang-bao-chi-tong-bu/16.5.-portscout-freebsd-ports-distfile-sao-miao-qi.md)
+
+## 第 17 章 使用 USES 宏 {#第-17-章-使用-uses-宏}
+
+* [17.1.USES 宏简介](@/porter/di-17-zhang-shi-yong-uses-hong/17.1.-uses-hong-jian-jie.md)
+* [17.2.7z](@/porter/di-17-zhang-shi-yong-uses-hong/17.2.-7z.md)
+* [17.3.ada](@/porter/di-17-zhang-shi-yong-uses-hong/17.3.-ada.md)
+* [17.4.angr](@/porter/di-17-zhang-shi-yong-uses-hong/17.4.-angr.md)
+* [17.5.ansible](@/porter/di-17-zhang-shi-yong-uses-hong/17.5.-ansible.md)
+* [17.6.apache](@/porter/di-17-zhang-shi-yong-uses-hong/17.6.-apache.md)
+* [17.7.autoreconf](@/porter/di-17-zhang-shi-yong-uses-hong/17.7.-autoreconf.md)
+* [17.8.blaslapack](@/porter/di-17-zhang-shi-yong-uses-hong/17.8.-blaslapack.md)
+* [17.9.bdb](@/porter/di-17-zhang-shi-yong-uses-hong/17.9.-bdb.md)
+* [17.10.bison](@/porter/di-17-zhang-shi-yong-uses-hong/17.10.-bison.md)
+* [17.11.budgie](@/porter/di-17-zhang-shi-yong-uses-hong/17.11.-budgie.md)
+* [17.12.cabal](@/porter/di-17-zhang-shi-yong-uses-hong/17.12.-cabal.md)
+* [17.13.cargo](@/porter/di-17-zhang-shi-yong-uses-hong/17.13.-cargo.md)
+* [17.14.charsetfix](@/porter/di-17-zhang-shi-yong-uses-hong/17.14.-charsetfix.md)
+* [17.15.cl](@/porter/di-17-zhang-shi-yong-uses-hong/17.15.-cl.md)
+* [17.16.cmake](@/porter/di-17-zhang-shi-yong-uses-hong/17.16.-cmake.md)
+* [17.17.compiler](@/porter/di-17-zhang-shi-yong-uses-hong/17.17.-compiler.md)
+* [17.18.cpe](@/porter/di-17-zhang-shi-yong-uses-hong/17.18.-cpe.md)
+* [17.19.cran](@/porter/di-17-zhang-shi-yong-uses-hong/17.19.-cran.md)
+* [17.20.desktop-file-utils](@/porter/di-17-zhang-shi-yong-uses-hong/17.20.-desktopfileutils.md)
+* [17.21.desthack](@/porter/di-17-zhang-shi-yong-uses-hong/17.21.-desthack.md)
+* [17.22.display](@/porter/di-17-zhang-shi-yong-uses-hong/17.22.-display.md)
+* [17.23.dos2unix](@/porter/di-17-zhang-shi-yong-uses-hong/17.23.-dos2unix.md)
+* [17.24.drupal](@/porter/di-17-zhang-shi-yong-uses-hong/17.24.-drupal.md)
+* [17.25.ebur128](@/porter/di-17-zhang-shi-yong-uses-hong/17.25.-ebur128.md)
+* [17.26.eigen](@/porter/di-17-zhang-shi-yong-uses-hong/17.26.-eigen.md)
+* [17.27.electronfix](@/porter/di-17-zhang-shi-yong-uses-hong/17.27.-electronfix.md)
+* [17.28.elfctl](@/porter/di-17-zhang-shi-yong-uses-hong/17.28.-elfctl.md)
+* [17.29.elixir](@/porter/di-17-zhang-shi-yong-uses-hong/17.29.-elixir.md)
+* [17.30.emacs](@/porter/di-17-zhang-shi-yong-uses-hong/17.30.-emacs.md)
+* [17.31.erlang](@/porter/di-17-zhang-shi-yong-uses-hong/17.31.-erlang.md)
+* [17.32.fakeroot](@/porter/di-17-zhang-shi-yong-uses-hong/17.32.-fakeroot.md)
+* [17.33.firebird](@/porter/di-17-zhang-shi-yong-uses-hong/17.33.-firebird.md)
+* [17.34.fonts](@/porter/di-17-zhang-shi-yong-uses-hong/17.34.-fonts.md)
+* [17.35.fortran](@/porter/di-17-zhang-shi-yong-uses-hong/17.35.-fortran.md)
+* [17.36.fpc](@/porter/di-17-zhang-shi-yong-uses-hong/17.36.-fpc.md)
+* [17.37.fuse](@/porter/di-17-zhang-shi-yong-uses-hong/17.37.-fuse.md)
+* [17.38.gem](@/porter/di-17-zhang-shi-yong-uses-hong/17.38.-gem.md)
+* [17.39.gettext](@/porter/di-17-zhang-shi-yong-uses-hong/17.39.-gettext.md)
+* [17.40.gettext-runtime](@/porter/di-17-zhang-shi-yong-uses-hong/17.40.-gettextruntime.md)
+* [17.41.gettext-tools](@/porter/di-17-zhang-shi-yong-uses-hong/17.41.-gettexttools.md)
+* [17.42.ghostscript](@/porter/di-17-zhang-shi-yong-uses-hong/17.42.-ghostscript.md)
+* [17.43.gl](@/porter/di-17-zhang-shi-yong-uses-hong/17.43.-gl.md)
+* [17.44.gmake](@/porter/di-17-zhang-shi-yong-uses-hong/17.44.-gmake.md)
+* [17.45.gnome](@/porter/di-17-zhang-shi-yong-uses-hong/17.45.-gnome.md)
+* [17.46.go](@/porter/di-17-zhang-shi-yong-uses-hong/17.46.-go.md)
+* [17.47.gperf](@/porter/di-17-zhang-shi-yong-uses-hong/17.47.-gperf.md)
+* [17.48.grantlee](@/porter/di-17-zhang-shi-yong-uses-hong/17.48.-grantlee.md)
+* [17.49.groff](@/porter/di-17-zhang-shi-yong-uses-hong/17.49.-groff.md)
+* [17.50.gssapi](@/porter/di-17-zhang-shi-yong-uses-hong/17.50.-gssapi.md)
+* [17.51.gstreamer](@/porter/di-17-zhang-shi-yong-uses-hong/17.51.-gstreamer.md)
+* [17.52.guile](@/porter/di-17-zhang-shi-yong-uses-hong/17.52.-guile.md)
+* [17.53.horde](@/porter/di-17-zhang-shi-yong-uses-hong/17.53.-horde.md)
+* [17.54.iconv](@/porter/di-17-zhang-shi-yong-uses-hong/17.54.-iconv.md)
+* [17.55.imake](@/porter/di-17-zhang-shi-yong-uses-hong/17.55.-imake.md)
+* [17.56.inotify](@/porter/di-17-zhang-shi-yong-uses-hong/17.56.-inotify.md)
+* [17.57.java](@/porter/di-17-zhang-shi-yong-uses-hong/17.57.-java.md)
+* [17.58.jpeg](@/porter/di-17-zhang-shi-yong-uses-hong/17.58.-jpeg.md)
+* [17.59.kde](@/porter/di-17-zhang-shi-yong-uses-hong/17.59.-kde.md)
+* [17.60.kmod](@/porter/di-17-zhang-shi-yong-uses-hong/17.60.-kmod.md)
+* [17.61.kodi](@/porter/di-17-zhang-shi-yong-uses-hong/17.61.-kodi.md)
+* [17.62.lazarus](@/porter/di-17-zhang-shi-yong-uses-hong/17.62.-lazarus.md)
+* [17.63.ldap](@/porter/di-17-zhang-shi-yong-uses-hong/17.63.-ldap.md)
+* [17.64.lha](@/porter/di-17-zhang-shi-yong-uses-hong/17.64.-lha.md)
+* [17.65.libarchive](@/porter/di-17-zhang-shi-yong-uses-hong/17.65.-libarchive.md)
+* [17.66.libedit](@/porter/di-17-zhang-shi-yong-uses-hong/17.66.-libedit.md)
+* [17.67.libtool](@/porter/di-17-zhang-shi-yong-uses-hong/17.67.-libtool.md)
+* [17.68.linux](@/porter/di-17-zhang-shi-yong-uses-hong/17.68.-linux.md)
+* [17.69.llvm](@/porter/di-17-zhang-shi-yong-uses-hong/17.69.-llvm.md)
+* [17.70.localbase](@/porter/di-17-zhang-shi-yong-uses-hong/17.70.-localbase.md)
+* [17.71.lua](@/porter/di-17-zhang-shi-yong-uses-hong/17.71.-lua.md)
+* [17.72.luajit](@/porter/di-17-zhang-shi-yong-uses-hong/17.72.-luajit.md)
+* [17.73.lxqt](@/porter/di-17-zhang-shi-yong-uses-hong/17.73.-lxqt.md)
+* [17.74.magick](@/porter/di-17-zhang-shi-yong-uses-hong/17.74.-magick.md)
+* [17.75.makeinfo](@/porter/di-17-zhang-shi-yong-uses-hong/17.75.-makeinfo.md)
+* [17.76.makeself](@/porter/di-17-zhang-shi-yong-uses-hong/17.76.-makeself.md)
+* [17.77.mate](@/porter/di-17-zhang-shi-yong-uses-hong/17.77.-mate.md)
+* [17.78.meson](@/porter/di-17-zhang-shi-yong-uses-hong/17.78.-meson.md)
+* [17.79.metaport](@/porter/di-17-zhang-shi-yong-uses-hong/17.79.-metaport.md)
+* [17.80.minizip](@/porter/di-17-zhang-shi-yong-uses-hong/17.80.-minizip.md)
+* [17.81.mlt](@/porter/di-17-zhang-shi-yong-uses-hong/17.81.-mlt.md)
+* [17.82.mysql](@/porter/di-17-zhang-shi-yong-uses-hong/17.82.-mysql.md)
+* [17.83.mono](@/porter/di-17-zhang-shi-yong-uses-hong/17.83.-mono.md)
+* [17.84.motif](@/porter/di-17-zhang-shi-yong-uses-hong/17.84.-motif.md)
+* [17.85.mpi](@/porter/di-17-zhang-shi-yong-uses-hong/17.85.-mpi.md)
+* [17.86.ncurses](@/porter/di-17-zhang-shi-yong-uses-hong/17.86.-ncurses.md)
+* [17.87.nextcloud](@/porter/di-17-zhang-shi-yong-uses-hong/17.87.-nextcloud.md)
+* [17.88.ninja](@/porter/di-17-zhang-shi-yong-uses-hong/17.88.-ninja.md)
+* [17.89.nodejs](@/porter/di-17-zhang-shi-yong-uses-hong/17.89.-nodejs.md)
+* [17.90.npm](@/porter/di-17-zhang-shi-yong-uses-hong/17.90.-npm.md)
+* [17.91.objc](@/porter/di-17-zhang-shi-yong-uses-hong/17.91.-objc.md)
+* [17.92.ocaml](@/porter/di-17-zhang-shi-yong-uses-hong/17.92.-ocaml.md)
+* [17.93.octave](@/porter/di-17-zhang-shi-yong-uses-hong/17.93.-octave.md)
+* [17.94.openal](@/porter/di-17-zhang-shi-yong-uses-hong/17.94.-openal.md)
+* [17.95.pathfix](@/porter/di-17-zhang-shi-yong-uses-hong/17.95.-pathfix.md)
+* [17.96.pear](@/porter/di-17-zhang-shi-yong-uses-hong/17.96.-pear.md)
+* [17.97.perl5](@/porter/di-17-zhang-shi-yong-uses-hong/17.97.-perl5.md)
+* [17.98.pgsql](@/porter/di-17-zhang-shi-yong-uses-hong/17.98.-pgsql.md)
+* [17.99.php](@/porter/di-17-zhang-shi-yong-uses-hong/17.99.-php.md)
+* [17.100.pkgconfig](@/porter/di-17-zhang-shi-yong-uses-hong/17.100.-pkgconfig.md)
+* [17.101.postgis](@/porter/di-17-zhang-shi-yong-uses-hong/17.101.-postgis.md)
+* [17.102.pure](@/porter/di-17-zhang-shi-yong-uses-hong/17.102.-pure.md)
+* [17.103.pyqt](@/porter/di-17-zhang-shi-yong-uses-hong/17.103.-pyqt.md)
+* [17.104.pytest](@/porter/di-17-zhang-shi-yong-uses-hong/17.104.-pytest.md)
+* [17.105.python](@/porter/di-17-zhang-shi-yong-uses-hong/17.105.-python.md)
+* [17.106.qmail](@/porter/di-17-zhang-shi-yong-uses-hong/17.106.-qmail.md)
+* [17.107.qmake](@/porter/di-17-zhang-shi-yong-uses-hong/17.107.-qmake.md)
+* [17.108.qt](@/porter/di-17-zhang-shi-yong-uses-hong/17.108.-qt.md)
+* [17.109.qt-dist](@/porter/di-17-zhang-shi-yong-uses-hong/17.109.-qtdist.md)
+* [17.110.readline](@/porter/di-17-zhang-shi-yong-uses-hong/17.110.-readline.md)
+* [17.111.ruby](@/porter/di-17-zhang-shi-yong-uses-hong/17.111.-ruby.md)
+* [17.112.samba](@/porter/di-17-zhang-shi-yong-uses-hong/17.112.-samba.md)
+* [17.113.scons](@/porter/di-17-zhang-shi-yong-uses-hong/17.113.-scons.md)
+* [17.114.sdl](@/porter/di-17-zhang-shi-yong-uses-hong/17.114.-sdl.md)
+* [17.115.shared-mime-info](@/porter/di-17-zhang-shi-yong-uses-hong/17.115.-sharedmimeinfo.md)
+* [17.116.shebangfix](@/porter/di-17-zhang-shi-yong-uses-hong/17.116.-shebangfix.md)
+* [17.117.sqlite](@/porter/di-17-zhang-shi-yong-uses-hong/17.117.-sqlite.md)
+* [17.118.sbrk](@/porter/di-17-zhang-shi-yong-uses-hong/17.118.-sbrk.md)
+* [17.119.ssl](@/porter/di-17-zhang-shi-yong-uses-hong/17.119.-ssl.md)
+* [17.120.sudo](@/porter/di-17-zhang-shi-yong-uses-hong/17.120.-sudo.md)
+* [17.121.tar](@/porter/di-17-zhang-shi-yong-uses-hong/17.121.-tar.md)
+* [17.122.tcl](@/porter/di-17-zhang-shi-yong-uses-hong/17.122.-tcl.md)
+* [17.123.terminfo](@/porter/di-17-zhang-shi-yong-uses-hong/17.123.-terminfo.md)
+* [17.124.tex](@/porter/di-17-zhang-shi-yong-uses-hong/17.124.-tex.md)
+* [17.125.tk](@/porter/di-17-zhang-shi-yong-uses-hong/17.125.-tk.md)
+* [17.126.trigger](@/porter/di-17-zhang-shi-yong-uses-hong/17.126.-trigger.md)
+* [17.127.uidfix](@/porter/di-17-zhang-shi-yong-uses-hong/17.127.-uidfix.md)
+* [17.128.uniquefiles](@/porter/di-17-zhang-shi-yong-uses-hong/17.128.-uniquefiles.md)
+* [17.129.vala](@/porter/di-17-zhang-shi-yong-uses-hong/17.129.-vala.md)
+* [17.130.varnish](@/porter/di-17-zhang-shi-yong-uses-hong/17.130.-varnish.md)
+* [17.131.vinyl](@/porter/di-17-zhang-shi-yong-uses-hong/17.131.-vinyl.md)
+* [17.132.waf](@/porter/di-17-zhang-shi-yong-uses-hong/17.132.-waf.md)
+* [17.133.webplugin](@/porter/di-17-zhang-shi-yong-uses-hong/17.133.-webplugin.md)
+* [17.134.xfce](@/porter/di-17-zhang-shi-yong-uses-hong/17.134.-xfce.md)
+* [17.135.xorg](@/porter/di-17-zhang-shi-yong-uses-hong/17.135.-xorg.md)
+* [17.136.xorg-cat](@/porter/di-17-zhang-shi-yong-uses-hong/17.136.-xorgcat.md)
+* [17.137.zig](@/porter/di-17-zhang-shi-yong-uses-hong/17.137.-zig.md)
+* [17.138.zip](@/porter/di-17-zhang-shi-yong-uses-hong/17.138.-zip.md)
+
+## 第 18 章 `__FreeBSD_version` 的值 {#第-18-章-freebsd-version-的值}
+
+* [18.1.FreeBSD 16 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.1.-freebsd-16-ban-ben.md)
+* [18.2.FreeBSD 15 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.2.-freebsd-15-ban-ben.md)
+* [18.3.FreeBSD 14 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.3.-freebsd-14-ban-ben.md)
+* [18.4.FreeBSD 13 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.4.-freebsd-13-ban-ben.md)
+* [18.5.FreeBSD 12 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.5.-freebsd-12-ban-ben.md)
+* [18.6.FreeBSD 11 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.6.-freebsd-11-ban-ben.md)
+* [18.7.FreeBSD 10 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.7.-freebsd-10-ban-ben.md)
+* [18.8.FreeBSD 9 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.8.-freebsd-9-ban-ben.md)
+* [18.9.FreeBSD 8 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.9.-freebsd-8-ban-ben.md)
+* [18.10.FreeBSD 7 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.10.-freebsd-7-ban-ben.md)
+* [18.11.FreeBSD 6 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.11.-freebsd-6-ban-ben.md)
+* [18.12.FreeBSD 5 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.12.-freebsd-5-ban-ben.md)
+* [18.13.FreeBSD 4 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.13.-freebsd-4-ban-ben.md)
+* [18.14.FreeBSD 3 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.14.-freebsd-3-ban-ben.md)
+* [18.15.FreeBSD 2.2 版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.15.-freebsd-22-ban-ben.md)
+* [18.16.FreeBSD 2（2.2-RELEASE 之前）版本](@/porter/di-18-zhang-freebsdversion-de-zhi/18.16.-freebsd-2-22release-zhi-qian-ban-ben.md)

@@ -1,0 +1,3057 @@
+{
+  "version": 1,
+  "book": "porter",
+  "title": "FreeBSD Port 开发者手册",
+  "home": "@/porter/_index.md",
+  "groups": [
+    {
+      "title": "Table of contents",
+      "keys": [
+        "porter/_index.md",
+        "porter/bian-ji-ri-zhi.md",
+        "porter/yi-zhe-shuo-ming.md",
+        "porter/freebsd-kai-fa-zhe-shou-ce.md",
+        "porter/mu-lu.md",
+        "porter/di-1-zhang-jian-jie.md",
+        "porter/di-2-zhang-zhi-zuo-xin-de-port.md",
+        "porter/di-3-zhang-jian-dan-de-port/3.1.-bian-xie-makefile.md",
+        "porter/di-3-zhang-jian-dan-de-port/3.2.-bian-xie-miao-shu-wen-jian.md",
+        "porter/di-3-zhang-jian-dan-de-port/3.3.-chuang-jian-xiao-yan-he-wen-jian.md",
+        "porter/di-3-zhang-jian-dan-de-port/3.4.-ce-shi-port.md",
+        "porter/di-3-zhang-jian-dan-de-port/3.5.-yong-portlint-lai-jian-cha-port.md",
+        "porter/di-3-zhang-jian-dan-de-port/3.6.-ti-jiao-xin-de-port.md",
+        "porter/di-4-zhang-fu-za-de-port/4.1.-ta-shi-zen-mo-yun-zuo-de.md",
+        "porter/di-4-zhang-fu-za-de-port/4.2.-huo-qu-yuan-dai-ma.md",
+        "porter/di-4-zhang-fu-za-de-port/4.3.-xiu-gai-port.md",
+        "porter/di-4-zhang-fu-za-de-port/4.4.-da-bu-ding.md",
+        "porter/di-4-zhang-fu-za-de-port/4.5.-pei-zhi.md",
+        "porter/di-4-zhang-fu-za-de-port/4.6.-chu-li-yong-hu-shu-ru.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.1.-zuo-zhe-fa-bu-de-dai-ma.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.2.-ming-ming.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.3.-gui-lei.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.4.-yuan-dai-ma-bao-wen-jian.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.5.-wei-hu-zhe-maintainer.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.6.-yi-ju-hua-shuo-ming-comment.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.7.-xiang-mu-wang-zhan.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.8.-xu-ke-zheng.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.9.portscout.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.10.-yi-lai.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.11.-cong-shu-port-he-masterdir.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.12.man-shou-ce.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.13.info-wen-jian.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.14.makefile-can-shu.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.15.-te-shu-de-gong-zuo-mu-lu.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.16.-jie-jue-chong-tu.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.17.-an-zhuang-wen-jian.md",
+        "porter/di-5-zhang-pei-zhi-makefile/5.18.-shi-yong-binaryalias-lai-zhong-ming-ming-ming-ling-er-bu-shi-zai-bian-yi-zhong-da-bu-ding.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.1.-chai-fen-chang-wen-jian.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.2.-zan-cun.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.3.-kun-bang-ku.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.4.-gong-xiang-ku.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.5.-dai-fen-fa-xian-zhi-huo-fa-lv-wen-ti-de-port.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.6.-gou-jian-ji-zhi.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.7.-shi-yong-gnu-autotools.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.8.-shi-yong-gnu-gettext.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.9.-shi-yong-perl.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.10.-shi-yong-x11.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.11.-shi-yong-gnome.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.12.-gnome-zu-jian.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.13.-shi-yong-qt.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.14.-shi-yong-kde.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.15.-shi-yong-lxqt.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.16.-shi-yong-java.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.17.-web-ying-yong-apache-he-php.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.18.-shi-yong-python.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.19.-shi-yong-tcltk.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.20.-shi-yong-sdl.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.21.-shi-yong-wxwidgets.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.22.-shi-yong-lua.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.23.-shi-yong-guile.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.24.-shi-yong-iconv.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.25.-shi-yong-xfce.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.26.-shi-yong-budgie.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.27.-shi-yong-shu-ju-ku.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.28.-qi-dong-he-ting-zhi-fu-wu-rc-jiao-ben.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.29.-tian-jia-yong-hu-he-zu.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.30.-yi-lai-nei-he-yuan-ma-de-port.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.31.-go-ku.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.32.-haskell-ku.md",
+        "porter/di-6-zhang-te-shu-qing-kuang/6.33.-shell-bu-quan-wen-jian.md",
+        "porter/di-7-zhang-flavors/7.1.-flavors-jian-jie.md",
+        "porter/di-7-zhang-flavors/7.2.-shi-yong-flavors.md",
+        "porter/di-7-zhang-flavors/7.3.usesphp-he-flavors.md",
+        "porter/di-7-zhang-flavors/7.4.usespython-he-flavors.md",
+        "porter/di-7-zhang-flavors/7.5.useslua-he-flavors.md",
+        "porter/di-7-zhang-flavors/7.6.guile-he-flavors.md",
+        "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.1.-gen-ju-make-bian-liang-dui-pkgplist-jin-hang-xiu-gai.md",
+        "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.2.-kong-mu-lu.md",
+        "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.3.-pei-zhi-wen-jian.md",
+        "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.4.-dong-tai-yu-jing-tai-ruan-jian-bao-lie-biao.md",
+        "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.5.-zi-dong-chuang-jian-ruan-jian-bao-lie-biao.md",
+        "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.6.-yong-guan-jian-ci-kuo-zhan-ruan-jian-bao-lie-biao.md",
+        "porter/di-9-zhang-pkg/9.1.pkgmessage-an-zhuang-er-jin-zhi-bao-shi-xian-shi-de-xiao-xi-wen-jian.md",
+        "porter/di-9-zhang-pkg/9.2.-pkginstall-an-zhuang-er-jin-zhi-bao-shi-zhi-hang-de-jiao-ben-wen-jian.md",
+        "porter/di-9-zhang-pkg/9.3.pkgdeinstall-xie-zai-shi-zhi-hang-de-jiao-ben-wen-jian.md",
+        "porter/di-9-zhang-pkg/9.4.-xiu-gai-pkg-wen-jian-de-ming-zi.md",
+        "porter/di-9-zhang-pkg/9.5.-shi-yong-subfiles-he-sublist.md",
+        "porter/di-10-zhang-ce-shi-port/10.1.-yun-hang-make-describe.md",
+        "porter/di-10-zhang-ce-shi-port/10.2-yun-hang-make-test.md",
+        "porter/di-10-zhang-ce-shi-port/10.3.portclippy-portfmt.md",
+        "porter/di-10-zhang-ce-shi-port/10.4.portlint.md",
+        "porter/di-10-zhang-ce-shi-port/10.5.porttools.md",
+        "porter/di-10-zhang-ce-shi-port/10.6.prefix-he-destdir.md",
+        "porter/di-10-zhang-ce-shi-port/10.7.poudriere.md",
+        "porter/di-10-zhang-ce-shi-port/10.8.tiao-shi-port.md",
+        "porter/di-11-zhang-sheng-ji-port/11.1.-shi-yong-git-zhi-zuo-bu-ding.md",
+        "porter/di-11-zhang-sheng-ji-port/11.2.updating-he-moved.md",
+        "porter/di-12-zhang-an-quan/12.1.-wei-he-an-quan-ru-ci-zhong-yao.md",
+        "porter/di-12-zhang-an-quan/12.2.-xiu-fu-an-quan-lou-dong.md",
+        "porter/di-12-zhang-an-quan/12.3.-rang-she-qu-le-jie-qing-kuang.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.1.-yin-yan.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.2.-wrkdir.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.3.-wrkdirprefix.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.4.-qu-fen-cao-zuo-xi-tong-yu-cao-zuo-xi-tong-ban-ben.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.5.-zai-bsdportmk-zhi-hou-bian-xie-nei-rong.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.6.-zai-bao-zhuang-jiao-ben-zhong-shi-yong-exec-yu-ju.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.7.-zuo-shi-yao-he-li.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.8.-tong-shi-zun-zhong-cc-he-cxx.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.9.-zun-zhong-cflags.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.10.-xiang-xi-gou-jian-ri-zhi.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.11.-fan-kui.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.12.-readmehtml.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.13.-yong-broken-forbidden-huo-ignore-biao-ji-port-wei-bu-ke-an-zhuang.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.14.-jia-gou-fang-mian-de-zhu-yi-shi-xiang.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.15.-yong-deprecated-huo-expirationdate-biao-ji-port-dai-yi-chu.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.16.-bi-mian-shi-yong-error-jie-gou.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.17.-sysctl-de-yong-fa.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.18.-chong-xin-sheng-cheng-distfile.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.19.-zun-xun-posix-biao-zhun.md",
+        "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.20.-za-xiang.md",
+        "porter/di-14-zhang-makefile-shi-li.md",
+        "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.1.-portname-kuai.md",
+        "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.2.-patchfiles-kuai.md",
+        "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.3.-maintainer-kuai.md",
+        "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.4.-license-kuai.md",
+        "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.5.-tong-yong-de-brokenignoredeprecated-xiao-xi.md",
+        "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.6.-yi-lai-kuai.md",
+        "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.7.-flavors.md",
+        "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.8.-uses-he-usex.md",
+        "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.9.-biao-zhun-de-bsdportmk-bian-liang.md",
+        "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.10.-xuan-xiang-yu-fu-zhu-bian-liang.md",
+        "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.11.-qi-yu-bian-liang.md",
+        "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.12.-mu-biao-targets.md",
+        "porter/di-16-zhang-bao-chi-tong-bu/16.1.-freshports.md",
+        "porter/di-16-zhang-bao-chi-tong-bu/16.2.-yuan-ma-cang-ku-de-web-jie-mian.md",
+        "porter/di-16-zhang-bao-chi-tong-bu/16.3.-freebsd-ports-you-jian-lie-biao.md",
+        "porter/di-16-zhang-bao-chi-tong-bu/16.4.-freebsd-port-gou-jian-ji-qun.md",
+        "porter/di-16-zhang-bao-chi-tong-bu/16.5.-portscout-freebsd-ports-distfile-sao-miao-qi.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.1.-uses-hong-jian-jie.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.2.-7z.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.3.-ada.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.4.-angr.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.5.-ansible.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.6.-apache.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.7.-autoreconf.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.8.-blaslapack.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.9.-bdb.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.10.-bison.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.11.-budgie.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.12.-cabal.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.13.-cargo.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.14.-charsetfix.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.15.-cl.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.16.-cmake.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.17.-compiler.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.18.-cpe.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.19.-cran.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.20.-desktopfileutils.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.21.-desthack.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.22.-display.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.23.-dos2unix.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.24.-drupal.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.25.-ebur128.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.26.-eigen.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.27.-electronfix.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.28.-elfctl.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.29.-elixir.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.30.-emacs.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.31.-erlang.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.32.-fakeroot.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.33.-firebird.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.34.-fonts.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.35.-fortran.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.36.-fpc.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.37.-fuse.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.38.-gem.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.39.-gettext.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.40.-gettextruntime.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.41.-gettexttools.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.42.-ghostscript.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.43.-gl.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.44.-gmake.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.45.-gnome.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.46.-go.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.47.-gperf.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.48.-grantlee.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.49.-groff.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.50.-gssapi.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.51.-gstreamer.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.52.-guile.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.53.-horde.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.54.-iconv.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.55.-imake.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.56.-inotify.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.57.-java.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.58.-jpeg.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.59.-kde.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.60.-kmod.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.61.-kodi.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.62.-lazarus.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.63.-ldap.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.64.-lha.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.65.-libarchive.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.66.-libedit.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.67.-libtool.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.68.-linux.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.69.-llvm.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.70.-localbase.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.71.-lua.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.72.-luajit.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.73.-lxqt.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.74.-magick.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.75.-makeinfo.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.76.-makeself.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.77.-mate.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.78.-meson.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.79.-metaport.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.80.-minizip.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.81.-mlt.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.82.-mysql.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.83.-mono.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.84.-motif.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.85.-mpi.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.86.-ncurses.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.87.-nextcloud.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.88.-ninja.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.89.-nodejs.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.90.-npm.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.91.-objc.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.92.-ocaml.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.93.-octave.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.94.-openal.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.95.-pathfix.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.96.-pear.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.97.-perl5.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.98.-pgsql.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.99.-php.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.100.-pkgconfig.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.101.-postgis.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.102.-pure.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.103.-pyqt.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.104.-pytest.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.105.-python.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.106.-qmail.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.107.-qmake.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.108.-qt.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.109.-qtdist.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.110.-readline.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.111.-ruby.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.112.-samba.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.113.-scons.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.114.-sdl.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.115.-sharedmimeinfo.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.116.-shebangfix.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.117.-sqlite.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.118.-sbrk.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.119.-ssl.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.120.-sudo.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.121.-tar.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.122.-tcl.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.123.-terminfo.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.124.-tex.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.125.-tk.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.126.-trigger.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.127.-uidfix.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.128.-uniquefiles.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.129.-vala.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.130.-varnish.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.131.-vinyl.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.132.-waf.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.133.-webplugin.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.134.-xfce.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.135.-xorg.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.136.-xorgcat.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.137.-zig.md",
+        "porter/di-17-zhang-shi-yong-uses-hong/17.138.-zip.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.1.-freebsd-16-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.2.-freebsd-15-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.3.-freebsd-14-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.4.-freebsd-13-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.5.-freebsd-12-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.6.-freebsd-11-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.7.-freebsd-10-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.8.-freebsd-9-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.9.-freebsd-8-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.10.-freebsd-7-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.11.-freebsd-6-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.12.-freebsd-5-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.13.-freebsd-4-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.14.-freebsd-3-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.15.-freebsd-22-ban-ben.md",
+        "porter/di-18-zhang-freebsdversion-de-zhi/18.16.-freebsd-2-22release-zhi-qian-ban-ben.md"
+      ],
+      "root": true,
+      "items": [
+        {
+          "title": "FreeBSD Port 开发者手册",
+          "path": "@/porter/_index.md",
+          "key": "porter/_index.md",
+          "keys": [
+            "porter/_index.md"
+          ]
+        },
+        {
+          "title": "编辑日志",
+          "path": "@/porter/bian-ji-ri-zhi.md",
+          "key": "porter/bian-ji-ri-zhi.md",
+          "keys": [
+            "porter/bian-ji-ri-zhi.md"
+          ]
+        },
+        {
+          "title": "译者说明",
+          "path": "@/porter/yi-zhe-shuo-ming.md",
+          "key": "porter/yi-zhe-shuo-ming.md",
+          "keys": [
+            "porter/yi-zhe-shuo-ming.md"
+          ]
+        },
+        {
+          "title": "FreeBSD Port 开发者手册",
+          "path": "@/porter/freebsd-kai-fa-zhe-shou-ce.md",
+          "key": "porter/freebsd-kai-fa-zhe-shou-ce.md",
+          "keys": [
+            "porter/freebsd-kai-fa-zhe-shou-ce.md"
+          ]
+        },
+        {
+          "title": "目录",
+          "path": "@/porter/mu-lu.md",
+          "key": "porter/mu-lu.md",
+          "keys": [
+            "porter/mu-lu.md"
+          ]
+        },
+        {
+          "title": "第 1 章 简介",
+          "keys": [
+            "porter/di-1-zhang-jian-jie.md"
+          ],
+          "children": [
+            {
+              "title": "1.1.简介",
+              "path": "@/porter/di-1-zhang-jian-jie.md",
+              "key": "porter/di-1-zhang-jian-jie.md",
+              "keys": [
+                "porter/di-1-zhang-jian-jie.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 2 章 制作新的 Port",
+          "keys": [
+            "porter/di-2-zhang-zhi-zuo-xin-de-port.md"
+          ],
+          "children": [
+            {
+              "title": "2.1.制作新的 Port",
+              "path": "@/porter/di-2-zhang-zhi-zuo-xin-de-port.md",
+              "key": "porter/di-2-zhang-zhi-zuo-xin-de-port.md",
+              "keys": [
+                "porter/di-2-zhang-zhi-zuo-xin-de-port.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 3 章 简单的 Port",
+          "keys": [
+            "porter/di-3-zhang-jian-dan-de-port/3.1.-bian-xie-makefile.md",
+            "porter/di-3-zhang-jian-dan-de-port/3.2.-bian-xie-miao-shu-wen-jian.md",
+            "porter/di-3-zhang-jian-dan-de-port/3.3.-chuang-jian-xiao-yan-he-wen-jian.md",
+            "porter/di-3-zhang-jian-dan-de-port/3.4.-ce-shi-port.md",
+            "porter/di-3-zhang-jian-dan-de-port/3.5.-yong-portlint-lai-jian-cha-port.md",
+            "porter/di-3-zhang-jian-dan-de-port/3.6.-ti-jiao-xin-de-port.md"
+          ],
+          "children": [
+            {
+              "title": "3.1.编写 Makefile",
+              "path": "@/porter/di-3-zhang-jian-dan-de-port/3.1.-bian-xie-makefile.md",
+              "key": "porter/di-3-zhang-jian-dan-de-port/3.1.-bian-xie-makefile.md",
+              "keys": [
+                "porter/di-3-zhang-jian-dan-de-port/3.1.-bian-xie-makefile.md"
+              ]
+            },
+            {
+              "title": "3.2.编写描述文件",
+              "path": "@/porter/di-3-zhang-jian-dan-de-port/3.2.-bian-xie-miao-shu-wen-jian.md",
+              "key": "porter/di-3-zhang-jian-dan-de-port/3.2.-bian-xie-miao-shu-wen-jian.md",
+              "keys": [
+                "porter/di-3-zhang-jian-dan-de-port/3.2.-bian-xie-miao-shu-wen-jian.md"
+              ]
+            },
+            {
+              "title": "3.3.创建校验和文件",
+              "path": "@/porter/di-3-zhang-jian-dan-de-port/3.3.-chuang-jian-xiao-yan-he-wen-jian.md",
+              "key": "porter/di-3-zhang-jian-dan-de-port/3.3.-chuang-jian-xiao-yan-he-wen-jian.md",
+              "keys": [
+                "porter/di-3-zhang-jian-dan-de-port/3.3.-chuang-jian-xiao-yan-he-wen-jian.md"
+              ]
+            },
+            {
+              "title": "3.4.测试 Port",
+              "path": "@/porter/di-3-zhang-jian-dan-de-port/3.4.-ce-shi-port.md",
+              "key": "porter/di-3-zhang-jian-dan-de-port/3.4.-ce-shi-port.md",
+              "keys": [
+                "porter/di-3-zhang-jian-dan-de-port/3.4.-ce-shi-port.md"
+              ]
+            },
+            {
+              "title": "3.5.用 portlint 来检查 Port",
+              "path": "@/porter/di-3-zhang-jian-dan-de-port/3.5.-yong-portlint-lai-jian-cha-port.md",
+              "key": "porter/di-3-zhang-jian-dan-de-port/3.5.-yong-portlint-lai-jian-cha-port.md",
+              "keys": [
+                "porter/di-3-zhang-jian-dan-de-port/3.5.-yong-portlint-lai-jian-cha-port.md"
+              ]
+            },
+            {
+              "title": "3.6.提交新的 Port",
+              "path": "@/porter/di-3-zhang-jian-dan-de-port/3.6.-ti-jiao-xin-de-port.md",
+              "key": "porter/di-3-zhang-jian-dan-de-port/3.6.-ti-jiao-xin-de-port.md",
+              "keys": [
+                "porter/di-3-zhang-jian-dan-de-port/3.6.-ti-jiao-xin-de-port.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 4 章 复杂的 Port",
+          "keys": [
+            "porter/di-4-zhang-fu-za-de-port/4.1.-ta-shi-zen-mo-yun-zuo-de.md",
+            "porter/di-4-zhang-fu-za-de-port/4.2.-huo-qu-yuan-dai-ma.md",
+            "porter/di-4-zhang-fu-za-de-port/4.3.-xiu-gai-port.md",
+            "porter/di-4-zhang-fu-za-de-port/4.4.-da-bu-ding.md",
+            "porter/di-4-zhang-fu-za-de-port/4.5.-pei-zhi.md",
+            "porter/di-4-zhang-fu-za-de-port/4.6.-chu-li-yong-hu-shu-ru.md"
+          ],
+          "children": [
+            {
+              "title": "4.1.Port 工作原理",
+              "path": "@/porter/di-4-zhang-fu-za-de-port/4.1.-ta-shi-zen-mo-yun-zuo-de.md",
+              "key": "porter/di-4-zhang-fu-za-de-port/4.1.-ta-shi-zen-mo-yun-zuo-de.md",
+              "keys": [
+                "porter/di-4-zhang-fu-za-de-port/4.1.-ta-shi-zen-mo-yun-zuo-de.md"
+              ]
+            },
+            {
+              "title": "4.2.获取源代码",
+              "path": "@/porter/di-4-zhang-fu-za-de-port/4.2.-huo-qu-yuan-dai-ma.md",
+              "key": "porter/di-4-zhang-fu-za-de-port/4.2.-huo-qu-yuan-dai-ma.md",
+              "keys": [
+                "porter/di-4-zhang-fu-za-de-port/4.2.-huo-qu-yuan-dai-ma.md"
+              ]
+            },
+            {
+              "title": "4.3.修改 Port",
+              "path": "@/porter/di-4-zhang-fu-za-de-port/4.3.-xiu-gai-port.md",
+              "key": "porter/di-4-zhang-fu-za-de-port/4.3.-xiu-gai-port.md",
+              "keys": [
+                "porter/di-4-zhang-fu-za-de-port/4.3.-xiu-gai-port.md"
+              ]
+            },
+            {
+              "title": "4.4.打补丁",
+              "path": "@/porter/di-4-zhang-fu-za-de-port/4.4.-da-bu-ding.md",
+              "key": "porter/di-4-zhang-fu-za-de-port/4.4.-da-bu-ding.md",
+              "keys": [
+                "porter/di-4-zhang-fu-za-de-port/4.4.-da-bu-ding.md"
+              ]
+            },
+            {
+              "title": "4.5.配置",
+              "path": "@/porter/di-4-zhang-fu-za-de-port/4.5.-pei-zhi.md",
+              "key": "porter/di-4-zhang-fu-za-de-port/4.5.-pei-zhi.md",
+              "keys": [
+                "porter/di-4-zhang-fu-za-de-port/4.5.-pei-zhi.md"
+              ]
+            },
+            {
+              "title": "4.6.处理用户输入",
+              "path": "@/porter/di-4-zhang-fu-za-de-port/4.6.-chu-li-yong-hu-shu-ru.md",
+              "key": "porter/di-4-zhang-fu-za-de-port/4.6.-chu-li-yong-hu-shu-ru.md",
+              "keys": [
+                "porter/di-4-zhang-fu-za-de-port/4.6.-chu-li-yong-hu-shu-ru.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 5 章 配置 Makefile",
+          "keys": [
+            "porter/di-5-zhang-pei-zhi-makefile/5.1.-zuo-zhe-fa-bu-de-dai-ma.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.2.-ming-ming.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.3.-gui-lei.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.4.-yuan-dai-ma-bao-wen-jian.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.5.-wei-hu-zhe-maintainer.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.6.-yi-ju-hua-shuo-ming-comment.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.7.-xiang-mu-wang-zhan.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.8.-xu-ke-zheng.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.9.portscout.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.10.-yi-lai.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.11.-cong-shu-port-he-masterdir.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.12.man-shou-ce.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.13.info-wen-jian.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.14.makefile-can-shu.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.15.-te-shu-de-gong-zuo-mu-lu.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.16.-jie-jue-chong-tu.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.17.-an-zhuang-wen-jian.md",
+            "porter/di-5-zhang-pei-zhi-makefile/5.18.-shi-yong-binaryalias-lai-zhong-ming-ming-ming-ling-er-bu-shi-zai-bian-yi-zhong-da-bu-ding.md"
+          ],
+          "children": [
+            {
+              "title": "5.1.原始来源",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.1.-zuo-zhe-fa-bu-de-dai-ma.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.1.-zuo-zhe-fa-bu-de-dai-ma.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.1.-zuo-zhe-fa-bu-de-dai-ma.md"
+              ]
+            },
+            {
+              "title": "5.2.命名",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.2.-ming-ming.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.2.-ming-ming.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.2.-ming-ming.md"
+              ]
+            },
+            {
+              "title": "5.3.归类",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.3.-gui-lei.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.3.-gui-lei.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.3.-gui-lei.md"
+              ]
+            },
+            {
+              "title": "5.4.源代码包文件",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.4.-yuan-dai-ma-bao-wen-jian.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.4.-yuan-dai-ma-bao-wen-jian.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.4.-yuan-dai-ma-bao-wen-jian.md"
+              ]
+            },
+            {
+              "title": "5.5.维护者（MAINTAINER）",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.5.-wei-hu-zhe-maintainer.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.5.-wei-hu-zhe-maintainer.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.5.-wei-hu-zhe-maintainer.md"
+              ]
+            },
+            {
+              "title": "5.6.一句话说明（COMMENT）",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.6.-yi-ju-hua-shuo-ming-comment.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.6.-yi-ju-hua-shuo-ming-comment.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.6.-yi-ju-hua-shuo-ming-comment.md"
+              ]
+            },
+            {
+              "title": "5.7.项目网站",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.7.-xiang-mu-wang-zhan.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.7.-xiang-mu-wang-zhan.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.7.-xiang-mu-wang-zhan.md"
+              ]
+            },
+            {
+              "title": "5.8.许可证",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.8.-xu-ke-zheng.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.8.-xu-ke-zheng.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.8.-xu-ke-zheng.md"
+              ]
+            },
+            {
+              "title": "5.9.PORTSCOUT",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.9.portscout.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.9.portscout.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.9.portscout.md"
+              ]
+            },
+            {
+              "title": "5.10.依赖",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.10.-yi-lai.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.10.-yi-lai.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.10.-yi-lai.md"
+              ]
+            },
+            {
+              "title": "5.11.从属 Port 和 MASTERDIR",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.11.-cong-shu-port-he-masterdir.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.11.-cong-shu-port-he-masterdir.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.11.-cong-shu-port-he-masterdir.md"
+              ]
+            },
+            {
+              "title": "5.12.man 手册",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.12.man-shou-ce.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.12.man-shou-ce.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.12.man-shou-ce.md"
+              ]
+            },
+            {
+              "title": "5.13.info 文件",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.13.info-wen-jian.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.13.info-wen-jian.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.13.info-wen-jian.md"
+              ]
+            },
+            {
+              "title": "5.14.Makefile 参数",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.14.makefile-can-shu.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.14.makefile-can-shu.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.14.makefile-can-shu.md"
+              ]
+            },
+            {
+              "title": "5.15.特殊的工作目录",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.15.-te-shu-de-gong-zuo-mu-lu.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.15.-te-shu-de-gong-zuo-mu-lu.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.15.-te-shu-de-gong-zuo-mu-lu.md"
+              ]
+            },
+            {
+              "title": "5.16.解决冲突",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.16.-jie-jue-chong-tu.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.16.-jie-jue-chong-tu.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.16.-jie-jue-chong-tu.md"
+              ]
+            },
+            {
+              "title": "5.17.安装文件",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.17.-an-zhuang-wen-jian.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.17.-an-zhuang-wen-jian.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.17.-an-zhuang-wen-jian.md"
+              ]
+            },
+            {
+              "title": "5.18.使用 BINARY_ALIAS 来重命名命令，而不是在编译中打补丁",
+              "path": "@/porter/di-5-zhang-pei-zhi-makefile/5.18.-shi-yong-binaryalias-lai-zhong-ming-ming-ming-ling-er-bu-shi-zai-bian-yi-zhong-da-bu-ding.md",
+              "key": "porter/di-5-zhang-pei-zhi-makefile/5.18.-shi-yong-binaryalias-lai-zhong-ming-ming-ming-ling-er-bu-shi-zai-bian-yi-zhong-da-bu-ding.md",
+              "keys": [
+                "porter/di-5-zhang-pei-zhi-makefile/5.18.-shi-yong-binaryalias-lai-zhong-ming-ming-ming-ling-er-bu-shi-zai-bian-yi-zhong-da-bu-ding.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 6 章 特殊情况",
+          "keys": [
+            "porter/di-6-zhang-te-shu-qing-kuang/6.1.-chai-fen-chang-wen-jian.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.2.-zan-cun.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.3.-kun-bang-ku.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.4.-gong-xiang-ku.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.5.-dai-fen-fa-xian-zhi-huo-fa-lv-wen-ti-de-port.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.6.-gou-jian-ji-zhi.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.7.-shi-yong-gnu-autotools.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.8.-shi-yong-gnu-gettext.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.9.-shi-yong-perl.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.10.-shi-yong-x11.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.11.-shi-yong-gnome.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.12.-gnome-zu-jian.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.13.-shi-yong-qt.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.14.-shi-yong-kde.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.15.-shi-yong-lxqt.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.16.-shi-yong-java.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.17.-web-ying-yong-apache-he-php.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.18.-shi-yong-python.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.19.-shi-yong-tcltk.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.20.-shi-yong-sdl.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.21.-shi-yong-wxwidgets.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.22.-shi-yong-lua.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.23.-shi-yong-guile.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.24.-shi-yong-iconv.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.25.-shi-yong-xfce.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.26.-shi-yong-budgie.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.27.-shi-yong-shu-ju-ku.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.28.-qi-dong-he-ting-zhi-fu-wu-rc-jiao-ben.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.29.-tian-jia-yong-hu-he-zu.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.30.-yi-lai-nei-he-yuan-ma-de-port.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.31.-go-ku.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.32.-haskell-ku.md",
+            "porter/di-6-zhang-te-shu-qing-kuang/6.33.-shell-bu-quan-wen-jian.md"
+          ],
+          "children": [
+            {
+              "title": "6.1.拆分长文件",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.1.-chai-fen-chang-wen-jian.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.1.-chai-fen-chang-wen-jian.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.1.-chai-fen-chang-wen-jian.md"
+              ]
+            },
+            {
+              "title": "6.2.暂存",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.2.-zan-cun.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.2.-zan-cun.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.2.-zan-cun.md"
+              ]
+            },
+            {
+              "title": "6.3.捆绑库",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.3.-kun-bang-ku.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.3.-kun-bang-ku.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.3.-kun-bang-ku.md"
+              ]
+            },
+            {
+              "title": "6.4.共享库",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.4.-gong-xiang-ku.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.4.-gong-xiang-ku.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.4.-gong-xiang-ku.md"
+              ]
+            },
+            {
+              "title": "6.5.带分发限制或法律问题的 Port",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.5.-dai-fen-fa-xian-zhi-huo-fa-lv-wen-ti-de-port.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.5.-dai-fen-fa-xian-zhi-huo-fa-lv-wen-ti-de-port.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.5.-dai-fen-fa-xian-zhi-huo-fa-lv-wen-ti-de-port.md"
+              ]
+            },
+            {
+              "title": "6.6.构建机制",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.6.-gou-jian-ji-zhi.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.6.-gou-jian-ji-zhi.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.6.-gou-jian-ji-zhi.md"
+              ]
+            },
+            {
+              "title": "6.7.使用 GNU Autotools",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.7.-shi-yong-gnu-autotools.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.7.-shi-yong-gnu-autotools.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.7.-shi-yong-gnu-autotools.md"
+              ]
+            },
+            {
+              "title": "6.8.使用 GNU gettext",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.8.-shi-yong-gnu-gettext.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.8.-shi-yong-gnu-gettext.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.8.-shi-yong-gnu-gettext.md"
+              ]
+            },
+            {
+              "title": "6.9.使用 Perl",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.9.-shi-yong-perl.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.9.-shi-yong-perl.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.9.-shi-yong-perl.md"
+              ]
+            },
+            {
+              "title": "6.10.使用 X11",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.10.-shi-yong-x11.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.10.-shi-yong-x11.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.10.-shi-yong-x11.md"
+              ]
+            },
+            {
+              "title": "6.11.使用 GNOME",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.11.-shi-yong-gnome.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.11.-shi-yong-gnome.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.11.-shi-yong-gnome.md"
+              ]
+            },
+            {
+              "title": "6.12.GNOME 组件",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.12.-gnome-zu-jian.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.12.-gnome-zu-jian.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.12.-gnome-zu-jian.md"
+              ]
+            },
+            {
+              "title": "6.13.使用 Qt",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.13.-shi-yong-qt.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.13.-shi-yong-qt.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.13.-shi-yong-qt.md"
+              ]
+            },
+            {
+              "title": "6.14.使用 KDE",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.14.-shi-yong-kde.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.14.-shi-yong-kde.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.14.-shi-yong-kde.md"
+              ]
+            },
+            {
+              "title": "6.15.使用 LXQt",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.15.-shi-yong-lxqt.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.15.-shi-yong-lxqt.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.15.-shi-yong-lxqt.md"
+              ]
+            },
+            {
+              "title": "6.16.使用 Java",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.16.-shi-yong-java.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.16.-shi-yong-java.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.16.-shi-yong-java.md"
+              ]
+            },
+            {
+              "title": "6.17.Web 应用、Apache 和 PHP",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.17.-web-ying-yong-apache-he-php.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.17.-web-ying-yong-apache-he-php.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.17.-web-ying-yong-apache-he-php.md"
+              ]
+            },
+            {
+              "title": "6.18.使用 Python",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.18.-shi-yong-python.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.18.-shi-yong-python.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.18.-shi-yong-python.md"
+              ]
+            },
+            {
+              "title": "6.19.使用 Tcl/Tk",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.19.-shi-yong-tcltk.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.19.-shi-yong-tcltk.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.19.-shi-yong-tcltk.md"
+              ]
+            },
+            {
+              "title": "6.20.使用 SDL",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.20.-shi-yong-sdl.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.20.-shi-yong-sdl.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.20.-shi-yong-sdl.md"
+              ]
+            },
+            {
+              "title": "6.21.使用 wxWidgets",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.21.-shi-yong-wxwidgets.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.21.-shi-yong-wxwidgets.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.21.-shi-yong-wxwidgets.md"
+              ]
+            },
+            {
+              "title": "6.22.使用 Lua",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.22.-shi-yong-lua.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.22.-shi-yong-lua.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.22.-shi-yong-lua.md"
+              ]
+            },
+            {
+              "title": "6.23.使用 Guile",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.23.-shi-yong-guile.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.23.-shi-yong-guile.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.23.-shi-yong-guile.md"
+              ]
+            },
+            {
+              "title": "6.24.使用 iconv",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.24.-shi-yong-iconv.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.24.-shi-yong-iconv.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.24.-shi-yong-iconv.md"
+              ]
+            },
+            {
+              "title": "6.25.使用 Xfce",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.25.-shi-yong-xfce.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.25.-shi-yong-xfce.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.25.-shi-yong-xfce.md"
+              ]
+            },
+            {
+              "title": "6.26.使用 Budgie",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.26.-shi-yong-budgie.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.26.-shi-yong-budgie.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.26.-shi-yong-budgie.md"
+              ]
+            },
+            {
+              "title": "6.27.使用数据库",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.27.-shi-yong-shu-ju-ku.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.27.-shi-yong-shu-ju-ku.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.27.-shi-yong-shu-ju-ku.md"
+              ]
+            },
+            {
+              "title": "6.28.启动和停止服务（rc 脚本）",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.28.-qi-dong-he-ting-zhi-fu-wu-rc-jiao-ben.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.28.-qi-dong-he-ting-zhi-fu-wu-rc-jiao-ben.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.28.-qi-dong-he-ting-zhi-fu-wu-rc-jiao-ben.md"
+              ]
+            },
+            {
+              "title": "6.29.添加用户和组",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.29.-tian-jia-yong-hu-he-zu.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.29.-tian-jia-yong-hu-he-zu.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.29.-tian-jia-yong-hu-he-zu.md"
+              ]
+            },
+            {
+              "title": "6.30.依赖内核源码的 Port",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.30.-yi-lai-nei-he-yuan-ma-de-port.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.30.-yi-lai-nei-he-yuan-ma-de-port.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.30.-yi-lai-nei-he-yuan-ma-de-port.md"
+              ]
+            },
+            {
+              "title": "6.31.Go 库",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.31.-go-ku.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.31.-go-ku.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.31.-go-ku.md"
+              ]
+            },
+            {
+              "title": "6.32.Haskell 库",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.32.-haskell-ku.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.32.-haskell-ku.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.32.-haskell-ku.md"
+              ]
+            },
+            {
+              "title": "6.33.Shell 补全文件",
+              "path": "@/porter/di-6-zhang-te-shu-qing-kuang/6.33.-shell-bu-quan-wen-jian.md",
+              "key": "porter/di-6-zhang-te-shu-qing-kuang/6.33.-shell-bu-quan-wen-jian.md",
+              "keys": [
+                "porter/di-6-zhang-te-shu-qing-kuang/6.33.-shell-bu-quan-wen-jian.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 7 章 Flavors",
+          "keys": [
+            "porter/di-7-zhang-flavors/7.1.-flavors-jian-jie.md",
+            "porter/di-7-zhang-flavors/7.2.-shi-yong-flavors.md",
+            "porter/di-7-zhang-flavors/7.3.usesphp-he-flavors.md",
+            "porter/di-7-zhang-flavors/7.4.usespython-he-flavors.md",
+            "porter/di-7-zhang-flavors/7.5.useslua-he-flavors.md",
+            "porter/di-7-zhang-flavors/7.6.guile-he-flavors.md"
+          ],
+          "children": [
+            {
+              "title": "7.1.Flavors 简介",
+              "path": "@/porter/di-7-zhang-flavors/7.1.-flavors-jian-jie.md",
+              "key": "porter/di-7-zhang-flavors/7.1.-flavors-jian-jie.md",
+              "keys": [
+                "porter/di-7-zhang-flavors/7.1.-flavors-jian-jie.md"
+              ]
+            },
+            {
+              "title": "7.2.使用 FLAVORS",
+              "path": "@/porter/di-7-zhang-flavors/7.2.-shi-yong-flavors.md",
+              "key": "porter/di-7-zhang-flavors/7.2.-shi-yong-flavors.md",
+              "keys": [
+                "porter/di-7-zhang-flavors/7.2.-shi-yong-flavors.md"
+              ]
+            },
+            {
+              "title": "7.3.USES=php 和 Flavors",
+              "path": "@/porter/di-7-zhang-flavors/7.3.usesphp-he-flavors.md",
+              "key": "porter/di-7-zhang-flavors/7.3.usesphp-he-flavors.md",
+              "keys": [
+                "porter/di-7-zhang-flavors/7.3.usesphp-he-flavors.md"
+              ]
+            },
+            {
+              "title": "7.4.USES=python 和 Flavors",
+              "path": "@/porter/di-7-zhang-flavors/7.4.usespython-he-flavors.md",
+              "key": "porter/di-7-zhang-flavors/7.4.usespython-he-flavors.md",
+              "keys": [
+                "porter/di-7-zhang-flavors/7.4.usespython-he-flavors.md"
+              ]
+            },
+            {
+              "title": "7.5.USES=lua 和 Flavors",
+              "path": "@/porter/di-7-zhang-flavors/7.5.useslua-he-flavors.md",
+              "key": "porter/di-7-zhang-flavors/7.5.useslua-he-flavors.md",
+              "keys": [
+                "porter/di-7-zhang-flavors/7.5.useslua-he-flavors.md"
+              ]
+            },
+            {
+              "title": "7.6.USES=guile 和 Flavors",
+              "path": "@/porter/di-7-zhang-flavors/7.6.guile-he-flavors.md",
+              "key": "porter/di-7-zhang-flavors/7.6.guile-he-flavors.md",
+              "keys": [
+                "porter/di-7-zhang-flavors/7.6.guile-he-flavors.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 8 章 高级 pkg-plist 实践",
+          "keys": [
+            "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.1.-gen-ju-make-bian-liang-dui-pkgplist-jin-hang-xiu-gai.md",
+            "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.2.-kong-mu-lu.md",
+            "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.3.-pei-zhi-wen-jian.md",
+            "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.4.-dong-tai-yu-jing-tai-ruan-jian-bao-lie-biao.md",
+            "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.5.-zi-dong-chuang-jian-ruan-jian-bao-lie-biao.md",
+            "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.6.-yong-guan-jian-ci-kuo-zhan-ruan-jian-bao-lie-biao.md"
+          ],
+          "children": [
+            {
+              "title": "8.1.根据 make 变量对 pkg-plist 进行修改",
+              "path": "@/porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.1.-gen-ju-make-bian-liang-dui-pkgplist-jin-hang-xiu-gai.md",
+              "key": "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.1.-gen-ju-make-bian-liang-dui-pkgplist-jin-hang-xiu-gai.md",
+              "keys": [
+                "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.1.-gen-ju-make-bian-liang-dui-pkgplist-jin-hang-xiu-gai.md"
+              ]
+            },
+            {
+              "title": "8.2.空目录",
+              "path": "@/porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.2.-kong-mu-lu.md",
+              "key": "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.2.-kong-mu-lu.md",
+              "keys": [
+                "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.2.-kong-mu-lu.md"
+              ]
+            },
+            {
+              "title": "8.3.配置文件",
+              "path": "@/porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.3.-pei-zhi-wen-jian.md",
+              "key": "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.3.-pei-zhi-wen-jian.md",
+              "keys": [
+                "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.3.-pei-zhi-wen-jian.md"
+              ]
+            },
+            {
+              "title": "8.4.动态与静态软件包列表",
+              "path": "@/porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.4.-dong-tai-yu-jing-tai-ruan-jian-bao-lie-biao.md",
+              "key": "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.4.-dong-tai-yu-jing-tai-ruan-jian-bao-lie-biao.md",
+              "keys": [
+                "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.4.-dong-tai-yu-jing-tai-ruan-jian-bao-lie-biao.md"
+              ]
+            },
+            {
+              "title": "8.5.自动创建软件包列表",
+              "path": "@/porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.5.-zi-dong-chuang-jian-ruan-jian-bao-lie-biao.md",
+              "key": "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.5.-zi-dong-chuang-jian-ruan-jian-bao-lie-biao.md",
+              "keys": [
+                "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.5.-zi-dong-chuang-jian-ruan-jian-bao-lie-biao.md"
+              ]
+            },
+            {
+              "title": "8.6.用关键词扩展软件包列表",
+              "path": "@/porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.6.-yong-guan-jian-ci-kuo-zhan-ruan-jian-bao-lie-biao.md",
+              "key": "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.6.-yong-guan-jian-ci-kuo-zhan-ruan-jian-bao-lie-biao.md",
+              "keys": [
+                "porter/di-8-zhang-gao-ji-pkgplist-shi-jian/8.6.-yong-guan-jian-ci-kuo-zhan-ruan-jian-bao-lie-biao.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 9 章 pkg-*",
+          "keys": [
+            "porter/di-9-zhang-pkg/9.1.pkgmessage-an-zhuang-er-jin-zhi-bao-shi-xian-shi-de-xiao-xi-wen-jian.md",
+            "porter/di-9-zhang-pkg/9.2.-pkginstall-an-zhuang-er-jin-zhi-bao-shi-zhi-hang-de-jiao-ben-wen-jian.md",
+            "porter/di-9-zhang-pkg/9.3.pkgdeinstall-xie-zai-shi-zhi-hang-de-jiao-ben-wen-jian.md",
+            "porter/di-9-zhang-pkg/9.4.-xiu-gai-pkg-wen-jian-de-ming-zi.md",
+            "porter/di-9-zhang-pkg/9.5.-shi-yong-subfiles-he-sublist.md"
+          ],
+          "children": [
+            {
+              "title": "9.1.pkg-message（安装二进制包时显示的消息文件）",
+              "path": "@/porter/di-9-zhang-pkg/9.1.pkgmessage-an-zhuang-er-jin-zhi-bao-shi-xian-shi-de-xiao-xi-wen-jian.md",
+              "key": "porter/di-9-zhang-pkg/9.1.pkgmessage-an-zhuang-er-jin-zhi-bao-shi-xian-shi-de-xiao-xi-wen-jian.md",
+              "keys": [
+                "porter/di-9-zhang-pkg/9.1.pkgmessage-an-zhuang-er-jin-zhi-bao-shi-xian-shi-de-xiao-xi-wen-jian.md"
+              ]
+            },
+            {
+              "title": "9.2.pkg-install、pkg-pre-install 和 pkg-post-install（安装二进制包时执行的脚本文件）",
+              "path": "@/porter/di-9-zhang-pkg/9.2.-pkginstall-an-zhuang-er-jin-zhi-bao-shi-zhi-hang-de-jiao-ben-wen-jian.md",
+              "key": "porter/di-9-zhang-pkg/9.2.-pkginstall-an-zhuang-er-jin-zhi-bao-shi-zhi-hang-de-jiao-ben-wen-jian.md",
+              "keys": [
+                "porter/di-9-zhang-pkg/9.2.-pkginstall-an-zhuang-er-jin-zhi-bao-shi-zhi-hang-de-jiao-ben-wen-jian.md"
+              ]
+            },
+            {
+              "title": "9.3.pkg-deinstall、pkg-pre-deinstall 和 pkg-post-deinstall（卸载时执行的脚本文件）",
+              "path": "@/porter/di-9-zhang-pkg/9.3.pkgdeinstall-xie-zai-shi-zhi-hang-de-jiao-ben-wen-jian.md",
+              "key": "porter/di-9-zhang-pkg/9.3.pkgdeinstall-xie-zai-shi-zhi-hang-de-jiao-ben-wen-jian.md",
+              "keys": [
+                "porter/di-9-zhang-pkg/9.3.pkgdeinstall-xie-zai-shi-zhi-hang-de-jiao-ben-wen-jian.md"
+              ]
+            },
+            {
+              "title": "9.4.修改 pkg-* 文件的名字",
+              "path": "@/porter/di-9-zhang-pkg/9.4.-xiu-gai-pkg-wen-jian-de-ming-zi.md",
+              "key": "porter/di-9-zhang-pkg/9.4.-xiu-gai-pkg-wen-jian-de-ming-zi.md",
+              "keys": [
+                "porter/di-9-zhang-pkg/9.4.-xiu-gai-pkg-wen-jian-de-ming-zi.md"
+              ]
+            },
+            {
+              "title": "9.5.使用 SUB_FILES 和 SUB_LIST",
+              "path": "@/porter/di-9-zhang-pkg/9.5.-shi-yong-subfiles-he-sublist.md",
+              "key": "porter/di-9-zhang-pkg/9.5.-shi-yong-subfiles-he-sublist.md",
+              "keys": [
+                "porter/di-9-zhang-pkg/9.5.-shi-yong-subfiles-he-sublist.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 10 章 测试 port",
+          "keys": [
+            "porter/di-10-zhang-ce-shi-port/10.1.-yun-hang-make-describe.md",
+            "porter/di-10-zhang-ce-shi-port/10.2-yun-hang-make-test.md",
+            "porter/di-10-zhang-ce-shi-port/10.3.portclippy-portfmt.md",
+            "porter/di-10-zhang-ce-shi-port/10.4.portlint.md",
+            "porter/di-10-zhang-ce-shi-port/10.5.porttools.md",
+            "porter/di-10-zhang-ce-shi-port/10.6.prefix-he-destdir.md",
+            "porter/di-10-zhang-ce-shi-port/10.7.poudriere.md",
+            "porter/di-10-zhang-ce-shi-port/10.8.tiao-shi-port.md"
+          ],
+          "children": [
+            {
+              "title": "10.1.运行 make describe",
+              "path": "@/porter/di-10-zhang-ce-shi-port/10.1.-yun-hang-make-describe.md",
+              "key": "porter/di-10-zhang-ce-shi-port/10.1.-yun-hang-make-describe.md",
+              "keys": [
+                "porter/di-10-zhang-ce-shi-port/10.1.-yun-hang-make-describe.md"
+              ]
+            },
+            {
+              "title": "10.2.运行 make test",
+              "path": "@/porter/di-10-zhang-ce-shi-port/10.2-yun-hang-make-test.md",
+              "key": "porter/di-10-zhang-ce-shi-port/10.2-yun-hang-make-test.md",
+              "keys": [
+                "porter/di-10-zhang-ce-shi-port/10.2-yun-hang-make-test.md"
+              ]
+            },
+            {
+              "title": "10.3.Portclippy / Portfmt",
+              "path": "@/porter/di-10-zhang-ce-shi-port/10.3.portclippy-portfmt.md",
+              "key": "porter/di-10-zhang-ce-shi-port/10.3.portclippy-portfmt.md",
+              "keys": [
+                "porter/di-10-zhang-ce-shi-port/10.3.portclippy-portfmt.md"
+              ]
+            },
+            {
+              "title": "10.4.Portlint",
+              "path": "@/porter/di-10-zhang-ce-shi-port/10.4.portlint.md",
+              "key": "porter/di-10-zhang-ce-shi-port/10.4.portlint.md",
+              "keys": [
+                "porter/di-10-zhang-ce-shi-port/10.4.portlint.md"
+              ]
+            },
+            {
+              "title": "10.5.Port 工具",
+              "path": "@/porter/di-10-zhang-ce-shi-port/10.5.porttools.md",
+              "key": "porter/di-10-zhang-ce-shi-port/10.5.porttools.md",
+              "keys": [
+                "porter/di-10-zhang-ce-shi-port/10.5.porttools.md"
+              ]
+            },
+            {
+              "title": "10.6.PREFIX 和 DESTDIR",
+              "path": "@/porter/di-10-zhang-ce-shi-port/10.6.prefix-he-destdir.md",
+              "key": "porter/di-10-zhang-ce-shi-port/10.6.prefix-he-destdir.md",
+              "keys": [
+                "porter/di-10-zhang-ce-shi-port/10.6.prefix-he-destdir.md"
+              ]
+            },
+            {
+              "title": "10.7.Poudriere",
+              "path": "@/porter/di-10-zhang-ce-shi-port/10.7.poudriere.md",
+              "key": "porter/di-10-zhang-ce-shi-port/10.7.poudriere.md",
+              "keys": [
+                "porter/di-10-zhang-ce-shi-port/10.7.poudriere.md"
+              ]
+            },
+            {
+              "title": "10.8.调试 port",
+              "path": "@/porter/di-10-zhang-ce-shi-port/10.8.tiao-shi-port.md",
+              "key": "porter/di-10-zhang-ce-shi-port/10.8.tiao-shi-port.md",
+              "keys": [
+                "porter/di-10-zhang-ce-shi-port/10.8.tiao-shi-port.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 11 章 升级 port",
+          "keys": [
+            "porter/di-11-zhang-sheng-ji-port/11.1.-shi-yong-git-zhi-zuo-bu-ding.md",
+            "porter/di-11-zhang-sheng-ji-port/11.2.updating-he-moved.md"
+          ],
+          "children": [
+            {
+              "title": "11.1.使用 Git 制作补丁",
+              "path": "@/porter/di-11-zhang-sheng-ji-port/11.1.-shi-yong-git-zhi-zuo-bu-ding.md",
+              "key": "porter/di-11-zhang-sheng-ji-port/11.1.-shi-yong-git-zhi-zuo-bu-ding.md",
+              "keys": [
+                "porter/di-11-zhang-sheng-ji-port/11.1.-shi-yong-git-zhi-zuo-bu-ding.md"
+              ]
+            },
+            {
+              "title": "11.2.UPDATING 和 MOVED",
+              "path": "@/porter/di-11-zhang-sheng-ji-port/11.2.updating-he-moved.md",
+              "key": "porter/di-11-zhang-sheng-ji-port/11.2.updating-he-moved.md",
+              "keys": [
+                "porter/di-11-zhang-sheng-ji-port/11.2.updating-he-moved.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 12 章 安全",
+          "keys": [
+            "porter/di-12-zhang-an-quan/12.1.-wei-he-an-quan-ru-ci-zhong-yao.md",
+            "porter/di-12-zhang-an-quan/12.2.-xiu-fu-an-quan-lou-dong.md",
+            "porter/di-12-zhang-an-quan/12.3.-rang-she-qu-le-jie-qing-kuang.md"
+          ],
+          "children": [
+            {
+              "title": "12.1.安全为何如此重要",
+              "path": "@/porter/di-12-zhang-an-quan/12.1.-wei-he-an-quan-ru-ci-zhong-yao.md",
+              "key": "porter/di-12-zhang-an-quan/12.1.-wei-he-an-quan-ru-ci-zhong-yao.md",
+              "keys": [
+                "porter/di-12-zhang-an-quan/12.1.-wei-he-an-quan-ru-ci-zhong-yao.md"
+              ]
+            },
+            {
+              "title": "12.2.修复安全漏洞",
+              "path": "@/porter/di-12-zhang-an-quan/12.2.-xiu-fu-an-quan-lou-dong.md",
+              "key": "porter/di-12-zhang-an-quan/12.2.-xiu-fu-an-quan-lou-dong.md",
+              "keys": [
+                "porter/di-12-zhang-an-quan/12.2.-xiu-fu-an-quan-lou-dong.md"
+              ]
+            },
+            {
+              "title": "12.3.向社区通报情况",
+              "path": "@/porter/di-12-zhang-an-quan/12.3.-rang-she-qu-le-jie-qing-kuang.md",
+              "key": "porter/di-12-zhang-an-quan/12.3.-rang-she-qu-le-jie-qing-kuang.md",
+              "keys": [
+                "porter/di-12-zhang-an-quan/12.3.-rang-she-qu-le-jie-qing-kuang.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 13 章 该做什么和不该做什么",
+          "keys": [
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.1.-yin-yan.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.2.-wrkdir.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.3.-wrkdirprefix.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.4.-qu-fen-cao-zuo-xi-tong-yu-cao-zuo-xi-tong-ban-ben.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.5.-zai-bsdportmk-zhi-hou-bian-xie-nei-rong.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.6.-zai-bao-zhuang-jiao-ben-zhong-shi-yong-exec-yu-ju.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.7.-zuo-shi-yao-he-li.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.8.-tong-shi-zun-zhong-cc-he-cxx.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.9.-zun-zhong-cflags.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.10.-xiang-xi-gou-jian-ri-zhi.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.11.-fan-kui.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.12.-readmehtml.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.13.-yong-broken-forbidden-huo-ignore-biao-ji-port-wei-bu-ke-an-zhuang.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.14.-jia-gou-fang-mian-de-zhu-yi-shi-xiang.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.15.-yong-deprecated-huo-expirationdate-biao-ji-port-dai-yi-chu.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.16.-bi-mian-shi-yong-error-jie-gou.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.17.-sysctl-de-yong-fa.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.18.-chong-xin-sheng-cheng-distfile.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.19.-zun-xun-posix-biao-zhun.md",
+            "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.20.-za-xiang.md"
+          ],
+          "children": [
+            {
+              "title": "13.1.引言",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.1.-yin-yan.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.1.-yin-yan.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.1.-yin-yan.md"
+              ]
+            },
+            {
+              "title": "13.2.WRKDIR",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.2.-wrkdir.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.2.-wrkdir.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.2.-wrkdir.md"
+              ]
+            },
+            {
+              "title": "13.3.WRKDIRPREFIX",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.3.-wrkdirprefix.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.3.-wrkdirprefix.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.3.-wrkdirprefix.md"
+              ]
+            },
+            {
+              "title": "13.4.区分操作系统与操作系统版本",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.4.-qu-fen-cao-zuo-xi-tong-yu-cao-zuo-xi-tong-ban-ben.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.4.-qu-fen-cao-zuo-xi-tong-yu-cao-zuo-xi-tong-ban-ben.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.4.-qu-fen-cao-zuo-xi-tong-yu-cao-zuo-xi-tong-ban-ben.md"
+              ]
+            },
+            {
+              "title": "13.5.在 bsd.port.mk 之后编写内容",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.5.-zai-bsdportmk-zhi-hou-bian-xie-nei-rong.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.5.-zai-bsdportmk-zhi-hou-bian-xie-nei-rong.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.5.-zai-bsdportmk-zhi-hou-bian-xie-nei-rong.md"
+              ]
+            },
+            {
+              "title": "13.6.在包装脚本中使用 exec 语句",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.6.-zai-bao-zhuang-jiao-ben-zhong-shi-yong-exec-yu-ju.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.6.-zai-bao-zhuang-jiao-ben-zhong-shi-yong-exec-yu-ju.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.6.-zai-bao-zhuang-jiao-ben-zhong-shi-yong-exec-yu-ju.md"
+              ]
+            },
+            {
+              "title": "13.7.做事要合理",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.7.-zuo-shi-yao-he-li.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.7.-zuo-shi-yao-he-li.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.7.-zuo-shi-yao-he-li.md"
+              ]
+            },
+            {
+              "title": "13.8.同时尊重 CC 和 CXX",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.8.-tong-shi-zun-zhong-cc-he-cxx.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.8.-tong-shi-zun-zhong-cc-he-cxx.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.8.-tong-shi-zun-zhong-cc-he-cxx.md"
+              ]
+            },
+            {
+              "title": "13.9.尊重 CFLAGS",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.9.-zun-zhong-cflags.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.9.-zun-zhong-cflags.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.9.-zun-zhong-cflags.md"
+              ]
+            },
+            {
+              "title": "13.10.详细构建日志",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.10.-xiang-xi-gou-jian-ri-zhi.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.10.-xiang-xi-gou-jian-ri-zhi.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.10.-xiang-xi-gou-jian-ri-zhi.md"
+              ]
+            },
+            {
+              "title": "13.11.反馈",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.11.-fan-kui.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.11.-fan-kui.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.11.-fan-kui.md"
+              ]
+            },
+            {
+              "title": "13.12.README.html",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.12.-readmehtml.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.12.-readmehtml.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.12.-readmehtml.md"
+              ]
+            },
+            {
+              "title": "13.13.用 BROKEN、FORBIDDEN 或 IGNORE 标记 Port 为不可安装",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.13.-yong-broken-forbidden-huo-ignore-biao-ji-port-wei-bu-ke-an-zhuang.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.13.-yong-broken-forbidden-huo-ignore-biao-ji-port-wei-bu-ke-an-zhuang.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.13.-yong-broken-forbidden-huo-ignore-biao-ji-port-wei-bu-ke-an-zhuang.md"
+              ]
+            },
+            {
+              "title": "13.14.架构方面的注意事项",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.14.-jia-gou-fang-mian-de-zhu-yi-shi-xiang.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.14.-jia-gou-fang-mian-de-zhu-yi-shi-xiang.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.14.-jia-gou-fang-mian-de-zhu-yi-shi-xiang.md"
+              ]
+            },
+            {
+              "title": "13.15.用 DEPRECATED 或 EXPIRATION_DATE 标记 Port 待移除",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.15.-yong-deprecated-huo-expirationdate-biao-ji-port-dai-yi-chu.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.15.-yong-deprecated-huo-expirationdate-biao-ji-port-dai-yi-chu.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.15.-yong-deprecated-huo-expirationdate-biao-ji-port-dai-yi-chu.md"
+              ]
+            },
+            {
+              "title": "13.16.避免使用 .error 结构",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.16.-bi-mian-shi-yong-error-jie-gou.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.16.-bi-mian-shi-yong-error-jie-gou.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.16.-bi-mian-shi-yong-error-jie-gou.md"
+              ]
+            },
+            {
+              "title": "13.17.sysctl 的用法",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.17.-sysctl-de-yong-fa.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.17.-sysctl-de-yong-fa.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.17.-sysctl-de-yong-fa.md"
+              ]
+            },
+            {
+              "title": "13.18.重新生成 distfile",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.18.-chong-xin-sheng-cheng-distfile.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.18.-chong-xin-sheng-cheng-distfile.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.18.-chong-xin-sheng-cheng-distfile.md"
+              ]
+            },
+            {
+              "title": "13.19.遵循 POSIX 标准",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.19.-zun-xun-posix-biao-zhun.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.19.-zun-xun-posix-biao-zhun.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.19.-zun-xun-posix-biao-zhun.md"
+              ]
+            },
+            {
+              "title": "13.20.杂项",
+              "path": "@/porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.20.-za-xiang.md",
+              "key": "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.20.-za-xiang.md",
+              "keys": [
+                "porter/di-13-zhang-gai-zuo-shi-mo-he-bu-gai-zuo-shi-mo/13.20.-za-xiang.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 14 章 一个示例 Makefile",
+          "keys": [
+            "porter/di-14-zhang-makefile-shi-li.md"
+          ],
+          "children": [
+            {
+              "title": "第 14 章 一个示例 Makefile",
+              "path": "@/porter/di-14-zhang-makefile-shi-li.md",
+              "key": "porter/di-14-zhang-makefile-shi-li.md",
+              "keys": [
+                "porter/di-14-zhang-makefile-shi-li.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 15 章 在 Port Makefile 中变量的顺序",
+          "keys": [
+            "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.1.-portname-kuai.md",
+            "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.2.-patchfiles-kuai.md",
+            "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.3.-maintainer-kuai.md",
+            "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.4.-license-kuai.md",
+            "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.5.-tong-yong-de-brokenignoredeprecated-xiao-xi.md",
+            "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.6.-yi-lai-kuai.md",
+            "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.7.-flavors.md",
+            "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.8.-uses-he-usex.md",
+            "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.9.-biao-zhun-de-bsdportmk-bian-liang.md",
+            "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.10.-xuan-xiang-yu-fu-zhu-bian-liang.md",
+            "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.11.-qi-yu-bian-liang.md",
+            "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.12.-mu-biao-targets.md"
+          ],
+          "children": [
+            {
+              "title": "15.1.PORTNAME 块",
+              "path": "@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.1.-portname-kuai.md",
+              "key": "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.1.-portname-kuai.md",
+              "keys": [
+                "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.1.-portname-kuai.md"
+              ]
+            },
+            {
+              "title": "15.2.PATCHFILES 块",
+              "path": "@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.2.-patchfiles-kuai.md",
+              "key": "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.2.-patchfiles-kuai.md",
+              "keys": [
+                "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.2.-patchfiles-kuai.md"
+              ]
+            },
+            {
+              "title": "15.3.MAINTAINER 块",
+              "path": "@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.3.-maintainer-kuai.md",
+              "key": "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.3.-maintainer-kuai.md",
+              "keys": [
+                "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.3.-maintainer-kuai.md"
+              ]
+            },
+            {
+              "title": "15.4.LICENSE 块",
+              "path": "@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.4.-license-kuai.md",
+              "key": "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.4.-license-kuai.md",
+              "keys": [
+                "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.4.-license-kuai.md"
+              ]
+            },
+            {
+              "title": "15.5.通用的 BROKEN/IGNORE/DEPRECATED 消息",
+              "path": "@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.5.-tong-yong-de-brokenignoredeprecated-xiao-xi.md",
+              "key": "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.5.-tong-yong-de-brokenignoredeprecated-xiao-xi.md",
+              "keys": [
+                "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.5.-tong-yong-de-brokenignoredeprecated-xiao-xi.md"
+              ]
+            },
+            {
+              "title": "15.6.依赖块",
+              "path": "@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.6.-yi-lai-kuai.md",
+              "key": "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.6.-yi-lai-kuai.md",
+              "keys": [
+                "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.6.-yi-lai-kuai.md"
+              ]
+            },
+            {
+              "title": "15.7.Flavors",
+              "path": "@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.7.-flavors.md",
+              "key": "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.7.-flavors.md",
+              "keys": [
+                "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.7.-flavors.md"
+              ]
+            },
+            {
+              "title": "15.8.USES 和 USE_x",
+              "path": "@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.8.-uses-he-usex.md",
+              "key": "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.8.-uses-he-usex.md",
+              "keys": [
+                "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.8.-uses-he-usex.md"
+              ]
+            },
+            {
+              "title": "15.9.标准的 bsd.port.mk 变量",
+              "path": "@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.9.-biao-zhun-de-bsdportmk-bian-liang.md",
+              "key": "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.9.-biao-zhun-de-bsdportmk-bian-liang.md",
+              "keys": [
+                "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.9.-biao-zhun-de-bsdportmk-bian-liang.md"
+              ]
+            },
+            {
+              "title": "15.10.选项与辅助变量",
+              "path": "@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.10.-xuan-xiang-yu-fu-zhu-bian-liang.md",
+              "key": "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.10.-xuan-xiang-yu-fu-zhu-bian-liang.md",
+              "keys": [
+                "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.10.-xuan-xiang-yu-fu-zhu-bian-liang.md"
+              ]
+            },
+            {
+              "title": "15.11.其余变量",
+              "path": "@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.11.-qi-yu-bian-liang.md",
+              "key": "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.11.-qi-yu-bian-liang.md",
+              "keys": [
+                "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.11.-qi-yu-bian-liang.md"
+              ]
+            },
+            {
+              "title": "15.12.目标（targets）",
+              "path": "@/porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.12.-mu-biao-targets.md",
+              "key": "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.12.-mu-biao-targets.md",
+              "keys": [
+                "porter/di-15-zhang-zai-port-makefile-zhong-bian-liang-de-shun-xu/15.12.-mu-biao-targets.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 16 章 保持更新",
+          "keys": [
+            "porter/di-16-zhang-bao-chi-tong-bu/16.1.-freshports.md",
+            "porter/di-16-zhang-bao-chi-tong-bu/16.2.-yuan-ma-cang-ku-de-web-jie-mian.md",
+            "porter/di-16-zhang-bao-chi-tong-bu/16.3.-freebsd-ports-you-jian-lie-biao.md",
+            "porter/di-16-zhang-bao-chi-tong-bu/16.4.-freebsd-port-gou-jian-ji-qun.md",
+            "porter/di-16-zhang-bao-chi-tong-bu/16.5.-portscout-freebsd-ports-distfile-sao-miao-qi.md"
+          ],
+          "children": [
+            {
+              "title": "16.1.FreshPorts",
+              "path": "@/porter/di-16-zhang-bao-chi-tong-bu/16.1.-freshports.md",
+              "key": "porter/di-16-zhang-bao-chi-tong-bu/16.1.-freshports.md",
+              "keys": [
+                "porter/di-16-zhang-bao-chi-tong-bu/16.1.-freshports.md"
+              ]
+            },
+            {
+              "title": "16.2.源码仓库的 Web 界面",
+              "path": "@/porter/di-16-zhang-bao-chi-tong-bu/16.2.-yuan-ma-cang-ku-de-web-jie-mian.md",
+              "key": "porter/di-16-zhang-bao-chi-tong-bu/16.2.-yuan-ma-cang-ku-de-web-jie-mian.md",
+              "keys": [
+                "porter/di-16-zhang-bao-chi-tong-bu/16.2.-yuan-ma-cang-ku-de-web-jie-mian.md"
+              ]
+            },
+            {
+              "title": "16.3.FreeBSD Ports 邮件列表",
+              "path": "@/porter/di-16-zhang-bao-chi-tong-bu/16.3.-freebsd-ports-you-jian-lie-biao.md",
+              "key": "porter/di-16-zhang-bao-chi-tong-bu/16.3.-freebsd-ports-you-jian-lie-biao.md",
+              "keys": [
+                "porter/di-16-zhang-bao-chi-tong-bu/16.3.-freebsd-ports-you-jian-lie-biao.md"
+              ]
+            },
+            {
+              "title": "16.4.FreeBSD Port 构建集群",
+              "path": "@/porter/di-16-zhang-bao-chi-tong-bu/16.4.-freebsd-port-gou-jian-ji-qun.md",
+              "key": "porter/di-16-zhang-bao-chi-tong-bu/16.4.-freebsd-port-gou-jian-ji-qun.md",
+              "keys": [
+                "porter/di-16-zhang-bao-chi-tong-bu/16.4.-freebsd-port-gou-jian-ji-qun.md"
+              ]
+            },
+            {
+              "title": "16.5.Portscout：FreeBSD Ports distfile 扫描器",
+              "path": "@/porter/di-16-zhang-bao-chi-tong-bu/16.5.-portscout-freebsd-ports-distfile-sao-miao-qi.md",
+              "key": "porter/di-16-zhang-bao-chi-tong-bu/16.5.-portscout-freebsd-ports-distfile-sao-miao-qi.md",
+              "keys": [
+                "porter/di-16-zhang-bao-chi-tong-bu/16.5.-portscout-freebsd-ports-distfile-sao-miao-qi.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 17 章 使用 USES 宏",
+          "keys": [
+            "porter/di-17-zhang-shi-yong-uses-hong/17.1.-uses-hong-jian-jie.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.2.-7z.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.3.-ada.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.4.-angr.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.5.-ansible.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.6.-apache.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.7.-autoreconf.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.8.-blaslapack.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.9.-bdb.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.10.-bison.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.11.-budgie.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.12.-cabal.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.13.-cargo.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.14.-charsetfix.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.15.-cl.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.16.-cmake.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.17.-compiler.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.18.-cpe.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.19.-cran.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.20.-desktopfileutils.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.21.-desthack.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.22.-display.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.23.-dos2unix.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.24.-drupal.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.25.-ebur128.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.26.-eigen.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.27.-electronfix.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.28.-elfctl.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.29.-elixir.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.30.-emacs.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.31.-erlang.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.32.-fakeroot.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.33.-firebird.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.34.-fonts.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.35.-fortran.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.36.-fpc.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.37.-fuse.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.38.-gem.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.39.-gettext.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.40.-gettextruntime.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.41.-gettexttools.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.42.-ghostscript.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.43.-gl.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.44.-gmake.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.45.-gnome.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.46.-go.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.47.-gperf.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.48.-grantlee.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.49.-groff.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.50.-gssapi.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.51.-gstreamer.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.52.-guile.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.53.-horde.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.54.-iconv.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.55.-imake.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.56.-inotify.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.57.-java.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.58.-jpeg.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.59.-kde.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.60.-kmod.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.61.-kodi.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.62.-lazarus.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.63.-ldap.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.64.-lha.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.65.-libarchive.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.66.-libedit.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.67.-libtool.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.68.-linux.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.69.-llvm.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.70.-localbase.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.71.-lua.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.72.-luajit.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.73.-lxqt.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.74.-magick.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.75.-makeinfo.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.76.-makeself.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.77.-mate.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.78.-meson.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.79.-metaport.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.80.-minizip.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.81.-mlt.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.82.-mysql.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.83.-mono.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.84.-motif.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.85.-mpi.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.86.-ncurses.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.87.-nextcloud.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.88.-ninja.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.89.-nodejs.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.90.-npm.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.91.-objc.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.92.-ocaml.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.93.-octave.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.94.-openal.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.95.-pathfix.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.96.-pear.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.97.-perl5.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.98.-pgsql.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.99.-php.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.100.-pkgconfig.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.101.-postgis.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.102.-pure.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.103.-pyqt.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.104.-pytest.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.105.-python.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.106.-qmail.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.107.-qmake.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.108.-qt.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.109.-qtdist.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.110.-readline.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.111.-ruby.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.112.-samba.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.113.-scons.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.114.-sdl.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.115.-sharedmimeinfo.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.116.-shebangfix.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.117.-sqlite.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.118.-sbrk.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.119.-ssl.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.120.-sudo.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.121.-tar.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.122.-tcl.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.123.-terminfo.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.124.-tex.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.125.-tk.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.126.-trigger.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.127.-uidfix.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.128.-uniquefiles.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.129.-vala.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.130.-varnish.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.131.-vinyl.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.132.-waf.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.133.-webplugin.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.134.-xfce.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.135.-xorg.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.136.-xorgcat.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.137.-zig.md",
+            "porter/di-17-zhang-shi-yong-uses-hong/17.138.-zip.md"
+          ],
+          "children": [
+            {
+              "title": "17.1.USES 宏简介",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.1.-uses-hong-jian-jie.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.1.-uses-hong-jian-jie.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.1.-uses-hong-jian-jie.md"
+              ]
+            },
+            {
+              "title": "17.2.7z",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.2.-7z.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.2.-7z.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.2.-7z.md"
+              ]
+            },
+            {
+              "title": "17.3.ada",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.3.-ada.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.3.-ada.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.3.-ada.md"
+              ]
+            },
+            {
+              "title": "17.4.angr",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.4.-angr.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.4.-angr.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.4.-angr.md"
+              ]
+            },
+            {
+              "title": "17.5.ansible",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.5.-ansible.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.5.-ansible.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.5.-ansible.md"
+              ]
+            },
+            {
+              "title": "17.6.apache",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.6.-apache.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.6.-apache.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.6.-apache.md"
+              ]
+            },
+            {
+              "title": "17.7.autoreconf",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.7.-autoreconf.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.7.-autoreconf.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.7.-autoreconf.md"
+              ]
+            },
+            {
+              "title": "17.8.blaslapack",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.8.-blaslapack.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.8.-blaslapack.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.8.-blaslapack.md"
+              ]
+            },
+            {
+              "title": "17.9.bdb",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.9.-bdb.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.9.-bdb.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.9.-bdb.md"
+              ]
+            },
+            {
+              "title": "17.10.bison",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.10.-bison.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.10.-bison.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.10.-bison.md"
+              ]
+            },
+            {
+              "title": "17.11.budgie",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.11.-budgie.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.11.-budgie.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.11.-budgie.md"
+              ]
+            },
+            {
+              "title": "17.12.cabal",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.12.-cabal.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.12.-cabal.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.12.-cabal.md"
+              ]
+            },
+            {
+              "title": "17.13.cargo",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.13.-cargo.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.13.-cargo.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.13.-cargo.md"
+              ]
+            },
+            {
+              "title": "17.14.charsetfix",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.14.-charsetfix.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.14.-charsetfix.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.14.-charsetfix.md"
+              ]
+            },
+            {
+              "title": "17.15.cl",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.15.-cl.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.15.-cl.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.15.-cl.md"
+              ]
+            },
+            {
+              "title": "17.16.cmake",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.16.-cmake.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.16.-cmake.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.16.-cmake.md"
+              ]
+            },
+            {
+              "title": "17.17.compiler",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.17.-compiler.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.17.-compiler.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.17.-compiler.md"
+              ]
+            },
+            {
+              "title": "17.18.cpe",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.18.-cpe.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.18.-cpe.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.18.-cpe.md"
+              ]
+            },
+            {
+              "title": "17.19.cran",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.19.-cran.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.19.-cran.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.19.-cran.md"
+              ]
+            },
+            {
+              "title": "17.20.desktop-file-utils",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.20.-desktopfileutils.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.20.-desktopfileutils.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.20.-desktopfileutils.md"
+              ]
+            },
+            {
+              "title": "17.21.desthack",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.21.-desthack.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.21.-desthack.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.21.-desthack.md"
+              ]
+            },
+            {
+              "title": "17.22.display",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.22.-display.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.22.-display.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.22.-display.md"
+              ]
+            },
+            {
+              "title": "17.23.dos2unix",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.23.-dos2unix.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.23.-dos2unix.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.23.-dos2unix.md"
+              ]
+            },
+            {
+              "title": "17.24.drupal",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.24.-drupal.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.24.-drupal.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.24.-drupal.md"
+              ]
+            },
+            {
+              "title": "17.25.ebur128",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.25.-ebur128.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.25.-ebur128.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.25.-ebur128.md"
+              ]
+            },
+            {
+              "title": "17.26.eigen",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.26.-eigen.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.26.-eigen.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.26.-eigen.md"
+              ]
+            },
+            {
+              "title": "17.27.electronfix",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.27.-electronfix.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.27.-electronfix.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.27.-electronfix.md"
+              ]
+            },
+            {
+              "title": "17.28.elfctl",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.28.-elfctl.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.28.-elfctl.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.28.-elfctl.md"
+              ]
+            },
+            {
+              "title": "17.29.elixir",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.29.-elixir.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.29.-elixir.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.29.-elixir.md"
+              ]
+            },
+            {
+              "title": "17.30.emacs",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.30.-emacs.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.30.-emacs.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.30.-emacs.md"
+              ]
+            },
+            {
+              "title": "17.31.erlang",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.31.-erlang.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.31.-erlang.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.31.-erlang.md"
+              ]
+            },
+            {
+              "title": "17.32.fakeroot",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.32.-fakeroot.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.32.-fakeroot.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.32.-fakeroot.md"
+              ]
+            },
+            {
+              "title": "17.33.firebird",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.33.-firebird.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.33.-firebird.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.33.-firebird.md"
+              ]
+            },
+            {
+              "title": "17.34.fonts",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.34.-fonts.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.34.-fonts.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.34.-fonts.md"
+              ]
+            },
+            {
+              "title": "17.35.fortran",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.35.-fortran.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.35.-fortran.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.35.-fortran.md"
+              ]
+            },
+            {
+              "title": "17.36.fpc",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.36.-fpc.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.36.-fpc.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.36.-fpc.md"
+              ]
+            },
+            {
+              "title": "17.37.fuse",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.37.-fuse.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.37.-fuse.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.37.-fuse.md"
+              ]
+            },
+            {
+              "title": "17.38.gem",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.38.-gem.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.38.-gem.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.38.-gem.md"
+              ]
+            },
+            {
+              "title": "17.39.gettext",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.39.-gettext.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.39.-gettext.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.39.-gettext.md"
+              ]
+            },
+            {
+              "title": "17.40.gettext-runtime",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.40.-gettextruntime.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.40.-gettextruntime.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.40.-gettextruntime.md"
+              ]
+            },
+            {
+              "title": "17.41.gettext-tools",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.41.-gettexttools.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.41.-gettexttools.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.41.-gettexttools.md"
+              ]
+            },
+            {
+              "title": "17.42.ghostscript",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.42.-ghostscript.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.42.-ghostscript.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.42.-ghostscript.md"
+              ]
+            },
+            {
+              "title": "17.43.gl",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.43.-gl.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.43.-gl.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.43.-gl.md"
+              ]
+            },
+            {
+              "title": "17.44.gmake",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.44.-gmake.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.44.-gmake.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.44.-gmake.md"
+              ]
+            },
+            {
+              "title": "17.45.gnome",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.45.-gnome.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.45.-gnome.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.45.-gnome.md"
+              ]
+            },
+            {
+              "title": "17.46.go",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.46.-go.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.46.-go.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.46.-go.md"
+              ]
+            },
+            {
+              "title": "17.47.gperf",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.47.-gperf.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.47.-gperf.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.47.-gperf.md"
+              ]
+            },
+            {
+              "title": "17.48.grantlee",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.48.-grantlee.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.48.-grantlee.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.48.-grantlee.md"
+              ]
+            },
+            {
+              "title": "17.49.groff",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.49.-groff.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.49.-groff.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.49.-groff.md"
+              ]
+            },
+            {
+              "title": "17.50.gssapi",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.50.-gssapi.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.50.-gssapi.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.50.-gssapi.md"
+              ]
+            },
+            {
+              "title": "17.51.gstreamer",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.51.-gstreamer.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.51.-gstreamer.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.51.-gstreamer.md"
+              ]
+            },
+            {
+              "title": "17.52.guile",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.52.-guile.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.52.-guile.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.52.-guile.md"
+              ]
+            },
+            {
+              "title": "17.53.horde",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.53.-horde.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.53.-horde.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.53.-horde.md"
+              ]
+            },
+            {
+              "title": "17.54.iconv",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.54.-iconv.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.54.-iconv.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.54.-iconv.md"
+              ]
+            },
+            {
+              "title": "17.55.imake",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.55.-imake.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.55.-imake.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.55.-imake.md"
+              ]
+            },
+            {
+              "title": "17.56.inotify",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.56.-inotify.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.56.-inotify.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.56.-inotify.md"
+              ]
+            },
+            {
+              "title": "17.57.java",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.57.-java.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.57.-java.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.57.-java.md"
+              ]
+            },
+            {
+              "title": "17.58.jpeg",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.58.-jpeg.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.58.-jpeg.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.58.-jpeg.md"
+              ]
+            },
+            {
+              "title": "17.59.kde",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.59.-kde.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.59.-kde.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.59.-kde.md"
+              ]
+            },
+            {
+              "title": "17.60.kmod",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.60.-kmod.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.60.-kmod.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.60.-kmod.md"
+              ]
+            },
+            {
+              "title": "17.61.kodi",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.61.-kodi.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.61.-kodi.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.61.-kodi.md"
+              ]
+            },
+            {
+              "title": "17.62.lazarus",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.62.-lazarus.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.62.-lazarus.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.62.-lazarus.md"
+              ]
+            },
+            {
+              "title": "17.63.ldap",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.63.-ldap.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.63.-ldap.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.63.-ldap.md"
+              ]
+            },
+            {
+              "title": "17.64.lha",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.64.-lha.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.64.-lha.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.64.-lha.md"
+              ]
+            },
+            {
+              "title": "17.65.libarchive",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.65.-libarchive.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.65.-libarchive.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.65.-libarchive.md"
+              ]
+            },
+            {
+              "title": "17.66.libedit",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.66.-libedit.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.66.-libedit.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.66.-libedit.md"
+              ]
+            },
+            {
+              "title": "17.67.libtool",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.67.-libtool.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.67.-libtool.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.67.-libtool.md"
+              ]
+            },
+            {
+              "title": "17.68.linux",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.68.-linux.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.68.-linux.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.68.-linux.md"
+              ]
+            },
+            {
+              "title": "17.69.llvm",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.69.-llvm.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.69.-llvm.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.69.-llvm.md"
+              ]
+            },
+            {
+              "title": "17.70.localbase",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.70.-localbase.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.70.-localbase.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.70.-localbase.md"
+              ]
+            },
+            {
+              "title": "17.71.lua",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.71.-lua.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.71.-lua.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.71.-lua.md"
+              ]
+            },
+            {
+              "title": "17.72.luajit",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.72.-luajit.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.72.-luajit.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.72.-luajit.md"
+              ]
+            },
+            {
+              "title": "17.73.lxqt",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.73.-lxqt.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.73.-lxqt.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.73.-lxqt.md"
+              ]
+            },
+            {
+              "title": "17.74.magick",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.74.-magick.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.74.-magick.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.74.-magick.md"
+              ]
+            },
+            {
+              "title": "17.75.makeinfo",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.75.-makeinfo.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.75.-makeinfo.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.75.-makeinfo.md"
+              ]
+            },
+            {
+              "title": "17.76.makeself",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.76.-makeself.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.76.-makeself.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.76.-makeself.md"
+              ]
+            },
+            {
+              "title": "17.77.mate",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.77.-mate.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.77.-mate.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.77.-mate.md"
+              ]
+            },
+            {
+              "title": "17.78.meson",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.78.-meson.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.78.-meson.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.78.-meson.md"
+              ]
+            },
+            {
+              "title": "17.79.metaport",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.79.-metaport.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.79.-metaport.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.79.-metaport.md"
+              ]
+            },
+            {
+              "title": "17.80.minizip",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.80.-minizip.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.80.-minizip.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.80.-minizip.md"
+              ]
+            },
+            {
+              "title": "17.81.mlt",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.81.-mlt.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.81.-mlt.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.81.-mlt.md"
+              ]
+            },
+            {
+              "title": "17.82.mysql",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.82.-mysql.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.82.-mysql.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.82.-mysql.md"
+              ]
+            },
+            {
+              "title": "17.83.mono",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.83.-mono.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.83.-mono.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.83.-mono.md"
+              ]
+            },
+            {
+              "title": "17.84.motif",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.84.-motif.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.84.-motif.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.84.-motif.md"
+              ]
+            },
+            {
+              "title": "17.85.mpi",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.85.-mpi.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.85.-mpi.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.85.-mpi.md"
+              ]
+            },
+            {
+              "title": "17.86.ncurses",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.86.-ncurses.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.86.-ncurses.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.86.-ncurses.md"
+              ]
+            },
+            {
+              "title": "17.87.nextcloud",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.87.-nextcloud.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.87.-nextcloud.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.87.-nextcloud.md"
+              ]
+            },
+            {
+              "title": "17.88.ninja",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.88.-ninja.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.88.-ninja.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.88.-ninja.md"
+              ]
+            },
+            {
+              "title": "17.89.nodejs",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.89.-nodejs.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.89.-nodejs.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.89.-nodejs.md"
+              ]
+            },
+            {
+              "title": "17.90.npm",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.90.-npm.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.90.-npm.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.90.-npm.md"
+              ]
+            },
+            {
+              "title": "17.91.objc",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.91.-objc.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.91.-objc.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.91.-objc.md"
+              ]
+            },
+            {
+              "title": "17.92.ocaml",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.92.-ocaml.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.92.-ocaml.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.92.-ocaml.md"
+              ]
+            },
+            {
+              "title": "17.93.octave",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.93.-octave.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.93.-octave.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.93.-octave.md"
+              ]
+            },
+            {
+              "title": "17.94.openal",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.94.-openal.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.94.-openal.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.94.-openal.md"
+              ]
+            },
+            {
+              "title": "17.95.pathfix",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.95.-pathfix.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.95.-pathfix.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.95.-pathfix.md"
+              ]
+            },
+            {
+              "title": "17.96.pear",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.96.-pear.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.96.-pear.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.96.-pear.md"
+              ]
+            },
+            {
+              "title": "17.97.perl5",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.97.-perl5.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.97.-perl5.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.97.-perl5.md"
+              ]
+            },
+            {
+              "title": "17.98.pgsql",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.98.-pgsql.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.98.-pgsql.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.98.-pgsql.md"
+              ]
+            },
+            {
+              "title": "17.99.php",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.99.-php.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.99.-php.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.99.-php.md"
+              ]
+            },
+            {
+              "title": "17.100.pkgconfig",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.100.-pkgconfig.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.100.-pkgconfig.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.100.-pkgconfig.md"
+              ]
+            },
+            {
+              "title": "17.101.postgis",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.101.-postgis.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.101.-postgis.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.101.-postgis.md"
+              ]
+            },
+            {
+              "title": "17.102.pure",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.102.-pure.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.102.-pure.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.102.-pure.md"
+              ]
+            },
+            {
+              "title": "17.103.pyqt",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.103.-pyqt.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.103.-pyqt.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.103.-pyqt.md"
+              ]
+            },
+            {
+              "title": "17.104.pytest",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.104.-pytest.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.104.-pytest.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.104.-pytest.md"
+              ]
+            },
+            {
+              "title": "17.105.python",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.105.-python.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.105.-python.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.105.-python.md"
+              ]
+            },
+            {
+              "title": "17.106.qmail",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.106.-qmail.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.106.-qmail.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.106.-qmail.md"
+              ]
+            },
+            {
+              "title": "17.107.qmake",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.107.-qmake.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.107.-qmake.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.107.-qmake.md"
+              ]
+            },
+            {
+              "title": "17.108.qt",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.108.-qt.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.108.-qt.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.108.-qt.md"
+              ]
+            },
+            {
+              "title": "17.109.qt-dist",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.109.-qtdist.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.109.-qtdist.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.109.-qtdist.md"
+              ]
+            },
+            {
+              "title": "17.110.readline",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.110.-readline.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.110.-readline.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.110.-readline.md"
+              ]
+            },
+            {
+              "title": "17.111.ruby",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.111.-ruby.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.111.-ruby.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.111.-ruby.md"
+              ]
+            },
+            {
+              "title": "17.112.samba",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.112.-samba.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.112.-samba.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.112.-samba.md"
+              ]
+            },
+            {
+              "title": "17.113.scons",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.113.-scons.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.113.-scons.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.113.-scons.md"
+              ]
+            },
+            {
+              "title": "17.114.sdl",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.114.-sdl.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.114.-sdl.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.114.-sdl.md"
+              ]
+            },
+            {
+              "title": "17.115.shared-mime-info",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.115.-sharedmimeinfo.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.115.-sharedmimeinfo.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.115.-sharedmimeinfo.md"
+              ]
+            },
+            {
+              "title": "17.116.shebangfix",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.116.-shebangfix.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.116.-shebangfix.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.116.-shebangfix.md"
+              ]
+            },
+            {
+              "title": "17.117.sqlite",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.117.-sqlite.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.117.-sqlite.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.117.-sqlite.md"
+              ]
+            },
+            {
+              "title": "17.118.sbrk",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.118.-sbrk.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.118.-sbrk.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.118.-sbrk.md"
+              ]
+            },
+            {
+              "title": "17.119.ssl",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.119.-ssl.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.119.-ssl.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.119.-ssl.md"
+              ]
+            },
+            {
+              "title": "17.120.sudo",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.120.-sudo.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.120.-sudo.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.120.-sudo.md"
+              ]
+            },
+            {
+              "title": "17.121.tar",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.121.-tar.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.121.-tar.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.121.-tar.md"
+              ]
+            },
+            {
+              "title": "17.122.tcl",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.122.-tcl.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.122.-tcl.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.122.-tcl.md"
+              ]
+            },
+            {
+              "title": "17.123.terminfo",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.123.-terminfo.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.123.-terminfo.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.123.-terminfo.md"
+              ]
+            },
+            {
+              "title": "17.124.tex",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.124.-tex.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.124.-tex.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.124.-tex.md"
+              ]
+            },
+            {
+              "title": "17.125.tk",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.125.-tk.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.125.-tk.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.125.-tk.md"
+              ]
+            },
+            {
+              "title": "17.126.trigger",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.126.-trigger.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.126.-trigger.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.126.-trigger.md"
+              ]
+            },
+            {
+              "title": "17.127.uidfix",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.127.-uidfix.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.127.-uidfix.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.127.-uidfix.md"
+              ]
+            },
+            {
+              "title": "17.128.uniquefiles",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.128.-uniquefiles.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.128.-uniquefiles.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.128.-uniquefiles.md"
+              ]
+            },
+            {
+              "title": "17.129.vala",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.129.-vala.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.129.-vala.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.129.-vala.md"
+              ]
+            },
+            {
+              "title": "17.130.varnish",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.130.-varnish.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.130.-varnish.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.130.-varnish.md"
+              ]
+            },
+            {
+              "title": "17.131.vinyl",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.131.-vinyl.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.131.-vinyl.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.131.-vinyl.md"
+              ]
+            },
+            {
+              "title": "17.132.waf",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.132.-waf.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.132.-waf.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.132.-waf.md"
+              ]
+            },
+            {
+              "title": "17.133.webplugin",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.133.-webplugin.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.133.-webplugin.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.133.-webplugin.md"
+              ]
+            },
+            {
+              "title": "17.134.xfce",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.134.-xfce.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.134.-xfce.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.134.-xfce.md"
+              ]
+            },
+            {
+              "title": "17.135.xorg",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.135.-xorg.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.135.-xorg.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.135.-xorg.md"
+              ]
+            },
+            {
+              "title": "17.136.xorg-cat",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.136.-xorgcat.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.136.-xorgcat.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.136.-xorgcat.md"
+              ]
+            },
+            {
+              "title": "17.137.zig",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.137.-zig.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.137.-zig.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.137.-zig.md"
+              ]
+            },
+            {
+              "title": "17.138.zip",
+              "path": "@/porter/di-17-zhang-shi-yong-uses-hong/17.138.-zip.md",
+              "key": "porter/di-17-zhang-shi-yong-uses-hong/17.138.-zip.md",
+              "keys": [
+                "porter/di-17-zhang-shi-yong-uses-hong/17.138.-zip.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第 18 章 __FreeBSD_version 的值",
+          "keys": [
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.1.-freebsd-16-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.2.-freebsd-15-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.3.-freebsd-14-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.4.-freebsd-13-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.5.-freebsd-12-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.6.-freebsd-11-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.7.-freebsd-10-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.8.-freebsd-9-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.9.-freebsd-8-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.10.-freebsd-7-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.11.-freebsd-6-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.12.-freebsd-5-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.13.-freebsd-4-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.14.-freebsd-3-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.15.-freebsd-22-ban-ben.md",
+            "porter/di-18-zhang-freebsdversion-de-zhi/18.16.-freebsd-2-22release-zhi-qian-ban-ben.md"
+          ],
+          "children": [
+            {
+              "title": "18.1.FreeBSD 16 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.1.-freebsd-16-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.1.-freebsd-16-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.1.-freebsd-16-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.2.FreeBSD 15 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.2.-freebsd-15-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.2.-freebsd-15-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.2.-freebsd-15-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.3.FreeBSD 14 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.3.-freebsd-14-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.3.-freebsd-14-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.3.-freebsd-14-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.4.FreeBSD 13 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.4.-freebsd-13-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.4.-freebsd-13-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.4.-freebsd-13-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.5.FreeBSD 12 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.5.-freebsd-12-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.5.-freebsd-12-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.5.-freebsd-12-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.6.FreeBSD 11 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.6.-freebsd-11-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.6.-freebsd-11-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.6.-freebsd-11-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.7.FreeBSD 10 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.7.-freebsd-10-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.7.-freebsd-10-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.7.-freebsd-10-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.8.FreeBSD 9 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.8.-freebsd-9-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.8.-freebsd-9-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.8.-freebsd-9-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.9.FreeBSD 8 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.9.-freebsd-8-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.9.-freebsd-8-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.9.-freebsd-8-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.10.FreeBSD 7 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.10.-freebsd-7-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.10.-freebsd-7-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.10.-freebsd-7-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.11.FreeBSD 6 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.11.-freebsd-6-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.11.-freebsd-6-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.11.-freebsd-6-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.12.FreeBSD 5 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.12.-freebsd-5-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.12.-freebsd-5-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.12.-freebsd-5-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.13.FreeBSD 4 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.13.-freebsd-4-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.13.-freebsd-4-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.13.-freebsd-4-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.14.FreeBSD 3 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.14.-freebsd-3-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.14.-freebsd-3-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.14.-freebsd-3-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.15.FreeBSD 2.2 版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.15.-freebsd-22-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.15.-freebsd-22-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.15.-freebsd-22-ban-ben.md"
+              ]
+            },
+            {
+              "title": "18.16.FreeBSD 2（2.2-RELEASE 之前）版本",
+              "path": "@/porter/di-18-zhang-freebsdversion-de-zhi/18.16.-freebsd-2-22release-zhi-qian-ban-ben.md",
+              "key": "porter/di-18-zhang-freebsdversion-de-zhi/18.16.-freebsd-2-22release-zhi-qian-ban-ben.md",
+              "keys": [
+                "porter/di-18-zhang-freebsdversion-de-zhi/18.16.-freebsd-2-22release-zhi-qian-ban-ben.md"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

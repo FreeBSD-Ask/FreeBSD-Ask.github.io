@@ -1,0 +1,1169 @@
+{
+  "version": 1,
+  "book": "dragonflybsd",
+  "title": "DragonFlyBSD 中文文档",
+  "home": "@/dragonflybsd/_index.md",
+  "groups": [
+    {
+      "title": "Table of contents",
+      "keys": [
+        "dragonflybsd/_index.md",
+        "dragonflybsd/CHANGELOG.md",
+        "dragonflybsd/yi-zhe-shuo-ming.md",
+        "dragonflybsd/faq/FAQ-English.md",
+        "dragonflybsd/documentation/_index.md",
+        "dragonflybsd/supportedhardware.md",
+        "dragonflybsd/user/DragonFlyOnLaptops.md",
+        "dragonflybsd/user/Powersave.md",
+        "dragonflybsd/howtos/kvmguest.md",
+        "dragonflybsd/howtos/nvmm.md",
+        "dragonflybsd/howtos/WebBrowsers.md",
+        "dragonflybsd/howtos/swapcache.md",
+        "dragonflybsd/user/Comparison_with_Linux.md",
+        "dragonflybsd/user/ContribSoftware.md",
+        "dragonflybsd/user/GlossaryOfTerms.md",
+        "dragonflybsd/developer/Development.md",
+        "dragonflybsd/developer/devfs.md",
+        "dragonflybsd/developer/DragonFly_BSD_License.md",
+        "dragonflybsd/developer/DragonFly_Technologies.md",
+        "dragonflybsd/developer/KmodDebugging.md",
+        "dragonflybsd/developer/Locking_and_Synchronization.md",
+        "dragonflybsd/developer/TypicalGitUsage.md",
+        "dragonflybsd/developer/dfly_source_full_history.md",
+        "dragonflybsd/user/DebugKernelCrashDumps.md",
+        "dragonflybsd/developer/c_development_under_dragonfly_bsd.md",
+        "dragonflybsd/developer/VirtualKernelPeek.md",
+        "dragonflybsd/developer/CheckpointFeatures.md",
+        "dragonflybsd/developer/NetMP.md",
+        "dragonflybsd/developer/NewkernelBoot.md",
+        "dragonflybsd/developer/RegressionTest.md",
+        "dragonflybsd/developer/StandardsConformanceProject.md",
+        "dragonflybsd/developer/Status-NetworkStack.md",
+        "dragonflybsd/developer/ktrenhancements.md",
+        "dragonflybsd/developer/hammerwishlist.md",
+        "dragonflybsd/developer/GEMdrmKMS.md",
+        "dragonflybsd/developer/manually_build_x_and_beyond.md",
+        "dragonflybsd/developer/GoogleSoC2008.md",
+        "dragonflybsd/developer/AMD64GSoC.md",
+        "dragonflybsd/developer/EnhanceDmaGSoC.md",
+        "dragonflybsd/developer/dmmirror.md",
+        "dragonflybsd/developer/GoogleSoCStudent.md",
+        "dragonflybsd/developer/gsoc2009.md",
+        "dragonflybsd/developer/gsoc2009student.md",
+        "dragonflybsd/developer/gsoc2010.md",
+        "dragonflybsd/developer/gsoc2010student.md",
+        "dragonflybsd/developer/gsoc2011.md",
+        "dragonflybsd/developer/gsoc2011student.md",
+        "dragonflybsd/developer/gsoc2012.md",
+        "dragonflybsd/developer/gsoc2012student.md",
+        "dragonflybsd/developer/gsoc2014ideas.md",
+        "dragonflybsd/developer/alexh_todo.md",
+        "dragonflybsd/developer/tuxillo_TODO.md",
+        "dragonflybsd/developer/lentferj.md",
+        "dragonflybsd/developer/josepht.md",
+        "dragonflybsd/developer/luxh.md",
+        "dragonflybsd/developer/SimonsTODOs.md",
+        "dragonflybsd/dports/TODO.md",
+        "dragonflybsd/howtos/HowToDevice.md",
+        "dragonflybsd/howtos/HowToBuildKernelFromLiveCD.md",
+        "dragonflybsd/howtos/HowToCreateACoreDump.md",
+        "dragonflybsd/howtos/HowToDebugVKernels.md",
+        "dragonflybsd/howtos/HowToKvmGuest.md",
+        "dragonflybsd/howtos/HowToUseUHIDD.md",
+        "dragonflybsd/howtos/HowToStressTest.md",
+        "dragonflybsd/howtos/HowTo_Develop_Kernel_Modules.md",
+        "dragonflybsd/howtos/howtonewkerneldeveloper.md",
+        "dragonflybsd/howtos/howto_reinstall_hammer.md",
+        "dragonflybsd/howtos/hammer-pfs-slave-mirroring.md",
+        "dragonflybsd/howtos/howtorecoverdataonhammerfs.md",
+        "dragonflybsd/howtos/howtoslide.md",
+        "dragonflybsd/howtos/howtomovevmwaredisk.md",
+        "dragonflybsd/howtos/howtoporttodragonfly.md",
+        "dragonflybsd/howtos/howtosoftwareraid.md",
+        "dragonflybsd/howtos/HowToFilteringBridge.md",
+        "dragonflybsd/howtos/HowToPF6and4.md",
+        "dragonflybsd/howtos/HowToFirefoxandFlashplayer.md",
+        "dragonflybsd/howtos/HowToFromcvs.md",
+        "dragonflybsd/howtos/HowToInstallingMPD.md",
+        "dragonflybsd/howtos/HowToKde.md",
+        "dragonflybsd/howtos/HowToMountWindowsShares.md",
+        "dragonflybsd/howtos/HowToSetupATFTPServer.md",
+        "dragonflybsd/howtos/HowToVMwarePlayer.md",
+        "dragonflybsd/howtos/HowTo_dma_gmail.md",
+        "dragonflybsd/howtos/HowToSetUpIpw2200.md",
+        "dragonflybsd/how_to_get_to_the_desktop.md",
+        "dragonflybsd/howtos/How_to_mirror_DragonFly_with_Git.md",
+        "dragonflybsd/real_time_backup_server_for_microsoft_windows__44___linux__44___bsd_and_mac_os_x_clients.md",
+        "dragonflybsd/handbook/_index.md",
+        "dragonflybsd/handbook/introduction.md",
+        "dragonflybsd/handbook/Installation.md",
+        "dragonflybsd/handbook/UnixBasics.md",
+        "dragonflybsd/handbook/Users.md",
+        "dragonflybsd/handbook/environmentquickstart.md",
+        "dragonflybsd/handbook/Upgrading.md",
+        "dragonflybsd/handbook/ConfigureKernel.md",
+        "dragonflybsd/handbook/Configuration.md",
+        "dragonflybsd/handbook/SpecificMachineConfig.md",
+        "dragonflybsd/handbook/X.md",
+        "dragonflybsd/handbook/vkernel.md",
+        "dragonflybsd/handbook/Booting.md",
+        "dragonflybsd/handbook/Security.md",
+        "dragonflybsd/handbook/Jails.md",
+        "dragonflybsd/handbook/RunSecureBrowser.md",
+        "dragonflybsd/newhandbook/WirelessNetwork.md",
+        "dragonflybsd/newhandbook/serial_communications.md",
+        "dragonflybsd/howtos/DPortsUsage.md",
+        "dragonflybsd/howtos/DPortsContributions.md",
+        "dragonflybsd/developer/Code_Bounties.md",
+        "dragonflybsd/developer/ProjectsPage.md",
+        "dragonflybsd/developer/researchprojectspage.md"
+      ],
+      "root": true,
+      "items": [
+        {
+          "title": "DragonFlyBSD 中文文档",
+          "path": "@/dragonflybsd/_index.md",
+          "key": "dragonflybsd/_index.md",
+          "keys": [
+            "dragonflybsd/_index.md"
+          ]
+        },
+        {
+          "title": "编辑日志",
+          "path": "@/dragonflybsd/CHANGELOG.md",
+          "key": "dragonflybsd/CHANGELOG.md",
+          "keys": [
+            "dragonflybsd/CHANGELOG.md"
+          ]
+        },
+        {
+          "title": "译者说明",
+          "path": "@/dragonflybsd/yi-zhe-shuo-ming.md",
+          "key": "dragonflybsd/yi-zhe-shuo-ming.md",
+          "keys": [
+            "dragonflybsd/yi-zhe-shuo-ming.md"
+          ]
+        },
+        {
+          "title": "常见问题（FAQ）",
+          "keys": [
+            "dragonflybsd/faq/FAQ-English.md"
+          ],
+          "children": [
+            {
+              "title": "常见问题（FAQ）",
+              "path": "@/dragonflybsd/faq/FAQ-English.md",
+              "key": "dragonflybsd/faq/FAQ-English.md",
+              "keys": [
+                "dragonflybsd/faq/FAQ-English.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "通用文档",
+          "keys": [
+            "dragonflybsd/documentation/_index.md",
+            "dragonflybsd/supportedhardware.md",
+            "dragonflybsd/user/DragonFlyOnLaptops.md",
+            "dragonflybsd/user/Powersave.md",
+            "dragonflybsd/howtos/kvmguest.md",
+            "dragonflybsd/howtos/nvmm.md",
+            "dragonflybsd/howtos/WebBrowsers.md",
+            "dragonflybsd/howtos/swapcache.md",
+            "dragonflybsd/user/Comparison_with_Linux.md",
+            "dragonflybsd/user/ContribSoftware.md",
+            "dragonflybsd/user/GlossaryOfTerms.md",
+            "dragonflybsd/developer/Development.md",
+            "dragonflybsd/developer/devfs.md",
+            "dragonflybsd/developer/DragonFly_BSD_License.md",
+            "dragonflybsd/developer/DragonFly_Technologies.md",
+            "dragonflybsd/developer/KmodDebugging.md",
+            "dragonflybsd/developer/Locking_and_Synchronization.md",
+            "dragonflybsd/developer/TypicalGitUsage.md",
+            "dragonflybsd/developer/dfly_source_full_history.md",
+            "dragonflybsd/user/DebugKernelCrashDumps.md",
+            "dragonflybsd/developer/c_development_under_dragonfly_bsd.md",
+            "dragonflybsd/developer/VirtualKernelPeek.md",
+            "dragonflybsd/developer/CheckpointFeatures.md",
+            "dragonflybsd/developer/NetMP.md",
+            "dragonflybsd/developer/NewkernelBoot.md",
+            "dragonflybsd/developer/RegressionTest.md",
+            "dragonflybsd/developer/StandardsConformanceProject.md",
+            "dragonflybsd/developer/Status-NetworkStack.md",
+            "dragonflybsd/developer/ktrenhancements.md",
+            "dragonflybsd/developer/hammerwishlist.md",
+            "dragonflybsd/developer/GEMdrmKMS.md",
+            "dragonflybsd/developer/manually_build_x_and_beyond.md",
+            "dragonflybsd/developer/GoogleSoC2008.md",
+            "dragonflybsd/developer/AMD64GSoC.md",
+            "dragonflybsd/developer/EnhanceDmaGSoC.md",
+            "dragonflybsd/developer/dmmirror.md",
+            "dragonflybsd/developer/GoogleSoCStudent.md",
+            "dragonflybsd/developer/gsoc2009.md",
+            "dragonflybsd/developer/gsoc2009student.md",
+            "dragonflybsd/developer/gsoc2010.md",
+            "dragonflybsd/developer/gsoc2010student.md",
+            "dragonflybsd/developer/gsoc2011.md",
+            "dragonflybsd/developer/gsoc2011student.md",
+            "dragonflybsd/developer/gsoc2012.md",
+            "dragonflybsd/developer/gsoc2012student.md",
+            "dragonflybsd/developer/gsoc2014ideas.md",
+            "dragonflybsd/developer/alexh_todo.md",
+            "dragonflybsd/developer/tuxillo_TODO.md",
+            "dragonflybsd/developer/lentferj.md",
+            "dragonflybsd/developer/josepht.md",
+            "dragonflybsd/developer/luxh.md",
+            "dragonflybsd/developer/SimonsTODOs.md",
+            "dragonflybsd/dports/TODO.md",
+            "dragonflybsd/howtos/HowToDevice.md",
+            "dragonflybsd/howtos/HowToBuildKernelFromLiveCD.md",
+            "dragonflybsd/howtos/HowToCreateACoreDump.md",
+            "dragonflybsd/howtos/HowToDebugVKernels.md",
+            "dragonflybsd/howtos/HowToKvmGuest.md",
+            "dragonflybsd/howtos/HowToUseUHIDD.md",
+            "dragonflybsd/howtos/HowToStressTest.md",
+            "dragonflybsd/howtos/HowTo_Develop_Kernel_Modules.md",
+            "dragonflybsd/howtos/howtonewkerneldeveloper.md",
+            "dragonflybsd/howtos/howto_reinstall_hammer.md",
+            "dragonflybsd/howtos/hammer-pfs-slave-mirroring.md",
+            "dragonflybsd/howtos/howtorecoverdataonhammerfs.md",
+            "dragonflybsd/howtos/howtoslide.md",
+            "dragonflybsd/howtos/howtomovevmwaredisk.md",
+            "dragonflybsd/howtos/howtoporttodragonfly.md",
+            "dragonflybsd/howtos/howtosoftwareraid.md",
+            "dragonflybsd/howtos/HowToFilteringBridge.md",
+            "dragonflybsd/howtos/HowToPF6and4.md",
+            "dragonflybsd/howtos/HowToFirefoxandFlashplayer.md",
+            "dragonflybsd/howtos/HowToFromcvs.md",
+            "dragonflybsd/howtos/HowToInstallingMPD.md",
+            "dragonflybsd/howtos/HowToKde.md",
+            "dragonflybsd/howtos/HowToMountWindowsShares.md",
+            "dragonflybsd/howtos/HowToSetupATFTPServer.md",
+            "dragonflybsd/howtos/HowToVMwarePlayer.md",
+            "dragonflybsd/howtos/HowTo_dma_gmail.md",
+            "dragonflybsd/howtos/HowToSetUpIpw2200.md",
+            "dragonflybsd/how_to_get_to_the_desktop.md",
+            "dragonflybsd/howtos/How_to_mirror_DragonFly_with_Git.md",
+            "dragonflybsd/real_time_backup_server_for_microsoft_windows__44___linux__44___bsd_and_mac_os_x_clients.md"
+          ],
+          "children": [
+            {
+              "title": "通用文档",
+              "path": "@/dragonflybsd/documentation/_index.md",
+              "key": "dragonflybsd/documentation/_index.md",
+              "keys": [
+                "dragonflybsd/documentation/_index.md"
+              ]
+            },
+            {
+              "title": "支持的硬件",
+              "path": "@/dragonflybsd/supportedhardware.md",
+              "key": "dragonflybsd/supportedhardware.md",
+              "keys": [
+                "dragonflybsd/supportedhardware.md"
+              ]
+            },
+            {
+              "title": "笔记本电脑上的 DragonFly",
+              "path": "@/dragonflybsd/user/DragonFlyOnLaptops.md",
+              "key": "dragonflybsd/user/DragonFlyOnLaptops.md",
+              "keys": [
+                "dragonflybsd/user/DragonFlyOnLaptops.md"
+              ]
+            },
+            {
+              "title": "DragonFly 笔记本节能",
+              "path": "@/dragonflybsd/user/Powersave.md",
+              "key": "dragonflybsd/user/Powersave.md",
+              "keys": [
+                "dragonflybsd/user/Powersave.md"
+              ]
+            },
+            {
+              "title": "作为 KVM 客户机的 DragonFly",
+              "path": "@/dragonflybsd/howtos/kvmguest.md",
+              "key": "dragonflybsd/howtos/kvmguest.md",
+              "keys": [
+                "dragonflybsd/howtos/kvmguest.md"
+              ]
+            },
+            {
+              "title": "虚拟化：NVMM 虚拟机监控器",
+              "path": "@/dragonflybsd/howtos/nvmm.md",
+              "key": "dragonflybsd/howtos/nvmm.md",
+              "keys": [
+                "dragonflybsd/howtos/nvmm.md"
+              ]
+            },
+            {
+              "title": "Web 浏览器",
+              "path": "@/dragonflybsd/howtos/WebBrowsers.md",
+              "key": "dragonflybsd/howtos/WebBrowsers.md",
+              "keys": [
+                "dragonflybsd/howtos/WebBrowsers.md"
+              ]
+            },
+            {
+              "title": "swapcache",
+              "path": "@/dragonflybsd/howtos/swapcache.md",
+              "key": "dragonflybsd/howtos/swapcache.md",
+              "keys": [
+                "dragonflybsd/howtos/swapcache.md"
+              ]
+            },
+            {
+              "title": "与 Linux 的比较",
+              "path": "@/dragonflybsd/user/Comparison_with_Linux.md",
+              "key": "dragonflybsd/user/Comparison_with_Linux.md",
+              "keys": [
+                "dragonflybsd/user/Comparison_with_Linux.md"
+              ]
+            },
+            {
+              "title": "贡献的软件",
+              "path": "@/dragonflybsd/user/ContribSoftware.md",
+              "key": "dragonflybsd/user/ContribSoftware.md",
+              "keys": [
+                "dragonflybsd/user/ContribSoftware.md"
+              ]
+            },
+            {
+              "title": "术语表",
+              "path": "@/dragonflybsd/user/GlossaryOfTerms.md",
+              "key": "dragonflybsd/user/GlossaryOfTerms.md",
+              "keys": [
+                "dragonflybsd/user/GlossaryOfTerms.md"
+              ]
+            },
+            {
+              "title": "DragonFly 开发者信息",
+              "path": "@/dragonflybsd/developer/Development.md",
+              "key": "dragonflybsd/developer/Development.md",
+              "keys": [
+                "dragonflybsd/developer/Development.md"
+              ]
+            },
+            {
+              "title": "devfs",
+              "path": "@/dragonflybsd/developer/devfs.md",
+              "key": "dragonflybsd/developer/devfs.md",
+              "keys": [
+                "dragonflybsd/developer/devfs.md"
+              ]
+            },
+            {
+              "title": "DragonFly BSD 许可证",
+              "path": "@/dragonflybsd/developer/DragonFly_BSD_License.md",
+              "key": "dragonflybsd/developer/DragonFly_BSD_License.md",
+              "keys": [
+                "dragonflybsd/developer/DragonFly_BSD_License.md"
+              ]
+            },
+            {
+              "title": "DragonFly 技术",
+              "path": "@/dragonflybsd/developer/DragonFly_Technologies.md",
+              "key": "dragonflybsd/developer/DragonFly_Technologies.md",
+              "keys": [
+                "dragonflybsd/developer/DragonFly_Technologies.md"
+              ]
+            },
+            {
+              "title": "内核模块调试",
+              "path": "@/dragonflybsd/developer/KmodDebugging.md",
+              "key": "dragonflybsd/developer/KmodDebugging.md",
+              "keys": [
+                "dragonflybsd/developer/KmodDebugging.md"
+              ]
+            },
+            {
+              "title": "锁定与同步",
+              "path": "@/dragonflybsd/developer/Locking_and_Synchronization.md",
+              "key": "dragonflybsd/developer/Locking_and_Synchronization.md",
+              "keys": [
+                "dragonflybsd/developer/Locking_and_Synchronization.md"
+              ]
+            },
+            {
+              "title": "掌握 DragonFly git 存储库",
+              "path": "@/dragonflybsd/developer/TypicalGitUsage.md",
+              "key": "dragonflybsd/developer/TypicalGitUsage.md",
+              "keys": [
+                "dragonflybsd/developer/TypicalGitUsage.md"
+              ]
+            },
+            {
+              "title": "DragonFly BSD 源代码完整历史",
+              "path": "@/dragonflybsd/developer/dfly_source_full_history.md",
+              "key": "dragonflybsd/developer/dfly_source_full_history.md",
+              "keys": [
+                "dragonflybsd/developer/dfly_source_full_history.md"
+              ]
+            },
+            {
+              "title": "调试 DragonFly 内核",
+              "path": "@/dragonflybsd/user/DebugKernelCrashDumps.md",
+              "key": "dragonflybsd/user/DebugKernelCrashDumps.md",
+              "keys": [
+                "dragonflybsd/user/DebugKernelCrashDumps.md"
+              ]
+            },
+            {
+              "title": "在 DragonFly BSD 下进行 C 开发",
+              "path": "@/dragonflybsd/developer/c_development_under_dragonfly_bsd.md",
+              "key": "dragonflybsd/developer/c_development_under_dragonfly_bsd.md",
+              "keys": [
+                "dragonflybsd/developer/c_development_under_dragonfly_bsd.md"
+              ]
+            },
+            {
+              "title": "DragonFly 虚拟内核一瞥",
+              "path": "@/dragonflybsd/developer/VirtualKernelPeek.md",
+              "key": "dragonflybsd/developer/VirtualKernelPeek.md",
+              "keys": [
+                "dragonflybsd/developer/VirtualKernelPeek.md"
+              ]
+            },
+            {
+              "title": "检查点特性",
+              "path": "@/dragonflybsd/developer/CheckpointFeatures.md",
+              "key": "dragonflybsd/developer/CheckpointFeatures.md",
+              "keys": [
+                "dragonflybsd/developer/CheckpointFeatures.md"
+              ]
+            },
+            {
+              "title": "NetMP",
+              "path": "@/dragonflybsd/developer/NetMP.md",
+              "key": "dragonflybsd/developer/NetMP.md",
+              "keys": [
+                "dragonflybsd/developer/NetMP.md"
+              ]
+            },
+            {
+              "title": "使用新内核启动",
+              "path": "@/dragonflybsd/developer/NewkernelBoot.md",
+              "key": "dragonflybsd/developer/NewkernelBoot.md",
+              "keys": [
+                "dragonflybsd/developer/NewkernelBoot.md"
+              ]
+            },
+            {
+              "title": "回归测试",
+              "path": "@/dragonflybsd/developer/RegressionTest.md",
+              "key": "dragonflybsd/developer/RegressionTest.md",
+              "keys": [
+                "dragonflybsd/developer/RegressionTest.md"
+              ]
+            },
+            {
+              "title": "标准符合性项目",
+              "path": "@/dragonflybsd/developer/StandardsConformanceProject.md",
+              "key": "dragonflybsd/developer/StandardsConformanceProject.md",
+              "keys": [
+                "dragonflybsd/developer/StandardsConformanceProject.md"
+              ]
+            },
+            {
+              "title": "网络栈（状态）",
+              "path": "@/dragonflybsd/developer/Status-NetworkStack.md",
+              "key": "dragonflybsd/developer/Status-NetworkStack.md",
+              "keys": [
+                "dragonflybsd/developer/Status-NetworkStack.md"
+              ]
+            },
+            {
+              "title": "KTR 及相关工具的计划增强详情",
+              "path": "@/dragonflybsd/developer/ktrenhancements.md",
+              "key": "dragonflybsd/developer/ktrenhancements.md",
+              "keys": [
+                "dragonflybsd/developer/ktrenhancements.md"
+              ]
+            },
+            {
+              "title": "HAMMER 愿望清单",
+              "path": "@/dragonflybsd/developer/hammerwishlist.md",
+              "key": "dragonflybsd/developer/hammerwishlist.md",
+              "keys": [
+                "dragonflybsd/developer/hammerwishlist.md"
+              ]
+            },
+            {
+              "title": "GEM 与 KMS 的移植",
+              "path": "@/dragonflybsd/developer/GEMdrmKMS.md",
+              "key": "dragonflybsd/developer/GEMdrmKMS.md",
+              "keys": [
+                "dragonflybsd/developer/GEMdrmKMS.md"
+              ]
+            },
+            {
+              "title": "手动构建 X 及更多组件",
+              "path": "@/dragonflybsd/developer/manually_build_x_and_beyond.md",
+              "key": "dragonflybsd/developer/manually_build_x_and_beyond.md",
+              "keys": [
+                "dragonflybsd/developer/manually_build_x_and_beyond.md"
+              ]
+            },
+            {
+              "title": "2008 年谷歌编程之夏",
+              "path": "@/dragonflybsd/developer/GoogleSoC2008.md",
+              "key": "dragonflybsd/developer/GoogleSoC2008.md",
+              "keys": [
+                "dragonflybsd/developer/GoogleSoC2008.md"
+              ]
+            },
+            {
+              "title": "将 DragonFly 移植到 AMD64 架构",
+              "path": "@/dragonflybsd/developer/AMD64GSoC.md",
+              "key": "dragonflybsd/developer/AMD64GSoC.md",
+              "keys": [
+                "dragonflybsd/developer/AMD64GSoC.md"
+              ]
+            },
+            {
+              "title": "在 2008 年谷歌编程之夏期间增强 dma(8)",
+              "path": "@/dragonflybsd/developer/EnhanceDmaGSoC.md",
+              "key": "dragonflybsd/developer/EnhanceDmaGSoC.md",
+              "keys": [
+                "dragonflybsd/developer/EnhanceDmaGSoC.md"
+              ]
+            },
+            {
+              "title": "Device Mapper 镜像目标",
+              "path": "@/dragonflybsd/developer/dmmirror.md",
+              "key": "dragonflybsd/developer/dmmirror.md",
+              "keys": [
+                "dragonflybsd/developer/dmmirror.md"
+              ]
+            },
+            {
+              "title": "谷歌编程之夏学生",
+              "path": "@/dragonflybsd/developer/GoogleSoCStudent.md",
+              "key": "dragonflybsd/developer/GoogleSoCStudent.md",
+              "keys": [
+                "dragonflybsd/developer/GoogleSoCStudent.md"
+              ]
+            },
+            {
+              "title": "2009 年谷歌编程之夏",
+              "path": "@/dragonflybsd/developer/gsoc2009.md",
+              "key": "dragonflybsd/developer/gsoc2009.md",
+              "keys": [
+                "dragonflybsd/developer/gsoc2009.md"
+              ]
+            },
+            {
+              "title": "2009 年谷歌编程之夏学生指南",
+              "path": "@/dragonflybsd/developer/gsoc2009student.md",
+              "key": "dragonflybsd/developer/gsoc2009student.md",
+              "keys": [
+                "dragonflybsd/developer/gsoc2009student.md"
+              ]
+            },
+            {
+              "title": "2010 年谷歌编程之夏",
+              "path": "@/dragonflybsd/developer/gsoc2010.md",
+              "key": "dragonflybsd/developer/gsoc2010.md",
+              "keys": [
+                "dragonflybsd/developer/gsoc2010.md"
+              ]
+            },
+            {
+              "title": "2010 年谷歌编程之夏学生指南",
+              "path": "@/dragonflybsd/developer/gsoc2010student.md",
+              "key": "dragonflybsd/developer/gsoc2010student.md",
+              "keys": [
+                "dragonflybsd/developer/gsoc2010student.md"
+              ]
+            },
+            {
+              "title": "2011 年谷歌编程之夏",
+              "path": "@/dragonflybsd/developer/gsoc2011.md",
+              "key": "dragonflybsd/developer/gsoc2011.md",
+              "keys": [
+                "dragonflybsd/developer/gsoc2011.md"
+              ]
+            },
+            {
+              "title": "2011 年谷歌编程之夏学生指南",
+              "path": "@/dragonflybsd/developer/gsoc2011student.md",
+              "key": "dragonflybsd/developer/gsoc2011student.md",
+              "keys": [
+                "dragonflybsd/developer/gsoc2011student.md"
+              ]
+            },
+            {
+              "title": "2012 年谷歌编程之夏",
+              "path": "@/dragonflybsd/developer/gsoc2012.md",
+              "key": "dragonflybsd/developer/gsoc2012.md",
+              "keys": [
+                "dragonflybsd/developer/gsoc2012.md"
+              ]
+            },
+            {
+              "title": "2012 年谷歌编程之夏学生指南",
+              "path": "@/dragonflybsd/developer/gsoc2012student.md",
+              "key": "dragonflybsd/developer/gsoc2012student.md",
+              "keys": [
+                "dragonflybsd/developer/gsoc2012student.md"
+              ]
+            },
+            {
+              "title": "2014 年谷歌编程之夏创意",
+              "path": "@/dragonflybsd/developer/gsoc2014ideas.md",
+              "key": "dragonflybsd/developer/gsoc2014ideas.md",
+              "keys": [
+                "dragonflybsd/developer/gsoc2014ideas.md"
+              ]
+            },
+            {
+              "title": "Alex Hornung 待办",
+              "path": "@/dragonflybsd/developer/alexh_todo.md",
+              "key": "dragonflybsd/developer/alexh_todo.md",
+              "keys": [
+                "dragonflybsd/developer/alexh_todo.md"
+              ]
+            },
+            {
+              "title": "Antonio Huete 待办",
+              "path": "@/dragonflybsd/developer/tuxillo_TODO.md",
+              "key": "dragonflybsd/developer/tuxillo_TODO.md",
+              "keys": [
+                "dragonflybsd/developer/tuxillo_TODO.md"
+              ]
+            },
+            {
+              "title": "lentferj",
+              "path": "@/dragonflybsd/developer/lentferj.md",
+              "key": "dragonflybsd/developer/lentferj.md",
+              "keys": [
+                "dragonflybsd/developer/lentferj.md"
+              ]
+            },
+            {
+              "title": "josepht",
+              "path": "@/dragonflybsd/developer/josepht.md",
+              "key": "dragonflybsd/developer/josepht.md",
+              "keys": [
+                "dragonflybsd/developer/josepht.md"
+              ]
+            },
+            {
+              "title": "luxh",
+              "path": "@/dragonflybsd/developer/luxh.md",
+              "key": "dragonflybsd/developer/luxh.md",
+              "keys": [
+                "dragonflybsd/developer/luxh.md"
+              ]
+            },
+            {
+              "title": "Simon Schubert 待办",
+              "path": "@/dragonflybsd/developer/SimonsTODOs.md",
+              "key": "dragonflybsd/developer/SimonsTODOs.md",
+              "keys": [
+                "dragonflybsd/developer/SimonsTODOs.md"
+              ]
+            },
+            {
+              "title": "DPorts 待办列表",
+              "path": "@/dragonflybsd/dports/TODO.md",
+              "key": "dragonflybsd/dports/TODO.md",
+              "keys": [
+                "dragonflybsd/dports/TODO.md"
+              ]
+            },
+            {
+              "title": "DragonFly BSD 的设备特定信息",
+              "path": "@/dragonflybsd/howtos/HowToDevice.md",
+              "key": "dragonflybsd/howtos/HowToDevice.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToDevice.md"
+              ]
+            },
+            {
+              "title": "如何使用 LiveCD 构建内核",
+              "path": "@/dragonflybsd/howtos/HowToBuildKernelFromLiveCD.md",
+              "key": "dragonflybsd/howtos/HowToBuildKernelFromLiveCD.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToBuildKernelFromLiveCD.md"
+              ]
+            },
+            {
+              "title": "如何获取核心转储",
+              "path": "@/dragonflybsd/howtos/HowToCreateACoreDump.md",
+              "key": "dragonflybsd/howtos/HowToCreateACoreDump.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToCreateACoreDump.md"
+              ]
+            },
+            {
+              "title": "如何调试 vkernel",
+              "path": "@/dragonflybsd/howtos/HowToDebugVKernels.md",
+              "key": "dragonflybsd/howtos/HowToDebugVKernels.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToDebugVKernels.md"
+              ]
+            },
+            {
+              "title": "如何安装 KVM 客户机",
+              "path": "@/dragonflybsd/howtos/HowToKvmGuest.md",
+              "key": "dragonflybsd/howtos/HowToKvmGuest.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToKvmGuest.md"
+              ]
+            },
+            {
+              "title": "如何使用 UHIDD",
+              "path": "@/dragonflybsd/howtos/HowToUseUHIDD.md",
+              "key": "dragonflybsd/howtos/HowToUseUHIDD.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToUseUHIDD.md"
+              ]
+            },
+            {
+              "title": "如何进行压力测试",
+              "path": "@/dragonflybsd/howtos/HowToStressTest.md",
+              "key": "dragonflybsd/howtos/HowToStressTest.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToStressTest.md"
+              ]
+            },
+            {
+              "title": "如何开发内核模块",
+              "path": "@/dragonflybsd/howtos/HowTo_Develop_Kernel_Modules.md",
+              "key": "dragonflybsd/howtos/HowTo_Develop_Kernel_Modules.md",
+              "keys": [
+                "dragonflybsd/howtos/HowTo_Develop_Kernel_Modules.md"
+              ]
+            },
+            {
+              "title": "DragonFly BSD 新内核开发者指南",
+              "path": "@/dragonflybsd/howtos/howtonewkerneldeveloper.md",
+              "key": "dragonflybsd/howtos/howtonewkerneldeveloper.md",
+              "keys": [
+                "dragonflybsd/howtos/howtonewkerneldeveloper.md"
+              ]
+            },
+            {
+              "title": "如何重装 HAMMER",
+              "path": "@/dragonflybsd/howtos/howto_reinstall_hammer.md",
+              "key": "dragonflybsd/howtos/howto_reinstall_hammer.md",
+              "keys": [
+                "dragonflybsd/howtos/howto_reinstall_hammer.md"
+              ]
+            },
+            {
+              "title": "HAMMER PFS 从属镜像",
+              "path": "@/dragonflybsd/howtos/hammer-pfs-slave-mirroring.md",
+              "key": "dragonflybsd/howtos/hammer-pfs-slave-mirroring.md",
+              "keys": [
+                "dragonflybsd/howtos/hammer-pfs-slave-mirroring.md"
+              ]
+            },
+            {
+              "title": "如何恢复 HAMMER 文件系统上的数据",
+              "path": "@/dragonflybsd/howtos/howtorecoverdataonhammerfs.md",
+              "key": "dragonflybsd/howtos/howtorecoverdataonhammerfs.md",
+              "keys": [
+                "dragonflybsd/howtos/howtorecoverdataonhammerfs.md"
+              ]
+            },
+            {
+              "title": "HAMMER 文件系统时间滑块工具",
+              "path": "@/dragonflybsd/howtos/howtoslide.md",
+              "key": "dragonflybsd/howtos/howtoslide.md",
+              "keys": [
+                "dragonflybsd/howtos/howtoslide.md"
+              ]
+            },
+            {
+              "title": "如何将 VMware 磁盘迁移到 VirtualBox",
+              "path": "@/dragonflybsd/howtos/howtomovevmwaredisk.md",
+              "key": "dragonflybsd/howtos/howtomovevmwaredisk.md",
+              "keys": [
+                "dragonflybsd/howtos/howtomovevmwaredisk.md"
+              ]
+            },
+            {
+              "title": "如何移植到 DragonFly",
+              "path": "@/dragonflybsd/howtos/howtoporttodragonfly.md",
+              "key": "dragonflybsd/howtos/howtoporttodragonfly.md",
+              "keys": [
+                "dragonflybsd/howtos/howtoporttodragonfly.md"
+              ]
+            },
+            {
+              "title": "如何使用 DragonFlyBSD 与 natacontrol 设置简易软件 RAID",
+              "path": "@/dragonflybsd/howtos/howtosoftwareraid.md",
+              "key": "dragonflybsd/howtos/howtosoftwareraid.md",
+              "keys": [
+                "dragonflybsd/howtos/howtosoftwareraid.md"
+              ]
+            },
+            {
+              "title": "使用 DragonFlyBSD 构建过滤网桥",
+              "path": "@/dragonflybsd/howtos/HowToFilteringBridge.md",
+              "key": "dragonflybsd/howtos/HowToFilteringBridge.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToFilteringBridge.md"
+              ]
+            },
+            {
+              "title": "如何同时使用 pf 处理 IPv6 与 IPv4",
+              "path": "@/dragonflybsd/howtos/HowToPF6and4.md",
+              "key": "dragonflybsd/howtos/HowToPF6and4.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToPF6and4.md"
+              ]
+            },
+            {
+              "title": "DragonFlyBSD 上的 Firefox 与 Flashplayer",
+              "path": "@/dragonflybsd/howtos/HowToFirefoxandFlashplayer.md",
+              "key": "dragonflybsd/howtos/HowToFirefoxandFlashplayer.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToFirefoxandFlashplayer.md"
+              ]
+            },
+            {
+              "title": "如何使用 fromcvs",
+              "path": "@/dragonflybsd/howtos/HowToFromcvs.md",
+              "key": "dragonflybsd/howtos/HowToFromcvs.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToFromcvs.md"
+              ]
+            },
+            {
+              "title": "如何安装 MPD",
+              "path": "@/dragonflybsd/howtos/HowToInstallingMPD.md",
+              "key": "dragonflybsd/howtos/HowToInstallingMPD.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToInstallingMPD.md"
+              ]
+            },
+            {
+              "title": "DragonFlyBSD 上的 KDE",
+              "path": "@/dragonflybsd/howtos/HowToKde.md",
+              "key": "dragonflybsd/howtos/HowToKde.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToKde.md"
+              ]
+            },
+            {
+              "title": "如何挂载 Windows 共享",
+              "path": "@/dragonflybsd/howtos/HowToMountWindowsShares.md",
+              "key": "dragonflybsd/howtos/HowToMountWindowsShares.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToMountWindowsShares.md"
+              ]
+            },
+            {
+              "title": "设置 TFTP 服务器",
+              "path": "@/dragonflybsd/howtos/HowToSetupATFTPServer.md",
+              "key": "dragonflybsd/howtos/HowToSetupATFTPServer.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToSetupATFTPServer.md"
+              ]
+            },
+            {
+              "title": "如何使用 VMware Player",
+              "path": "@/dragonflybsd/howtos/HowToVMwarePlayer.md",
+              "key": "dragonflybsd/howtos/HowToVMwarePlayer.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToVMwarePlayer.md"
+              ]
+            },
+            {
+              "title": "使用 dma 通过 Gmail 发送邮件",
+              "path": "@/dragonflybsd/howtos/HowTo_dma_gmail.md",
+              "key": "dragonflybsd/howtos/HowTo_dma_gmail.md",
+              "keys": [
+                "dragonflybsd/howtos/HowTo_dma_gmail.md"
+              ]
+            },
+            {
+              "title": "如何设置 ipw2200",
+              "path": "@/dragonflybsd/howtos/HowToSetUpIpw2200.md",
+              "key": "dragonflybsd/howtos/HowToSetUpIpw2200.md",
+              "keys": [
+                "dragonflybsd/howtos/HowToSetUpIpw2200.md"
+              ]
+            },
+            {
+              "title": "如何在 DragonFly 上搭建桌面",
+              "path": "@/dragonflybsd/how_to_get_to_the_desktop.md",
+              "key": "dragonflybsd/how_to_get_to_the_desktop.md",
+              "keys": [
+                "dragonflybsd/how_to_get_to_the_desktop.md"
+              ]
+            },
+            {
+              "title": "如何使用 Git 镜像 DragonFly",
+              "path": "@/dragonflybsd/howtos/How_to_mirror_DragonFly_with_Git.md",
+              "key": "dragonflybsd/howtos/How_to_mirror_DragonFly_with_Git.md",
+              "keys": [
+                "dragonflybsd/howtos/How_to_mirror_DragonFly_with_Git.md"
+              ]
+            },
+            {
+              "title": "面向 Microsoft Windows、Linux、BSD 与 Mac OS X 客户端的实时备份服务器",
+              "path": "@/dragonflybsd/real_time_backup_server_for_microsoft_windows__44___linux__44___bsd_and_mac_os_x_clients.md",
+              "key": "dragonflybsd/real_time_backup_server_for_microsoft_windows__44___linux__44___bsd_and_mac_os_x_clients.md",
+              "keys": [
+                "dragonflybsd/real_time_backup_server_for_microsoft_windows__44___linux__44___bsd_and_mac_os_x_clients.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "手册",
+          "keys": [
+            "dragonflybsd/handbook/_index.md",
+            "dragonflybsd/handbook/introduction.md",
+            "dragonflybsd/handbook/Installation.md",
+            "dragonflybsd/handbook/UnixBasics.md",
+            "dragonflybsd/handbook/Users.md",
+            "dragonflybsd/handbook/environmentquickstart.md",
+            "dragonflybsd/handbook/Upgrading.md",
+            "dragonflybsd/handbook/ConfigureKernel.md",
+            "dragonflybsd/handbook/Configuration.md",
+            "dragonflybsd/handbook/SpecificMachineConfig.md",
+            "dragonflybsd/handbook/X.md",
+            "dragonflybsd/handbook/vkernel.md",
+            "dragonflybsd/handbook/Booting.md",
+            "dragonflybsd/handbook/Security.md",
+            "dragonflybsd/handbook/Jails.md",
+            "dragonflybsd/handbook/RunSecureBrowser.md",
+            "dragonflybsd/newhandbook/WirelessNetwork.md",
+            "dragonflybsd/newhandbook/serial_communications.md"
+          ],
+          "children": [
+            {
+              "title": "DragonFly BSD 手册",
+              "path": "@/dragonflybsd/handbook/_index.md",
+              "key": "dragonflybsd/handbook/_index.md",
+              "keys": [
+                "dragonflybsd/handbook/_index.md"
+              ]
+            },
+            {
+              "title": "简介",
+              "path": "@/dragonflybsd/handbook/introduction.md",
+              "key": "dragonflybsd/handbook/introduction.md",
+              "keys": [
+                "dragonflybsd/handbook/introduction.md"
+              ]
+            },
+            {
+              "title": "安装 DragonFly BSD",
+              "path": "@/dragonflybsd/handbook/Installation.md",
+              "key": "dragonflybsd/handbook/Installation.md",
+              "keys": [
+                "dragonflybsd/handbook/Installation.md"
+              ]
+            },
+            {
+              "title": "UNIX 基础",
+              "path": "@/dragonflybsd/handbook/UnixBasics.md",
+              "key": "dragonflybsd/handbook/UnixBasics.md",
+              "keys": [
+                "dragonflybsd/handbook/UnixBasics.md"
+              ]
+            },
+            {
+              "title": "用户与基本账户管理",
+              "path": "@/dragonflybsd/handbook/Users.md",
+              "key": "dragonflybsd/handbook/Users.md",
+              "keys": [
+                "dragonflybsd/handbook/Users.md"
+              ]
+            },
+            {
+              "title": "DragonFly BSD 快速入门",
+              "path": "@/dragonflybsd/handbook/environmentquickstart.md",
+              "key": "dragonflybsd/handbook/environmentquickstart.md",
+              "keys": [
+                "dragonflybsd/handbook/environmentquickstart.md"
+              ]
+            },
+            {
+              "title": "升级",
+              "path": "@/dragonflybsd/handbook/Upgrading.md",
+              "key": "dragonflybsd/handbook/Upgrading.md",
+              "keys": [
+                "dragonflybsd/handbook/Upgrading.md"
+              ]
+            },
+            {
+              "title": "配置 DragonFly 内核",
+              "path": "@/dragonflybsd/handbook/ConfigureKernel.md",
+              "key": "dragonflybsd/handbook/ConfigureKernel.md",
+              "keys": [
+                "dragonflybsd/handbook/ConfigureKernel.md"
+              ]
+            },
+            {
+              "title": "配置与调优",
+              "path": "@/dragonflybsd/handbook/Configuration.md",
+              "key": "dragonflybsd/handbook/Configuration.md",
+              "keys": [
+                "dragonflybsd/handbook/Configuration.md"
+              ]
+            },
+            {
+              "title": "机器设置示例",
+              "path": "@/dragonflybsd/handbook/SpecificMachineConfig.md",
+              "key": "dragonflybsd/handbook/SpecificMachineConfig.md",
+              "keys": [
+                "dragonflybsd/handbook/SpecificMachineConfig.md"
+              ]
+            },
+            {
+              "title": "X Window 系统",
+              "path": "@/dragonflybsd/handbook/X.md",
+              "key": "dragonflybsd/handbook/X.md",
+              "keys": [
+                "dragonflybsd/handbook/X.md"
+              ]
+            },
+            {
+              "title": "DragonFly 虚拟内核",
+              "path": "@/dragonflybsd/handbook/vkernel.md",
+              "key": "dragonflybsd/handbook/vkernel.md",
+              "keys": [
+                "dragonflybsd/handbook/vkernel.md"
+              ]
+            },
+            {
+              "title": "DragonFly 启动过程",
+              "path": "@/dragonflybsd/handbook/Booting.md",
+              "key": "dragonflybsd/handbook/Booting.md",
+              "keys": [
+                "dragonflybsd/handbook/Booting.md"
+              ]
+            },
+            {
+              "title": "安全",
+              "path": "@/dragonflybsd/handbook/Security.md",
+              "key": "dragonflybsd/handbook/Security.md",
+              "keys": [
+                "dragonflybsd/handbook/Security.md"
+              ]
+            },
+            {
+              "title": "Jails",
+              "path": "@/dragonflybsd/handbook/Jails.md",
+              "key": "dragonflybsd/handbook/Jails.md",
+              "keys": [
+                "dragonflybsd/handbook/Jails.md"
+              ]
+            },
+            {
+              "title": "如何运行更安全的浏览器",
+              "path": "@/dragonflybsd/handbook/RunSecureBrowser.md",
+              "key": "dragonflybsd/handbook/RunSecureBrowser.md",
+              "keys": [
+                "dragonflybsd/handbook/RunSecureBrowser.md"
+              ]
+            },
+            {
+              "title": "无线网络快速入门",
+              "path": "@/dragonflybsd/newhandbook/WirelessNetwork.md",
+              "key": "dragonflybsd/newhandbook/WirelessNetwork.md",
+              "keys": [
+                "dragonflybsd/newhandbook/WirelessNetwork.md"
+              ]
+            },
+            {
+              "title": "串行通信",
+              "path": "@/dragonflybsd/newhandbook/serial_communications.md",
+              "key": "dragonflybsd/newhandbook/serial_communications.md",
+              "keys": [
+                "dragonflybsd/newhandbook/serial_communications.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "DPorts 使用",
+          "keys": [
+            "dragonflybsd/howtos/DPortsUsage.md"
+          ],
+          "children": [
+            {
+              "title": "DPorts 与 pkg(8)",
+              "path": "@/dragonflybsd/howtos/DPortsUsage.md",
+              "key": "dragonflybsd/howtos/DPortsUsage.md",
+              "keys": [
+                "dragonflybsd/howtos/DPortsUsage.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "DPorts 贡献",
+          "keys": [
+            "dragonflybsd/howtos/DPortsContributions.md"
+          ],
+          "children": [
+            {
+              "title": "DPorts 贡献指南",
+              "path": "@/dragonflybsd/howtos/DPortsContributions.md",
+              "key": "dragonflybsd/howtos/DPortsContributions.md",
+              "keys": [
+                "dragonflybsd/howtos/DPortsContributions.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "代码赏金",
+          "keys": [
+            "dragonflybsd/developer/Code_Bounties.md"
+          ],
+          "children": [
+            {
+              "title": "代码赏金",
+              "path": "@/dragonflybsd/developer/Code_Bounties.md",
+              "key": "dragonflybsd/developer/Code_Bounties.md",
+              "keys": [
+                "dragonflybsd/developer/Code_Bounties.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "编程项目",
+          "keys": [
+            "dragonflybsd/developer/ProjectsPage.md"
+          ],
+          "children": [
+            {
+              "title": "DragonFly 项目",
+              "path": "@/dragonflybsd/developer/ProjectsPage.md",
+              "key": "dragonflybsd/developer/ProjectsPage.md",
+              "keys": [
+                "dragonflybsd/developer/ProjectsPage.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "研究项目",
+          "keys": [
+            "dragonflybsd/developer/researchprojectspage.md"
+          ],
+          "children": [
+            {
+              "title": "DragonFly 研究项目",
+              "path": "@/dragonflybsd/developer/researchprojectspage.md",
+              "key": "dragonflybsd/developer/researchprojectspage.md",
+              "keys": [
+                "dragonflybsd/developer/researchprojectspage.md"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
