@@ -36,10 +36,10 @@ concurrency:
 
 jobs:
   deploy:
-    # 固定到主题仓库 v1.0.3 的提交 SHA，不使用可移动的 v1 标签：标签可以被
+    # 固定到主题仓库 v1.1.0 的提交 SHA，不使用可移动的 v1 标签：标签可以被
     # 移动，外部可复用工作流必须固定到完整提交 SHA，否则会触发代码扫描的
     # actions/unpinned-tag 告警。升级主题时按 README 的“固定工作流版本”替换。
-    uses: FreeBSD-Ask/zola-vitepress-theme/.github/workflows/deploy-multidoc.yml@ec4d4e828b70b2b91a85d5f1263b90237e647201 # v1.0.3
+    uses: FreeBSD-Ask/zola-vitepress-theme/.github/workflows/deploy-multidoc.yml@e69edac9a354dded45f4cabcaef534b3f9ca9063 # v1.1.0
     with:
       base-url: https://doc.bsdcn.org
       site-config: site.toml

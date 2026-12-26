@@ -15,7 +15,7 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 # .github/workflows/sync_deploy.yml
 jobs:
   deploy:
-    uses: FreeBSD-Ask/zola-vitepress-theme/.github/workflows/deploy-multidoc.yml@ec4d4e828b70b2b91a85d5f1263b90237e647201 # v1.0.3
+    uses: FreeBSD-Ask/zola-vitepress-theme/.github/workflows/deploy-multidoc.yml@e69edac9a354dded45f4cabcaef534b3f9ca9063 # v1.1.0
     with:
       base-url: https://doc.bsdcn.org
       site-config: site.toml
@@ -32,7 +32,7 @@ jobs:
 
 ### 固定工作流版本
 
-`uses:` 固定到主题仓库 `v1.0.3` 的完整提交 SHA `ec4d4e828b70b2b91a85d5f1263b90237e647201`，行尾注释记录对应版本。原因有两点：
+`uses:` 固定到主题仓库 `v1.1.0` 的完整提交 SHA `e69edac9a354dded45f4cabcaef534b3f9ca9063`，行尾注释记录对应版本。原因有两点：
 
 - 可复用工作流是外部代码，标签（包括 `v1` 与 `v1.x.y`）在服务端都可以被移动；只有 40 位提交 SHA 与实际执行的工作流文件一一对应，可以避免标签被移动或误指带来的供应链风险。
 - GitHub 代码扫描的 `actions/unpinned-tag` 规则只接受完整提交 SHA，写成 `@v1` 会持续产生告警。
@@ -45,11 +45,11 @@ jobs:
 2. 解析并核对发布标签对应的完整提交 SHA（`gh api` 的 `commits/<ref>` 会把标签解析为提交，对轻量标签与附注标签都适用）：
 
    ```sh
-   gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/v1.0.3 --jq .sha
-   # ec4d4e828b70b2b91a85d5f1263b90237e647201
+   gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/v1.1.0 --jq .sha
+   # e69edac9a354dded45f4cabcaef534b3f9ca9063
    ```
 
-   把 `v1.0.3` 换成目标版本，确认输出与主题仓库 Tags 页面一致；也可以用 `git ls-remote https://github.com/FreeBSD-Ask/zola-vitepress-theme.git refs/tags/<版本>` 复核。
+   把 `v1.1.0` 换成目标版本，确认输出与主题仓库 Tags 页面一致；也可以用 `git ls-remote https://github.com/FreeBSD-Ask/zola-vitepress-theme.git refs/tags/<版本>` 复核。
 3. 修改 `.github/workflows/sync_deploy.yml` 中 `uses:` 的 40 位 SHA 与行尾 `# vX.Y.Z` 注释，提交并推送。
 4. 在 Actions 手动运行一次“同步文档并重新生成站点”（`workflow_dispatch`）确认构建与发布通过；推送后代码扫描会重新分析，告警随之关闭。
 
@@ -97,7 +97,7 @@ SHA-256 对象格式的仓库不能登记为 SHA-1 超级工程的 gitlink；`de
 | `themes/zola-vitepress-theme/` | 主题子模块：转换器、模板、样式、搜索与安装/构建脚本 |
 | `static/` | 站点品牌资源（`logo.svg`、`favicon.ico`） |
 | `pages/` | GitHub Pages 的跳转页（根路径与旧书深链接） |
-| `vercel.json` | Vercel 构建配置：调用主题的安装与构建脚本，输出 `demo/public` |
+| `vercel.json` | Vercel 构建配置与响应头：调用主题的安装与构建脚本，输出 `demo/public`；全站安全头（CSP、HSTS、X-Content-Type-Options、X-Frame-Options、Referrer-Policy、Permissions-Policy）与分级缓存策略 |
 | `demo/` | 生成的 Zola 站点源码（忽略入库，由工作流重建） |
 
 统计配置（Google Analytics 的加载脚本与配置 ID）只存在于 `site.toml`。
