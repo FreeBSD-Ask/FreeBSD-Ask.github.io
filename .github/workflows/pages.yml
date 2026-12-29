@@ -42,8 +42,8 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
-        with:
-          enablement: true
+        # 不设 enablement：官方文档要求该选项使用非 GITHUB_TOKEN 的令牌，而本作业
+        # 只有 pages: read；仓库已在 Settings → Pages 启用 GitHub Actions。
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
