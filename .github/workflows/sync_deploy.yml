@@ -12,6 +12,7 @@ on:
       - docs.json
       - site.toml
       - vercel.json
+      - vercel.redirects.json
       - static/**
       - sources/**
       - themes/**

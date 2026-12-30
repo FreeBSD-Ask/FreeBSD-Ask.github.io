@@ -7,14 +7,29 @@
   <link rel="canonical" href="https://doc.bsdcn.org/">
   <meta http-equiv="refresh" content="0; url=https://doc.bsdcn.org/">
   <script>
-    // 旧站根路径就是《FreeBSD 从入门到跑路》，聚合站的同一本书位于 /book/ 下，
-    // 因此旧书签 /di-2-zhang-…/ 迁移后是 /book/di-2-zhang-…/。
-    var path = location.pathname;
-    var target = path.indexOf('/book/') === 0 ? path : '/book' + path;
-    location.replace('https://doc.bsdcn.org' + target + location.search + location.hash);
+    (function () {
+      var path = location.pathname;
+      var origin = 'https://doc.bsdcn.org';
+      var target;
+      if (path === '/book' || path === '/book/' || path === '/README' || path === '/README/') {
+        target = origin + '/book/';
+      } else if (path.indexOf('/librebsd') === 0) {
+        target = 'https://docs.bsdcn.org/librebsd/';
+      } else if (path.indexOf('/zola-vitepress-theme') === 0) {
+        target = 'https://docs.bsdcn.org/zola-vitepress-theme/';
+      } else {
+        var clean = path.replace(/\.html$/, '');
+        var mapped = clean.replace(/\./g, '-');
+        if (mapped.charAt(0) !== '/') mapped = '/' + mapped;
+        if (mapped.indexOf('/book/') !== 0) mapped = '/book' + mapped;
+        if (mapped.charAt(mapped.length - 1) !== '/') mapped += '/';
+        target = origin + mapped;
+      }
+      location.replace(target + location.search + location.hash);
+    })();
   </script>
 </head>
 <body>
-  <p>文档已迁移到 <a href="https://doc.bsdcn.org/">doc.bsdcn.org</a>。</p>
+  <p>页面已迁移到 <a href="https://doc.bsdcn.org/book/">doc.bsdcn.org</a>。</p>
 </body>
 </html>

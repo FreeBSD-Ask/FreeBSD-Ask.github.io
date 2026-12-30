@@ -37,7 +37,9 @@ jobs:
       - name: Assemble the redirect site
         run: |
           mkdir -p _site
-          cp pages/index.html pages/404.html _site/
+          # Publish the whole pages/ tree: index.html, 404.html fallback and the
+          # generated legacy-path redirect pages (254 clean paths + .html forms).
+          cp -R pages/. _site/
           echo "docs.bsdcn.org" > _site/CNAME
 
       - name: Configure Pages
