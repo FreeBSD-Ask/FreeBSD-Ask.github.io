@@ -41,7 +41,7 @@ jobs:
     # 分支或 v1 标签：标签可以被移动，外部可复用工作流必须固定到完整提交 SHA，
     # 否则会触发代码扫描的 actions/unpinned-tag 告警。升级主题时按 README 的
     # “固定工作流版本”替换。
-    uses: FreeBSD-Ask/zola-vitepress-theme/.github/workflows/deploy-multidoc.yml@a820a0a44f784e85e650f1f88804732883cff4ac # v1.2.0
+    uses: FreeBSD-Ask/zola-vitepress-theme/.github/workflows/deploy-multidoc.yml@74dcb310c1943c0569c8e5fd714f81ffce2e2372 # v1.2.0
     with:
       base-url: https://doc.bsdcn.org
       site-config: site.toml
