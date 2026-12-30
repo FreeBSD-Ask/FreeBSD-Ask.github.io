@@ -15,7 +15,7 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 # .github/workflows/sync_deploy.yml
 jobs:
   deploy:
-    uses: FreeBSD-Ask/zola-vitepress-theme/.github/workflows/deploy-multidoc.yml@74dcb310c1943c0569c8e5fd714f81ffce2e2372 # v1.2.0
+    uses: FreeBSD-Ask/zola-vitepress-theme/.github/workflows/deploy-multidoc.yml@51e50fd3a4eeb3229c6ea69874b4b32b78e1b00c # v1.3.0
     with:
       base-url: https://doc.bsdcn.org
       site-config: site.toml
@@ -32,7 +32,7 @@ jobs:
 
 ### 固定工作流版本
 
-`uses:` 固定到主题仓库 `v1.2.0` 的完整提交 SHA `74dcb310c1943c0569c8e5fd714f81ffce2e2372`，行尾注释记录对应版本（**禁止回选 `v1.1.0`**：它早于 2026-12-30 审计修复，会撤销阻断审计与 CSP/Atom 修复）。原因有两点：
+`uses:` 固定到主题仓库 `v1.3.0` 的完整提交 SHA `51e50fd3a4eeb3229c6ea69874b4b32b78e1b00c`，行尾注释记录对应版本（**禁止回选 `v1.1.0`**：它早于 2026-12-30 审计修复，会撤销阻断审计与 CSP/Atom 修复）。原因有两点：
 
 - 可复用工作流是外部代码，标签（包括 `v1` 与 `v1.x.y`）在服务端都可以被移动；只有 40 位提交 SHA 与实际执行的工作流文件一一对应，可以避免标签被移动或误指带来的供应链风险。
 - GitHub 代码扫描的 `actions/unpinned-tag` 规则只接受完整提交 SHA，写成 `@v1` 会持续产生告警。
@@ -45,11 +45,11 @@ jobs:
 2. 解析并核对发布标签对应的完整提交 SHA（`gh api` 的 `commits/<ref>` 会把标签解析为提交，对轻量标签与附注标签都适用）：
 
    ```sh
-   gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/v1.2.0 --jq .sha
-   # 74dcb310c1943c0569c8e5fd714f81ffce2e2372
+   gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/v1.3.0 --jq .sha
+   # 51e50fd3a4eeb3229c6ea69874b4b32b78e1b00c
    ```
 
-   把 `v1.2.0` 换成目标版本，确认输出与主题仓库 Tags 页面一致；也可以用 `git ls-remote https://github.com/FreeBSD-Ask/zola-vitepress-theme.git refs/tags/<版本>` 复核。
+   把 `v1.3.0` 换成目标版本，确认输出与主题仓库 Tags 页面一致；也可以用 `git ls-remote https://github.com/FreeBSD-Ask/zola-vitepress-theme.git refs/tags/<版本>` 复核。
 3. 修改 `.github/workflows/sync_deploy.yml` 中 `uses:` 的 40 位 SHA 与行尾 `# vX.Y.Z` 注释，提交并推送。
 4. 在 Actions 手动运行一次“同步文档并重新生成站点”（`workflow_dispatch`）确认构建与发布通过；推送后代码扫描会重新分析，告警随之关闭。
 
