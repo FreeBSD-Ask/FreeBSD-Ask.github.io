@@ -1,0 +1,739 @@
+{
+  "version": 1,
+  "book": "uefi",
+  "title": "UEFI/BIOS 注解",
+  "home": "@/uefi/_index.md",
+  "groups": [
+    {
+      "title": "Table of contents",
+      "keys": [
+        "uefi/_index.md",
+        "uefi/mu-lu.md",
+        "uefi/uefi-bios/uefi-bios-gai-shu-yu-jing-gao.md",
+        "uefi/uefi-bios/warning-disclaimer.md",
+        "uefi/uefi-bios/explanation.md",
+        "uefi/uefi-bios/why-ami-bios.md",
+        "uefi/uefi-bios/technical-info.md",
+        "uefi/uefi-bios/bios-uefi-intro.md",
+        "uefi/uefi-bios/cmos-recovery.md",
+        "uefi/uefi-bios/references.md",
+        "uefi/main/main-zhu-cai-dan.md",
+        "uefi/main/top-header.md",
+        "uefi/main/menu-options.md",
+        "uefi/main/main-page-content.md",
+        "uefi/main/right-help-info.md",
+        "uefi/main/keyboard-help.md",
+        "uefi/main/bottom-version-info.md",
+        "uefi/advanced/advanced-gao-ji.md",
+        "uefi/advanced/connectivity-configuration.md",
+        "uefi/advanced/cpu-configuration.md",
+        "uefi/advanced/power-performance.md",
+        "uefi/advanced/pch-fw-configuration.md",
+        "uefi/advanced/intel-tcc.md",
+        "uefi/advanced/trusted-computing.md",
+        "uefi/advanced/acpi-settings.md",
+        "uefi/advanced/serial-port-console-redirection.md",
+        "uefi/advanced/acoustic-management.md",
+        "uefi/advanced/ami-graphic-output.md",
+        "uefi/advanced/usb-configuration.md",
+        "uefi/advanced/network-stack.md",
+        "uefi/advanced/csm-configuration.md",
+        "uefi/advanced/nvme-configuration.md",
+        "uefi/advanced/sdio-configuration.md",
+        "uefi/advanced/main-thermal.md",
+        "uefi/advanced/lvds-configuration.md",
+        "uefi/advanced/embedded-controller.md",
+        "uefi/advanced/ram-disk.md",
+        "uefi/advanced/tls-auth.md",
+        "uefi/advanced/ethernet-controller-i226.md",
+        "uefi/advanced/driver-health.md",
+        "uefi/chipset/chipset-xin-pian-zu.md",
+        "uefi/chipset/sa-configuration.md",
+        "uefi/chipset/pch-io-configuration.md",
+        "uefi/security/security-an-quan.md",
+        "uefi/security/password-description.md",
+        "uefi/security/administrator-password.md",
+        "uefi/security/user-password.md",
+        "uefi/security/hdd-security.md",
+        "uefi/security/secure-boot.md",
+        "uefi/boot/boot-qi-dong.md",
+        "uefi/boot/setup-prompt-timeout.md",
+        "uefi/boot/bootup-numlock-state.md",
+        "uefi/boot/quiet-boot.md",
+        "uefi/boot/fast-boot.md",
+        "uefi/boot/sata-support.md",
+        "uefi/boot/nvme-support.md",
+        "uefi/boot/usb-support.md",
+        "uefi/boot/ps2-devices-support.md",
+        "uefi/boot/network-stack-driver-support.md",
+        "uefi/boot/redirection-support.md",
+        "uefi/boot/boot-option-1.md",
+        "uefi/boot/boot-option-2.md",
+        "uefi/boot/boot-option-3.md",
+        "uefi/boot/boot-option-4.md",
+        "uefi/boot/boot-option-5.md",
+        "uefi/boot/boot-option-6.md",
+        "uefi/boot/boot-option-7.md",
+        "uefi/boot/boot-option-8.md",
+        "uefi/boot/boot-option-9.md",
+        "uefi/boot/uefi-emmc-drive-bbs-priorities.md",
+        "uefi/boot/uefi-sd-drive-bbs-priorities.md",
+        "uefi/save-exit-bao-cun-yu-tui-chu.md"
+      ],
+      "root": true,
+      "items": [
+        {
+          "title": "UEFI/BIOS 注解（AMI BIOS）",
+          "path": "@/uefi/_index.md",
+          "key": "uefi/_index.md",
+          "keys": [
+            "uefi/_index.md"
+          ]
+        },
+        {
+          "title": "目录",
+          "path": "@/uefi/mu-lu.md",
+          "key": "uefi/mu-lu.md",
+          "keys": [
+            "uefi/mu-lu.md"
+          ]
+        },
+        {
+          "title": "UEFI/BIOS 概述与警告",
+          "path": "@/uefi/uefi-bios/uefi-bios-gai-shu-yu-jing-gao.md",
+          "key": "uefi/uefi-bios/uefi-bios-gai-shu-yu-jing-gao.md",
+          "keys": [
+            "uefi/uefi-bios/uefi-bios-gai-shu-yu-jing-gao.md",
+            "uefi/uefi-bios/warning-disclaimer.md",
+            "uefi/uefi-bios/explanation.md",
+            "uefi/uefi-bios/why-ami-bios.md",
+            "uefi/uefi-bios/technical-info.md",
+            "uefi/uefi-bios/bios-uefi-intro.md",
+            "uefi/uefi-bios/cmos-recovery.md",
+            "uefi/uefi-bios/references.md"
+          ],
+          "children": [
+            {
+              "title": "警告与免责声明",
+              "path": "@/uefi/uefi-bios/warning-disclaimer.md",
+              "key": "uefi/uefi-bios/warning-disclaimer.md",
+              "keys": [
+                "uefi/uefi-bios/warning-disclaimer.md"
+              ]
+            },
+            {
+              "title": "说明",
+              "path": "@/uefi/uefi-bios/explanation.md",
+              "key": "uefi/uefi-bios/explanation.md",
+              "keys": [
+                "uefi/uefi-bios/explanation.md"
+              ]
+            },
+            {
+              "title": "为什么选择 AMI BIOS",
+              "path": "@/uefi/uefi-bios/why-ami-bios.md",
+              "key": "uefi/uefi-bios/why-ami-bios.md",
+              "keys": [
+                "uefi/uefi-bios/why-ami-bios.md"
+              ]
+            },
+            {
+              "title": "技术信息",
+              "path": "@/uefi/uefi-bios/technical-info.md",
+              "key": "uefi/uefi-bios/technical-info.md",
+              "keys": [
+                "uefi/uefi-bios/technical-info.md"
+              ]
+            },
+            {
+              "title": "BIOS 与 UEFI 简介",
+              "path": "@/uefi/uefi-bios/bios-uefi-intro.md",
+              "key": "uefi/uefi-bios/bios-uefi-intro.md",
+              "keys": [
+                "uefi/uefi-bios/bios-uefi-intro.md"
+              ]
+            },
+            {
+              "title": "设置 BIOS 后无法开机的处理方法（CMOS 简介）",
+              "path": "@/uefi/uefi-bios/cmos-recovery.md",
+              "key": "uefi/uefi-bios/cmos-recovery.md",
+              "keys": [
+                "uefi/uefi-bios/cmos-recovery.md"
+              ]
+            },
+            {
+              "title": "参考文献",
+              "path": "@/uefi/uefi-bios/references.md",
+              "key": "uefi/uefi-bios/references.md",
+              "keys": [
+                "uefi/uefi-bios/references.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Main 主菜单",
+          "path": "@/uefi/main/main-zhu-cai-dan.md",
+          "key": "uefi/main/main-zhu-cai-dan.md",
+          "keys": [
+            "uefi/main/main-zhu-cai-dan.md",
+            "uefi/main/top-header.md",
+            "uefi/main/menu-options.md",
+            "uefi/main/main-page-content.md",
+            "uefi/main/right-help-info.md",
+            "uefi/main/keyboard-help.md",
+            "uefi/main/bottom-version-info.md"
+          ],
+          "children": [
+            {
+              "title": "顶部标题",
+              "path": "@/uefi/main/top-header.md",
+              "key": "uefi/main/top-header.md",
+              "keys": [
+                "uefi/main/top-header.md"
+              ]
+            },
+            {
+              "title": "菜单选项",
+              "path": "@/uefi/main/menu-options.md",
+              "key": "uefi/main/menu-options.md",
+              "keys": [
+                "uefi/main/menu-options.md"
+              ]
+            },
+            {
+              "title": "主页面内容",
+              "path": "@/uefi/main/main-page-content.md",
+              "key": "uefi/main/main-page-content.md",
+              "keys": [
+                "uefi/main/main-page-content.md"
+              ]
+            },
+            {
+              "title": "右侧帮助信息",
+              "path": "@/uefi/main/right-help-info.md",
+              "key": "uefi/main/right-help-info.md",
+              "keys": [
+                "uefi/main/right-help-info.md"
+              ]
+            },
+            {
+              "title": "键盘帮助（底部右侧）",
+              "path": "@/uefi/main/keyboard-help.md",
+              "key": "uefi/main/keyboard-help.md",
+              "keys": [
+                "uefi/main/keyboard-help.md"
+              ]
+            },
+            {
+              "title": "底部版本信息",
+              "path": "@/uefi/main/bottom-version-info.md",
+              "key": "uefi/main/bottom-version-info.md",
+              "keys": [
+                "uefi/main/bottom-version-info.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Advanced 高级",
+          "path": "@/uefi/advanced/advanced-gao-ji.md",
+          "key": "uefi/advanced/advanced-gao-ji.md",
+          "keys": [
+            "uefi/advanced/advanced-gao-ji.md",
+            "uefi/advanced/connectivity-configuration.md",
+            "uefi/advanced/cpu-configuration.md",
+            "uefi/advanced/power-performance.md",
+            "uefi/advanced/pch-fw-configuration.md",
+            "uefi/advanced/intel-tcc.md",
+            "uefi/advanced/trusted-computing.md",
+            "uefi/advanced/acpi-settings.md",
+            "uefi/advanced/serial-port-console-redirection.md",
+            "uefi/advanced/acoustic-management.md",
+            "uefi/advanced/ami-graphic-output.md",
+            "uefi/advanced/usb-configuration.md",
+            "uefi/advanced/network-stack.md",
+            "uefi/advanced/csm-configuration.md",
+            "uefi/advanced/nvme-configuration.md",
+            "uefi/advanced/sdio-configuration.md",
+            "uefi/advanced/main-thermal.md",
+            "uefi/advanced/lvds-configuration.md",
+            "uefi/advanced/embedded-controller.md",
+            "uefi/advanced/ram-disk.md",
+            "uefi/advanced/tls-auth.md",
+            "uefi/advanced/ethernet-controller-i226.md",
+            "uefi/advanced/driver-health.md"
+          ],
+          "children": [
+            {
+              "title": "Connectivity Configuration（连接性配置）",
+              "path": "@/uefi/advanced/connectivity-configuration.md",
+              "key": "uefi/advanced/connectivity-configuration.md",
+              "keys": [
+                "uefi/advanced/connectivity-configuration.md"
+              ]
+            },
+            {
+              "title": "CPU Configuration（CPU 配置）",
+              "path": "@/uefi/advanced/cpu-configuration.md",
+              "key": "uefi/advanced/cpu-configuration.md",
+              "keys": [
+                "uefi/advanced/cpu-configuration.md"
+              ]
+            },
+            {
+              "title": "Power & Performance（电源与性能）",
+              "path": "@/uefi/advanced/power-performance.md",
+              "key": "uefi/advanced/power-performance.md",
+              "keys": [
+                "uefi/advanced/power-performance.md"
+              ]
+            },
+            {
+              "title": "PCH-FW Configuration（平台控制器中枢和固件配置）",
+              "path": "@/uefi/advanced/pch-fw-configuration.md",
+              "key": "uefi/advanced/pch-fw-configuration.md",
+              "keys": [
+                "uefi/advanced/pch-fw-configuration.md"
+              ]
+            },
+            {
+              "title": "Intel® Time Coordinated Computing（TCC，英特尔® 时间协调计算）",
+              "path": "@/uefi/advanced/intel-tcc.md",
+              "key": "uefi/advanced/intel-tcc.md",
+              "keys": [
+                "uefi/advanced/intel-tcc.md"
+              ]
+            },
+            {
+              "title": "Trusted computing（可信计算）",
+              "path": "@/uefi/advanced/trusted-computing.md",
+              "key": "uefi/advanced/trusted-computing.md",
+              "keys": [
+                "uefi/advanced/trusted-computing.md"
+              ]
+            },
+            {
+              "title": "ACPI Settings（ACPI 设置）",
+              "path": "@/uefi/advanced/acpi-settings.md",
+              "key": "uefi/advanced/acpi-settings.md",
+              "keys": [
+                "uefi/advanced/acpi-settings.md"
+              ]
+            },
+            {
+              "title": "Serial Port Console Redirection（串口控制台重定向）",
+              "path": "@/uefi/advanced/serial-port-console-redirection.md",
+              "key": "uefi/advanced/serial-port-console-redirection.md",
+              "keys": [
+                "uefi/advanced/serial-port-console-redirection.md"
+              ]
+            },
+            {
+              "title": "Acoustic Management Configuration（声学管理配置）",
+              "path": "@/uefi/advanced/acoustic-management.md",
+              "key": "uefi/advanced/acoustic-management.md",
+              "keys": [
+                "uefi/advanced/acoustic-management.md"
+              ]
+            },
+            {
+              "title": "AMI Graphic Output Protocol Policy（AMI 显卡输出协议行为）",
+              "path": "@/uefi/advanced/ami-graphic-output.md",
+              "key": "uefi/advanced/ami-graphic-output.md",
+              "keys": [
+                "uefi/advanced/ami-graphic-output.md"
+              ]
+            },
+            {
+              "title": "USB Configuration（USB 配置）",
+              "path": "@/uefi/advanced/usb-configuration.md",
+              "key": "uefi/advanced/usb-configuration.md",
+              "keys": [
+                "uefi/advanced/usb-configuration.md"
+              ]
+            },
+            {
+              "title": "Network Stack configuration（网络堆栈设置）",
+              "path": "@/uefi/advanced/network-stack.md",
+              "key": "uefi/advanced/network-stack.md",
+              "keys": [
+                "uefi/advanced/network-stack.md"
+              ]
+            },
+            {
+              "title": "CSM Configuration（CSM 配置）",
+              "path": "@/uefi/advanced/csm-configuration.md",
+              "key": "uefi/advanced/csm-configuration.md",
+              "keys": [
+                "uefi/advanced/csm-configuration.md"
+              ]
+            },
+            {
+              "title": "NVMe configuration（NVMe 配置）",
+              "path": "@/uefi/advanced/nvme-configuration.md",
+              "key": "uefi/advanced/nvme-configuration.md",
+              "keys": [
+                "uefi/advanced/nvme-configuration.md"
+              ]
+            },
+            {
+              "title": "SDIO Configuration（SDIO 配置）",
+              "path": "@/uefi/advanced/sdio-configuration.md",
+              "key": "uefi/advanced/sdio-configuration.md",
+              "keys": [
+                "uefi/advanced/sdio-configuration.md"
+              ]
+            },
+            {
+              "title": "Main Thermal Configuration（主要热管理配置）",
+              "path": "@/uefi/advanced/main-thermal.md",
+              "key": "uefi/advanced/main-thermal.md",
+              "keys": [
+                "uefi/advanced/main-thermal.md"
+              ]
+            },
+            {
+              "title": "LVDS Configuration（LVDS 配置）",
+              "path": "@/uefi/advanced/lvds-configuration.md",
+              "key": "uefi/advanced/lvds-configuration.md",
+              "keys": [
+                "uefi/advanced/lvds-configuration.md"
+              ]
+            },
+            {
+              "title": "Embedded Controller（嵌入式控制器）",
+              "path": "@/uefi/advanced/embedded-controller.md",
+              "key": "uefi/advanced/embedded-controller.md",
+              "keys": [
+                "uefi/advanced/embedded-controller.md"
+              ]
+            },
+            {
+              "title": "RAM Disk Configuration（内存盘配置）",
+              "path": "@/uefi/advanced/ram-disk.md",
+              "key": "uefi/advanced/ram-disk.md",
+              "keys": [
+                "uefi/advanced/ram-disk.md"
+              ]
+            },
+            {
+              "title": "Tls Auth Configuration（Tls 认证配置）",
+              "path": "@/uefi/advanced/tls-auth.md",
+              "key": "uefi/advanced/tls-auth.md",
+              "keys": [
+                "uefi/advanced/tls-auth.md"
+              ]
+            },
+            {
+              "title": "Intel(R) Ethernet Controller I226-V（Intel 以太网控制器）",
+              "path": "@/uefi/advanced/ethernet-controller-i226.md",
+              "key": "uefi/advanced/ethernet-controller-i226.md",
+              "keys": [
+                "uefi/advanced/ethernet-controller-i226.md"
+              ]
+            },
+            {
+              "title": "Driver Health（驱动健康）",
+              "path": "@/uefi/advanced/driver-health.md",
+              "key": "uefi/advanced/driver-health.md",
+              "keys": [
+                "uefi/advanced/driver-health.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Chipset 芯片组",
+          "path": "@/uefi/chipset/chipset-xin-pian-zu.md",
+          "key": "uefi/chipset/chipset-xin-pian-zu.md",
+          "keys": [
+            "uefi/chipset/chipset-xin-pian-zu.md",
+            "uefi/chipset/sa-configuration.md",
+            "uefi/chipset/pch-io-configuration.md"
+          ],
+          "children": [
+            {
+              "title": "System Agent (SA) Configuration（系统代理配置）",
+              "path": "@/uefi/chipset/sa-configuration.md",
+              "key": "uefi/chipset/sa-configuration.md",
+              "keys": [
+                "uefi/chipset/sa-configuration.md"
+              ]
+            },
+            {
+              "title": "PCH-IO Configuration（平台控制总线配置）",
+              "path": "@/uefi/chipset/pch-io-configuration.md",
+              "key": "uefi/chipset/pch-io-configuration.md",
+              "keys": [
+                "uefi/chipset/pch-io-configuration.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Security 安全",
+          "path": "@/uefi/security/security-an-quan.md",
+          "key": "uefi/security/security-an-quan.md",
+          "keys": [
+            "uefi/security/security-an-quan.md",
+            "uefi/security/password-description.md",
+            "uefi/security/administrator-password.md",
+            "uefi/security/user-password.md",
+            "uefi/security/hdd-security.md",
+            "uefi/security/secure-boot.md"
+          ],
+          "children": [
+            {
+              "title": "密码说明（Password Description）",
+              "path": "@/uefi/security/password-description.md",
+              "key": "uefi/security/password-description.md",
+              "keys": [
+                "uefi/security/password-description.md"
+              ]
+            },
+            {
+              "title": "Administrator Password（管理员密码）",
+              "path": "@/uefi/security/administrator-password.md",
+              "key": "uefi/security/administrator-password.md",
+              "keys": [
+                "uefi/security/administrator-password.md"
+              ]
+            },
+            {
+              "title": "User Password（用户密码）",
+              "path": "@/uefi/security/user-password.md",
+              "key": "uefi/security/user-password.md",
+              "keys": [
+                "uefi/security/user-password.md"
+              ]
+            },
+            {
+              "title": "HDD Security Configuration（硬盘安全配置）",
+              "path": "@/uefi/security/hdd-security.md",
+              "key": "uefi/security/hdd-security.md",
+              "keys": [
+                "uefi/security/hdd-security.md"
+              ]
+            },
+            {
+              "title": "Secure Boot（安全启动）",
+              "path": "@/uefi/security/secure-boot.md",
+              "key": "uefi/security/secure-boot.md",
+              "keys": [
+                "uefi/security/secure-boot.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Boot 启动",
+          "path": "@/uefi/boot/boot-qi-dong.md",
+          "key": "uefi/boot/boot-qi-dong.md",
+          "keys": [
+            "uefi/boot/boot-qi-dong.md",
+            "uefi/boot/setup-prompt-timeout.md",
+            "uefi/boot/bootup-numlock-state.md",
+            "uefi/boot/quiet-boot.md",
+            "uefi/boot/fast-boot.md",
+            "uefi/boot/sata-support.md",
+            "uefi/boot/nvme-support.md",
+            "uefi/boot/usb-support.md",
+            "uefi/boot/ps2-devices-support.md",
+            "uefi/boot/network-stack-driver-support.md",
+            "uefi/boot/redirection-support.md",
+            "uefi/boot/boot-option-1.md",
+            "uefi/boot/boot-option-2.md",
+            "uefi/boot/boot-option-3.md",
+            "uefi/boot/boot-option-4.md",
+            "uefi/boot/boot-option-5.md",
+            "uefi/boot/boot-option-6.md",
+            "uefi/boot/boot-option-7.md",
+            "uefi/boot/boot-option-8.md",
+            "uefi/boot/boot-option-9.md",
+            "uefi/boot/uefi-emmc-drive-bbs-priorities.md",
+            "uefi/boot/uefi-sd-drive-bbs-priorities.md"
+          ],
+          "children": [
+            {
+              "title": "Setup Prompt Timeout（设置 Setup 提示超时时间）",
+              "path": "@/uefi/boot/setup-prompt-timeout.md",
+              "key": "uefi/boot/setup-prompt-timeout.md",
+              "keys": [
+                "uefi/boot/setup-prompt-timeout.md"
+              ]
+            },
+            {
+              "title": "Bootup NumLock State（启动时 NumLock 状态）",
+              "path": "@/uefi/boot/bootup-numlock-state.md",
+              "key": "uefi/boot/bootup-numlock-state.md",
+              "keys": [
+                "uefi/boot/bootup-numlock-state.md"
+              ]
+            },
+            {
+              "title": "Quiet Boot（静默启动）",
+              "path": "@/uefi/boot/quiet-boot.md",
+              "key": "uefi/boot/quiet-boot.md",
+              "keys": [
+                "uefi/boot/quiet-boot.md"
+              ]
+            },
+            {
+              "title": "Fast Boot（快速启动）",
+              "path": "@/uefi/boot/fast-boot.md",
+              "key": "uefi/boot/fast-boot.md",
+              "keys": [
+                "uefi/boot/fast-boot.md"
+              ]
+            },
+            {
+              "title": "SATA Support（SATA 支持）",
+              "path": "@/uefi/boot/sata-support.md",
+              "key": "uefi/boot/sata-support.md",
+              "keys": [
+                "uefi/boot/sata-support.md"
+              ]
+            },
+            {
+              "title": "NVMe Support（NVMe 支持）",
+              "path": "@/uefi/boot/nvme-support.md",
+              "key": "uefi/boot/nvme-support.md",
+              "keys": [
+                "uefi/boot/nvme-support.md"
+              ]
+            },
+            {
+              "title": "USB Support（USB 支持）",
+              "path": "@/uefi/boot/usb-support.md",
+              "key": "uefi/boot/usb-support.md",
+              "keys": [
+                "uefi/boot/usb-support.md"
+              ]
+            },
+            {
+              "title": "PS2 Devices Support（PS/2 设备支持）",
+              "path": "@/uefi/boot/ps2-devices-support.md",
+              "key": "uefi/boot/ps2-devices-support.md",
+              "keys": [
+                "uefi/boot/ps2-devices-support.md"
+              ]
+            },
+            {
+              "title": "Network Stack Driver Support（网络协议栈驱动支持）",
+              "path": "@/uefi/boot/network-stack-driver-support.md",
+              "key": "uefi/boot/network-stack-driver-support.md",
+              "keys": [
+                "uefi/boot/network-stack-driver-support.md"
+              ]
+            },
+            {
+              "title": "Redirection Support（重定向支持）",
+              "path": "@/uefi/boot/redirection-support.md",
+              "key": "uefi/boot/redirection-support.md",
+              "keys": [
+                "uefi/boot/redirection-support.md"
+              ]
+            },
+            {
+              "title": "Boot Option #1（启动选项 1）",
+              "path": "@/uefi/boot/boot-option-1.md",
+              "key": "uefi/boot/boot-option-1.md",
+              "keys": [
+                "uefi/boot/boot-option-1.md"
+              ]
+            },
+            {
+              "title": "Boot Option #2（启动选项 2）",
+              "path": "@/uefi/boot/boot-option-2.md",
+              "key": "uefi/boot/boot-option-2.md",
+              "keys": [
+                "uefi/boot/boot-option-2.md"
+              ]
+            },
+            {
+              "title": "Boot Option #3（启动选项 3）",
+              "path": "@/uefi/boot/boot-option-3.md",
+              "key": "uefi/boot/boot-option-3.md",
+              "keys": [
+                "uefi/boot/boot-option-3.md"
+              ]
+            },
+            {
+              "title": "Boot Option #4（启动选项 4）",
+              "path": "@/uefi/boot/boot-option-4.md",
+              "key": "uefi/boot/boot-option-4.md",
+              "keys": [
+                "uefi/boot/boot-option-4.md"
+              ]
+            },
+            {
+              "title": "Boot Option #5（启动选项 5）",
+              "path": "@/uefi/boot/boot-option-5.md",
+              "key": "uefi/boot/boot-option-5.md",
+              "keys": [
+                "uefi/boot/boot-option-5.md"
+              ]
+            },
+            {
+              "title": "Boot Option #6（启动选项 6）",
+              "path": "@/uefi/boot/boot-option-6.md",
+              "key": "uefi/boot/boot-option-6.md",
+              "keys": [
+                "uefi/boot/boot-option-6.md"
+              ]
+            },
+            {
+              "title": "Boot Option #7（启动选项 7）",
+              "path": "@/uefi/boot/boot-option-7.md",
+              "key": "uefi/boot/boot-option-7.md",
+              "keys": [
+                "uefi/boot/boot-option-7.md"
+              ]
+            },
+            {
+              "title": "Boot Option #8（启动选项 8）",
+              "path": "@/uefi/boot/boot-option-8.md",
+              "key": "uefi/boot/boot-option-8.md",
+              "keys": [
+                "uefi/boot/boot-option-8.md"
+              ]
+            },
+            {
+              "title": "Boot Option #9（启动选项 9）",
+              "path": "@/uefi/boot/boot-option-9.md",
+              "key": "uefi/boot/boot-option-9.md",
+              "keys": [
+                "uefi/boot/boot-option-9.md"
+              ]
+            },
+            {
+              "title": "UEFI EMMC Drive BBS Priorities（UEFI EMMC 驱动 BBS 优先级）",
+              "path": "@/uefi/boot/uefi-emmc-drive-bbs-priorities.md",
+              "key": "uefi/boot/uefi-emmc-drive-bbs-priorities.md",
+              "keys": [
+                "uefi/boot/uefi-emmc-drive-bbs-priorities.md"
+              ]
+            },
+            {
+              "title": "UEFI SD Drive BBS Priorities（UEFI SD 驱动 BBS 优先级）",
+              "path": "@/uefi/boot/uefi-sd-drive-bbs-priorities.md",
+              "key": "uefi/boot/uefi-sd-drive-bbs-priorities.md",
+              "keys": [
+                "uefi/boot/uefi-sd-drive-bbs-priorities.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Save & Exit 保存与退出",
+          "path": "@/uefi/save-exit-bao-cun-yu-tui-chu.md",
+          "key": "uefi/save-exit-bao-cun-yu-tui-chu.md",
+          "keys": [
+            "uefi/save-exit-bao-cun-yu-tui-chu.md"
+          ]
+        }
+      ]
+    }
+  ]
+}

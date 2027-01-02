@@ -1,0 +1,3 @@
+[submodule "demo/themes/zola-vitepress-theme"]
+	path = demo/themes/zola-vitepress-theme
+	url = https://github.com/FreeBSD-Ask/zola-vitepress-theme.git

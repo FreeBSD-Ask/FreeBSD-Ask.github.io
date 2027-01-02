@@ -1,0 +1,1308 @@
+{
+  "version": 1,
+  "book": "openbsd",
+  "title": "OpenBSD 手册",
+  "home": "@/openbsd/_index.md",
+  "groups": [
+    {
+      "title": "目录",
+      "keys": [
+        "openbsd/_index.md",
+        "openbsd/mu-lu.md",
+        "openbsd/install-and-configure/_index.md",
+        "openbsd/install-and-configure/introduction.md",
+        "openbsd/install-and-configure/installation.md",
+        "openbsd/install-and-configure/x11.md",
+        "openbsd/install-and-configure/networking.md",
+        "openbsd/install-and-configure/system-configuration.md",
+        "openbsd/install-and-configure/basics.md",
+        "openbsd/install-and-configure/ports.md",
+        "openbsd/daily-operations/_index.md",
+        "openbsd/daily-operations/graphical-environments.md",
+        "openbsd/daily-operations/multimedia.md",
+        "openbsd/daily-operations/printing.md",
+        "openbsd/daily-operations/linux-compatibility.md",
+        "openbsd/daily-operations/windows-compatibility.md",
+        "openbsd/daily-operations/games.md",
+        "openbsd/system-administration/_index.md",
+        "openbsd/system-administration/security.md",
+        "openbsd/system-administration/virtualization.md",
+        "openbsd/system-administration/storage.md",
+        "openbsd/system-administration/upgrade.md",
+        "openbsd/system-administration/localization.md",
+        "openbsd/system-administration/boot-process.md",
+        "openbsd/networking-and-daemons/_index.md",
+        "openbsd/networking-and-daemons/services/_index.md",
+        "openbsd/networking-and-daemons/services/database-services/_index.md",
+        "openbsd/networking-and-daemons/services/database-services/mariadb.md",
+        "openbsd/networking-and-daemons/services/database-services/postgresql.md",
+        "openbsd/networking-and-daemons/services/database-services/redis.md",
+        "openbsd/networking-and-daemons/services/database-services/memcached.md",
+        "openbsd/networking-and-daemons/services/directory-services/_index.md",
+        "openbsd/networking-and-daemons/services/directory-services/yp.md",
+        "openbsd/networking-and-daemons/services/directory-services/ldap.md",
+        "openbsd/networking-and-daemons/services/file-services/_index.md",
+        "openbsd/networking-and-daemons/services/file-services/nfs.md",
+        "openbsd/networking-and-daemons/services/file-services/samba.md",
+        "openbsd/networking-and-daemons/services/ftp-services/_index.md",
+        "openbsd/networking-and-daemons/services/ftp-services/ftpd.md",
+        "openbsd/networking-and-daemons/services/ftp-services/proftpd.md",
+        "openbsd/networking-and-daemons/services/ftp-services/vsftpd.md",
+        "openbsd/networking-and-daemons/services/ftp-services/tftp.md",
+        "openbsd/networking-and-daemons/services/mail-services/_index.md",
+        "openbsd/networking-and-daemons/services/mail-services/smtpd.md",
+        "openbsd/networking-and-daemons/services/mail-services/dovecot.md",
+        "openbsd/networking-and-daemons/services/mail-services/postfix.md",
+        "openbsd/networking-and-daemons/services/mail-services/exim.md",
+        "openbsd/networking-and-daemons/services/mail-services/rspamd.md",
+        "openbsd/networking-and-daemons/services/name-services/_index.md",
+        "openbsd/networking-and-daemons/services/name-services/unbound.md",
+        "openbsd/networking-and-daemons/services/name-services/nsd.md",
+        "openbsd/networking-and-daemons/services/name-services/bind.md",
+        "openbsd/networking-and-daemons/services/networking-services/_index.md",
+        "openbsd/networking-and-daemons/services/networking-services/openbgpd.md",
+        "openbsd/networking-and-daemons/services/networking-services/rad.md",
+        "openbsd/networking-and-daemons/services/networking-services/dhcp.md",
+        "openbsd/networking-and-daemons/services/networking-services/slaacd.md",
+        "openbsd/networking-and-daemons/services/web-services/_index.md",
+        "openbsd/networking-and-daemons/services/web-services/apache.md",
+        "openbsd/networking-and-daemons/services/web-services/nginx.md",
+        "openbsd/networking-and-daemons/services/web-services/httpd.md",
+        "openbsd/networking-and-daemons/services/web-services/relayd.md",
+        "openbsd/networking-and-daemons/services/logging-services/_index.md",
+        "openbsd/networking-and-daemons/services/logging-services/syslogd.md",
+        "openbsd/networking-and-daemons/services/monitoring-services/_index.md",
+        "openbsd/networking-and-daemons/services/monitoring-services/snmp.md",
+        "openbsd/networking-and-daemons/services/remote-access-services/_index.md",
+        "openbsd/networking-and-daemons/services/remote-access-services/ssh-audit.md",
+        "openbsd/networking-and-daemons/services/remote-access-services/sshd.md",
+        "openbsd/networking-and-daemons/services/sync-services/_index.md",
+        "openbsd/networking-and-daemons/services/sync-services/rsync.md",
+        "openbsd/networking-and-daemons/services/messaging-services/_index.md",
+        "openbsd/networking-and-daemons/services/messaging-services/rabbitmq.md",
+        "openbsd/networking-and-daemons/services/time-services/_index.md",
+        "openbsd/networking-and-daemons/services/time-services/ntp.md",
+        "openbsd/networking-and-daemons/pf/_index.md",
+        "openbsd/networking-and-daemons/pf/cheat_sheet.md",
+        "openbsd/networking-and-daemons/pf/anchors.md",
+        "openbsd/networking-and-daemons/pf/filter.md",
+        "openbsd/networking-and-daemons/pf/forwarding.md",
+        "openbsd/networking-and-daemons/pf/lists-and-macros.md",
+        "openbsd/networking-and-daemons/pf/load-balancing.md",
+        "openbsd/networking-and-daemons/pf/logging.md",
+        "openbsd/networking-and-daemons/pf/nat.md",
+        "openbsd/networking-and-daemons/pf/options.md",
+        "openbsd/networking-and-daemons/pf/policies.md",
+        "openbsd/networking-and-daemons/pf/shortcuts.md",
+        "openbsd/networking-and-daemons/pf/tables.md",
+        "openbsd/networking-and-daemons/advanced-networking/_index.md",
+        "openbsd/networking-and-daemons/advanced-networking/high-availability.md",
+        "openbsd/networking-and-daemons/advanced-networking/multi-wan-policy-routing.md",
+        "openbsd/networking-and-daemons/advanced-networking/vpn-and-crypto-tunneling.md",
+        "openbsd/networking-and-daemons/advanced-networking/classic-tunnels.md",
+        "openbsd/networking-and-daemons/advanced-networking/ipv6-at-scale.md",
+        "openbsd/networking-and-daemons/advanced-networking/qos-traffic-shaping.md",
+        "openbsd/networking-and-daemons/advanced-networking/mpls.md",
+        "openbsd/networking-and-daemons/advanced-networking/network-services-at-scale.md",
+        "openbsd/networking-and-daemons/advanced-networking/virtualization-networking.md",
+        "openbsd/networking-and-daemons/advanced-networking/l2-l3-design.md",
+        "openbsd/networking-and-daemons/advanced-networking/telemetry-logging-flow.md",
+        "openbsd/networking-and-daemons/advanced-networking/hardening-operations.md",
+        "openbsd/networking-and-daemons/advanced-networking/reference-architectures.md",
+        "openbsd/networking-and-daemons/advanced-networking/troubleshooting-playbooks.md",
+        "openbsd/networking-and-daemons/serial.md",
+        "openbsd/miscellaneous/_index.md",
+        "openbsd/miscellaneous/virtualization-cheatsheet.md",
+        "openbsd/miscellaneous/openbsd-cheatsheet.md",
+        "openbsd/miscellaneous/howto/_index.md",
+        "openbsd/miscellaneous/howto/zsh.md",
+        "openbsd/miscellaneous/howto/wordpress.md",
+        "openbsd/miscellaneous/howto/router-firewall.md",
+        "openbsd/miscellaneous/openbsd-for-linux-users.md",
+        "openbsd/miscellaneous/openbsd-for-freebsd-users.md",
+        "openbsd/miscellaneous/openbsd-for-macos-users.md"
+      ],
+      "root": true,
+      "items": [
+        {
+          "title": "OpenBSD 手册",
+          "path": "@/openbsd/_index.md",
+          "key": "openbsd/_index.md",
+          "keys": [
+            "openbsd/_index.md"
+          ]
+        },
+        {
+          "title": "目录",
+          "path": "@/openbsd/mu-lu.md",
+          "key": "openbsd/mu-lu.md",
+          "keys": [
+            "openbsd/mu-lu.md"
+          ]
+        },
+        {
+          "title": "第一部分 安装与配置",
+          "path": "@/openbsd/install-and-configure/_index.md",
+          "key": "openbsd/install-and-configure/_index.md",
+          "keys": [
+            "openbsd/install-and-configure/_index.md",
+            "openbsd/install-and-configure/introduction.md",
+            "openbsd/install-and-configure/installation.md",
+            "openbsd/install-and-configure/x11.md",
+            "openbsd/install-and-configure/networking.md",
+            "openbsd/install-and-configure/system-configuration.md",
+            "openbsd/install-and-configure/basics.md",
+            "openbsd/install-and-configure/ports.md"
+          ],
+          "children": [
+            {
+              "title": "引言",
+              "path": "@/openbsd/install-and-configure/introduction.md",
+              "key": "openbsd/install-and-configure/introduction.md",
+              "keys": [
+                "openbsd/install-and-configure/introduction.md"
+              ]
+            },
+            {
+              "title": "安装 OpenBSD",
+              "path": "@/openbsd/install-and-configure/installation.md",
+              "key": "openbsd/install-and-configure/installation.md",
+              "keys": [
+                "openbsd/install-and-configure/installation.md"
+              ]
+            },
+            {
+              "title": "X Window System",
+              "path": "@/openbsd/install-and-configure/x11.md",
+              "key": "openbsd/install-and-configure/x11.md",
+              "keys": [
+                "openbsd/install-and-configure/x11.md"
+              ]
+            },
+            {
+              "title": "网络",
+              "path": "@/openbsd/install-and-configure/networking.md",
+              "key": "openbsd/install-and-configure/networking.md",
+              "keys": [
+                "openbsd/install-and-configure/networking.md"
+              ]
+            },
+            {
+              "title": "系统配置",
+              "path": "@/openbsd/install-and-configure/system-configuration.md",
+              "key": "openbsd/install-and-configure/system-configuration.md",
+              "keys": [
+                "openbsd/install-and-configure/system-configuration.md"
+              ]
+            },
+            {
+              "title": "OpenBSD 基础",
+              "path": "@/openbsd/install-and-configure/basics.md",
+              "key": "openbsd/install-and-configure/basics.md",
+              "keys": [
+                "openbsd/install-and-configure/basics.md"
+              ]
+            },
+            {
+              "title": "软件管理：软件包与 Ports",
+              "path": "@/openbsd/install-and-configure/ports.md",
+              "key": "openbsd/install-and-configure/ports.md",
+              "keys": [
+                "openbsd/install-and-configure/ports.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第二部分 日常操作",
+          "path": "@/openbsd/daily-operations/_index.md",
+          "key": "openbsd/daily-operations/_index.md",
+          "keys": [
+            "openbsd/daily-operations/_index.md",
+            "openbsd/daily-operations/graphical-environments.md",
+            "openbsd/daily-operations/multimedia.md",
+            "openbsd/daily-operations/printing.md",
+            "openbsd/daily-operations/linux-compatibility.md",
+            "openbsd/daily-operations/windows-compatibility.md",
+            "openbsd/daily-operations/games.md"
+          ],
+          "children": [
+            {
+              "title": "图形环境",
+              "path": "@/openbsd/daily-operations/graphical-environments.md",
+              "key": "openbsd/daily-operations/graphical-environments.md",
+              "keys": [
+                "openbsd/daily-operations/graphical-environments.md"
+              ]
+            },
+            {
+              "title": "多媒体",
+              "path": "@/openbsd/daily-operations/multimedia.md",
+              "key": "openbsd/daily-operations/multimedia.md",
+              "keys": [
+                "openbsd/daily-operations/multimedia.md"
+              ]
+            },
+            {
+              "title": "打印",
+              "path": "@/openbsd/daily-operations/printing.md",
+              "key": "openbsd/daily-operations/printing.md",
+              "keys": [
+                "openbsd/daily-operations/printing.md"
+              ]
+            },
+            {
+              "title": "Linux 兼容性",
+              "path": "@/openbsd/daily-operations/linux-compatibility.md",
+              "key": "openbsd/daily-operations/linux-compatibility.md",
+              "keys": [
+                "openbsd/daily-operations/linux-compatibility.md"
+              ]
+            },
+            {
+              "title": "Windows 兼容性",
+              "path": "@/openbsd/daily-operations/windows-compatibility.md",
+              "key": "openbsd/daily-operations/windows-compatibility.md",
+              "keys": [
+                "openbsd/daily-operations/windows-compatibility.md"
+              ]
+            },
+            {
+              "title": "游戏",
+              "path": "@/openbsd/daily-operations/games.md",
+              "key": "openbsd/daily-operations/games.md",
+              "keys": [
+                "openbsd/daily-operations/games.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第三部分 系统管理",
+          "path": "@/openbsd/system-administration/_index.md",
+          "key": "openbsd/system-administration/_index.md",
+          "keys": [
+            "openbsd/system-administration/_index.md",
+            "openbsd/system-administration/security.md",
+            "openbsd/system-administration/virtualization.md",
+            "openbsd/system-administration/storage.md",
+            "openbsd/system-administration/upgrade.md",
+            "openbsd/system-administration/localization.md",
+            "openbsd/system-administration/boot-process.md"
+          ],
+          "children": [
+            {
+              "title": "安全",
+              "path": "@/openbsd/system-administration/security.md",
+              "key": "openbsd/system-administration/security.md",
+              "keys": [
+                "openbsd/system-administration/security.md"
+              ]
+            },
+            {
+              "title": "虚拟化",
+              "path": "@/openbsd/system-administration/virtualization.md",
+              "key": "openbsd/system-administration/virtualization.md",
+              "keys": [
+                "openbsd/system-administration/virtualization.md"
+              ]
+            },
+            {
+              "title": "存储与文件系统",
+              "path": "@/openbsd/system-administration/storage.md",
+              "key": "openbsd/system-administration/storage.md",
+              "keys": [
+                "openbsd/system-administration/storage.md"
+              ]
+            },
+            {
+              "title": "更新与升级",
+              "path": "@/openbsd/system-administration/upgrade.md",
+              "key": "openbsd/system-administration/upgrade.md",
+              "keys": [
+                "openbsd/system-administration/upgrade.md"
+              ]
+            },
+            {
+              "title": "本地化",
+              "path": "@/openbsd/system-administration/localization.md",
+              "key": "openbsd/system-administration/localization.md",
+              "keys": [
+                "openbsd/system-administration/localization.md"
+              ]
+            },
+            {
+              "title": "OpenBSD 引导过程",
+              "path": "@/openbsd/system-administration/boot-process.md",
+              "key": "openbsd/system-administration/boot-process.md",
+              "keys": [
+                "openbsd/system-administration/boot-process.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第四部分 网络与守护进程",
+          "path": "@/openbsd/networking-and-daemons/_index.md",
+          "key": "openbsd/networking-and-daemons/_index.md",
+          "keys": [
+            "openbsd/networking-and-daemons/_index.md",
+            "openbsd/networking-and-daemons/services/_index.md",
+            "openbsd/networking-and-daemons/services/database-services/_index.md",
+            "openbsd/networking-and-daemons/services/database-services/mariadb.md",
+            "openbsd/networking-and-daemons/services/database-services/postgresql.md",
+            "openbsd/networking-and-daemons/services/database-services/redis.md",
+            "openbsd/networking-and-daemons/services/database-services/memcached.md",
+            "openbsd/networking-and-daemons/services/directory-services/_index.md",
+            "openbsd/networking-and-daemons/services/directory-services/yp.md",
+            "openbsd/networking-and-daemons/services/directory-services/ldap.md",
+            "openbsd/networking-and-daemons/services/file-services/_index.md",
+            "openbsd/networking-and-daemons/services/file-services/nfs.md",
+            "openbsd/networking-and-daemons/services/file-services/samba.md",
+            "openbsd/networking-and-daemons/services/ftp-services/_index.md",
+            "openbsd/networking-and-daemons/services/ftp-services/ftpd.md",
+            "openbsd/networking-and-daemons/services/ftp-services/proftpd.md",
+            "openbsd/networking-and-daemons/services/ftp-services/vsftpd.md",
+            "openbsd/networking-and-daemons/services/ftp-services/tftp.md",
+            "openbsd/networking-and-daemons/services/mail-services/_index.md",
+            "openbsd/networking-and-daemons/services/mail-services/smtpd.md",
+            "openbsd/networking-and-daemons/services/mail-services/dovecot.md",
+            "openbsd/networking-and-daemons/services/mail-services/postfix.md",
+            "openbsd/networking-and-daemons/services/mail-services/exim.md",
+            "openbsd/networking-and-daemons/services/mail-services/rspamd.md",
+            "openbsd/networking-and-daemons/services/name-services/_index.md",
+            "openbsd/networking-and-daemons/services/name-services/unbound.md",
+            "openbsd/networking-and-daemons/services/name-services/nsd.md",
+            "openbsd/networking-and-daemons/services/name-services/bind.md",
+            "openbsd/networking-and-daemons/services/networking-services/_index.md",
+            "openbsd/networking-and-daemons/services/networking-services/openbgpd.md",
+            "openbsd/networking-and-daemons/services/networking-services/rad.md",
+            "openbsd/networking-and-daemons/services/networking-services/dhcp.md",
+            "openbsd/networking-and-daemons/services/networking-services/slaacd.md",
+            "openbsd/networking-and-daemons/services/web-services/_index.md",
+            "openbsd/networking-and-daemons/services/web-services/apache.md",
+            "openbsd/networking-and-daemons/services/web-services/nginx.md",
+            "openbsd/networking-and-daemons/services/web-services/httpd.md",
+            "openbsd/networking-and-daemons/services/web-services/relayd.md",
+            "openbsd/networking-and-daemons/services/logging-services/_index.md",
+            "openbsd/networking-and-daemons/services/logging-services/syslogd.md",
+            "openbsd/networking-and-daemons/services/monitoring-services/_index.md",
+            "openbsd/networking-and-daemons/services/monitoring-services/snmp.md",
+            "openbsd/networking-and-daemons/services/remote-access-services/_index.md",
+            "openbsd/networking-and-daemons/services/remote-access-services/ssh-audit.md",
+            "openbsd/networking-and-daemons/services/remote-access-services/sshd.md",
+            "openbsd/networking-and-daemons/services/sync-services/_index.md",
+            "openbsd/networking-and-daemons/services/sync-services/rsync.md",
+            "openbsd/networking-and-daemons/services/messaging-services/_index.md",
+            "openbsd/networking-and-daemons/services/messaging-services/rabbitmq.md",
+            "openbsd/networking-and-daemons/services/time-services/_index.md",
+            "openbsd/networking-and-daemons/services/time-services/ntp.md",
+            "openbsd/networking-and-daemons/pf/_index.md",
+            "openbsd/networking-and-daemons/pf/cheat_sheet.md",
+            "openbsd/networking-and-daemons/pf/anchors.md",
+            "openbsd/networking-and-daemons/pf/filter.md",
+            "openbsd/networking-and-daemons/pf/forwarding.md",
+            "openbsd/networking-and-daemons/pf/lists-and-macros.md",
+            "openbsd/networking-and-daemons/pf/load-balancing.md",
+            "openbsd/networking-and-daemons/pf/logging.md",
+            "openbsd/networking-and-daemons/pf/nat.md",
+            "openbsd/networking-and-daemons/pf/options.md",
+            "openbsd/networking-and-daemons/pf/policies.md",
+            "openbsd/networking-and-daemons/pf/shortcuts.md",
+            "openbsd/networking-and-daemons/pf/tables.md",
+            "openbsd/networking-and-daemons/advanced-networking/_index.md",
+            "openbsd/networking-and-daemons/advanced-networking/high-availability.md",
+            "openbsd/networking-and-daemons/advanced-networking/multi-wan-policy-routing.md",
+            "openbsd/networking-and-daemons/advanced-networking/vpn-and-crypto-tunneling.md",
+            "openbsd/networking-and-daemons/advanced-networking/classic-tunnels.md",
+            "openbsd/networking-and-daemons/advanced-networking/ipv6-at-scale.md",
+            "openbsd/networking-and-daemons/advanced-networking/qos-traffic-shaping.md",
+            "openbsd/networking-and-daemons/advanced-networking/mpls.md",
+            "openbsd/networking-and-daemons/advanced-networking/network-services-at-scale.md",
+            "openbsd/networking-and-daemons/advanced-networking/virtualization-networking.md",
+            "openbsd/networking-and-daemons/advanced-networking/l2-l3-design.md",
+            "openbsd/networking-and-daemons/advanced-networking/telemetry-logging-flow.md",
+            "openbsd/networking-and-daemons/advanced-networking/hardening-operations.md",
+            "openbsd/networking-and-daemons/advanced-networking/reference-architectures.md",
+            "openbsd/networking-and-daemons/advanced-networking/troubleshooting-playbooks.md",
+            "openbsd/networking-and-daemons/serial.md"
+          ],
+          "children": [
+            {
+              "title": "服务",
+              "path": "@/openbsd/networking-and-daemons/services/_index.md",
+              "key": "openbsd/networking-and-daemons/services/_index.md",
+              "keys": [
+                "openbsd/networking-and-daemons/services/_index.md",
+                "openbsd/networking-and-daemons/services/database-services/_index.md",
+                "openbsd/networking-and-daemons/services/database-services/mariadb.md",
+                "openbsd/networking-and-daemons/services/database-services/postgresql.md",
+                "openbsd/networking-and-daemons/services/database-services/redis.md",
+                "openbsd/networking-and-daemons/services/database-services/memcached.md",
+                "openbsd/networking-and-daemons/services/directory-services/_index.md",
+                "openbsd/networking-and-daemons/services/directory-services/yp.md",
+                "openbsd/networking-and-daemons/services/directory-services/ldap.md",
+                "openbsd/networking-and-daemons/services/file-services/_index.md",
+                "openbsd/networking-and-daemons/services/file-services/nfs.md",
+                "openbsd/networking-and-daemons/services/file-services/samba.md",
+                "openbsd/networking-and-daemons/services/ftp-services/_index.md",
+                "openbsd/networking-and-daemons/services/ftp-services/ftpd.md",
+                "openbsd/networking-and-daemons/services/ftp-services/proftpd.md",
+                "openbsd/networking-and-daemons/services/ftp-services/vsftpd.md",
+                "openbsd/networking-and-daemons/services/ftp-services/tftp.md",
+                "openbsd/networking-and-daemons/services/mail-services/_index.md",
+                "openbsd/networking-and-daemons/services/mail-services/smtpd.md",
+                "openbsd/networking-and-daemons/services/mail-services/dovecot.md",
+                "openbsd/networking-and-daemons/services/mail-services/postfix.md",
+                "openbsd/networking-and-daemons/services/mail-services/exim.md",
+                "openbsd/networking-and-daemons/services/mail-services/rspamd.md",
+                "openbsd/networking-and-daemons/services/name-services/_index.md",
+                "openbsd/networking-and-daemons/services/name-services/unbound.md",
+                "openbsd/networking-and-daemons/services/name-services/nsd.md",
+                "openbsd/networking-and-daemons/services/name-services/bind.md",
+                "openbsd/networking-and-daemons/services/networking-services/_index.md",
+                "openbsd/networking-and-daemons/services/networking-services/openbgpd.md",
+                "openbsd/networking-and-daemons/services/networking-services/rad.md",
+                "openbsd/networking-and-daemons/services/networking-services/dhcp.md",
+                "openbsd/networking-and-daemons/services/networking-services/slaacd.md",
+                "openbsd/networking-and-daemons/services/web-services/_index.md",
+                "openbsd/networking-and-daemons/services/web-services/apache.md",
+                "openbsd/networking-and-daemons/services/web-services/nginx.md",
+                "openbsd/networking-and-daemons/services/web-services/httpd.md",
+                "openbsd/networking-and-daemons/services/web-services/relayd.md",
+                "openbsd/networking-and-daemons/services/logging-services/_index.md",
+                "openbsd/networking-and-daemons/services/logging-services/syslogd.md",
+                "openbsd/networking-and-daemons/services/monitoring-services/_index.md",
+                "openbsd/networking-and-daemons/services/monitoring-services/snmp.md",
+                "openbsd/networking-and-daemons/services/remote-access-services/_index.md",
+                "openbsd/networking-and-daemons/services/remote-access-services/ssh-audit.md",
+                "openbsd/networking-and-daemons/services/remote-access-services/sshd.md",
+                "openbsd/networking-and-daemons/services/sync-services/_index.md",
+                "openbsd/networking-and-daemons/services/sync-services/rsync.md",
+                "openbsd/networking-and-daemons/services/messaging-services/_index.md",
+                "openbsd/networking-and-daemons/services/messaging-services/rabbitmq.md",
+                "openbsd/networking-and-daemons/services/time-services/_index.md",
+                "openbsd/networking-and-daemons/services/time-services/ntp.md"
+              ],
+              "children": [
+                {
+                  "title": "数据库",
+                  "path": "@/openbsd/networking-and-daemons/services/database-services/_index.md",
+                  "key": "openbsd/networking-and-daemons/services/database-services/_index.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/services/database-services/_index.md",
+                    "openbsd/networking-and-daemons/services/database-services/mariadb.md",
+                    "openbsd/networking-and-daemons/services/database-services/postgresql.md",
+                    "openbsd/networking-and-daemons/services/database-services/redis.md",
+                    "openbsd/networking-and-daemons/services/database-services/memcached.md"
+                  ],
+                  "children": [
+                    {
+                      "title": "MariaDB",
+                      "path": "@/openbsd/networking-and-daemons/services/database-services/mariadb.md",
+                      "key": "openbsd/networking-and-daemons/services/database-services/mariadb.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/database-services/mariadb.md"
+                      ]
+                    },
+                    {
+                      "title": "PostgreSQL",
+                      "path": "@/openbsd/networking-and-daemons/services/database-services/postgresql.md",
+                      "key": "openbsd/networking-and-daemons/services/database-services/postgresql.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/database-services/postgresql.md"
+                      ]
+                    },
+                    {
+                      "title": "Redis",
+                      "path": "@/openbsd/networking-and-daemons/services/database-services/redis.md",
+                      "key": "openbsd/networking-and-daemons/services/database-services/redis.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/database-services/redis.md"
+                      ]
+                    },
+                    {
+                      "title": "memcached",
+                      "path": "@/openbsd/networking-and-daemons/services/database-services/memcached.md",
+                      "key": "openbsd/networking-and-daemons/services/database-services/memcached.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/database-services/memcached.md"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "目录服务",
+                  "path": "@/openbsd/networking-and-daemons/services/directory-services/_index.md",
+                  "key": "openbsd/networking-and-daemons/services/directory-services/_index.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/services/directory-services/_index.md",
+                    "openbsd/networking-and-daemons/services/directory-services/yp.md",
+                    "openbsd/networking-and-daemons/services/directory-services/ldap.md"
+                  ],
+                  "children": [
+                    {
+                      "title": "YP (NIS)",
+                      "path": "@/openbsd/networking-and-daemons/services/directory-services/yp.md",
+                      "key": "openbsd/networking-and-daemons/services/directory-services/yp.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/directory-services/yp.md"
+                      ]
+                    },
+                    {
+                      "title": "LDAP",
+                      "path": "@/openbsd/networking-and-daemons/services/directory-services/ldap.md",
+                      "key": "openbsd/networking-and-daemons/services/directory-services/ldap.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/directory-services/ldap.md"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "文件服务",
+                  "path": "@/openbsd/networking-and-daemons/services/file-services/_index.md",
+                  "key": "openbsd/networking-and-daemons/services/file-services/_index.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/services/file-services/_index.md",
+                    "openbsd/networking-and-daemons/services/file-services/nfs.md",
+                    "openbsd/networking-and-daemons/services/file-services/samba.md"
+                  ],
+                  "children": [
+                    {
+                      "title": "NFS",
+                      "path": "@/openbsd/networking-and-daemons/services/file-services/nfs.md",
+                      "key": "openbsd/networking-and-daemons/services/file-services/nfs.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/file-services/nfs.md"
+                      ]
+                    },
+                    {
+                      "title": "Samba",
+                      "path": "@/openbsd/networking-and-daemons/services/file-services/samba.md",
+                      "key": "openbsd/networking-and-daemons/services/file-services/samba.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/file-services/samba.md"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "FTP 服务",
+                  "path": "@/openbsd/networking-and-daemons/services/ftp-services/_index.md",
+                  "key": "openbsd/networking-and-daemons/services/ftp-services/_index.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/services/ftp-services/_index.md",
+                    "openbsd/networking-and-daemons/services/ftp-services/ftpd.md",
+                    "openbsd/networking-and-daemons/services/ftp-services/proftpd.md",
+                    "openbsd/networking-and-daemons/services/ftp-services/vsftpd.md",
+                    "openbsd/networking-and-daemons/services/ftp-services/tftp.md"
+                  ],
+                  "children": [
+                    {
+                      "title": "ftpd",
+                      "path": "@/openbsd/networking-and-daemons/services/ftp-services/ftpd.md",
+                      "key": "openbsd/networking-and-daemons/services/ftp-services/ftpd.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/ftp-services/ftpd.md"
+                      ]
+                    },
+                    {
+                      "title": "ProFTPD",
+                      "path": "@/openbsd/networking-and-daemons/services/ftp-services/proftpd.md",
+                      "key": "openbsd/networking-and-daemons/services/ftp-services/proftpd.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/ftp-services/proftpd.md"
+                      ]
+                    },
+                    {
+                      "title": "vsftpd",
+                      "path": "@/openbsd/networking-and-daemons/services/ftp-services/vsftpd.md",
+                      "key": "openbsd/networking-and-daemons/services/ftp-services/vsftpd.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/ftp-services/vsftpd.md"
+                      ]
+                    },
+                    {
+                      "title": "TFTP",
+                      "path": "@/openbsd/networking-and-daemons/services/ftp-services/tftp.md",
+                      "key": "openbsd/networking-and-daemons/services/ftp-services/tftp.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/ftp-services/tftp.md"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "邮件",
+                  "path": "@/openbsd/networking-and-daemons/services/mail-services/_index.md",
+                  "key": "openbsd/networking-and-daemons/services/mail-services/_index.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/services/mail-services/_index.md",
+                    "openbsd/networking-and-daemons/services/mail-services/smtpd.md",
+                    "openbsd/networking-and-daemons/services/mail-services/dovecot.md",
+                    "openbsd/networking-and-daemons/services/mail-services/postfix.md",
+                    "openbsd/networking-and-daemons/services/mail-services/exim.md",
+                    "openbsd/networking-and-daemons/services/mail-services/rspamd.md"
+                  ],
+                  "children": [
+                    {
+                      "title": "smtpd",
+                      "path": "@/openbsd/networking-and-daemons/services/mail-services/smtpd.md",
+                      "key": "openbsd/networking-and-daemons/services/mail-services/smtpd.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/mail-services/smtpd.md"
+                      ]
+                    },
+                    {
+                      "title": "Dovecot",
+                      "path": "@/openbsd/networking-and-daemons/services/mail-services/dovecot.md",
+                      "key": "openbsd/networking-and-daemons/services/mail-services/dovecot.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/mail-services/dovecot.md"
+                      ]
+                    },
+                    {
+                      "title": "Postfix",
+                      "path": "@/openbsd/networking-and-daemons/services/mail-services/postfix.md",
+                      "key": "openbsd/networking-and-daemons/services/mail-services/postfix.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/mail-services/postfix.md"
+                      ]
+                    },
+                    {
+                      "title": "Exim",
+                      "path": "@/openbsd/networking-and-daemons/services/mail-services/exim.md",
+                      "key": "openbsd/networking-and-daemons/services/mail-services/exim.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/mail-services/exim.md"
+                      ]
+                    },
+                    {
+                      "title": "Rspamd",
+                      "path": "@/openbsd/networking-and-daemons/services/mail-services/rspamd.md",
+                      "key": "openbsd/networking-and-daemons/services/mail-services/rspamd.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/mail-services/rspamd.md"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "名称服务",
+                  "path": "@/openbsd/networking-and-daemons/services/name-services/_index.md",
+                  "key": "openbsd/networking-and-daemons/services/name-services/_index.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/services/name-services/_index.md",
+                    "openbsd/networking-and-daemons/services/name-services/unbound.md",
+                    "openbsd/networking-and-daemons/services/name-services/nsd.md",
+                    "openbsd/networking-and-daemons/services/name-services/bind.md"
+                  ],
+                  "children": [
+                    {
+                      "title": "Unbound",
+                      "path": "@/openbsd/networking-and-daemons/services/name-services/unbound.md",
+                      "key": "openbsd/networking-and-daemons/services/name-services/unbound.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/name-services/unbound.md"
+                      ]
+                    },
+                    {
+                      "title": "NSD",
+                      "path": "@/openbsd/networking-and-daemons/services/name-services/nsd.md",
+                      "key": "openbsd/networking-and-daemons/services/name-services/nsd.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/name-services/nsd.md"
+                      ]
+                    },
+                    {
+                      "title": "BIND",
+                      "path": "@/openbsd/networking-and-daemons/services/name-services/bind.md",
+                      "key": "openbsd/networking-and-daemons/services/name-services/bind.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/name-services/bind.md"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "网络服务",
+                  "path": "@/openbsd/networking-and-daemons/services/networking-services/_index.md",
+                  "key": "openbsd/networking-and-daemons/services/networking-services/_index.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/services/networking-services/_index.md",
+                    "openbsd/networking-and-daemons/services/networking-services/openbgpd.md",
+                    "openbsd/networking-and-daemons/services/networking-services/rad.md",
+                    "openbsd/networking-and-daemons/services/networking-services/dhcp.md",
+                    "openbsd/networking-and-daemons/services/networking-services/slaacd.md"
+                  ],
+                  "children": [
+                    {
+                      "title": "OpenBGPD",
+                      "path": "@/openbsd/networking-and-daemons/services/networking-services/openbgpd.md",
+                      "key": "openbsd/networking-and-daemons/services/networking-services/openbgpd.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/networking-services/openbgpd.md"
+                      ]
+                    },
+                    {
+                      "title": "rad",
+                      "path": "@/openbsd/networking-and-daemons/services/networking-services/rad.md",
+                      "key": "openbsd/networking-and-daemons/services/networking-services/rad.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/networking-services/rad.md"
+                      ]
+                    },
+                    {
+                      "title": "DHCP",
+                      "path": "@/openbsd/networking-and-daemons/services/networking-services/dhcp.md",
+                      "key": "openbsd/networking-and-daemons/services/networking-services/dhcp.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/networking-services/dhcp.md"
+                      ]
+                    },
+                    {
+                      "title": "slaacd",
+                      "path": "@/openbsd/networking-and-daemons/services/networking-services/slaacd.md",
+                      "key": "openbsd/networking-and-daemons/services/networking-services/slaacd.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/networking-services/slaacd.md"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Web 服务",
+                  "path": "@/openbsd/networking-and-daemons/services/web-services/_index.md",
+                  "key": "openbsd/networking-and-daemons/services/web-services/_index.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/services/web-services/_index.md",
+                    "openbsd/networking-and-daemons/services/web-services/apache.md",
+                    "openbsd/networking-and-daemons/services/web-services/nginx.md",
+                    "openbsd/networking-and-daemons/services/web-services/httpd.md",
+                    "openbsd/networking-and-daemons/services/web-services/relayd.md"
+                  ],
+                  "children": [
+                    {
+                      "title": "Apache",
+                      "path": "@/openbsd/networking-and-daemons/services/web-services/apache.md",
+                      "key": "openbsd/networking-and-daemons/services/web-services/apache.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/web-services/apache.md"
+                      ]
+                    },
+                    {
+                      "title": "nginx",
+                      "path": "@/openbsd/networking-and-daemons/services/web-services/nginx.md",
+                      "key": "openbsd/networking-and-daemons/services/web-services/nginx.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/web-services/nginx.md"
+                      ]
+                    },
+                    {
+                      "title": "httpd",
+                      "path": "@/openbsd/networking-and-daemons/services/web-services/httpd.md",
+                      "key": "openbsd/networking-and-daemons/services/web-services/httpd.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/web-services/httpd.md"
+                      ]
+                    },
+                    {
+                      "title": "relayd",
+                      "path": "@/openbsd/networking-and-daemons/services/web-services/relayd.md",
+                      "key": "openbsd/networking-and-daemons/services/web-services/relayd.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/web-services/relayd.md"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "日志",
+                  "path": "@/openbsd/networking-and-daemons/services/logging-services/_index.md",
+                  "key": "openbsd/networking-and-daemons/services/logging-services/_index.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/services/logging-services/_index.md",
+                    "openbsd/networking-and-daemons/services/logging-services/syslogd.md"
+                  ],
+                  "children": [
+                    {
+                      "title": "syslogd",
+                      "path": "@/openbsd/networking-and-daemons/services/logging-services/syslogd.md",
+                      "key": "openbsd/networking-and-daemons/services/logging-services/syslogd.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/logging-services/syslogd.md"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "监控",
+                  "path": "@/openbsd/networking-and-daemons/services/monitoring-services/_index.md",
+                  "key": "openbsd/networking-and-daemons/services/monitoring-services/_index.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/services/monitoring-services/_index.md",
+                    "openbsd/networking-and-daemons/services/monitoring-services/snmp.md"
+                  ],
+                  "children": [
+                    {
+                      "title": "SNMP",
+                      "path": "@/openbsd/networking-and-daemons/services/monitoring-services/snmp.md",
+                      "key": "openbsd/networking-and-daemons/services/monitoring-services/snmp.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/monitoring-services/snmp.md"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "远程访问",
+                  "path": "@/openbsd/networking-and-daemons/services/remote-access-services/_index.md",
+                  "key": "openbsd/networking-and-daemons/services/remote-access-services/_index.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/services/remote-access-services/_index.md",
+                    "openbsd/networking-and-daemons/services/remote-access-services/ssh-audit.md",
+                    "openbsd/networking-and-daemons/services/remote-access-services/sshd.md"
+                  ],
+                  "children": [
+                    {
+                      "title": "审计 OpenSSH",
+                      "path": "@/openbsd/networking-and-daemons/services/remote-access-services/ssh-audit.md",
+                      "key": "openbsd/networking-and-daemons/services/remote-access-services/ssh-audit.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/remote-access-services/ssh-audit.md"
+                      ]
+                    },
+                    {
+                      "title": "sshd",
+                      "path": "@/openbsd/networking-and-daemons/services/remote-access-services/sshd.md",
+                      "key": "openbsd/networking-and-daemons/services/remote-access-services/sshd.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/remote-access-services/sshd.md"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "文件同步",
+                  "path": "@/openbsd/networking-and-daemons/services/sync-services/_index.md",
+                  "key": "openbsd/networking-and-daemons/services/sync-services/_index.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/services/sync-services/_index.md",
+                    "openbsd/networking-and-daemons/services/sync-services/rsync.md"
+                  ],
+                  "children": [
+                    {
+                      "title": "rsync",
+                      "path": "@/openbsd/networking-and-daemons/services/sync-services/rsync.md",
+                      "key": "openbsd/networking-and-daemons/services/sync-services/rsync.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/sync-services/rsync.md"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "消息",
+                  "path": "@/openbsd/networking-and-daemons/services/messaging-services/_index.md",
+                  "key": "openbsd/networking-and-daemons/services/messaging-services/_index.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/services/messaging-services/_index.md",
+                    "openbsd/networking-and-daemons/services/messaging-services/rabbitmq.md"
+                  ],
+                  "children": [
+                    {
+                      "title": "RabbitMQ",
+                      "path": "@/openbsd/networking-and-daemons/services/messaging-services/rabbitmq.md",
+                      "key": "openbsd/networking-and-daemons/services/messaging-services/rabbitmq.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/messaging-services/rabbitmq.md"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "时间",
+                  "path": "@/openbsd/networking-and-daemons/services/time-services/_index.md",
+                  "key": "openbsd/networking-and-daemons/services/time-services/_index.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/services/time-services/_index.md",
+                    "openbsd/networking-and-daemons/services/time-services/ntp.md"
+                  ],
+                  "children": [
+                    {
+                      "title": "NTP",
+                      "path": "@/openbsd/networking-and-daemons/services/time-services/ntp.md",
+                      "key": "openbsd/networking-and-daemons/services/time-services/ntp.md",
+                      "keys": [
+                        "openbsd/networking-and-daemons/services/time-services/ntp.md"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "PF",
+              "path": "@/openbsd/networking-and-daemons/pf/_index.md",
+              "key": "openbsd/networking-and-daemons/pf/_index.md",
+              "keys": [
+                "openbsd/networking-and-daemons/pf/_index.md",
+                "openbsd/networking-and-daemons/pf/cheat_sheet.md",
+                "openbsd/networking-and-daemons/pf/anchors.md",
+                "openbsd/networking-and-daemons/pf/filter.md",
+                "openbsd/networking-and-daemons/pf/forwarding.md",
+                "openbsd/networking-and-daemons/pf/lists-and-macros.md",
+                "openbsd/networking-and-daemons/pf/load-balancing.md",
+                "openbsd/networking-and-daemons/pf/logging.md",
+                "openbsd/networking-and-daemons/pf/nat.md",
+                "openbsd/networking-and-daemons/pf/options.md",
+                "openbsd/networking-and-daemons/pf/policies.md",
+                "openbsd/networking-and-daemons/pf/shortcuts.md",
+                "openbsd/networking-and-daemons/pf/tables.md"
+              ],
+              "children": [
+                {
+                  "title": "pfctl 速查表",
+                  "path": "@/openbsd/networking-and-daemons/pf/cheat_sheet.md",
+                  "key": "openbsd/networking-and-daemons/pf/cheat_sheet.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/pf/cheat_sheet.md"
+                  ]
+                },
+                {
+                  "title": "PF 锚点",
+                  "path": "@/openbsd/networking-and-daemons/pf/anchors.md",
+                  "key": "openbsd/networking-and-daemons/pf/anchors.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/pf/anchors.md"
+                  ]
+                },
+                {
+                  "title": "PF 过滤规则",
+                  "path": "@/openbsd/networking-and-daemons/pf/filter.md",
+                  "key": "openbsd/networking-and-daemons/pf/filter.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/pf/filter.md"
+                  ]
+                },
+                {
+                  "title": "PF 转发",
+                  "path": "@/openbsd/networking-and-daemons/pf/forwarding.md",
+                  "key": "openbsd/networking-and-daemons/pf/forwarding.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/pf/forwarding.md"
+                  ]
+                },
+                {
+                  "title": "PF 列表与宏",
+                  "path": "@/openbsd/networking-and-daemons/pf/lists-and-macros.md",
+                  "key": "openbsd/networking-and-daemons/pf/lists-and-macros.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/pf/lists-and-macros.md"
+                  ]
+                },
+                {
+                  "title": "PF 负载均衡",
+                  "path": "@/openbsd/networking-and-daemons/pf/load-balancing.md",
+                  "key": "openbsd/networking-and-daemons/pf/load-balancing.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/pf/load-balancing.md"
+                  ]
+                },
+                {
+                  "title": "PF 日志",
+                  "path": "@/openbsd/networking-and-daemons/pf/logging.md",
+                  "key": "openbsd/networking-and-daemons/pf/logging.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/pf/logging.md"
+                  ]
+                },
+                {
+                  "title": "PF NAT",
+                  "path": "@/openbsd/networking-and-daemons/pf/nat.md",
+                  "key": "openbsd/networking-and-daemons/pf/nat.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/pf/nat.md"
+                  ]
+                },
+                {
+                  "title": "PF 选项",
+                  "path": "@/openbsd/networking-and-daemons/pf/options.md",
+                  "key": "openbsd/networking-and-daemons/pf/options.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/pf/options.md"
+                  ]
+                },
+                {
+                  "title": "PF 策略",
+                  "path": "@/openbsd/networking-and-daemons/pf/policies.md",
+                  "key": "openbsd/networking-and-daemons/pf/policies.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/pf/policies.md"
+                  ]
+                },
+                {
+                  "title": "PF 简化技巧",
+                  "path": "@/openbsd/networking-and-daemons/pf/shortcuts.md",
+                  "key": "openbsd/networking-and-daemons/pf/shortcuts.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/pf/shortcuts.md"
+                  ]
+                },
+                {
+                  "title": "PF 表",
+                  "path": "@/openbsd/networking-and-daemons/pf/tables.md",
+                  "key": "openbsd/networking-and-daemons/pf/tables.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/pf/tables.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "高级网络",
+              "path": "@/openbsd/networking-and-daemons/advanced-networking/_index.md",
+              "key": "openbsd/networking-and-daemons/advanced-networking/_index.md",
+              "keys": [
+                "openbsd/networking-and-daemons/advanced-networking/_index.md",
+                "openbsd/networking-and-daemons/advanced-networking/high-availability.md",
+                "openbsd/networking-and-daemons/advanced-networking/multi-wan-policy-routing.md",
+                "openbsd/networking-and-daemons/advanced-networking/vpn-and-crypto-tunneling.md",
+                "openbsd/networking-and-daemons/advanced-networking/classic-tunnels.md",
+                "openbsd/networking-and-daemons/advanced-networking/ipv6-at-scale.md",
+                "openbsd/networking-and-daemons/advanced-networking/qos-traffic-shaping.md",
+                "openbsd/networking-and-daemons/advanced-networking/mpls.md",
+                "openbsd/networking-and-daemons/advanced-networking/network-services-at-scale.md",
+                "openbsd/networking-and-daemons/advanced-networking/virtualization-networking.md",
+                "openbsd/networking-and-daemons/advanced-networking/l2-l3-design.md",
+                "openbsd/networking-and-daemons/advanced-networking/telemetry-logging-flow.md",
+                "openbsd/networking-and-daemons/advanced-networking/hardening-operations.md",
+                "openbsd/networking-and-daemons/advanced-networking/reference-architectures.md",
+                "openbsd/networking-and-daemons/advanced-networking/troubleshooting-playbooks.md"
+              ],
+              "children": [
+                {
+                  "title": "高可用与状态复制",
+                  "path": "@/openbsd/networking-and-daemons/advanced-networking/high-availability.md",
+                  "key": "openbsd/networking-and-daemons/advanced-networking/high-availability.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/advanced-networking/high-availability.md"
+                  ]
+                },
+                {
+                  "title": "多 WAN 与策略路由",
+                  "path": "@/openbsd/networking-and-daemons/advanced-networking/multi-wan-policy-routing.md",
+                  "key": "openbsd/networking-and-daemons/advanced-networking/multi-wan-policy-routing.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/advanced-networking/multi-wan-policy-routing.md"
+                  ]
+                },
+                {
+                  "title": "VPN 与加密隧道",
+                  "path": "@/openbsd/networking-and-daemons/advanced-networking/vpn-and-crypto-tunneling.md",
+                  "key": "openbsd/networking-and-daemons/advanced-networking/vpn-and-crypto-tunneling.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/advanced-networking/vpn-and-crypto-tunneling.md"
+                  ]
+                },
+                {
+                  "title": "经典轻量隧道",
+                  "path": "@/openbsd/networking-and-daemons/advanced-networking/classic-tunnels.md",
+                  "key": "openbsd/networking-and-daemons/advanced-networking/classic-tunnels.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/advanced-networking/classic-tunnels.md"
+                  ]
+                },
+                {
+                  "title": "大规模 IPv6",
+                  "path": "@/openbsd/networking-and-daemons/advanced-networking/ipv6-at-scale.md",
+                  "key": "openbsd/networking-and-daemons/advanced-networking/ipv6-at-scale.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/advanced-networking/ipv6-at-scale.md"
+                  ]
+                },
+                {
+                  "title": "QoS 与流量整形",
+                  "path": "@/openbsd/networking-and-daemons/advanced-networking/qos-traffic-shaping.md",
+                  "key": "openbsd/networking-and-daemons/advanced-networking/qos-traffic-shaping.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/advanced-networking/qos-traffic-shaping.md"
+                  ]
+                },
+                {
+                  "title": "MPLS 与标签分发",
+                  "path": "@/openbsd/networking-and-daemons/advanced-networking/mpls.md",
+                  "key": "openbsd/networking-and-daemons/advanced-networking/mpls.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/advanced-networking/mpls.md"
+                  ]
+                },
+                {
+                  "title": "大规模网络服务",
+                  "path": "@/openbsd/networking-and-daemons/advanced-networking/network-services-at-scale.md",
+                  "key": "openbsd/networking-and-daemons/advanced-networking/network-services-at-scale.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/advanced-networking/network-services-at-scale.md"
+                  ]
+                },
+                {
+                  "title": "虚拟化与主机网络",
+                  "path": "@/openbsd/networking-and-daemons/advanced-networking/virtualization-networking.md",
+                  "key": "openbsd/networking-and-daemons/advanced-networking/virtualization-networking.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/advanced-networking/virtualization-networking.md"
+                  ]
+                },
+                {
+                  "title": "大规模二层与三层设计",
+                  "path": "@/openbsd/networking-and-daemons/advanced-networking/l2-l3-design.md",
+                  "key": "openbsd/networking-and-daemons/advanced-networking/l2-l3-design.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/advanced-networking/l2-l3-design.md"
+                  ]
+                },
+                {
+                  "title": "遥测、日志与流导出",
+                  "path": "@/openbsd/networking-and-daemons/advanced-networking/telemetry-logging-flow.md",
+                  "key": "openbsd/networking-and-daemons/advanced-networking/telemetry-logging-flow.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/advanced-networking/telemetry-logging-flow.md"
+                  ]
+                },
+                {
+                  "title": "加固与运维安全",
+                  "path": "@/openbsd/networking-and-daemons/advanced-networking/hardening-operations.md",
+                  "key": "openbsd/networking-and-daemons/advanced-networking/hardening-operations.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/advanced-networking/hardening-operations.md"
+                  ]
+                },
+                {
+                  "title": "参考架构",
+                  "path": "@/openbsd/networking-and-daemons/advanced-networking/reference-architectures.md",
+                  "key": "openbsd/networking-and-daemons/advanced-networking/reference-architectures.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/advanced-networking/reference-architectures.md"
+                  ]
+                },
+                {
+                  "title": "故障排查剧本",
+                  "path": "@/openbsd/networking-and-daemons/advanced-networking/troubleshooting-playbooks.md",
+                  "key": "openbsd/networking-and-daemons/advanced-networking/troubleshooting-playbooks.md",
+                  "keys": [
+                    "openbsd/networking-and-daemons/advanced-networking/troubleshooting-playbooks.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "串口通信",
+              "path": "@/openbsd/networking-and-daemons/serial.md",
+              "key": "openbsd/networking-and-daemons/serial.md",
+              "keys": [
+                "openbsd/networking-and-daemons/serial.md"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "第五部分 杂项",
+          "path": "@/openbsd/miscellaneous/_index.md",
+          "key": "openbsd/miscellaneous/_index.md",
+          "keys": [
+            "openbsd/miscellaneous/_index.md",
+            "openbsd/miscellaneous/virtualization-cheatsheet.md",
+            "openbsd/miscellaneous/openbsd-cheatsheet.md",
+            "openbsd/miscellaneous/howto/_index.md",
+            "openbsd/miscellaneous/howto/zsh.md",
+            "openbsd/miscellaneous/howto/wordpress.md",
+            "openbsd/miscellaneous/howto/router-firewall.md",
+            "openbsd/miscellaneous/openbsd-for-linux-users.md",
+            "openbsd/miscellaneous/openbsd-for-freebsd-users.md",
+            "openbsd/miscellaneous/openbsd-for-macos-users.md"
+          ],
+          "children": [
+            {
+              "title": "虚拟化速查表",
+              "path": "@/openbsd/miscellaneous/virtualization-cheatsheet.md",
+              "key": "openbsd/miscellaneous/virtualization-cheatsheet.md",
+              "keys": [
+                "openbsd/miscellaneous/virtualization-cheatsheet.md"
+              ]
+            },
+            {
+              "title": "OpenBSD 速查表",
+              "path": "@/openbsd/miscellaneous/openbsd-cheatsheet.md",
+              "key": "openbsd/miscellaneous/openbsd-cheatsheet.md",
+              "keys": [
+                "openbsd/miscellaneous/openbsd-cheatsheet.md"
+              ]
+            },
+            {
+              "title": "操作指南",
+              "path": "@/openbsd/miscellaneous/howto/_index.md",
+              "key": "openbsd/miscellaneous/howto/_index.md",
+              "keys": [
+                "openbsd/miscellaneous/howto/_index.md",
+                "openbsd/miscellaneous/howto/zsh.md",
+                "openbsd/miscellaneous/howto/wordpress.md",
+                "openbsd/miscellaneous/howto/router-firewall.md"
+              ],
+              "children": [
+                {
+                  "title": "安装 Z shell（zsh）",
+                  "path": "@/openbsd/miscellaneous/howto/zsh.md",
+                  "key": "openbsd/miscellaneous/howto/zsh.md",
+                  "keys": [
+                    "openbsd/miscellaneous/howto/zsh.md"
+                  ]
+                },
+                {
+                  "title": "部署 WordPress",
+                  "path": "@/openbsd/miscellaneous/howto/wordpress.md",
+                  "key": "openbsd/miscellaneous/howto/wordpress.md",
+                  "keys": [
+                    "openbsd/miscellaneous/howto/wordpress.md"
+                  ]
+                },
+                {
+                  "title": "搭建简易路由器与防火墙",
+                  "path": "@/openbsd/miscellaneous/howto/router-firewall.md",
+                  "key": "openbsd/miscellaneous/howto/router-firewall.md",
+                  "keys": [
+                    "openbsd/miscellaneous/howto/router-firewall.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Linux 用户视角的 OpenBSD",
+              "path": "@/openbsd/miscellaneous/openbsd-for-linux-users.md",
+              "key": "openbsd/miscellaneous/openbsd-for-linux-users.md",
+              "keys": [
+                "openbsd/miscellaneous/openbsd-for-linux-users.md"
+              ]
+            },
+            {
+              "title": "FreeBSD 用户视角的 OpenBSD",
+              "path": "@/openbsd/miscellaneous/openbsd-for-freebsd-users.md",
+              "key": "openbsd/miscellaneous/openbsd-for-freebsd-users.md",
+              "keys": [
+                "openbsd/miscellaneous/openbsd-for-freebsd-users.md"
+              ]
+            },
+            {
+              "title": "macOS 用户视角的 OpenBSD",
+              "path": "@/openbsd/miscellaneous/openbsd-for-macos-users.md",
+              "key": "openbsd/miscellaneous/openbsd-for-macos-users.md",
+              "keys": [
+                "openbsd/miscellaneous/openbsd-for-macos-users.md"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

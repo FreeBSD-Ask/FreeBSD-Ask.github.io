@@ -1,0 +1,127 @@
+{
+  "upstream": "netbsd-htdocs/docs/internals/en",
+  "generated": "2026-12-15T15:55:51Z",
+  "files": [
+    {
+      "name": "ap-ack.xml",
+      "revision": "1.5",
+      "date": "2011/07/21",
+      "time": "17:27:57",
+      "author": "jmmv",
+      "sha256": "56e457adaca628f3f946065938abc96d8e76255c272fe56163bea4d1bfe06fca",
+      "size": 3827,
+      "url": "https://cvsweb.netbsd.org/bsdweb.cgi/~checkout~/htdocs/docs/internals/en/ap-ack.xml?rev=1.5;content-type=application%2Fxml",
+      "snapshot": "upstream/en/ap-ack.xml"
+    },
+    {
+      "name": "ap-biblio.xml",
+      "revision": "1.2",
+      "date": "2010/03/06",
+      "time": "15:58:43",
+      "author": "dsieger",
+      "sha256": "dfb65b4c146f113a681f771d4f1015fb40085eea4319b7ee5d07fe193be24def",
+      "size": 1763,
+      "url": "https://cvsweb.netbsd.org/bsdweb.cgi/~checkout~/htdocs/docs/internals/en/ap-biblio.xml?rev=1.2;content-type=application%2Fxml",
+      "snapshot": "upstream/en/ap-biblio.xml"
+    },
+    {
+      "name": "chap-file-system.xml",
+      "revision": "1.6",
+      "date": "2017/01/10",
+      "time": "11:30:31",
+      "author": "ryoon",
+      "sha256": "bd5bfb6588b5b27ec0cdd7f662179e27b0424e86889599f417372d6f8ab6a762",
+      "size": 131049,
+      "url": "https://cvsweb.netbsd.org/bsdweb.cgi/~checkout~/htdocs/docs/internals/en/chap-file-system.xml?rev=1.6;content-type=application%2Fxml",
+      "snapshot": "upstream/en/chap-file-system.xml"
+    },
+    {
+      "name": "chap-processes.xml",
+      "revision": "1.6",
+      "date": "2022/07/15",
+      "time": "01:02:06",
+      "author": "gutteridge",
+      "sha256": "1a90a115a4555070c2ea796abf6932c8859a627be72621c4331fd535b63b9ea1",
+      "size": 59559,
+      "url": "https://cvsweb.netbsd.org/bsdweb.cgi/~checkout~/htdocs/docs/internals/en/chap-processes.xml?rev=1.6;content-type=application%2Fxml",
+      "snapshot": "upstream/en/chap-processes.xml"
+    },
+    {
+      "name": "chap-memory.xml",
+      "revision": "1.2",
+      "date": "2010/04/30",
+      "time": "16:19:12",
+      "author": "jakllsch",
+      "sha256": "c550683af3a8d3714460f0c3482129309dc4d072e4d1144ef6bab9dc59f28516",
+      "size": 6907,
+      "url": "https://cvsweb.netbsd.org/bsdweb.cgi/~checkout~/htdocs/docs/internals/en/chap-memory.xml?rev=1.2;content-type=application%2Fxml",
+      "snapshot": "upstream/en/chap-memory.xml"
+    },
+    {
+      "name": "chap-networking-core.xml",
+      "revision": "1.1",
+      "date": "2007/06/09",
+      "time": "11:33:38",
+      "author": "dsieger",
+      "sha256": "190d1a00fb2ec1707746c5985db39cb1a3ffc4bd88cb8d48c1291900371be68d",
+      "size": 36848,
+      "url": "https://cvsweb.netbsd.org/bsdweb.cgi/~checkout~/htdocs/docs/internals/en/chap-networking-core.xml?rev=1.1;content-type=application%2Fxml",
+      "snapshot": "upstream/en/chap-networking-core.xml"
+    },
+    {
+      "name": "chap-networking-services.xml",
+      "revision": "1.3",
+      "date": "2018/09/23",
+      "time": "10:29:57",
+      "author": "maxv",
+      "sha256": "ca28fe6f37773a0a3fbe64fb498c2fd6f1f018044cefa8901a8640d67ba05fe3",
+      "size": 18618,
+      "url": "https://cvsweb.netbsd.org/bsdweb.cgi/~checkout~/htdocs/docs/internals/en/chap-networking-services.xml?rev=1.3;content-type=application%2Fxml",
+      "snapshot": "upstream/en/chap-networking-services.xml"
+    },
+    {
+      "name": "netbsd-internals.xml",
+      "revision": "1.4",
+      "date": "2011/07/21",
+      "time": "17:27:57",
+      "author": "jmmv",
+      "sha256": "a6ef5daff310d4a73b9cec262e0f98415a29a10ea4b64312368337be11b7e302",
+      "size": 1526,
+      "url": "https://cvsweb.netbsd.org/bsdweb.cgi/~checkout~/htdocs/docs/internals/en/netbsd-internals.xml?rev=1.4;content-type=application%2Fxml",
+      "snapshot": "upstream/en/netbsd-internals.xml"
+    },
+    {
+      "name": "preface.xml",
+      "revision": "1.2",
+      "date": "2025/07/24",
+      "time": "18:09:57",
+      "author": "martin",
+      "sha256": "f24f31b7a1a2301688bad4088e1a79fd6e19272b8106cc63f818da977d574f81",
+      "size": 1031,
+      "url": "https://cvsweb.netbsd.org/bsdweb.cgi/~checkout~/htdocs/docs/internals/en/preface.xml?rev=1.2;content-type=application%2Fxml",
+      "snapshot": "upstream/en/preface.xml"
+    },
+    {
+      "name": "chapters.ent",
+      "revision": "1.2",
+      "date": "2011/07/21",
+      "time": "19:03:05",
+      "author": "spz",
+      "sha256": "560596e1f5e17da78ed434f4658c77a8b78a44f7bdc951ef86b852a9d87c6ea3",
+      "size": 594,
+      "url": "https://cvsweb.netbsd.org/bsdweb.cgi/~checkout~/htdocs/docs/internals/en/chapters.ent?rev=1.2;content-type=application%2Fxml",
+      "snapshot": "upstream/en/chapters.ent"
+    },
+    {
+      "name": "Makefile",
+      "revision": "1.8",
+      "date": "2020/06/21",
+      "time": "17:46:57",
+      "author": "rillig",
+      "sha256": "6e7c6131e71c693d5fb77eb9de4c2e3b6080b014a4f26d7a95168361904294ad",
+      "size": 1309,
+      "url": "https://cvsweb.netbsd.org/bsdweb.cgi/~checkout~/htdocs/docs/internals/en/Makefile?rev=1.8;content-type=text%2Fplain",
+      "snapshot": "upstream/en/Makefile"
+    }
+  ]
+}

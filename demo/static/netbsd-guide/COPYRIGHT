@@ -1,0 +1,24 @@
+The NetBSD Guide — Copyright and Licensing
+
+本仓库是 The NetBSD Guide 的非官方中文译本。
+
+原文版权（原著）：
+  Copyright © 1999, 2000, 2001, 2002 Federico Lupi
+  Copyright © 2003–2026 The NetBSD Foundation
+
+原文来源：
+  CVS: htdocs/docs/guide/en/（DocBook XML）
+  HTML: https://www.netbsd.org/docs/guide/en/
+
+译文与仓库原创内容版权：
+  Copyright © 2026, ykla
+
+许可：
+  本译文与仓库原创内容按 BSD 2-Clause License 发布，全文见 LICENSE。
+  原著的版权声明与免责声明予以保留。原著未附带明示的再分发许可；
+  本仓库按 BSD-2-Clause 发布译文，并明确标注为非官方中文译本，
+  不声称获得 The NetBSD Foundation 的认可。
+
+商标：
+  NetBSD 是 The NetBSD Foundation, Inc. 的注册商标。
+  本书中出现的其他品牌与产品名称可能是其各自所有者的商标或注册商标。

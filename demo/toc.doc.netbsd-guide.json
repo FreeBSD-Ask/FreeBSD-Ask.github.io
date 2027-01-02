@@ -1,0 +1,3354 @@
+{
+  "version": 1,
+  "book": "netbsd-guide",
+  "title": "NetBSD 指南",
+  "home": "@/netbsd-guide/_index.md",
+  "groups": [
+    {
+      "title": "Table of contents",
+      "keys": [
+        "netbsd-guide/_index.md",
+        "netbsd-guide/yi-zhe-shuo-ming.md",
+        "netbsd-guide/CHANGELOG.md",
+        "netbsd-guide/mu-lu.md",
+        "netbsd-guide/preface/_index.md",
+        "netbsd-guide/part-about.md",
+        "netbsd-guide/chap-intro/_index.md",
+        "netbsd-guide/chap-intro/1.1.-the-story-of-netbsd.md",
+        "netbsd-guide/chap-intro/1.2.-netbsd-features.md",
+        "netbsd-guide/chap-intro/1.3.-supported-platforms.md",
+        "netbsd-guide/chap-intro/1.4.-netbsd-s-target-users.md",
+        "netbsd-guide/chap-intro/1.5.-applications-for-netbsd.md",
+        "netbsd-guide/chap-intro/1.6.-how-to-get-netbsd.md",
+        "netbsd-guide/part-install.md",
+        "netbsd-guide/chap-inst/_index.md",
+        "netbsd-guide/chap-inst/2.1.-preliminary-considerations.md",
+        "netbsd-guide/chap-inst/2.2.-install-preparations.md",
+        "netbsd-guide/chap-inst/2.3.-checklist.md",
+        "netbsd-guide/chap-exinst/_index.md",
+        "netbsd-guide/chap-exinst/3.1.-introduction.md",
+        "netbsd-guide/chap-exinst/3.2.-the-installation-process.md",
+        "netbsd-guide/chap-exinst/3.3.-keyboard-layout.md",
+        "netbsd-guide/chap-exinst/3.4.-starting-the-installation.md",
+        "netbsd-guide/chap-exinst/3.5.-mbr-partitions.md",
+        "netbsd-guide/chap-exinst/3.6.-disklabel-partitions.md",
+        "netbsd-guide/chap-exinst/3.7.-setting-the-disk-name.md",
+        "netbsd-guide/chap-exinst/3.8.-last-chance.md",
+        "netbsd-guide/chap-exinst/3.9.-the-disk-preparation-process.md",
+        "netbsd-guide/chap-exinst/3.10.-installation-type.md",
+        "netbsd-guide/chap-exinst/3.11.-choosing-the-installation-medium.md",
+        "netbsd-guide/chap-exinst/3.12.-extracting-sets.md",
+        "netbsd-guide/chap-exinst/3.13.-system-configuration.md",
+        "netbsd-guide/chap-exinst/3.14.-finishing-the-installation.md",
+        "netbsd-guide/chap-upgrading/_index.md",
+        "netbsd-guide/chap-upgrading/4.1.-using-sysinst.md",
+        "netbsd-guide/chap-upgrading/4.2.-using-sysupgrade.md",
+        "netbsd-guide/part-config.md",
+        "netbsd-guide/chap-boot/_index.md",
+        "netbsd-guide/chap-boot/5.1.-troubleshooting.md",
+        "netbsd-guide/chap-boot/5.2.-the-man-command.md",
+        "netbsd-guide/chap-boot/5.3.-editing-configuration-files.md",
+        "netbsd-guide/chap-boot/5.4.-login.md",
+        "netbsd-guide/chap-boot/5.5.-changing-the-root-password.md",
+        "netbsd-guide/chap-boot/5.6.-adding-users.md",
+        "netbsd-guide/chap-boot/5.7.-shadow-passwords.md",
+        "netbsd-guide/chap-boot/5.8.-changing-the-keyboard-layout.md",
+        "netbsd-guide/chap-boot/5.9.-system-time.md",
+        "netbsd-guide/chap-boot/5.10.-secure-shell-ssh1.md",
+        "netbsd-guide/chap-boot/5.11.-basic-configuration-in-etc-rc-conf.md",
+        "netbsd-guide/chap-boot/5.12.-basic-network-settings.md",
+        "netbsd-guide/chap-boot/5.13.-mounting-a-cd-rom.md",
+        "netbsd-guide/chap-boot/5.14.-mounting-a-floppy.md",
+        "netbsd-guide/chap-boot/5.15.-installing-additional-software.md",
+        "netbsd-guide/chap-boot/5.16.-security-alerts.md",
+        "netbsd-guide/chap-boot/5.17.-stopping-and-rebooting-the-system.md",
+        "netbsd-guide/chap-edit/_index.md",
+        "netbsd-guide/chap-edit/6.1.-introducing-vi.md",
+        "netbsd-guide/chap-edit/6.2.-configuring-vi.md",
+        "netbsd-guide/chap-edit/6.3.-using-tags-with-vi.md",
+        "netbsd-guide/chap-rc/_index.md",
+        "netbsd-guide/chap-rc/7.1.-basics.md",
+        "netbsd-guide/chap-rc/7.2.-the-rc-d-scripts.md",
+        "netbsd-guide/chap-rc/7.3.-the-role-of-rcorder-and-rc-d-scripts.md",
+        "netbsd-guide/chap-rc/7.4.-additional-reading.md",
+        "netbsd-guide/chap-cons/_index.md",
+        "netbsd-guide/chap-cons/8.1.-wscons.md",
+        "netbsd-guide/chap-x/_index.md",
+        "netbsd-guide/chap-x/9.1.-what-is-x11-xorg.md",
+        "netbsd-guide/chap-x/9.2.-configuration.md",
+        "netbsd-guide/chap-x/9.3.-the-keyboard.md",
+        "netbsd-guide/chap-x/9.4.-the-monitor.md",
+        "netbsd-guide/chap-x/9.5.-starting-x.md",
+        "netbsd-guide/chap-x/9.6.-customizing-x.md",
+        "netbsd-guide/chap-x/9.7.-other-window-managers-or-desktop-environments.md",
+        "netbsd-guide/chap-x/9.8.-graphical-login-with-xdm.md",
+        "netbsd-guide/chap-x/9.9.-using-multiple-or-remote-x-servers.md",
+        "netbsd-guide/chap-x/9.10.-further-resources.md",
+        "netbsd-guide/chap-audio/_index.md",
+        "netbsd-guide/chap-audio/10.1.-configuring-the-default-audio-device.md",
+        "netbsd-guide/chap-audio/10.2.-configuring-the-mixer-and-volume.md",
+        "netbsd-guide/chap-audio/10.3.-pseudo-audio-devices.md",
+        "netbsd-guide/chap-audio/10.4.-recording-and-playback-commands.md",
+        "netbsd-guide/chap-audio/10.5.-midi-support.md",
+        "netbsd-guide/chap-audio/10.6.-intel-hd-audio-devices.md",
+        "netbsd-guide/chap-power/_index.md",
+        "netbsd-guide/chap-power/11.1.-basic-power-management-commands.md",
+        "netbsd-guide/chap-power/11.2.-sensors-and-monitoring.md",
+        "netbsd-guide/chap-power/11.3.-an-introduction-to-powerd.md",
+        "netbsd-guide/chap-print/_index.md",
+        "netbsd-guide/chap-print/12.1.-enabling-the-printer-daemon.md",
+        "netbsd-guide/chap-print/12.2.-configuring-etc-printcap.md",
+        "netbsd-guide/chap-print/12.3.-configuring-ghostscript.md",
+        "netbsd-guide/chap-print/12.4.-printer-management-commands.md",
+        "netbsd-guide/chap-print/12.5.-remote-printing.md",
+        "netbsd-guide/chap-rmmedia/_index.md",
+        "netbsd-guide/chap-rmmedia/13.1.-initializing-and-using-usb-flash-drives.md",
+        "netbsd-guide/chap-rmmedia/13.2.-initializing-and-using-floppy-disks.md",
+        "netbsd-guide/chap-rmmedia/13.3.-how-to-use-a-zip-disk.md",
+        "netbsd-guide/chap-rmmedia/13.4.-reading-data-cds-with-netbsd.md",
+        "netbsd-guide/chap-rmmedia/13.5.-reading-multi-session-cds-with-netbsd.md",
+        "netbsd-guide/chap-rmmedia/13.6.-allowing-normal-users-to-access-cds.md",
+        "netbsd-guide/chap-rmmedia/13.7.-mounting-an-iso-image.md",
+        "netbsd-guide/chap-rmmedia/13.8.-using-video-cds-with-netbsd.md",
+        "netbsd-guide/chap-rmmedia/13.9.-using-audio-cds-with-netbsd.md",
+        "netbsd-guide/chap-rmmedia/13.10.-creating-an-mp3-mpeg-layer-3-file-from-an-audio-cd.md",
+        "netbsd-guide/chap-rmmedia/13.11.-using-a-cd-r-writer-with-data-cds.md",
+        "netbsd-guide/chap-rmmedia/13.12.-using-a-cd-r-writer-to-create-audio-cds.md",
+        "netbsd-guide/chap-rmmedia/13.13.-creating-an-audio-cd-from-mp3s.md",
+        "netbsd-guide/chap-rmmedia/13.14.-copying-an-audio-cd.md",
+        "netbsd-guide/chap-rmmedia/13.15.-copying-a-data-cd-with-two-drives.md",
+        "netbsd-guide/chap-rmmedia/13.16.-using-cd-rw-rewritables.md",
+        "netbsd-guide/chap-rmmedia/13.17.-dvd-support.md",
+        "netbsd-guide/chap-rmmedia/13.18.-creating-iso-images-from-a-cd.md",
+        "netbsd-guide/chap-rmmedia/13.19.-getting-volume-information-from-cds-and-iso-images.md",
+        "netbsd-guide/chap-cgd/_index.md",
+        "netbsd-guide/chap-cgd/14.1.-overview.md",
+        "netbsd-guide/chap-cgd/14.2.-components-of-the-crypto-graphic-disk-system.md",
+        "netbsd-guide/chap-cgd/14.3.-example-encrypting-your-disk.md",
+        "netbsd-guide/chap-cgd/14.4.-example-encrypted-cds-dvds.md",
+        "netbsd-guide/chap-cgd/14.5.-example-encrypted-iscsi-devices.md",
+        "netbsd-guide/chap-cgd/14.6.-suggestions-and-warnings.md",
+        "netbsd-guide/chap-cgd/14.7.-further-reading.md",
+        "netbsd-guide/chap-ccd/_index.md",
+        "netbsd-guide/chap-ccd/15.1.-install-physical-media.md",
+        "netbsd-guide/chap-ccd/15.2.-configure-kernel-support.md",
+        "netbsd-guide/chap-ccd/15.3.-disklabel-each-volume-member-of-the-ccd.md",
+        "netbsd-guide/chap-ccd/15.4.-configure-the-ccd.md",
+        "netbsd-guide/chap-ccd/15.5.-initialize-the-ccd-device.md",
+        "netbsd-guide/chap-ccd/15.6.-create-a-4-2bsd-ufs-filesystem-on-the-new-ccd-device.md",
+        "netbsd-guide/chap-ccd/15.7.-mount-the-filesystem.md",
+        "netbsd-guide/chap-rf/_index.md",
+        "netbsd-guide/chap-rf/16.1.-raidframe-introduction.md",
+        "netbsd-guide/chap-rf/16.2.-setup-raidframe-support.md",
+        "netbsd-guide/chap-rf/16.3.-example-raid-1-root-disk.md",
+        "netbsd-guide/chap-lvm/_index.md",
+        "netbsd-guide/chap-lvm/17.1.-anatomy-of-netbsd-logical-volume-manager.md",
+        "netbsd-guide/chap-lvm/17.2.-install-physical-media.md",
+        "netbsd-guide/chap-lvm/17.3.-configure-kernel-support.md",
+        "netbsd-guide/chap-lvm/17.4.-disklabel-each-physical-volume-member-of-the-lvm.md",
+        "netbsd-guide/chap-lvm/17.5.-create-physical-volumes.md",
+        "netbsd-guide/chap-lvm/17.6.-create-volume-group.md",
+        "netbsd-guide/chap-lvm/17.7.-create-logical-volume.md",
+        "netbsd-guide/chap-lvm/17.8.-example-lvm-with-volume-groups-located-on-raid1.md",
+        "netbsd-guide/chap-pam/_index.md",
+        "netbsd-guide/chap-pam/18.1.-about.md",
+        "netbsd-guide/chap-pam/18.2.-introduction.md",
+        "netbsd-guide/chap-pam/18.3.-terms-and-conventions.md",
+        "netbsd-guide/chap-pam/18.4.-pam-essentials.md",
+        "netbsd-guide/chap-pam/18.5.-pam-configuration.md",
+        "netbsd-guide/chap-pam/18.6.-pam-modules.md",
+        "netbsd-guide/chap-pam/18.7.-pam-application-programming.md",
+        "netbsd-guide/chap-pam/18.8.-pam-module-programming.md",
+        "netbsd-guide/chap-pam/18.9.-sample-pam-application.md",
+        "netbsd-guide/chap-pam/18.10.-sample-pam-module.md",
+        "netbsd-guide/chap-pam/18.11.-sample-pam-conversation-function.md",
+        "netbsd-guide/chap-pam/18.12.-further-reading.md",
+        "netbsd-guide/chap-tuning/_index.md",
+        "netbsd-guide/chap-tuning/19.1.-introduction.md",
+        "netbsd-guide/chap-tuning/19.2.-tuning-considerations.md",
+        "netbsd-guide/chap-tuning/19.3.-visual-monitoring-tools.md",
+        "netbsd-guide/chap-tuning/19.4.-monitoring-tools.md",
+        "netbsd-guide/chap-tuning/19.5.-network-tools.md",
+        "netbsd-guide/chap-tuning/19.6.-accounting.md",
+        "netbsd-guide/chap-tuning/19.7.-kernel-profiling.md",
+        "netbsd-guide/chap-tuning/19.8.-system-tuning.md",
+        "netbsd-guide/chap-tuning/19.9.-kernel-tuning.md",
+        "netbsd-guide/chap-veriexec/_index.md",
+        "netbsd-guide/chap-veriexec/20.1.-how-it-works.md",
+        "netbsd-guide/chap-veriexec/20.2.-signatures-file.md",
+        "netbsd-guide/chap-veriexec/20.3.-generating-fingerprints.md",
+        "netbsd-guide/chap-veriexec/20.4.-strict-levels.md",
+        "netbsd-guide/chap-veriexec/20.5.-veriexec-and-layered-file-systems.md",
+        "netbsd-guide/chap-veriexec/20.6.-kernel-configuration.md",
+        "netbsd-guide/chap-bluetooth/_index.md",
+        "netbsd-guide/chap-bluetooth/21.1.-introduction.md",
+        "netbsd-guide/chap-bluetooth/21.2.-supported-hardware.md",
+        "netbsd-guide/chap-bluetooth/21.3.-system-configuration.md",
+        "netbsd-guide/chap-bluetooth/21.4.-human-interface-devices.md",
+        "netbsd-guide/chap-bluetooth/21.5.-personal-area-networking.md",
+        "netbsd-guide/chap-bluetooth/21.6.-serial-connections.md",
+        "netbsd-guide/chap-bluetooth/21.7.-audio.md",
+        "netbsd-guide/chap-bluetooth/21.8.-object-exchange.md",
+        "netbsd-guide/chap-bluetooth/21.9.-troubleshooting.md",
+        "netbsd-guide/chap-misc/_index.md",
+        "netbsd-guide/chap-misc/22.1.-installing-the-boot-manager.md",
+        "netbsd-guide/chap-misc/22.2.-deleting-the-disklabel.md",
+        "netbsd-guide/chap-misc/22.3.-speaker.md",
+        "netbsd-guide/chap-misc/22.4.-forgot-root-password.md",
+        "netbsd-guide/chap-misc/22.5.-password-file-is-busy.md",
+        "netbsd-guide/chap-misc/22.6.-adding-a-new-hard-disk.md",
+        "netbsd-guide/chap-misc/22.7.-how-to-rebuild-the-devices-in-dev.md",
+        "netbsd-guide/part-net.md",
+        "netbsd-guide/chap-net-intro/_index.md",
+        "netbsd-guide/chap-net-intro/23.1.-audience.md",
+        "netbsd-guide/chap-net-intro/23.2.-supported-networking-protocols.md",
+        "netbsd-guide/chap-net-intro/23.3.-supported-media.md",
+        "netbsd-guide/chap-net-intro/23.4.-tcp-ip-address-format.md",
+        "netbsd-guide/chap-net-intro/23.5.-subnetting-and-routing.md",
+        "netbsd-guide/chap-net-intro/23.6.-name-service-concepts.md",
+        "netbsd-guide/chap-net-intro/23.7.-ipv6.md",
+        "netbsd-guide/chap-net-practice/_index.md",
+        "netbsd-guide/chap-net-practice/24.1.-overview-of-the-network-configuration-files.md",
+        "netbsd-guide/chap-net-practice/24.2.-connecting-to-common-lan-setups.md",
+        "netbsd-guide/chap-net-practice/24.3.-manually-creating-a-small-lan.md",
+        "netbsd-guide/chap-net-practice/24.4.-connecting-to-a-home-office-isp-with-pppoe.md",
+        "netbsd-guide/chap-net-practice/24.5.-setting-up-an-internet-gateway-with-npf.md",
+        "netbsd-guide/chap-net-practice/24.6.-setting-up-a-network-bridge-device.md",
+        "netbsd-guide/chap-net-practice/24.7.-ensuring-interfaces-are-initialized-in-the-correct-order.md",
+        "netbsd-guide/chap-net-practice/24.8.-some-useful-commands.md",
+        "netbsd-guide/chap-inetd/_index.md",
+        "netbsd-guide/chap-inetd/25.1.-overview.md",
+        "netbsd-guide/chap-inetd/25.2.-what-is-inetd.md",
+        "netbsd-guide/chap-inetd/25.3.-configuring-inetd-etc-inetd-conf.md",
+        "netbsd-guide/chap-inetd/25.4.-services-etc-services.md",
+        "netbsd-guide/chap-inetd/25.5.-protocols-etc-protocols.md",
+        "netbsd-guide/chap-inetd/25.6.-remote-procedure-calls-rpc-etc-rpc.md",
+        "netbsd-guide/chap-inetd/25.7.-allowing-and-denying-hosts-etc-hosts-allow-deny.md",
+        "netbsd-guide/chap-inetd/25.8.-adding-a-service.md",
+        "netbsd-guide/chap-inetd/25.9.-when-to-use-or-not-to-use-inetd.md",
+        "netbsd-guide/chap-inetd/25.10.-other-resources.md",
+        "netbsd-guide/chap-dns/_index.md",
+        "netbsd-guide/chap-dns/26.1.-dns-background-and-concepts.md",
+        "netbsd-guide/chap-dns/26.2.-the-dns-files.md",
+        "netbsd-guide/chap-dns/26.3.-using-dns.md",
+        "netbsd-guide/chap-dns/26.4.-setting-up-a-caching-only-name-server.md",
+        "netbsd-guide/chap-mail/_index.md",
+        "netbsd-guide/chap-mail/27.1.-postfix.md",
+        "netbsd-guide/chap-mail/27.2.-fetchmail.md",
+        "netbsd-guide/chap-mail/27.3.-reading-and-writing-mail-with-mutt.md",
+        "netbsd-guide/chap-mail/27.4.-strategy-for-receiving-mail.md",
+        "netbsd-guide/chap-mail/27.5.-strategy-for-sending-mail.md",
+        "netbsd-guide/chap-mail/27.6.-advanced-mail-tools.md",
+        "netbsd-guide/chap-mail/27.7.-news-with-tin.md",
+        "netbsd-guide/chap-carp/_index.md",
+        "netbsd-guide/chap-carp/28.1.-carp-operation.md",
+        "netbsd-guide/chap-carp/28.2.-configuring-carp.md",
+        "netbsd-guide/chap-carp/28.3.-enabling-carp-support.md",
+        "netbsd-guide/chap-carp/28.4.-carp-example.md",
+        "netbsd-guide/chap-carp/28.5.-advanced-carp-configuration.md",
+        "netbsd-guide/chap-carp/28.6.-forcing-failover-of-the-master.md",
+        "netbsd-guide/chap-net-services/_index.md",
+        "netbsd-guide/chap-net-services/29.1.-the-network-file-system-nfs.md",
+        "netbsd-guide/chap-net-services/29.2.-the-network-time-protocol-ntp.md",
+        "netbsd-guide/part-virt.md",
+        "netbsd-guide/chap-virt/_index.md",
+        "netbsd-guide/chap-virt/30.1.-enabling-the-netbsd-virtual-machine-monitor.md",
+        "netbsd-guide/chap-virt/30.2.-using-qemu-with-nvmm.md",
+        "netbsd-guide/chap-virt/30.3.-configuring-bridged-networking-on-a-netbsd-host.md",
+        "netbsd-guide/chap-virt/30.4.-notes-on-using-netbsd-as-a-guest.md",
+        "netbsd-guide/chap-linux/_index.md",
+        "netbsd-guide/chap-linux/31.1.-emulation-setup.md",
+        "netbsd-guide/chap-linux/31.2.-directory-structure.md",
+        "netbsd-guide/chap-linux/31.3.-using-linux-browser-plugins.md",
+        "netbsd-guide/chap-linux/31.4.-further-reading.md",
+        "netbsd-guide/part-compile.md",
+        "netbsd-guide/chap-fetch/_index.md",
+        "netbsd-guide/chap-fetch/32.1.-preparing-directories.md",
+        "netbsd-guide/chap-fetch/32.2.-terminology.md",
+        "netbsd-guide/chap-fetch/32.3.-downloading-tarballs.md",
+        "netbsd-guide/chap-fetch/32.4.-fetching-by-cvs.md",
+        "netbsd-guide/chap-build/_index.md",
+        "netbsd-guide/chap-build/33.1.-building-the-toolchain.md",
+        "netbsd-guide/chap-build/33.2.-configuring-the-kernel-manually.md",
+        "netbsd-guide/chap-build/33.3.-building-the-kernel-manually.md",
+        "netbsd-guide/chap-build/33.4.-building-the-kernel-with-build-sh.md",
+        "netbsd-guide/chap-build/33.5.-building-the-userland.md",
+        "netbsd-guide/chap-build/33.6.-building-the-x-window-system.md",
+        "netbsd-guide/chap-build/33.7.-changing-build-behaviour.md",
+        "netbsd-guide/chap-kernel/_index.md",
+        "netbsd-guide/chap-kernel/34.1.-requirements-and-procedure.md",
+        "netbsd-guide/chap-kernel/34.2.-installing-the-kernel-sources.md",
+        "netbsd-guide/chap-kernel/34.3.-creating-the-kernel-configuration-file.md",
+        "netbsd-guide/chap-kernel/34.4.-building-the-kernel-manually.md",
+        "netbsd-guide/chap-kernel/34.5.-building-the-kernel-using-build-sh.md",
+        "netbsd-guide/chap-kernel/34.6.-installing-the-new-kernel.md",
+        "netbsd-guide/chap-kernel/34.7.-if-something-went-wrong.md",
+        "netbsd-guide/chap-updating/_index.md",
+        "netbsd-guide/chap-updating/35.1.-manual-build-and-update-procedure.md",
+        "netbsd-guide/chap-updating/35.2.-using-sysinst.md",
+        "netbsd-guide/chap-updating/35.3.-using-sysbuild-and-sysupgrade.md",
+        "netbsd-guide/chap-updating/35.4.-more-details-about-the-updating-of-configuration-and-startup-files.md",
+        "netbsd-guide/chap-inst-media/_index.md",
+        "netbsd-guide/chap-inst-media/36.1.-creating-standard-installation-images-with-build-sh.md",
+        "netbsd-guide/chap-inst-media/36.2.-creating-custom-live-disk-images.md",
+        "netbsd-guide/appendix/_index.md",
+        "netbsd-guide/appendix/A.1.-where-to-get-this-document.md",
+        "netbsd-guide/appendix/A.2.-guide-history.md",
+        "netbsd-guide/ap-contrib/_index.md",
+        "netbsd-guide/ap-contrib/B.1.-sending-contributions.md",
+        "netbsd-guide/ap-contrib/B.2.-xml-docbook-template.md",
+        "netbsd-guide/ap-xml/_index.md",
+        "netbsd-guide/ap-xml/C.1.-what-is-xml-docbook.md",
+        "netbsd-guide/ap-xml/C.2.-installing-the-necessary-tools.md",
+        "netbsd-guide/ap-xml/C.3.-using-the-tools.md",
+        "netbsd-guide/ap-xml/C.4.-links.md",
+        "netbsd-guide/ap-ack/_index.md",
+        "netbsd-guide/ap-ack/D.1.-original-acknowledgements.md",
+        "netbsd-guide/ap-ack/D.2.-current-acknowledgements.md",
+        "netbsd-guide/ap-ack/D.3.-licenses.md",
+        "netbsd-guide/ap-biblio/_index.md"
+      ],
+      "root": true,
+      "items": [
+        {
+          "title": "NetBSD 指南",
+          "path": "@/netbsd-guide/_index.md",
+          "key": "netbsd-guide/_index.md",
+          "keys": [
+            "netbsd-guide/_index.md"
+          ]
+        },
+        {
+          "title": "译者说明",
+          "path": "@/netbsd-guide/yi-zhe-shuo-ming.md",
+          "key": "netbsd-guide/yi-zhe-shuo-ming.md",
+          "keys": [
+            "netbsd-guide/yi-zhe-shuo-ming.md"
+          ]
+        },
+        {
+          "title": "编辑日志",
+          "path": "@/netbsd-guide/CHANGELOG.md",
+          "key": "netbsd-guide/CHANGELOG.md",
+          "keys": [
+            "netbsd-guide/CHANGELOG.md"
+          ]
+        },
+        {
+          "title": "目录",
+          "path": "@/netbsd-guide/mu-lu.md",
+          "key": "netbsd-guide/mu-lu.md",
+          "keys": [
+            "netbsd-guide/mu-lu.md"
+          ]
+        },
+        {
+          "title": "前言",
+          "keys": [
+            "netbsd-guide/preface/_index.md",
+            "netbsd-guide/part-about.md",
+            "netbsd-guide/chap-intro/_index.md",
+            "netbsd-guide/chap-intro/1.1.-the-story-of-netbsd.md",
+            "netbsd-guide/chap-intro/1.2.-netbsd-features.md",
+            "netbsd-guide/chap-intro/1.3.-supported-platforms.md",
+            "netbsd-guide/chap-intro/1.4.-netbsd-s-target-users.md",
+            "netbsd-guide/chap-intro/1.5.-applications-for-netbsd.md",
+            "netbsd-guide/chap-intro/1.6.-how-to-get-netbsd.md",
+            "netbsd-guide/part-install.md",
+            "netbsd-guide/chap-inst/_index.md",
+            "netbsd-guide/chap-inst/2.1.-preliminary-considerations.md",
+            "netbsd-guide/chap-inst/2.2.-install-preparations.md",
+            "netbsd-guide/chap-inst/2.3.-checklist.md",
+            "netbsd-guide/chap-exinst/_index.md",
+            "netbsd-guide/chap-exinst/3.1.-introduction.md",
+            "netbsd-guide/chap-exinst/3.2.-the-installation-process.md",
+            "netbsd-guide/chap-exinst/3.3.-keyboard-layout.md",
+            "netbsd-guide/chap-exinst/3.4.-starting-the-installation.md",
+            "netbsd-guide/chap-exinst/3.5.-mbr-partitions.md",
+            "netbsd-guide/chap-exinst/3.6.-disklabel-partitions.md",
+            "netbsd-guide/chap-exinst/3.7.-setting-the-disk-name.md",
+            "netbsd-guide/chap-exinst/3.8.-last-chance.md",
+            "netbsd-guide/chap-exinst/3.9.-the-disk-preparation-process.md",
+            "netbsd-guide/chap-exinst/3.10.-installation-type.md",
+            "netbsd-guide/chap-exinst/3.11.-choosing-the-installation-medium.md",
+            "netbsd-guide/chap-exinst/3.12.-extracting-sets.md",
+            "netbsd-guide/chap-exinst/3.13.-system-configuration.md",
+            "netbsd-guide/chap-exinst/3.14.-finishing-the-installation.md",
+            "netbsd-guide/chap-upgrading/_index.md",
+            "netbsd-guide/chap-upgrading/4.1.-using-sysinst.md",
+            "netbsd-guide/chap-upgrading/4.2.-using-sysupgrade.md",
+            "netbsd-guide/part-config.md",
+            "netbsd-guide/chap-boot/_index.md",
+            "netbsd-guide/chap-boot/5.1.-troubleshooting.md",
+            "netbsd-guide/chap-boot/5.2.-the-man-command.md",
+            "netbsd-guide/chap-boot/5.3.-editing-configuration-files.md",
+            "netbsd-guide/chap-boot/5.4.-login.md",
+            "netbsd-guide/chap-boot/5.5.-changing-the-root-password.md",
+            "netbsd-guide/chap-boot/5.6.-adding-users.md",
+            "netbsd-guide/chap-boot/5.7.-shadow-passwords.md",
+            "netbsd-guide/chap-boot/5.8.-changing-the-keyboard-layout.md",
+            "netbsd-guide/chap-boot/5.9.-system-time.md",
+            "netbsd-guide/chap-boot/5.10.-secure-shell-ssh1.md",
+            "netbsd-guide/chap-boot/5.11.-basic-configuration-in-etc-rc-conf.md",
+            "netbsd-guide/chap-boot/5.12.-basic-network-settings.md",
+            "netbsd-guide/chap-boot/5.13.-mounting-a-cd-rom.md",
+            "netbsd-guide/chap-boot/5.14.-mounting-a-floppy.md",
+            "netbsd-guide/chap-boot/5.15.-installing-additional-software.md",
+            "netbsd-guide/chap-boot/5.16.-security-alerts.md",
+            "netbsd-guide/chap-boot/5.17.-stopping-and-rebooting-the-system.md",
+            "netbsd-guide/chap-edit/_index.md",
+            "netbsd-guide/chap-edit/6.1.-introducing-vi.md",
+            "netbsd-guide/chap-edit/6.2.-configuring-vi.md",
+            "netbsd-guide/chap-edit/6.3.-using-tags-with-vi.md",
+            "netbsd-guide/chap-rc/_index.md",
+            "netbsd-guide/chap-rc/7.1.-basics.md",
+            "netbsd-guide/chap-rc/7.2.-the-rc-d-scripts.md",
+            "netbsd-guide/chap-rc/7.3.-the-role-of-rcorder-and-rc-d-scripts.md",
+            "netbsd-guide/chap-rc/7.4.-additional-reading.md",
+            "netbsd-guide/chap-cons/_index.md",
+            "netbsd-guide/chap-cons/8.1.-wscons.md",
+            "netbsd-guide/chap-x/_index.md",
+            "netbsd-guide/chap-x/9.1.-what-is-x11-xorg.md",
+            "netbsd-guide/chap-x/9.2.-configuration.md",
+            "netbsd-guide/chap-x/9.3.-the-keyboard.md",
+            "netbsd-guide/chap-x/9.4.-the-monitor.md",
+            "netbsd-guide/chap-x/9.5.-starting-x.md",
+            "netbsd-guide/chap-x/9.6.-customizing-x.md",
+            "netbsd-guide/chap-x/9.7.-other-window-managers-or-desktop-environments.md",
+            "netbsd-guide/chap-x/9.8.-graphical-login-with-xdm.md",
+            "netbsd-guide/chap-x/9.9.-using-multiple-or-remote-x-servers.md",
+            "netbsd-guide/chap-x/9.10.-further-resources.md",
+            "netbsd-guide/chap-audio/_index.md",
+            "netbsd-guide/chap-audio/10.1.-configuring-the-default-audio-device.md",
+            "netbsd-guide/chap-audio/10.2.-configuring-the-mixer-and-volume.md",
+            "netbsd-guide/chap-audio/10.3.-pseudo-audio-devices.md",
+            "netbsd-guide/chap-audio/10.4.-recording-and-playback-commands.md",
+            "netbsd-guide/chap-audio/10.5.-midi-support.md",
+            "netbsd-guide/chap-audio/10.6.-intel-hd-audio-devices.md",
+            "netbsd-guide/chap-power/_index.md",
+            "netbsd-guide/chap-power/11.1.-basic-power-management-commands.md",
+            "netbsd-guide/chap-power/11.2.-sensors-and-monitoring.md",
+            "netbsd-guide/chap-power/11.3.-an-introduction-to-powerd.md",
+            "netbsd-guide/chap-print/_index.md",
+            "netbsd-guide/chap-print/12.1.-enabling-the-printer-daemon.md",
+            "netbsd-guide/chap-print/12.2.-configuring-etc-printcap.md",
+            "netbsd-guide/chap-print/12.3.-configuring-ghostscript.md",
+            "netbsd-guide/chap-print/12.4.-printer-management-commands.md",
+            "netbsd-guide/chap-print/12.5.-remote-printing.md",
+            "netbsd-guide/chap-rmmedia/_index.md",
+            "netbsd-guide/chap-rmmedia/13.1.-initializing-and-using-usb-flash-drives.md",
+            "netbsd-guide/chap-rmmedia/13.2.-initializing-and-using-floppy-disks.md",
+            "netbsd-guide/chap-rmmedia/13.3.-how-to-use-a-zip-disk.md",
+            "netbsd-guide/chap-rmmedia/13.4.-reading-data-cds-with-netbsd.md",
+            "netbsd-guide/chap-rmmedia/13.5.-reading-multi-session-cds-with-netbsd.md",
+            "netbsd-guide/chap-rmmedia/13.6.-allowing-normal-users-to-access-cds.md",
+            "netbsd-guide/chap-rmmedia/13.7.-mounting-an-iso-image.md",
+            "netbsd-guide/chap-rmmedia/13.8.-using-video-cds-with-netbsd.md",
+            "netbsd-guide/chap-rmmedia/13.9.-using-audio-cds-with-netbsd.md",
+            "netbsd-guide/chap-rmmedia/13.10.-creating-an-mp3-mpeg-layer-3-file-from-an-audio-cd.md",
+            "netbsd-guide/chap-rmmedia/13.11.-using-a-cd-r-writer-with-data-cds.md",
+            "netbsd-guide/chap-rmmedia/13.12.-using-a-cd-r-writer-to-create-audio-cds.md",
+            "netbsd-guide/chap-rmmedia/13.13.-creating-an-audio-cd-from-mp3s.md",
+            "netbsd-guide/chap-rmmedia/13.14.-copying-an-audio-cd.md",
+            "netbsd-guide/chap-rmmedia/13.15.-copying-a-data-cd-with-two-drives.md",
+            "netbsd-guide/chap-rmmedia/13.16.-using-cd-rw-rewritables.md",
+            "netbsd-guide/chap-rmmedia/13.17.-dvd-support.md",
+            "netbsd-guide/chap-rmmedia/13.18.-creating-iso-images-from-a-cd.md",
+            "netbsd-guide/chap-rmmedia/13.19.-getting-volume-information-from-cds-and-iso-images.md",
+            "netbsd-guide/chap-cgd/_index.md",
+            "netbsd-guide/chap-cgd/14.1.-overview.md",
+            "netbsd-guide/chap-cgd/14.2.-components-of-the-crypto-graphic-disk-system.md",
+            "netbsd-guide/chap-cgd/14.3.-example-encrypting-your-disk.md",
+            "netbsd-guide/chap-cgd/14.4.-example-encrypted-cds-dvds.md",
+            "netbsd-guide/chap-cgd/14.5.-example-encrypted-iscsi-devices.md",
+            "netbsd-guide/chap-cgd/14.6.-suggestions-and-warnings.md",
+            "netbsd-guide/chap-cgd/14.7.-further-reading.md",
+            "netbsd-guide/chap-ccd/_index.md",
+            "netbsd-guide/chap-ccd/15.1.-install-physical-media.md",
+            "netbsd-guide/chap-ccd/15.2.-configure-kernel-support.md",
+            "netbsd-guide/chap-ccd/15.3.-disklabel-each-volume-member-of-the-ccd.md",
+            "netbsd-guide/chap-ccd/15.4.-configure-the-ccd.md",
+            "netbsd-guide/chap-ccd/15.5.-initialize-the-ccd-device.md",
+            "netbsd-guide/chap-ccd/15.6.-create-a-4-2bsd-ufs-filesystem-on-the-new-ccd-device.md",
+            "netbsd-guide/chap-ccd/15.7.-mount-the-filesystem.md",
+            "netbsd-guide/chap-rf/_index.md",
+            "netbsd-guide/chap-rf/16.1.-raidframe-introduction.md",
+            "netbsd-guide/chap-rf/16.2.-setup-raidframe-support.md",
+            "netbsd-guide/chap-rf/16.3.-example-raid-1-root-disk.md",
+            "netbsd-guide/chap-lvm/_index.md",
+            "netbsd-guide/chap-lvm/17.1.-anatomy-of-netbsd-logical-volume-manager.md",
+            "netbsd-guide/chap-lvm/17.2.-install-physical-media.md",
+            "netbsd-guide/chap-lvm/17.3.-configure-kernel-support.md",
+            "netbsd-guide/chap-lvm/17.4.-disklabel-each-physical-volume-member-of-the-lvm.md",
+            "netbsd-guide/chap-lvm/17.5.-create-physical-volumes.md",
+            "netbsd-guide/chap-lvm/17.6.-create-volume-group.md",
+            "netbsd-guide/chap-lvm/17.7.-create-logical-volume.md",
+            "netbsd-guide/chap-lvm/17.8.-example-lvm-with-volume-groups-located-on-raid1.md",
+            "netbsd-guide/chap-pam/_index.md",
+            "netbsd-guide/chap-pam/18.1.-about.md",
+            "netbsd-guide/chap-pam/18.2.-introduction.md",
+            "netbsd-guide/chap-pam/18.3.-terms-and-conventions.md",
+            "netbsd-guide/chap-pam/18.4.-pam-essentials.md",
+            "netbsd-guide/chap-pam/18.5.-pam-configuration.md",
+            "netbsd-guide/chap-pam/18.6.-pam-modules.md",
+            "netbsd-guide/chap-pam/18.7.-pam-application-programming.md",
+            "netbsd-guide/chap-pam/18.8.-pam-module-programming.md",
+            "netbsd-guide/chap-pam/18.9.-sample-pam-application.md",
+            "netbsd-guide/chap-pam/18.10.-sample-pam-module.md",
+            "netbsd-guide/chap-pam/18.11.-sample-pam-conversation-function.md",
+            "netbsd-guide/chap-pam/18.12.-further-reading.md",
+            "netbsd-guide/chap-tuning/_index.md",
+            "netbsd-guide/chap-tuning/19.1.-introduction.md",
+            "netbsd-guide/chap-tuning/19.2.-tuning-considerations.md",
+            "netbsd-guide/chap-tuning/19.3.-visual-monitoring-tools.md",
+            "netbsd-guide/chap-tuning/19.4.-monitoring-tools.md",
+            "netbsd-guide/chap-tuning/19.5.-network-tools.md",
+            "netbsd-guide/chap-tuning/19.6.-accounting.md",
+            "netbsd-guide/chap-tuning/19.7.-kernel-profiling.md",
+            "netbsd-guide/chap-tuning/19.8.-system-tuning.md",
+            "netbsd-guide/chap-tuning/19.9.-kernel-tuning.md",
+            "netbsd-guide/chap-veriexec/_index.md",
+            "netbsd-guide/chap-veriexec/20.1.-how-it-works.md",
+            "netbsd-guide/chap-veriexec/20.2.-signatures-file.md",
+            "netbsd-guide/chap-veriexec/20.3.-generating-fingerprints.md",
+            "netbsd-guide/chap-veriexec/20.4.-strict-levels.md",
+            "netbsd-guide/chap-veriexec/20.5.-veriexec-and-layered-file-systems.md",
+            "netbsd-guide/chap-veriexec/20.6.-kernel-configuration.md",
+            "netbsd-guide/chap-bluetooth/_index.md",
+            "netbsd-guide/chap-bluetooth/21.1.-introduction.md",
+            "netbsd-guide/chap-bluetooth/21.2.-supported-hardware.md",
+            "netbsd-guide/chap-bluetooth/21.3.-system-configuration.md",
+            "netbsd-guide/chap-bluetooth/21.4.-human-interface-devices.md",
+            "netbsd-guide/chap-bluetooth/21.5.-personal-area-networking.md",
+            "netbsd-guide/chap-bluetooth/21.6.-serial-connections.md",
+            "netbsd-guide/chap-bluetooth/21.7.-audio.md",
+            "netbsd-guide/chap-bluetooth/21.8.-object-exchange.md",
+            "netbsd-guide/chap-bluetooth/21.9.-troubleshooting.md",
+            "netbsd-guide/chap-misc/_index.md",
+            "netbsd-guide/chap-misc/22.1.-installing-the-boot-manager.md",
+            "netbsd-guide/chap-misc/22.2.-deleting-the-disklabel.md",
+            "netbsd-guide/chap-misc/22.3.-speaker.md",
+            "netbsd-guide/chap-misc/22.4.-forgot-root-password.md",
+            "netbsd-guide/chap-misc/22.5.-password-file-is-busy.md",
+            "netbsd-guide/chap-misc/22.6.-adding-a-new-hard-disk.md",
+            "netbsd-guide/chap-misc/22.7.-how-to-rebuild-the-devices-in-dev.md",
+            "netbsd-guide/part-net.md",
+            "netbsd-guide/chap-net-intro/_index.md",
+            "netbsd-guide/chap-net-intro/23.1.-audience.md",
+            "netbsd-guide/chap-net-intro/23.2.-supported-networking-protocols.md",
+            "netbsd-guide/chap-net-intro/23.3.-supported-media.md",
+            "netbsd-guide/chap-net-intro/23.4.-tcp-ip-address-format.md",
+            "netbsd-guide/chap-net-intro/23.5.-subnetting-and-routing.md",
+            "netbsd-guide/chap-net-intro/23.6.-name-service-concepts.md",
+            "netbsd-guide/chap-net-intro/23.7.-ipv6.md",
+            "netbsd-guide/chap-net-practice/_index.md",
+            "netbsd-guide/chap-net-practice/24.1.-overview-of-the-network-configuration-files.md",
+            "netbsd-guide/chap-net-practice/24.2.-connecting-to-common-lan-setups.md",
+            "netbsd-guide/chap-net-practice/24.3.-manually-creating-a-small-lan.md",
+            "netbsd-guide/chap-net-practice/24.4.-connecting-to-a-home-office-isp-with-pppoe.md",
+            "netbsd-guide/chap-net-practice/24.5.-setting-up-an-internet-gateway-with-npf.md",
+            "netbsd-guide/chap-net-practice/24.6.-setting-up-a-network-bridge-device.md",
+            "netbsd-guide/chap-net-practice/24.7.-ensuring-interfaces-are-initialized-in-the-correct-order.md",
+            "netbsd-guide/chap-net-practice/24.8.-some-useful-commands.md",
+            "netbsd-guide/chap-inetd/_index.md",
+            "netbsd-guide/chap-inetd/25.1.-overview.md",
+            "netbsd-guide/chap-inetd/25.2.-what-is-inetd.md",
+            "netbsd-guide/chap-inetd/25.3.-configuring-inetd-etc-inetd-conf.md",
+            "netbsd-guide/chap-inetd/25.4.-services-etc-services.md",
+            "netbsd-guide/chap-inetd/25.5.-protocols-etc-protocols.md",
+            "netbsd-guide/chap-inetd/25.6.-remote-procedure-calls-rpc-etc-rpc.md",
+            "netbsd-guide/chap-inetd/25.7.-allowing-and-denying-hosts-etc-hosts-allow-deny.md",
+            "netbsd-guide/chap-inetd/25.8.-adding-a-service.md",
+            "netbsd-guide/chap-inetd/25.9.-when-to-use-or-not-to-use-inetd.md",
+            "netbsd-guide/chap-inetd/25.10.-other-resources.md",
+            "netbsd-guide/chap-dns/_index.md",
+            "netbsd-guide/chap-dns/26.1.-dns-background-and-concepts.md",
+            "netbsd-guide/chap-dns/26.2.-the-dns-files.md",
+            "netbsd-guide/chap-dns/26.3.-using-dns.md",
+            "netbsd-guide/chap-dns/26.4.-setting-up-a-caching-only-name-server.md",
+            "netbsd-guide/chap-mail/_index.md",
+            "netbsd-guide/chap-mail/27.1.-postfix.md",
+            "netbsd-guide/chap-mail/27.2.-fetchmail.md",
+            "netbsd-guide/chap-mail/27.3.-reading-and-writing-mail-with-mutt.md",
+            "netbsd-guide/chap-mail/27.4.-strategy-for-receiving-mail.md",
+            "netbsd-guide/chap-mail/27.5.-strategy-for-sending-mail.md",
+            "netbsd-guide/chap-mail/27.6.-advanced-mail-tools.md",
+            "netbsd-guide/chap-mail/27.7.-news-with-tin.md",
+            "netbsd-guide/chap-carp/_index.md",
+            "netbsd-guide/chap-carp/28.1.-carp-operation.md",
+            "netbsd-guide/chap-carp/28.2.-configuring-carp.md",
+            "netbsd-guide/chap-carp/28.3.-enabling-carp-support.md",
+            "netbsd-guide/chap-carp/28.4.-carp-example.md",
+            "netbsd-guide/chap-carp/28.5.-advanced-carp-configuration.md",
+            "netbsd-guide/chap-carp/28.6.-forcing-failover-of-the-master.md",
+            "netbsd-guide/chap-net-services/_index.md",
+            "netbsd-guide/chap-net-services/29.1.-the-network-file-system-nfs.md",
+            "netbsd-guide/chap-net-services/29.2.-the-network-time-protocol-ntp.md",
+            "netbsd-guide/part-virt.md",
+            "netbsd-guide/chap-virt/_index.md",
+            "netbsd-guide/chap-virt/30.1.-enabling-the-netbsd-virtual-machine-monitor.md",
+            "netbsd-guide/chap-virt/30.2.-using-qemu-with-nvmm.md",
+            "netbsd-guide/chap-virt/30.3.-configuring-bridged-networking-on-a-netbsd-host.md",
+            "netbsd-guide/chap-virt/30.4.-notes-on-using-netbsd-as-a-guest.md",
+            "netbsd-guide/chap-linux/_index.md",
+            "netbsd-guide/chap-linux/31.1.-emulation-setup.md",
+            "netbsd-guide/chap-linux/31.2.-directory-structure.md",
+            "netbsd-guide/chap-linux/31.3.-using-linux-browser-plugins.md",
+            "netbsd-guide/chap-linux/31.4.-further-reading.md",
+            "netbsd-guide/part-compile.md",
+            "netbsd-guide/chap-fetch/_index.md",
+            "netbsd-guide/chap-fetch/32.1.-preparing-directories.md",
+            "netbsd-guide/chap-fetch/32.2.-terminology.md",
+            "netbsd-guide/chap-fetch/32.3.-downloading-tarballs.md",
+            "netbsd-guide/chap-fetch/32.4.-fetching-by-cvs.md",
+            "netbsd-guide/chap-build/_index.md",
+            "netbsd-guide/chap-build/33.1.-building-the-toolchain.md",
+            "netbsd-guide/chap-build/33.2.-configuring-the-kernel-manually.md",
+            "netbsd-guide/chap-build/33.3.-building-the-kernel-manually.md",
+            "netbsd-guide/chap-build/33.4.-building-the-kernel-with-build-sh.md",
+            "netbsd-guide/chap-build/33.5.-building-the-userland.md",
+            "netbsd-guide/chap-build/33.6.-building-the-x-window-system.md",
+            "netbsd-guide/chap-build/33.7.-changing-build-behaviour.md",
+            "netbsd-guide/chap-kernel/_index.md",
+            "netbsd-guide/chap-kernel/34.1.-requirements-and-procedure.md",
+            "netbsd-guide/chap-kernel/34.2.-installing-the-kernel-sources.md",
+            "netbsd-guide/chap-kernel/34.3.-creating-the-kernel-configuration-file.md",
+            "netbsd-guide/chap-kernel/34.4.-building-the-kernel-manually.md",
+            "netbsd-guide/chap-kernel/34.5.-building-the-kernel-using-build-sh.md",
+            "netbsd-guide/chap-kernel/34.6.-installing-the-new-kernel.md",
+            "netbsd-guide/chap-kernel/34.7.-if-something-went-wrong.md",
+            "netbsd-guide/chap-updating/_index.md",
+            "netbsd-guide/chap-updating/35.1.-manual-build-and-update-procedure.md",
+            "netbsd-guide/chap-updating/35.2.-using-sysinst.md",
+            "netbsd-guide/chap-updating/35.3.-using-sysbuild-and-sysupgrade.md",
+            "netbsd-guide/chap-updating/35.4.-more-details-about-the-updating-of-configuration-and-startup-files.md",
+            "netbsd-guide/chap-inst-media/_index.md",
+            "netbsd-guide/chap-inst-media/36.1.-creating-standard-installation-images-with-build-sh.md",
+            "netbsd-guide/chap-inst-media/36.2.-creating-custom-live-disk-images.md"
+          ],
+          "children": [
+            {
+              "title": "本指南的目的",
+              "path": "@/netbsd-guide/preface/_index.md",
+              "key": "netbsd-guide/preface/_index.md",
+              "keys": [
+                "netbsd-guide/preface/_index.md"
+              ]
+            },
+            {
+              "title": "第一部分：关于 NetBSD",
+              "path": "@/netbsd-guide/part-about.md",
+              "key": "netbsd-guide/part-about.md",
+              "keys": [
+                "netbsd-guide/part-about.md"
+              ]
+            },
+            {
+              "title": "第 1 章 NetBSD 是什么？",
+              "path": "@/netbsd-guide/chap-intro/_index.md",
+              "key": "netbsd-guide/chap-intro/_index.md",
+              "keys": [
+                "netbsd-guide/chap-intro/_index.md",
+                "netbsd-guide/chap-intro/1.1.-the-story-of-netbsd.md",
+                "netbsd-guide/chap-intro/1.2.-netbsd-features.md",
+                "netbsd-guide/chap-intro/1.3.-supported-platforms.md",
+                "netbsd-guide/chap-intro/1.4.-netbsd-s-target-users.md",
+                "netbsd-guide/chap-intro/1.5.-applications-for-netbsd.md",
+                "netbsd-guide/chap-intro/1.6.-how-to-get-netbsd.md"
+              ],
+              "children": [
+                {
+                  "title": "1.1. NetBSD 的历史",
+                  "path": "@/netbsd-guide/chap-intro/1.1.-the-story-of-netbsd.md",
+                  "key": "netbsd-guide/chap-intro/1.1.-the-story-of-netbsd.md",
+                  "keys": [
+                    "netbsd-guide/chap-intro/1.1.-the-story-of-netbsd.md"
+                  ]
+                },
+                {
+                  "title": "1.2. NetBSD 的特性",
+                  "path": "@/netbsd-guide/chap-intro/1.2.-netbsd-features.md",
+                  "key": "netbsd-guide/chap-intro/1.2.-netbsd-features.md",
+                  "keys": [
+                    "netbsd-guide/chap-intro/1.2.-netbsd-features.md"
+                  ]
+                },
+                {
+                  "title": "1.3. 支持的平台",
+                  "path": "@/netbsd-guide/chap-intro/1.3.-supported-platforms.md",
+                  "key": "netbsd-guide/chap-intro/1.3.-supported-platforms.md",
+                  "keys": [
+                    "netbsd-guide/chap-intro/1.3.-supported-platforms.md"
+                  ]
+                },
+                {
+                  "title": "1.4. NetBSD 的目标用户",
+                  "path": "@/netbsd-guide/chap-intro/1.4.-netbsd-s-target-users.md",
+                  "key": "netbsd-guide/chap-intro/1.4.-netbsd-s-target-users.md",
+                  "keys": [
+                    "netbsd-guide/chap-intro/1.4.-netbsd-s-target-users.md"
+                  ]
+                },
+                {
+                  "title": "1.5. NetBSD 的应用程序",
+                  "path": "@/netbsd-guide/chap-intro/1.5.-applications-for-netbsd.md",
+                  "key": "netbsd-guide/chap-intro/1.5.-applications-for-netbsd.md",
+                  "keys": [
+                    "netbsd-guide/chap-intro/1.5.-applications-for-netbsd.md"
+                  ]
+                },
+                {
+                  "title": "1.6. 如何获取 NetBSD",
+                  "path": "@/netbsd-guide/chap-intro/1.6.-how-to-get-netbsd.md",
+                  "key": "netbsd-guide/chap-intro/1.6.-how-to-get-netbsd.md",
+                  "keys": [
+                    "netbsd-guide/chap-intro/1.6.-how-to-get-netbsd.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第二部分：系统安装及相关问题",
+              "path": "@/netbsd-guide/part-install.md",
+              "key": "netbsd-guide/part-install.md",
+              "keys": [
+                "netbsd-guide/part-install.md"
+              ]
+            },
+            {
+              "title": "第 2 章 安装 NetBSD：前期考虑与准备",
+              "path": "@/netbsd-guide/chap-inst/_index.md",
+              "key": "netbsd-guide/chap-inst/_index.md",
+              "keys": [
+                "netbsd-guide/chap-inst/_index.md",
+                "netbsd-guide/chap-inst/2.1.-preliminary-considerations.md",
+                "netbsd-guide/chap-inst/2.2.-install-preparations.md",
+                "netbsd-guide/chap-inst/2.3.-checklist.md"
+              ],
+              "children": [
+                {
+                  "title": "2.1. 前期考虑",
+                  "path": "@/netbsd-guide/chap-inst/2.1.-preliminary-considerations.md",
+                  "key": "netbsd-guide/chap-inst/2.1.-preliminary-considerations.md",
+                  "keys": [
+                    "netbsd-guide/chap-inst/2.1.-preliminary-considerations.md"
+                  ]
+                },
+                {
+                  "title": "2.2. 安装准备",
+                  "path": "@/netbsd-guide/chap-inst/2.2.-install-preparations.md",
+                  "key": "netbsd-guide/chap-inst/2.2.-install-preparations.md",
+                  "keys": [
+                    "netbsd-guide/chap-inst/2.2.-install-preparations.md"
+                  ]
+                },
+                {
+                  "title": "2.3. 检查清单",
+                  "path": "@/netbsd-guide/chap-inst/2.3.-checklist.md",
+                  "key": "netbsd-guide/chap-inst/2.3.-checklist.md",
+                  "keys": [
+                    "netbsd-guide/chap-inst/2.3.-checklist.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 3 章 安装示例",
+              "path": "@/netbsd-guide/chap-exinst/_index.md",
+              "key": "netbsd-guide/chap-exinst/_index.md",
+              "keys": [
+                "netbsd-guide/chap-exinst/_index.md",
+                "netbsd-guide/chap-exinst/3.1.-introduction.md",
+                "netbsd-guide/chap-exinst/3.2.-the-installation-process.md",
+                "netbsd-guide/chap-exinst/3.3.-keyboard-layout.md",
+                "netbsd-guide/chap-exinst/3.4.-starting-the-installation.md",
+                "netbsd-guide/chap-exinst/3.5.-mbr-partitions.md",
+                "netbsd-guide/chap-exinst/3.6.-disklabel-partitions.md",
+                "netbsd-guide/chap-exinst/3.7.-setting-the-disk-name.md",
+                "netbsd-guide/chap-exinst/3.8.-last-chance.md",
+                "netbsd-guide/chap-exinst/3.9.-the-disk-preparation-process.md",
+                "netbsd-guide/chap-exinst/3.10.-installation-type.md",
+                "netbsd-guide/chap-exinst/3.11.-choosing-the-installation-medium.md",
+                "netbsd-guide/chap-exinst/3.12.-extracting-sets.md",
+                "netbsd-guide/chap-exinst/3.13.-system-configuration.md",
+                "netbsd-guide/chap-exinst/3.14.-finishing-the-installation.md"
+              ],
+              "children": [
+                {
+                  "title": "3.1. 简介",
+                  "path": "@/netbsd-guide/chap-exinst/3.1.-introduction.md",
+                  "key": "netbsd-guide/chap-exinst/3.1.-introduction.md",
+                  "keys": [
+                    "netbsd-guide/chap-exinst/3.1.-introduction.md"
+                  ]
+                },
+                {
+                  "title": "3.2. 安装过程",
+                  "path": "@/netbsd-guide/chap-exinst/3.2.-the-installation-process.md",
+                  "key": "netbsd-guide/chap-exinst/3.2.-the-installation-process.md",
+                  "keys": [
+                    "netbsd-guide/chap-exinst/3.2.-the-installation-process.md"
+                  ]
+                },
+                {
+                  "title": "3.3. 键盘布局",
+                  "path": "@/netbsd-guide/chap-exinst/3.3.-keyboard-layout.md",
+                  "key": "netbsd-guide/chap-exinst/3.3.-keyboard-layout.md",
+                  "keys": [
+                    "netbsd-guide/chap-exinst/3.3.-keyboard-layout.md"
+                  ]
+                },
+                {
+                  "title": "3.4. 开始安装",
+                  "path": "@/netbsd-guide/chap-exinst/3.4.-starting-the-installation.md",
+                  "key": "netbsd-guide/chap-exinst/3.4.-starting-the-installation.md",
+                  "keys": [
+                    "netbsd-guide/chap-exinst/3.4.-starting-the-installation.md"
+                  ]
+                },
+                {
+                  "title": "3.5. MBR 分区",
+                  "path": "@/netbsd-guide/chap-exinst/3.5.-mbr-partitions.md",
+                  "key": "netbsd-guide/chap-exinst/3.5.-mbr-partitions.md",
+                  "keys": [
+                    "netbsd-guide/chap-exinst/3.5.-mbr-partitions.md"
+                  ]
+                },
+                {
+                  "title": "3.6. disklabel 分区",
+                  "path": "@/netbsd-guide/chap-exinst/3.6.-disklabel-partitions.md",
+                  "key": "netbsd-guide/chap-exinst/3.6.-disklabel-partitions.md",
+                  "keys": [
+                    "netbsd-guide/chap-exinst/3.6.-disklabel-partitions.md"
+                  ]
+                },
+                {
+                  "title": "3.7. 设置磁盘名称",
+                  "path": "@/netbsd-guide/chap-exinst/3.7.-setting-the-disk-name.md",
+                  "key": "netbsd-guide/chap-exinst/3.7.-setting-the-disk-name.md",
+                  "keys": [
+                    "netbsd-guide/chap-exinst/3.7.-setting-the-disk-name.md"
+                  ]
+                },
+                {
+                  "title": "3.8. 最后的机会！",
+                  "path": "@/netbsd-guide/chap-exinst/3.8.-last-chance.md",
+                  "key": "netbsd-guide/chap-exinst/3.8.-last-chance.md",
+                  "keys": [
+                    "netbsd-guide/chap-exinst/3.8.-last-chance.md"
+                  ]
+                },
+                {
+                  "title": "3.9. 磁盘准备过程",
+                  "path": "@/netbsd-guide/chap-exinst/3.9.-the-disk-preparation-process.md",
+                  "key": "netbsd-guide/chap-exinst/3.9.-the-disk-preparation-process.md",
+                  "keys": [
+                    "netbsd-guide/chap-exinst/3.9.-the-disk-preparation-process.md"
+                  ]
+                },
+                {
+                  "title": "3.10. 安装类型",
+                  "path": "@/netbsd-guide/chap-exinst/3.10.-installation-type.md",
+                  "key": "netbsd-guide/chap-exinst/3.10.-installation-type.md",
+                  "keys": [
+                    "netbsd-guide/chap-exinst/3.10.-installation-type.md"
+                  ]
+                },
+                {
+                  "title": "3.11. 选择安装介质",
+                  "path": "@/netbsd-guide/chap-exinst/3.11.-choosing-the-installation-medium.md",
+                  "key": "netbsd-guide/chap-exinst/3.11.-choosing-the-installation-medium.md",
+                  "keys": [
+                    "netbsd-guide/chap-exinst/3.11.-choosing-the-installation-medium.md"
+                  ]
+                },
+                {
+                  "title": "3.12. 解压发行套件",
+                  "path": "@/netbsd-guide/chap-exinst/3.12.-extracting-sets.md",
+                  "key": "netbsd-guide/chap-exinst/3.12.-extracting-sets.md",
+                  "keys": [
+                    "netbsd-guide/chap-exinst/3.12.-extracting-sets.md"
+                  ]
+                },
+                {
+                  "title": "3.13. 系统配置",
+                  "path": "@/netbsd-guide/chap-exinst/3.13.-system-configuration.md",
+                  "key": "netbsd-guide/chap-exinst/3.13.-system-configuration.md",
+                  "keys": [
+                    "netbsd-guide/chap-exinst/3.13.-system-configuration.md"
+                  ]
+                },
+                {
+                  "title": "3.14. 完成安装",
+                  "path": "@/netbsd-guide/chap-exinst/3.14.-finishing-the-installation.md",
+                  "key": "netbsd-guide/chap-exinst/3.14.-finishing-the-installation.md",
+                  "keys": [
+                    "netbsd-guide/chap-exinst/3.14.-finishing-the-installation.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 4 章 升级 NetBSD",
+              "path": "@/netbsd-guide/chap-upgrading/_index.md",
+              "key": "netbsd-guide/chap-upgrading/_index.md",
+              "keys": [
+                "netbsd-guide/chap-upgrading/_index.md",
+                "netbsd-guide/chap-upgrading/4.1.-using-sysinst.md",
+                "netbsd-guide/chap-upgrading/4.2.-using-sysupgrade.md"
+              ],
+              "children": [
+                {
+                  "title": "4.1. 使用 sysinst",
+                  "path": "@/netbsd-guide/chap-upgrading/4.1.-using-sysinst.md",
+                  "key": "netbsd-guide/chap-upgrading/4.1.-using-sysinst.md",
+                  "keys": [
+                    "netbsd-guide/chap-upgrading/4.1.-using-sysinst.md"
+                  ]
+                },
+                {
+                  "title": "4.2. 使用 sysupgrade",
+                  "path": "@/netbsd-guide/chap-upgrading/4.2.-using-sysupgrade.md",
+                  "key": "netbsd-guide/chap-upgrading/4.2.-using-sysupgrade.md",
+                  "keys": [
+                    "netbsd-guide/chap-upgrading/4.2.-using-sysupgrade.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第三部分：系统配置、管理与调优",
+              "path": "@/netbsd-guide/part-config.md",
+              "key": "netbsd-guide/part-config.md",
+              "keys": [
+                "netbsd-guide/part-config.md"
+              ]
+            },
+            {
+              "title": "第 5 章 NetBSD 的第一步",
+              "path": "@/netbsd-guide/chap-boot/_index.md",
+              "key": "netbsd-guide/chap-boot/_index.md",
+              "keys": [
+                "netbsd-guide/chap-boot/_index.md",
+                "netbsd-guide/chap-boot/5.1.-troubleshooting.md",
+                "netbsd-guide/chap-boot/5.2.-the-man-command.md",
+                "netbsd-guide/chap-boot/5.3.-editing-configuration-files.md",
+                "netbsd-guide/chap-boot/5.4.-login.md",
+                "netbsd-guide/chap-boot/5.5.-changing-the-root-password.md",
+                "netbsd-guide/chap-boot/5.6.-adding-users.md",
+                "netbsd-guide/chap-boot/5.7.-shadow-passwords.md",
+                "netbsd-guide/chap-boot/5.8.-changing-the-keyboard-layout.md",
+                "netbsd-guide/chap-boot/5.9.-system-time.md",
+                "netbsd-guide/chap-boot/5.10.-secure-shell-ssh1.md",
+                "netbsd-guide/chap-boot/5.11.-basic-configuration-in-etc-rc-conf.md",
+                "netbsd-guide/chap-boot/5.12.-basic-network-settings.md",
+                "netbsd-guide/chap-boot/5.13.-mounting-a-cd-rom.md",
+                "netbsd-guide/chap-boot/5.14.-mounting-a-floppy.md",
+                "netbsd-guide/chap-boot/5.15.-installing-additional-software.md",
+                "netbsd-guide/chap-boot/5.16.-security-alerts.md",
+                "netbsd-guide/chap-boot/5.17.-stopping-and-rebooting-the-system.md"
+              ],
+              "children": [
+                {
+                  "title": "5.1. 故障排查",
+                  "path": "@/netbsd-guide/chap-boot/5.1.-troubleshooting.md",
+                  "key": "netbsd-guide/chap-boot/5.1.-troubleshooting.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.1.-troubleshooting.md"
+                  ]
+                },
+                {
+                  "title": "5.2. man 命令",
+                  "path": "@/netbsd-guide/chap-boot/5.2.-the-man-command.md",
+                  "key": "netbsd-guide/chap-boot/5.2.-the-man-command.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.2.-the-man-command.md"
+                  ]
+                },
+                {
+                  "title": "5.3. 编辑配置文件",
+                  "path": "@/netbsd-guide/chap-boot/5.3.-editing-configuration-files.md",
+                  "key": "netbsd-guide/chap-boot/5.3.-editing-configuration-files.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.3.-editing-configuration-files.md"
+                  ]
+                },
+                {
+                  "title": "5.4. 登录",
+                  "path": "@/netbsd-guide/chap-boot/5.4.-login.md",
+                  "key": "netbsd-guide/chap-boot/5.4.-login.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.4.-login.md"
+                  ]
+                },
+                {
+                  "title": "5.5. 修改 root 密码",
+                  "path": "@/netbsd-guide/chap-boot/5.5.-changing-the-root-password.md",
+                  "key": "netbsd-guide/chap-boot/5.5.-changing-the-root-password.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.5.-changing-the-root-password.md"
+                  ]
+                },
+                {
+                  "title": "5.6. 添加用户",
+                  "path": "@/netbsd-guide/chap-boot/5.6.-adding-users.md",
+                  "key": "netbsd-guide/chap-boot/5.6.-adding-users.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.6.-adding-users.md"
+                  ]
+                },
+                {
+                  "title": "5.7. 影子密码",
+                  "path": "@/netbsd-guide/chap-boot/5.7.-shadow-passwords.md",
+                  "key": "netbsd-guide/chap-boot/5.7.-shadow-passwords.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.7.-shadow-passwords.md"
+                  ]
+                },
+                {
+                  "title": "5.8. 修改键盘布局",
+                  "path": "@/netbsd-guide/chap-boot/5.8.-changing-the-keyboard-layout.md",
+                  "key": "netbsd-guide/chap-boot/5.8.-changing-the-keyboard-layout.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.8.-changing-the-keyboard-layout.md"
+                  ]
+                },
+                {
+                  "title": "5.9. 系统时间",
+                  "path": "@/netbsd-guide/chap-boot/5.9.-system-time.md",
+                  "key": "netbsd-guide/chap-boot/5.9.-system-time.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.9.-system-time.md"
+                  ]
+                },
+                {
+                  "title": "5.10. 安全 Shell（ssh(1)）",
+                  "path": "@/netbsd-guide/chap-boot/5.10.-secure-shell-ssh1.md",
+                  "key": "netbsd-guide/chap-boot/5.10.-secure-shell-ssh1.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.10.-secure-shell-ssh1.md"
+                  ]
+                },
+                {
+                  "title": "5.11. /etc/rc.conf 中的基本配置",
+                  "path": "@/netbsd-guide/chap-boot/5.11.-basic-configuration-in-etc-rc-conf.md",
+                  "key": "netbsd-guide/chap-boot/5.11.-basic-configuration-in-etc-rc-conf.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.11.-basic-configuration-in-etc-rc-conf.md"
+                  ]
+                },
+                {
+                  "title": "5.12. 基本网络设置",
+                  "path": "@/netbsd-guide/chap-boot/5.12.-basic-network-settings.md",
+                  "key": "netbsd-guide/chap-boot/5.12.-basic-network-settings.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.12.-basic-network-settings.md"
+                  ]
+                },
+                {
+                  "title": "5.13. 挂载 CD-ROM",
+                  "path": "@/netbsd-guide/chap-boot/5.13.-mounting-a-cd-rom.md",
+                  "key": "netbsd-guide/chap-boot/5.13.-mounting-a-cd-rom.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.13.-mounting-a-cd-rom.md"
+                  ]
+                },
+                {
+                  "title": "5.14. 挂载软盘",
+                  "path": "@/netbsd-guide/chap-boot/5.14.-mounting-a-floppy.md",
+                  "key": "netbsd-guide/chap-boot/5.14.-mounting-a-floppy.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.14.-mounting-a-floppy.md"
+                  ]
+                },
+                {
+                  "title": "5.15. 安装附加软件",
+                  "path": "@/netbsd-guide/chap-boot/5.15.-installing-additional-software.md",
+                  "key": "netbsd-guide/chap-boot/5.15.-installing-additional-software.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.15.-installing-additional-software.md"
+                  ]
+                },
+                {
+                  "title": "5.16. 安全公告",
+                  "path": "@/netbsd-guide/chap-boot/5.16.-security-alerts.md",
+                  "key": "netbsd-guide/chap-boot/5.16.-security-alerts.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.16.-security-alerts.md"
+                  ]
+                },
+                {
+                  "title": "5.17. 停止与重启系统",
+                  "path": "@/netbsd-guide/chap-boot/5.17.-stopping-and-rebooting-the-system.md",
+                  "key": "netbsd-guide/chap-boot/5.17.-stopping-and-rebooting-the-system.md",
+                  "keys": [
+                    "netbsd-guide/chap-boot/5.17.-stopping-and-rebooting-the-system.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 6 章 编辑",
+              "path": "@/netbsd-guide/chap-edit/_index.md",
+              "key": "netbsd-guide/chap-edit/_index.md",
+              "keys": [
+                "netbsd-guide/chap-edit/_index.md",
+                "netbsd-guide/chap-edit/6.1.-introducing-vi.md",
+                "netbsd-guide/chap-edit/6.2.-configuring-vi.md",
+                "netbsd-guide/chap-edit/6.3.-using-tags-with-vi.md"
+              ],
+              "children": [
+                {
+                  "title": "6.1. vi 入门",
+                  "path": "@/netbsd-guide/chap-edit/6.1.-introducing-vi.md",
+                  "key": "netbsd-guide/chap-edit/6.1.-introducing-vi.md",
+                  "keys": [
+                    "netbsd-guide/chap-edit/6.1.-introducing-vi.md"
+                  ]
+                },
+                {
+                  "title": "6.2. 配置 vi",
+                  "path": "@/netbsd-guide/chap-edit/6.2.-configuring-vi.md",
+                  "key": "netbsd-guide/chap-edit/6.2.-configuring-vi.md",
+                  "keys": [
+                    "netbsd-guide/chap-edit/6.2.-configuring-vi.md"
+                  ]
+                },
+                {
+                  "title": "6.3. 在 vi 中使用标签",
+                  "path": "@/netbsd-guide/chap-edit/6.3.-using-tags-with-vi.md",
+                  "key": "netbsd-guide/chap-edit/6.3.-using-tags-with-vi.md",
+                  "keys": [
+                    "netbsd-guide/chap-edit/6.3.-using-tags-with-vi.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 7 章 rc.d 系统",
+              "path": "@/netbsd-guide/chap-rc/_index.md",
+              "key": "netbsd-guide/chap-rc/_index.md",
+              "keys": [
+                "netbsd-guide/chap-rc/_index.md",
+                "netbsd-guide/chap-rc/7.1.-basics.md",
+                "netbsd-guide/chap-rc/7.2.-the-rc-d-scripts.md",
+                "netbsd-guide/chap-rc/7.3.-the-role-of-rcorder-and-rc-d-scripts.md",
+                "netbsd-guide/chap-rc/7.4.-additional-reading.md"
+              ],
+              "children": [
+                {
+                  "title": "7.1. 基础",
+                  "path": "@/netbsd-guide/chap-rc/7.1.-basics.md",
+                  "key": "netbsd-guide/chap-rc/7.1.-basics.md",
+                  "keys": [
+                    "netbsd-guide/chap-rc/7.1.-basics.md"
+                  ]
+                },
+                {
+                  "title": "7.2. rc.d 脚本",
+                  "path": "@/netbsd-guide/chap-rc/7.2.-the-rc-d-scripts.md",
+                  "key": "netbsd-guide/chap-rc/7.2.-the-rc-d-scripts.md",
+                  "keys": [
+                    "netbsd-guide/chap-rc/7.2.-the-rc-d-scripts.md"
+                  ]
+                },
+                {
+                  "title": "7.3. rcorder 与 rc.d 脚本的作用",
+                  "path": "@/netbsd-guide/chap-rc/7.3.-the-role-of-rcorder-and-rc-d-scripts.md",
+                  "key": "netbsd-guide/chap-rc/7.3.-the-role-of-rcorder-and-rc-d-scripts.md",
+                  "keys": [
+                    "netbsd-guide/chap-rc/7.3.-the-role-of-rcorder-and-rc-d-scripts.md"
+                  ]
+                },
+                {
+                  "title": "7.4. 延伸阅读",
+                  "path": "@/netbsd-guide/chap-rc/7.4.-additional-reading.md",
+                  "key": "netbsd-guide/chap-rc/7.4.-additional-reading.md",
+                  "keys": [
+                    "netbsd-guide/chap-rc/7.4.-additional-reading.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 8 章 控制台驱动程序",
+              "path": "@/netbsd-guide/chap-cons/_index.md",
+              "key": "netbsd-guide/chap-cons/_index.md",
+              "keys": [
+                "netbsd-guide/chap-cons/_index.md",
+                "netbsd-guide/chap-cons/8.1.-wscons.md"
+              ],
+              "children": [
+                {
+                  "title": "8.1. wscons",
+                  "path": "@/netbsd-guide/chap-cons/8.1.-wscons.md",
+                  "key": "netbsd-guide/chap-cons/8.1.-wscons.md",
+                  "keys": [
+                    "netbsd-guide/chap-cons/8.1.-wscons.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 9 章 X 窗口系统",
+              "path": "@/netbsd-guide/chap-x/_index.md",
+              "key": "netbsd-guide/chap-x/_index.md",
+              "keys": [
+                "netbsd-guide/chap-x/_index.md",
+                "netbsd-guide/chap-x/9.1.-what-is-x11-xorg.md",
+                "netbsd-guide/chap-x/9.2.-configuration.md",
+                "netbsd-guide/chap-x/9.3.-the-keyboard.md",
+                "netbsd-guide/chap-x/9.4.-the-monitor.md",
+                "netbsd-guide/chap-x/9.5.-starting-x.md",
+                "netbsd-guide/chap-x/9.6.-customizing-x.md",
+                "netbsd-guide/chap-x/9.7.-other-window-managers-or-desktop-environments.md",
+                "netbsd-guide/chap-x/9.8.-graphical-login-with-xdm.md",
+                "netbsd-guide/chap-x/9.9.-using-multiple-or-remote-x-servers.md",
+                "netbsd-guide/chap-x/9.10.-further-resources.md"
+              ],
+              "children": [
+                {
+                  "title": "9.1. 什么是 X11 / Xorg？",
+                  "path": "@/netbsd-guide/chap-x/9.1.-what-is-x11-xorg.md",
+                  "key": "netbsd-guide/chap-x/9.1.-what-is-x11-xorg.md",
+                  "keys": [
+                    "netbsd-guide/chap-x/9.1.-what-is-x11-xorg.md"
+                  ]
+                },
+                {
+                  "title": "9.2. 配置",
+                  "path": "@/netbsd-guide/chap-x/9.2.-configuration.md",
+                  "key": "netbsd-guide/chap-x/9.2.-configuration.md",
+                  "keys": [
+                    "netbsd-guide/chap-x/9.2.-configuration.md"
+                  ]
+                },
+                {
+                  "title": "9.3. 键盘",
+                  "path": "@/netbsd-guide/chap-x/9.3.-the-keyboard.md",
+                  "key": "netbsd-guide/chap-x/9.3.-the-keyboard.md",
+                  "keys": [
+                    "netbsd-guide/chap-x/9.3.-the-keyboard.md"
+                  ]
+                },
+                {
+                  "title": "9.4. 显示器",
+                  "path": "@/netbsd-guide/chap-x/9.4.-the-monitor.md",
+                  "key": "netbsd-guide/chap-x/9.4.-the-monitor.md",
+                  "keys": [
+                    "netbsd-guide/chap-x/9.4.-the-monitor.md"
+                  ]
+                },
+                {
+                  "title": "9.5. 启动 X",
+                  "path": "@/netbsd-guide/chap-x/9.5.-starting-x.md",
+                  "key": "netbsd-guide/chap-x/9.5.-starting-x.md",
+                  "keys": [
+                    "netbsd-guide/chap-x/9.5.-starting-x.md"
+                  ]
+                },
+                {
+                  "title": "9.6. 自定义 X",
+                  "path": "@/netbsd-guide/chap-x/9.6.-customizing-x.md",
+                  "key": "netbsd-guide/chap-x/9.6.-customizing-x.md",
+                  "keys": [
+                    "netbsd-guide/chap-x/9.6.-customizing-x.md"
+                  ]
+                },
+                {
+                  "title": "9.7. 其他窗口管理器或桌面环境",
+                  "path": "@/netbsd-guide/chap-x/9.7.-other-window-managers-or-desktop-environments.md",
+                  "key": "netbsd-guide/chap-x/9.7.-other-window-managers-or-desktop-environments.md",
+                  "keys": [
+                    "netbsd-guide/chap-x/9.7.-other-window-managers-or-desktop-environments.md"
+                  ]
+                },
+                {
+                  "title": "9.8. 使用 xdm 图形登录",
+                  "path": "@/netbsd-guide/chap-x/9.8.-graphical-login-with-xdm.md",
+                  "key": "netbsd-guide/chap-x/9.8.-graphical-login-with-xdm.md",
+                  "keys": [
+                    "netbsd-guide/chap-x/9.8.-graphical-login-with-xdm.md"
+                  ]
+                },
+                {
+                  "title": "9.9. 使用多个或远程 X 服务器",
+                  "path": "@/netbsd-guide/chap-x/9.9.-using-multiple-or-remote-x-servers.md",
+                  "key": "netbsd-guide/chap-x/9.9.-using-multiple-or-remote-x-servers.md",
+                  "keys": [
+                    "netbsd-guide/chap-x/9.9.-using-multiple-or-remote-x-servers.md"
+                  ]
+                },
+                {
+                  "title": "9.10. 延伸资源",
+                  "path": "@/netbsd-guide/chap-x/9.10.-further-resources.md",
+                  "key": "netbsd-guide/chap-x/9.10.-further-resources.md",
+                  "keys": [
+                    "netbsd-guide/chap-x/9.10.-further-resources.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 10 章 音频",
+              "path": "@/netbsd-guide/chap-audio/_index.md",
+              "key": "netbsd-guide/chap-audio/_index.md",
+              "keys": [
+                "netbsd-guide/chap-audio/_index.md",
+                "netbsd-guide/chap-audio/10.1.-configuring-the-default-audio-device.md",
+                "netbsd-guide/chap-audio/10.2.-configuring-the-mixer-and-volume.md",
+                "netbsd-guide/chap-audio/10.3.-pseudo-audio-devices.md",
+                "netbsd-guide/chap-audio/10.4.-recording-and-playback-commands.md",
+                "netbsd-guide/chap-audio/10.5.-midi-support.md",
+                "netbsd-guide/chap-audio/10.6.-intel-hd-audio-devices.md"
+              ],
+              "children": [
+                {
+                  "title": "10.1. 配置默认音频设备",
+                  "path": "@/netbsd-guide/chap-audio/10.1.-configuring-the-default-audio-device.md",
+                  "key": "netbsd-guide/chap-audio/10.1.-configuring-the-default-audio-device.md",
+                  "keys": [
+                    "netbsd-guide/chap-audio/10.1.-configuring-the-default-audio-device.md"
+                  ]
+                },
+                {
+                  "title": "10.2. 配置混音器与音量",
+                  "path": "@/netbsd-guide/chap-audio/10.2.-configuring-the-mixer-and-volume.md",
+                  "key": "netbsd-guide/chap-audio/10.2.-configuring-the-mixer-and-volume.md",
+                  "keys": [
+                    "netbsd-guide/chap-audio/10.2.-configuring-the-mixer-and-volume.md"
+                  ]
+                },
+                {
+                  "title": "10.3. 伪音频设备",
+                  "path": "@/netbsd-guide/chap-audio/10.3.-pseudo-audio-devices.md",
+                  "key": "netbsd-guide/chap-audio/10.3.-pseudo-audio-devices.md",
+                  "keys": [
+                    "netbsd-guide/chap-audio/10.3.-pseudo-audio-devices.md"
+                  ]
+                },
+                {
+                  "title": "10.4. 录音与播放命令",
+                  "path": "@/netbsd-guide/chap-audio/10.4.-recording-and-playback-commands.md",
+                  "key": "netbsd-guide/chap-audio/10.4.-recording-and-playback-commands.md",
+                  "keys": [
+                    "netbsd-guide/chap-audio/10.4.-recording-and-playback-commands.md"
+                  ]
+                },
+                {
+                  "title": "10.5. MIDI 支持",
+                  "path": "@/netbsd-guide/chap-audio/10.5.-midi-support.md",
+                  "key": "netbsd-guide/chap-audio/10.5.-midi-support.md",
+                  "keys": [
+                    "netbsd-guide/chap-audio/10.5.-midi-support.md"
+                  ]
+                },
+                {
+                  "title": "10.6. Intel HD Audio 设备",
+                  "path": "@/netbsd-guide/chap-audio/10.6.-intel-hd-audio-devices.md",
+                  "key": "netbsd-guide/chap-audio/10.6.-intel-hd-audio-devices.md",
+                  "keys": [
+                    "netbsd-guide/chap-audio/10.6.-intel-hd-audio-devices.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 11 章 电源管理",
+              "path": "@/netbsd-guide/chap-power/_index.md",
+              "key": "netbsd-guide/chap-power/_index.md",
+              "keys": [
+                "netbsd-guide/chap-power/_index.md",
+                "netbsd-guide/chap-power/11.1.-basic-power-management-commands.md",
+                "netbsd-guide/chap-power/11.2.-sensors-and-monitoring.md",
+                "netbsd-guide/chap-power/11.3.-an-introduction-to-powerd.md"
+              ],
+              "children": [
+                {
+                  "title": "11.1. 基本电源管理命令",
+                  "path": "@/netbsd-guide/chap-power/11.1.-basic-power-management-commands.md",
+                  "key": "netbsd-guide/chap-power/11.1.-basic-power-management-commands.md",
+                  "keys": [
+                    "netbsd-guide/chap-power/11.1.-basic-power-management-commands.md"
+                  ]
+                },
+                {
+                  "title": "11.2. 传感器与监控",
+                  "path": "@/netbsd-guide/chap-power/11.2.-sensors-and-monitoring.md",
+                  "key": "netbsd-guide/chap-power/11.2.-sensors-and-monitoring.md",
+                  "keys": [
+                    "netbsd-guide/chap-power/11.2.-sensors-and-monitoring.md"
+                  ]
+                },
+                {
+                  "title": "11.3. powerd 入门",
+                  "path": "@/netbsd-guide/chap-power/11.3.-an-introduction-to-powerd.md",
+                  "key": "netbsd-guide/chap-power/11.3.-an-introduction-to-powerd.md",
+                  "keys": [
+                    "netbsd-guide/chap-power/11.3.-an-introduction-to-powerd.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 12 章 打印",
+              "path": "@/netbsd-guide/chap-print/_index.md",
+              "key": "netbsd-guide/chap-print/_index.md",
+              "keys": [
+                "netbsd-guide/chap-print/_index.md",
+                "netbsd-guide/chap-print/12.1.-enabling-the-printer-daemon.md",
+                "netbsd-guide/chap-print/12.2.-configuring-etc-printcap.md",
+                "netbsd-guide/chap-print/12.3.-configuring-ghostscript.md",
+                "netbsd-guide/chap-print/12.4.-printer-management-commands.md",
+                "netbsd-guide/chap-print/12.5.-remote-printing.md"
+              ],
+              "children": [
+                {
+                  "title": "12.1. 启用打印守护进程",
+                  "path": "@/netbsd-guide/chap-print/12.1.-enabling-the-printer-daemon.md",
+                  "key": "netbsd-guide/chap-print/12.1.-enabling-the-printer-daemon.md",
+                  "keys": [
+                    "netbsd-guide/chap-print/12.1.-enabling-the-printer-daemon.md"
+                  ]
+                },
+                {
+                  "title": "12.2. 配置 /etc/printcap",
+                  "path": "@/netbsd-guide/chap-print/12.2.-configuring-etc-printcap.md",
+                  "key": "netbsd-guide/chap-print/12.2.-configuring-etc-printcap.md",
+                  "keys": [
+                    "netbsd-guide/chap-print/12.2.-configuring-etc-printcap.md"
+                  ]
+                },
+                {
+                  "title": "12.3. 配置 Ghostscript",
+                  "path": "@/netbsd-guide/chap-print/12.3.-configuring-ghostscript.md",
+                  "key": "netbsd-guide/chap-print/12.3.-configuring-ghostscript.md",
+                  "keys": [
+                    "netbsd-guide/chap-print/12.3.-configuring-ghostscript.md"
+                  ]
+                },
+                {
+                  "title": "12.4. 打印机管理命令",
+                  "path": "@/netbsd-guide/chap-print/12.4.-printer-management-commands.md",
+                  "key": "netbsd-guide/chap-print/12.4.-printer-management-commands.md",
+                  "keys": [
+                    "netbsd-guide/chap-print/12.4.-printer-management-commands.md"
+                  ]
+                },
+                {
+                  "title": "12.5. 远程打印",
+                  "path": "@/netbsd-guide/chap-print/12.5.-remote-printing.md",
+                  "key": "netbsd-guide/chap-print/12.5.-remote-printing.md",
+                  "keys": [
+                    "netbsd-guide/chap-print/12.5.-remote-printing.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 13 章 使用可移动介质",
+              "path": "@/netbsd-guide/chap-rmmedia/_index.md",
+              "key": "netbsd-guide/chap-rmmedia/_index.md",
+              "keys": [
+                "netbsd-guide/chap-rmmedia/_index.md",
+                "netbsd-guide/chap-rmmedia/13.1.-initializing-and-using-usb-flash-drives.md",
+                "netbsd-guide/chap-rmmedia/13.2.-initializing-and-using-floppy-disks.md",
+                "netbsd-guide/chap-rmmedia/13.3.-how-to-use-a-zip-disk.md",
+                "netbsd-guide/chap-rmmedia/13.4.-reading-data-cds-with-netbsd.md",
+                "netbsd-guide/chap-rmmedia/13.5.-reading-multi-session-cds-with-netbsd.md",
+                "netbsd-guide/chap-rmmedia/13.6.-allowing-normal-users-to-access-cds.md",
+                "netbsd-guide/chap-rmmedia/13.7.-mounting-an-iso-image.md",
+                "netbsd-guide/chap-rmmedia/13.8.-using-video-cds-with-netbsd.md",
+                "netbsd-guide/chap-rmmedia/13.9.-using-audio-cds-with-netbsd.md",
+                "netbsd-guide/chap-rmmedia/13.10.-creating-an-mp3-mpeg-layer-3-file-from-an-audio-cd.md",
+                "netbsd-guide/chap-rmmedia/13.11.-using-a-cd-r-writer-with-data-cds.md",
+                "netbsd-guide/chap-rmmedia/13.12.-using-a-cd-r-writer-to-create-audio-cds.md",
+                "netbsd-guide/chap-rmmedia/13.13.-creating-an-audio-cd-from-mp3s.md",
+                "netbsd-guide/chap-rmmedia/13.14.-copying-an-audio-cd.md",
+                "netbsd-guide/chap-rmmedia/13.15.-copying-a-data-cd-with-two-drives.md",
+                "netbsd-guide/chap-rmmedia/13.16.-using-cd-rw-rewritables.md",
+                "netbsd-guide/chap-rmmedia/13.17.-dvd-support.md",
+                "netbsd-guide/chap-rmmedia/13.18.-creating-iso-images-from-a-cd.md",
+                "netbsd-guide/chap-rmmedia/13.19.-getting-volume-information-from-cds-and-iso-images.md"
+              ],
+              "children": [
+                {
+                  "title": "13.1. 初始化并使用 USB 闪存盘",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.1.-initializing-and-using-usb-flash-drives.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.1.-initializing-and-using-usb-flash-drives.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.1.-initializing-and-using-usb-flash-drives.md"
+                  ]
+                },
+                {
+                  "title": "13.2. 初始化并使用软盘",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.2.-initializing-and-using-floppy-disks.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.2.-initializing-and-using-floppy-disks.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.2.-initializing-and-using-floppy-disks.md"
+                  ]
+                },
+                {
+                  "title": "13.3. 如何使用 ZIP 磁盘",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.3.-how-to-use-a-zip-disk.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.3.-how-to-use-a-zip-disk.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.3.-how-to-use-a-zip-disk.md"
+                  ]
+                },
+                {
+                  "title": "13.4. 在 NetBSD 中读取数据 CD",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.4.-reading-data-cds-with-netbsd.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.4.-reading-data-cds-with-netbsd.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.4.-reading-data-cds-with-netbsd.md"
+                  ]
+                },
+                {
+                  "title": "13.5. 在 NetBSD 中读取多区段 CD",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.5.-reading-multi-session-cds-with-netbsd.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.5.-reading-multi-session-cds-with-netbsd.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.5.-reading-multi-session-cds-with-netbsd.md"
+                  ]
+                },
+                {
+                  "title": "13.6. 允许普通用户访问 CD",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.6.-allowing-normal-users-to-access-cds.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.6.-allowing-normal-users-to-access-cds.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.6.-allowing-normal-users-to-access-cds.md"
+                  ]
+                },
+                {
+                  "title": "13.7. 挂载 ISO 镜像",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.7.-mounting-an-iso-image.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.7.-mounting-an-iso-image.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.7.-mounting-an-iso-image.md"
+                  ]
+                },
+                {
+                  "title": "13.8. 在 NetBSD 中使用视频 CD",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.8.-using-video-cds-with-netbsd.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.8.-using-video-cds-with-netbsd.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.8.-using-video-cds-with-netbsd.md"
+                  ]
+                },
+                {
+                  "title": "13.9. 在 NetBSD 中使用音频 CD",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.9.-using-audio-cds-with-netbsd.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.9.-using-audio-cds-with-netbsd.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.9.-using-audio-cds-with-netbsd.md"
+                  ]
+                },
+                {
+                  "title": "13.10. 从音频 CD 创建 MP3（MPEG 第 3 层）文件",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.10.-creating-an-mp3-mpeg-layer-3-file-from-an-audio-cd.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.10.-creating-an-mp3-mpeg-layer-3-file-from-an-audio-cd.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.10.-creating-an-mp3-mpeg-layer-3-file-from-an-audio-cd.md"
+                  ]
+                },
+                {
+                  "title": "13.11. 使用 CD-R 刻录机刻录数据 CD",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.11.-using-a-cd-r-writer-with-data-cds.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.11.-using-a-cd-r-writer-with-data-cds.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.11.-using-a-cd-r-writer-with-data-cds.md"
+                  ]
+                },
+                {
+                  "title": "13.12. 使用 CD-R 刻录机创建音频 CD",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.12.-using-a-cd-r-writer-to-create-audio-cds.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.12.-using-a-cd-r-writer-to-create-audio-cds.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.12.-using-a-cd-r-writer-to-create-audio-cds.md"
+                  ]
+                },
+                {
+                  "title": "13.13. 从 MP3 创建音频 CD",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.13.-creating-an-audio-cd-from-mp3s.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.13.-creating-an-audio-cd-from-mp3s.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.13.-creating-an-audio-cd-from-mp3s.md"
+                  ]
+                },
+                {
+                  "title": "13.14. 复制音频 CD",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.14.-copying-an-audio-cd.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.14.-copying-an-audio-cd.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.14.-copying-an-audio-cd.md"
+                  ]
+                },
+                {
+                  "title": "13.15. 使用两个驱动器复制数据 CD",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.15.-copying-a-data-cd-with-two-drives.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.15.-copying-a-data-cd-with-two-drives.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.15.-copying-a-data-cd-with-two-drives.md"
+                  ]
+                },
+                {
+                  "title": "13.16. 使用可重写 CD-RW",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.16.-using-cd-rw-rewritables.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.16.-using-cd-rw-rewritables.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.16.-using-cd-rw-rewritables.md"
+                  ]
+                },
+                {
+                  "title": "13.17. DVD 支持",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.17.-dvd-support.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.17.-dvd-support.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.17.-dvd-support.md"
+                  ]
+                },
+                {
+                  "title": "13.18. 从 CD 创建 ISO 镜像",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.18.-creating-iso-images-from-a-cd.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.18.-creating-iso-images-from-a-cd.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.18.-creating-iso-images-from-a-cd.md"
+                  ]
+                },
+                {
+                  "title": "13.19. 从 CD 与 ISO 镜像获取卷信息",
+                  "path": "@/netbsd-guide/chap-rmmedia/13.19.-getting-volume-information-from-cds-and-iso-images.md",
+                  "key": "netbsd-guide/chap-rmmedia/13.19.-getting-volume-information-from-cds-and-iso-images.md",
+                  "keys": [
+                    "netbsd-guide/chap-rmmedia/13.19.-getting-volume-information-from-cds-and-iso-images.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 14 章 加密设备驱动程序（CGD）",
+              "path": "@/netbsd-guide/chap-cgd/_index.md",
+              "key": "netbsd-guide/chap-cgd/_index.md",
+              "keys": [
+                "netbsd-guide/chap-cgd/_index.md",
+                "netbsd-guide/chap-cgd/14.1.-overview.md",
+                "netbsd-guide/chap-cgd/14.2.-components-of-the-crypto-graphic-disk-system.md",
+                "netbsd-guide/chap-cgd/14.3.-example-encrypting-your-disk.md",
+                "netbsd-guide/chap-cgd/14.4.-example-encrypted-cds-dvds.md",
+                "netbsd-guide/chap-cgd/14.5.-example-encrypted-iscsi-devices.md",
+                "netbsd-guide/chap-cgd/14.6.-suggestions-and-warnings.md",
+                "netbsd-guide/chap-cgd/14.7.-further-reading.md"
+              ],
+              "children": [
+                {
+                  "title": "14.1. 概述",
+                  "path": "@/netbsd-guide/chap-cgd/14.1.-overview.md",
+                  "key": "netbsd-guide/chap-cgd/14.1.-overview.md",
+                  "keys": [
+                    "netbsd-guide/chap-cgd/14.1.-overview.md"
+                  ]
+                },
+                {
+                  "title": "14.2. CGD 的组成部分",
+                  "path": "@/netbsd-guide/chap-cgd/14.2.-components-of-the-crypto-graphic-disk-system.md",
+                  "key": "netbsd-guide/chap-cgd/14.2.-components-of-the-crypto-graphic-disk-system.md",
+                  "keys": [
+                    "netbsd-guide/chap-cgd/14.2.-components-of-the-crypto-graphic-disk-system.md"
+                  ]
+                },
+                {
+                  "title": "14.3. 示例：加密你的磁盘",
+                  "path": "@/netbsd-guide/chap-cgd/14.3.-example-encrypting-your-disk.md",
+                  "key": "netbsd-guide/chap-cgd/14.3.-example-encrypting-your-disk.md",
+                  "keys": [
+                    "netbsd-guide/chap-cgd/14.3.-example-encrypting-your-disk.md"
+                  ]
+                },
+                {
+                  "title": "14.4. 示例：加密的 CD/DVD",
+                  "path": "@/netbsd-guide/chap-cgd/14.4.-example-encrypted-cds-dvds.md",
+                  "key": "netbsd-guide/chap-cgd/14.4.-example-encrypted-cds-dvds.md",
+                  "keys": [
+                    "netbsd-guide/chap-cgd/14.4.-example-encrypted-cds-dvds.md"
+                  ]
+                },
+                {
+                  "title": "14.5. 示例：加密的 iSCSI 设备",
+                  "path": "@/netbsd-guide/chap-cgd/14.5.-example-encrypted-iscsi-devices.md",
+                  "key": "netbsd-guide/chap-cgd/14.5.-example-encrypted-iscsi-devices.md",
+                  "keys": [
+                    "netbsd-guide/chap-cgd/14.5.-example-encrypted-iscsi-devices.md"
+                  ]
+                },
+                {
+                  "title": "14.6. 建议与警告",
+                  "path": "@/netbsd-guide/chap-cgd/14.6.-suggestions-and-warnings.md",
+                  "key": "netbsd-guide/chap-cgd/14.6.-suggestions-and-warnings.md",
+                  "keys": [
+                    "netbsd-guide/chap-cgd/14.6.-suggestions-and-warnings.md"
+                  ]
+                },
+                {
+                  "title": "14.7. 延伸阅读",
+                  "path": "@/netbsd-guide/chap-cgd/14.7.-further-reading.md",
+                  "key": "netbsd-guide/chap-cgd/14.7.-further-reading.md",
+                  "keys": [
+                    "netbsd-guide/chap-cgd/14.7.-further-reading.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 15 章 串联磁盘设备（CCD）配置",
+              "path": "@/netbsd-guide/chap-ccd/_index.md",
+              "key": "netbsd-guide/chap-ccd/_index.md",
+              "keys": [
+                "netbsd-guide/chap-ccd/_index.md",
+                "netbsd-guide/chap-ccd/15.1.-install-physical-media.md",
+                "netbsd-guide/chap-ccd/15.2.-configure-kernel-support.md",
+                "netbsd-guide/chap-ccd/15.3.-disklabel-each-volume-member-of-the-ccd.md",
+                "netbsd-guide/chap-ccd/15.4.-configure-the-ccd.md",
+                "netbsd-guide/chap-ccd/15.5.-initialize-the-ccd-device.md",
+                "netbsd-guide/chap-ccd/15.6.-create-a-4-2bsd-ufs-filesystem-on-the-new-ccd-device.md",
+                "netbsd-guide/chap-ccd/15.7.-mount-the-filesystem.md"
+              ],
+              "children": [
+                {
+                  "title": "15.1. 安装物理介质",
+                  "path": "@/netbsd-guide/chap-ccd/15.1.-install-physical-media.md",
+                  "key": "netbsd-guide/chap-ccd/15.1.-install-physical-media.md",
+                  "keys": [
+                    "netbsd-guide/chap-ccd/15.1.-install-physical-media.md"
+                  ]
+                },
+                {
+                  "title": "15.2. 配置内核支持",
+                  "path": "@/netbsd-guide/chap-ccd/15.2.-configure-kernel-support.md",
+                  "key": "netbsd-guide/chap-ccd/15.2.-configure-kernel-support.md",
+                  "keys": [
+                    "netbsd-guide/chap-ccd/15.2.-configure-kernel-support.md"
+                  ]
+                },
+                {
+                  "title": "15.3. 为 CCD 的每个卷成员配置 disklabel",
+                  "path": "@/netbsd-guide/chap-ccd/15.3.-disklabel-each-volume-member-of-the-ccd.md",
+                  "key": "netbsd-guide/chap-ccd/15.3.-disklabel-each-volume-member-of-the-ccd.md",
+                  "keys": [
+                    "netbsd-guide/chap-ccd/15.3.-disklabel-each-volume-member-of-the-ccd.md"
+                  ]
+                },
+                {
+                  "title": "15.4. 配置 CCD",
+                  "path": "@/netbsd-guide/chap-ccd/15.4.-configure-the-ccd.md",
+                  "key": "netbsd-guide/chap-ccd/15.4.-configure-the-ccd.md",
+                  "keys": [
+                    "netbsd-guide/chap-ccd/15.4.-configure-the-ccd.md"
+                  ]
+                },
+                {
+                  "title": "15.5. 初始化 CCD 设备",
+                  "path": "@/netbsd-guide/chap-ccd/15.5.-initialize-the-ccd-device.md",
+                  "key": "netbsd-guide/chap-ccd/15.5.-initialize-the-ccd-device.md",
+                  "keys": [
+                    "netbsd-guide/chap-ccd/15.5.-initialize-the-ccd-device.md"
+                  ]
+                },
+                {
+                  "title": "15.6. 在新的 CCD 设备上创建 4.2BSD/UFS 文件系统",
+                  "path": "@/netbsd-guide/chap-ccd/15.6.-create-a-4-2bsd-ufs-filesystem-on-the-new-ccd-device.md",
+                  "key": "netbsd-guide/chap-ccd/15.6.-create-a-4-2bsd-ufs-filesystem-on-the-new-ccd-device.md",
+                  "keys": [
+                    "netbsd-guide/chap-ccd/15.6.-create-a-4-2bsd-ufs-filesystem-on-the-new-ccd-device.md"
+                  ]
+                },
+                {
+                  "title": "15.7. 挂载文件系统",
+                  "path": "@/netbsd-guide/chap-ccd/15.7.-mount-the-filesystem.md",
+                  "key": "netbsd-guide/chap-ccd/15.7.-mount-the-filesystem.md",
+                  "keys": [
+                    "netbsd-guide/chap-ccd/15.7.-mount-the-filesystem.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 16 章 NetBSD RAIDframe",
+              "path": "@/netbsd-guide/chap-rf/_index.md",
+              "key": "netbsd-guide/chap-rf/_index.md",
+              "keys": [
+                "netbsd-guide/chap-rf/_index.md",
+                "netbsd-guide/chap-rf/16.1.-raidframe-introduction.md",
+                "netbsd-guide/chap-rf/16.2.-setup-raidframe-support.md",
+                "netbsd-guide/chap-rf/16.3.-example-raid-1-root-disk.md"
+              ],
+              "children": [
+                {
+                  "title": "16.1. RAIDframe 简介",
+                  "path": "@/netbsd-guide/chap-rf/16.1.-raidframe-introduction.md",
+                  "key": "netbsd-guide/chap-rf/16.1.-raidframe-introduction.md",
+                  "keys": [
+                    "netbsd-guide/chap-rf/16.1.-raidframe-introduction.md"
+                  ]
+                },
+                {
+                  "title": "16.2. 设置 RAIDframe 支持",
+                  "path": "@/netbsd-guide/chap-rf/16.2.-setup-raidframe-support.md",
+                  "key": "netbsd-guide/chap-rf/16.2.-setup-raidframe-support.md",
+                  "keys": [
+                    "netbsd-guide/chap-rf/16.2.-setup-raidframe-support.md"
+                  ]
+                },
+                {
+                  "title": "16.3. 示例：RAID-1 根磁盘",
+                  "path": "@/netbsd-guide/chap-rf/16.3.-example-raid-1-root-disk.md",
+                  "key": "netbsd-guide/chap-rf/16.3.-example-raid-1-root-disk.md",
+                  "keys": [
+                    "netbsd-guide/chap-rf/16.3.-example-raid-1-root-disk.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 17 章 NetBSD 逻辑卷管理器（LVM）配置",
+              "path": "@/netbsd-guide/chap-lvm/_index.md",
+              "key": "netbsd-guide/chap-lvm/_index.md",
+              "keys": [
+                "netbsd-guide/chap-lvm/_index.md",
+                "netbsd-guide/chap-lvm/17.1.-anatomy-of-netbsd-logical-volume-manager.md",
+                "netbsd-guide/chap-lvm/17.2.-install-physical-media.md",
+                "netbsd-guide/chap-lvm/17.3.-configure-kernel-support.md",
+                "netbsd-guide/chap-lvm/17.4.-disklabel-each-physical-volume-member-of-the-lvm.md",
+                "netbsd-guide/chap-lvm/17.5.-create-physical-volumes.md",
+                "netbsd-guide/chap-lvm/17.6.-create-volume-group.md",
+                "netbsd-guide/chap-lvm/17.7.-create-logical-volume.md",
+                "netbsd-guide/chap-lvm/17.8.-example-lvm-with-volume-groups-located-on-raid1.md"
+              ],
+              "children": [
+                {
+                  "title": "17.1. NetBSD 逻辑卷管理器的结构",
+                  "path": "@/netbsd-guide/chap-lvm/17.1.-anatomy-of-netbsd-logical-volume-manager.md",
+                  "key": "netbsd-guide/chap-lvm/17.1.-anatomy-of-netbsd-logical-volume-manager.md",
+                  "keys": [
+                    "netbsd-guide/chap-lvm/17.1.-anatomy-of-netbsd-logical-volume-manager.md"
+                  ]
+                },
+                {
+                  "title": "17.2. 安装物理介质",
+                  "path": "@/netbsd-guide/chap-lvm/17.2.-install-physical-media.md",
+                  "key": "netbsd-guide/chap-lvm/17.2.-install-physical-media.md",
+                  "keys": [
+                    "netbsd-guide/chap-lvm/17.2.-install-physical-media.md"
+                  ]
+                },
+                {
+                  "title": "17.3. 配置内核支持",
+                  "path": "@/netbsd-guide/chap-lvm/17.3.-configure-kernel-support.md",
+                  "key": "netbsd-guide/chap-lvm/17.3.-configure-kernel-support.md",
+                  "keys": [
+                    "netbsd-guide/chap-lvm/17.3.-configure-kernel-support.md"
+                  ]
+                },
+                {
+                  "title": "17.4. 为 LVM 的每个物理卷成员配置 disklabel",
+                  "path": "@/netbsd-guide/chap-lvm/17.4.-disklabel-each-physical-volume-member-of-the-lvm.md",
+                  "key": "netbsd-guide/chap-lvm/17.4.-disklabel-each-physical-volume-member-of-the-lvm.md",
+                  "keys": [
+                    "netbsd-guide/chap-lvm/17.4.-disklabel-each-physical-volume-member-of-the-lvm.md"
+                  ]
+                },
+                {
+                  "title": "17.5. 创建物理卷",
+                  "path": "@/netbsd-guide/chap-lvm/17.5.-create-physical-volumes.md",
+                  "key": "netbsd-guide/chap-lvm/17.5.-create-physical-volumes.md",
+                  "keys": [
+                    "netbsd-guide/chap-lvm/17.5.-create-physical-volumes.md"
+                  ]
+                },
+                {
+                  "title": "17.6. 创建卷组",
+                  "path": "@/netbsd-guide/chap-lvm/17.6.-create-volume-group.md",
+                  "key": "netbsd-guide/chap-lvm/17.6.-create-volume-group.md",
+                  "keys": [
+                    "netbsd-guide/chap-lvm/17.6.-create-volume-group.md"
+                  ]
+                },
+                {
+                  "title": "17.7. 创建逻辑卷",
+                  "path": "@/netbsd-guide/chap-lvm/17.7.-create-logical-volume.md",
+                  "key": "netbsd-guide/chap-lvm/17.7.-create-logical-volume.md",
+                  "keys": [
+                    "netbsd-guide/chap-lvm/17.7.-create-logical-volume.md"
+                  ]
+                },
+                {
+                  "title": "17.8. 示例：卷组位于 raid1 上的 LVM",
+                  "path": "@/netbsd-guide/chap-lvm/17.8.-example-lvm-with-volume-groups-located-on-raid1.md",
+                  "key": "netbsd-guide/chap-lvm/17.8.-example-lvm-with-volume-groups-located-on-raid1.md",
+                  "keys": [
+                    "netbsd-guide/chap-lvm/17.8.-example-lvm-with-volume-groups-located-on-raid1.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 18 章 可插拔认证模块（PAM）",
+              "path": "@/netbsd-guide/chap-pam/_index.md",
+              "key": "netbsd-guide/chap-pam/_index.md",
+              "keys": [
+                "netbsd-guide/chap-pam/_index.md",
+                "netbsd-guide/chap-pam/18.1.-about.md",
+                "netbsd-guide/chap-pam/18.2.-introduction.md",
+                "netbsd-guide/chap-pam/18.3.-terms-and-conventions.md",
+                "netbsd-guide/chap-pam/18.4.-pam-essentials.md",
+                "netbsd-guide/chap-pam/18.5.-pam-configuration.md",
+                "netbsd-guide/chap-pam/18.6.-pam-modules.md",
+                "netbsd-guide/chap-pam/18.7.-pam-application-programming.md",
+                "netbsd-guide/chap-pam/18.8.-pam-module-programming.md",
+                "netbsd-guide/chap-pam/18.9.-sample-pam-application.md",
+                "netbsd-guide/chap-pam/18.10.-sample-pam-module.md",
+                "netbsd-guide/chap-pam/18.11.-sample-pam-conversation-function.md",
+                "netbsd-guide/chap-pam/18.12.-further-reading.md"
+              ],
+              "children": [
+                {
+                  "title": "18.1. 关于",
+                  "path": "@/netbsd-guide/chap-pam/18.1.-about.md",
+                  "key": "netbsd-guide/chap-pam/18.1.-about.md",
+                  "keys": [
+                    "netbsd-guide/chap-pam/18.1.-about.md"
+                  ]
+                },
+                {
+                  "title": "18.2. 简介",
+                  "path": "@/netbsd-guide/chap-pam/18.2.-introduction.md",
+                  "key": "netbsd-guide/chap-pam/18.2.-introduction.md",
+                  "keys": [
+                    "netbsd-guide/chap-pam/18.2.-introduction.md"
+                  ]
+                },
+                {
+                  "title": "18.3. 术语与约定",
+                  "path": "@/netbsd-guide/chap-pam/18.3.-terms-and-conventions.md",
+                  "key": "netbsd-guide/chap-pam/18.3.-terms-and-conventions.md",
+                  "keys": [
+                    "netbsd-guide/chap-pam/18.3.-terms-and-conventions.md"
+                  ]
+                },
+                {
+                  "title": "18.4. PAM 基础",
+                  "path": "@/netbsd-guide/chap-pam/18.4.-pam-essentials.md",
+                  "key": "netbsd-guide/chap-pam/18.4.-pam-essentials.md",
+                  "keys": [
+                    "netbsd-guide/chap-pam/18.4.-pam-essentials.md"
+                  ]
+                },
+                {
+                  "title": "18.5. PAM 配置",
+                  "path": "@/netbsd-guide/chap-pam/18.5.-pam-configuration.md",
+                  "key": "netbsd-guide/chap-pam/18.5.-pam-configuration.md",
+                  "keys": [
+                    "netbsd-guide/chap-pam/18.5.-pam-configuration.md"
+                  ]
+                },
+                {
+                  "title": "18.6. PAM 模块",
+                  "path": "@/netbsd-guide/chap-pam/18.6.-pam-modules.md",
+                  "key": "netbsd-guide/chap-pam/18.6.-pam-modules.md",
+                  "keys": [
+                    "netbsd-guide/chap-pam/18.6.-pam-modules.md"
+                  ]
+                },
+                {
+                  "title": "18.7. PAM 应用程序编程",
+                  "path": "@/netbsd-guide/chap-pam/18.7.-pam-application-programming.md",
+                  "key": "netbsd-guide/chap-pam/18.7.-pam-application-programming.md",
+                  "keys": [
+                    "netbsd-guide/chap-pam/18.7.-pam-application-programming.md"
+                  ]
+                },
+                {
+                  "title": "18.8. PAM 模块编程",
+                  "path": "@/netbsd-guide/chap-pam/18.8.-pam-module-programming.md",
+                  "key": "netbsd-guide/chap-pam/18.8.-pam-module-programming.md",
+                  "keys": [
+                    "netbsd-guide/chap-pam/18.8.-pam-module-programming.md"
+                  ]
+                },
+                {
+                  "title": "18.9. PAM 应用程序示例",
+                  "path": "@/netbsd-guide/chap-pam/18.9.-sample-pam-application.md",
+                  "key": "netbsd-guide/chap-pam/18.9.-sample-pam-application.md",
+                  "keys": [
+                    "netbsd-guide/chap-pam/18.9.-sample-pam-application.md"
+                  ]
+                },
+                {
+                  "title": "18.10. PAM 模块示例",
+                  "path": "@/netbsd-guide/chap-pam/18.10.-sample-pam-module.md",
+                  "key": "netbsd-guide/chap-pam/18.10.-sample-pam-module.md",
+                  "keys": [
+                    "netbsd-guide/chap-pam/18.10.-sample-pam-module.md"
+                  ]
+                },
+                {
+                  "title": "18.11. PAM 会话函数示例",
+                  "path": "@/netbsd-guide/chap-pam/18.11.-sample-pam-conversation-function.md",
+                  "key": "netbsd-guide/chap-pam/18.11.-sample-pam-conversation-function.md",
+                  "keys": [
+                    "netbsd-guide/chap-pam/18.11.-sample-pam-conversation-function.md"
+                  ]
+                },
+                {
+                  "title": "18.12. 延伸阅读",
+                  "path": "@/netbsd-guide/chap-pam/18.12.-further-reading.md",
+                  "key": "netbsd-guide/chap-pam/18.12.-further-reading.md",
+                  "keys": [
+                    "netbsd-guide/chap-pam/18.12.-further-reading.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 19 章 调优 NetBSD",
+              "path": "@/netbsd-guide/chap-tuning/_index.md",
+              "key": "netbsd-guide/chap-tuning/_index.md",
+              "keys": [
+                "netbsd-guide/chap-tuning/_index.md",
+                "netbsd-guide/chap-tuning/19.1.-introduction.md",
+                "netbsd-guide/chap-tuning/19.2.-tuning-considerations.md",
+                "netbsd-guide/chap-tuning/19.3.-visual-monitoring-tools.md",
+                "netbsd-guide/chap-tuning/19.4.-monitoring-tools.md",
+                "netbsd-guide/chap-tuning/19.5.-network-tools.md",
+                "netbsd-guide/chap-tuning/19.6.-accounting.md",
+                "netbsd-guide/chap-tuning/19.7.-kernel-profiling.md",
+                "netbsd-guide/chap-tuning/19.8.-system-tuning.md",
+                "netbsd-guide/chap-tuning/19.9.-kernel-tuning.md"
+              ],
+              "children": [
+                {
+                  "title": "19.1. 简介",
+                  "path": "@/netbsd-guide/chap-tuning/19.1.-introduction.md",
+                  "key": "netbsd-guide/chap-tuning/19.1.-introduction.md",
+                  "keys": [
+                    "netbsd-guide/chap-tuning/19.1.-introduction.md"
+                  ]
+                },
+                {
+                  "title": "19.2. 调优考虑因素",
+                  "path": "@/netbsd-guide/chap-tuning/19.2.-tuning-considerations.md",
+                  "key": "netbsd-guide/chap-tuning/19.2.-tuning-considerations.md",
+                  "keys": [
+                    "netbsd-guide/chap-tuning/19.2.-tuning-considerations.md"
+                  ]
+                },
+                {
+                  "title": "19.3. 可视化监控工具",
+                  "path": "@/netbsd-guide/chap-tuning/19.3.-visual-monitoring-tools.md",
+                  "key": "netbsd-guide/chap-tuning/19.3.-visual-monitoring-tools.md",
+                  "keys": [
+                    "netbsd-guide/chap-tuning/19.3.-visual-monitoring-tools.md"
+                  ]
+                },
+                {
+                  "title": "19.4. 监控工具",
+                  "path": "@/netbsd-guide/chap-tuning/19.4.-monitoring-tools.md",
+                  "key": "netbsd-guide/chap-tuning/19.4.-monitoring-tools.md",
+                  "keys": [
+                    "netbsd-guide/chap-tuning/19.4.-monitoring-tools.md"
+                  ]
+                },
+                {
+                  "title": "19.5. 网络工具",
+                  "path": "@/netbsd-guide/chap-tuning/19.5.-network-tools.md",
+                  "key": "netbsd-guide/chap-tuning/19.5.-network-tools.md",
+                  "keys": [
+                    "netbsd-guide/chap-tuning/19.5.-network-tools.md"
+                  ]
+                },
+                {
+                  "title": "19.6. 记账",
+                  "path": "@/netbsd-guide/chap-tuning/19.6.-accounting.md",
+                  "key": "netbsd-guide/chap-tuning/19.6.-accounting.md",
+                  "keys": [
+                    "netbsd-guide/chap-tuning/19.6.-accounting.md"
+                  ]
+                },
+                {
+                  "title": "19.7. 内核性能分析",
+                  "path": "@/netbsd-guide/chap-tuning/19.7.-kernel-profiling.md",
+                  "key": "netbsd-guide/chap-tuning/19.7.-kernel-profiling.md",
+                  "keys": [
+                    "netbsd-guide/chap-tuning/19.7.-kernel-profiling.md"
+                  ]
+                },
+                {
+                  "title": "19.8. 系统调优",
+                  "path": "@/netbsd-guide/chap-tuning/19.8.-system-tuning.md",
+                  "key": "netbsd-guide/chap-tuning/19.8.-system-tuning.md",
+                  "keys": [
+                    "netbsd-guide/chap-tuning/19.8.-system-tuning.md"
+                  ]
+                },
+                {
+                  "title": "19.9. 内核调优",
+                  "path": "@/netbsd-guide/chap-tuning/19.9.-kernel-tuning.md",
+                  "key": "netbsd-guide/chap-tuning/19.9.-kernel-tuning.md",
+                  "keys": [
+                    "netbsd-guide/chap-tuning/19.9.-kernel-tuning.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 20 章 NetBSD Veriexec 子系统",
+              "path": "@/netbsd-guide/chap-veriexec/_index.md",
+              "key": "netbsd-guide/chap-veriexec/_index.md",
+              "keys": [
+                "netbsd-guide/chap-veriexec/_index.md",
+                "netbsd-guide/chap-veriexec/20.1.-how-it-works.md",
+                "netbsd-guide/chap-veriexec/20.2.-signatures-file.md",
+                "netbsd-guide/chap-veriexec/20.3.-generating-fingerprints.md",
+                "netbsd-guide/chap-veriexec/20.4.-strict-levels.md",
+                "netbsd-guide/chap-veriexec/20.5.-veriexec-and-layered-file-systems.md",
+                "netbsd-guide/chap-veriexec/20.6.-kernel-configuration.md"
+              ],
+              "children": [
+                {
+                  "title": "20.1. 工作原理",
+                  "path": "@/netbsd-guide/chap-veriexec/20.1.-how-it-works.md",
+                  "key": "netbsd-guide/chap-veriexec/20.1.-how-it-works.md",
+                  "keys": [
+                    "netbsd-guide/chap-veriexec/20.1.-how-it-works.md"
+                  ]
+                },
+                {
+                  "title": "20.2. 签名文件",
+                  "path": "@/netbsd-guide/chap-veriexec/20.2.-signatures-file.md",
+                  "key": "netbsd-guide/chap-veriexec/20.2.-signatures-file.md",
+                  "keys": [
+                    "netbsd-guide/chap-veriexec/20.2.-signatures-file.md"
+                  ]
+                },
+                {
+                  "title": "20.3. 生成指纹",
+                  "path": "@/netbsd-guide/chap-veriexec/20.3.-generating-fingerprints.md",
+                  "key": "netbsd-guide/chap-veriexec/20.3.-generating-fingerprints.md",
+                  "keys": [
+                    "netbsd-guide/chap-veriexec/20.3.-generating-fingerprints.md"
+                  ]
+                },
+                {
+                  "title": "20.4. 严格级别",
+                  "path": "@/netbsd-guide/chap-veriexec/20.4.-strict-levels.md",
+                  "key": "netbsd-guide/chap-veriexec/20.4.-strict-levels.md",
+                  "keys": [
+                    "netbsd-guide/chap-veriexec/20.4.-strict-levels.md"
+                  ]
+                },
+                {
+                  "title": "20.5. Veriexec 与分层文件系统",
+                  "path": "@/netbsd-guide/chap-veriexec/20.5.-veriexec-and-layered-file-systems.md",
+                  "key": "netbsd-guide/chap-veriexec/20.5.-veriexec-and-layered-file-systems.md",
+                  "keys": [
+                    "netbsd-guide/chap-veriexec/20.5.-veriexec-and-layered-file-systems.md"
+                  ]
+                },
+                {
+                  "title": "20.6. 内核配置",
+                  "path": "@/netbsd-guide/chap-veriexec/20.6.-kernel-configuration.md",
+                  "key": "netbsd-guide/chap-veriexec/20.6.-kernel-configuration.md",
+                  "keys": [
+                    "netbsd-guide/chap-veriexec/20.6.-kernel-configuration.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 21 章 NetBSD 上的蓝牙",
+              "path": "@/netbsd-guide/chap-bluetooth/_index.md",
+              "key": "netbsd-guide/chap-bluetooth/_index.md",
+              "keys": [
+                "netbsd-guide/chap-bluetooth/_index.md",
+                "netbsd-guide/chap-bluetooth/21.1.-introduction.md",
+                "netbsd-guide/chap-bluetooth/21.2.-supported-hardware.md",
+                "netbsd-guide/chap-bluetooth/21.3.-system-configuration.md",
+                "netbsd-guide/chap-bluetooth/21.4.-human-interface-devices.md",
+                "netbsd-guide/chap-bluetooth/21.5.-personal-area-networking.md",
+                "netbsd-guide/chap-bluetooth/21.6.-serial-connections.md",
+                "netbsd-guide/chap-bluetooth/21.7.-audio.md",
+                "netbsd-guide/chap-bluetooth/21.8.-object-exchange.md",
+                "netbsd-guide/chap-bluetooth/21.9.-troubleshooting.md"
+              ],
+              "children": [
+                {
+                  "title": "21.1. 简介",
+                  "path": "@/netbsd-guide/chap-bluetooth/21.1.-introduction.md",
+                  "key": "netbsd-guide/chap-bluetooth/21.1.-introduction.md",
+                  "keys": [
+                    "netbsd-guide/chap-bluetooth/21.1.-introduction.md"
+                  ]
+                },
+                {
+                  "title": "21.2. 支持的硬件",
+                  "path": "@/netbsd-guide/chap-bluetooth/21.2.-supported-hardware.md",
+                  "key": "netbsd-guide/chap-bluetooth/21.2.-supported-hardware.md",
+                  "keys": [
+                    "netbsd-guide/chap-bluetooth/21.2.-supported-hardware.md"
+                  ]
+                },
+                {
+                  "title": "21.3. 系统配置",
+                  "path": "@/netbsd-guide/chap-bluetooth/21.3.-system-configuration.md",
+                  "key": "netbsd-guide/chap-bluetooth/21.3.-system-configuration.md",
+                  "keys": [
+                    "netbsd-guide/chap-bluetooth/21.3.-system-configuration.md"
+                  ]
+                },
+                {
+                  "title": "21.4. 人机接口设备",
+                  "path": "@/netbsd-guide/chap-bluetooth/21.4.-human-interface-devices.md",
+                  "key": "netbsd-guide/chap-bluetooth/21.4.-human-interface-devices.md",
+                  "keys": [
+                    "netbsd-guide/chap-bluetooth/21.4.-human-interface-devices.md"
+                  ]
+                },
+                {
+                  "title": "21.5. 个人区域网络",
+                  "path": "@/netbsd-guide/chap-bluetooth/21.5.-personal-area-networking.md",
+                  "key": "netbsd-guide/chap-bluetooth/21.5.-personal-area-networking.md",
+                  "keys": [
+                    "netbsd-guide/chap-bluetooth/21.5.-personal-area-networking.md"
+                  ]
+                },
+                {
+                  "title": "21.6. 串行连接",
+                  "path": "@/netbsd-guide/chap-bluetooth/21.6.-serial-connections.md",
+                  "key": "netbsd-guide/chap-bluetooth/21.6.-serial-connections.md",
+                  "keys": [
+                    "netbsd-guide/chap-bluetooth/21.6.-serial-connections.md"
+                  ]
+                },
+                {
+                  "title": "21.7. 音频",
+                  "path": "@/netbsd-guide/chap-bluetooth/21.7.-audio.md",
+                  "key": "netbsd-guide/chap-bluetooth/21.7.-audio.md",
+                  "keys": [
+                    "netbsd-guide/chap-bluetooth/21.7.-audio.md"
+                  ]
+                },
+                {
+                  "title": "21.8. 对象交换",
+                  "path": "@/netbsd-guide/chap-bluetooth/21.8.-object-exchange.md",
+                  "key": "netbsd-guide/chap-bluetooth/21.8.-object-exchange.md",
+                  "keys": [
+                    "netbsd-guide/chap-bluetooth/21.8.-object-exchange.md"
+                  ]
+                },
+                {
+                  "title": "21.9. 故障排查",
+                  "path": "@/netbsd-guide/chap-bluetooth/21.9.-troubleshooting.md",
+                  "key": "netbsd-guide/chap-bluetooth/21.9.-troubleshooting.md",
+                  "keys": [
+                    "netbsd-guide/chap-bluetooth/21.9.-troubleshooting.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 22 章 杂项操作",
+              "path": "@/netbsd-guide/chap-misc/_index.md",
+              "key": "netbsd-guide/chap-misc/_index.md",
+              "keys": [
+                "netbsd-guide/chap-misc/_index.md",
+                "netbsd-guide/chap-misc/22.1.-installing-the-boot-manager.md",
+                "netbsd-guide/chap-misc/22.2.-deleting-the-disklabel.md",
+                "netbsd-guide/chap-misc/22.3.-speaker.md",
+                "netbsd-guide/chap-misc/22.4.-forgot-root-password.md",
+                "netbsd-guide/chap-misc/22.5.-password-file-is-busy.md",
+                "netbsd-guide/chap-misc/22.6.-adding-a-new-hard-disk.md",
+                "netbsd-guide/chap-misc/22.7.-how-to-rebuild-the-devices-in-dev.md"
+              ],
+              "children": [
+                {
+                  "title": "22.1. 安装引导管理器",
+                  "path": "@/netbsd-guide/chap-misc/22.1.-installing-the-boot-manager.md",
+                  "key": "netbsd-guide/chap-misc/22.1.-installing-the-boot-manager.md",
+                  "keys": [
+                    "netbsd-guide/chap-misc/22.1.-installing-the-boot-manager.md"
+                  ]
+                },
+                {
+                  "title": "22.2. 删除 disklabel",
+                  "path": "@/netbsd-guide/chap-misc/22.2.-deleting-the-disklabel.md",
+                  "key": "netbsd-guide/chap-misc/22.2.-deleting-the-disklabel.md",
+                  "keys": [
+                    "netbsd-guide/chap-misc/22.2.-deleting-the-disklabel.md"
+                  ]
+                },
+                {
+                  "title": "22.3. 扬声器",
+                  "path": "@/netbsd-guide/chap-misc/22.3.-speaker.md",
+                  "key": "netbsd-guide/chap-misc/22.3.-speaker.md",
+                  "keys": [
+                    "netbsd-guide/chap-misc/22.3.-speaker.md"
+                  ]
+                },
+                {
+                  "title": "22.4. 忘记了 root 密码？",
+                  "path": "@/netbsd-guide/chap-misc/22.4.-forgot-root-password.md",
+                  "key": "netbsd-guide/chap-misc/22.4.-forgot-root-password.md",
+                  "keys": [
+                    "netbsd-guide/chap-misc/22.4.-forgot-root-password.md"
+                  ]
+                },
+                {
+                  "title": "22.5. 密码文件正忙？",
+                  "path": "@/netbsd-guide/chap-misc/22.5.-password-file-is-busy.md",
+                  "key": "netbsd-guide/chap-misc/22.5.-password-file-is-busy.md",
+                  "keys": [
+                    "netbsd-guide/chap-misc/22.5.-password-file-is-busy.md"
+                  ]
+                },
+                {
+                  "title": "22.6. 添加新硬盘",
+                  "path": "@/netbsd-guide/chap-misc/22.6.-adding-a-new-hard-disk.md",
+                  "key": "netbsd-guide/chap-misc/22.6.-adding-a-new-hard-disk.md",
+                  "keys": [
+                    "netbsd-guide/chap-misc/22.6.-adding-a-new-hard-disk.md"
+                  ]
+                },
+                {
+                  "title": "22.7. 如何重建 /dev 中的设备",
+                  "path": "@/netbsd-guide/chap-misc/22.7.-how-to-rebuild-the-devices-in-dev.md",
+                  "key": "netbsd-guide/chap-misc/22.7.-how-to-rebuild-the-devices-in-dev.md",
+                  "keys": [
+                    "netbsd-guide/chap-misc/22.7.-how-to-rebuild-the-devices-in-dev.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第四部分：网络及相关问题",
+              "path": "@/netbsd-guide/part-net.md",
+              "key": "netbsd-guide/part-net.md",
+              "keys": [
+                "netbsd-guide/part-net.md"
+              ]
+            },
+            {
+              "title": "第 23 章 TCP/IP 网络入门",
+              "path": "@/netbsd-guide/chap-net-intro/_index.md",
+              "key": "netbsd-guide/chap-net-intro/_index.md",
+              "keys": [
+                "netbsd-guide/chap-net-intro/_index.md",
+                "netbsd-guide/chap-net-intro/23.1.-audience.md",
+                "netbsd-guide/chap-net-intro/23.2.-supported-networking-protocols.md",
+                "netbsd-guide/chap-net-intro/23.3.-supported-media.md",
+                "netbsd-guide/chap-net-intro/23.4.-tcp-ip-address-format.md",
+                "netbsd-guide/chap-net-intro/23.5.-subnetting-and-routing.md",
+                "netbsd-guide/chap-net-intro/23.6.-name-service-concepts.md",
+                "netbsd-guide/chap-net-intro/23.7.-ipv6.md"
+              ],
+              "children": [
+                {
+                  "title": "23.1. 目标读者",
+                  "path": "@/netbsd-guide/chap-net-intro/23.1.-audience.md",
+                  "key": "netbsd-guide/chap-net-intro/23.1.-audience.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-intro/23.1.-audience.md"
+                  ]
+                },
+                {
+                  "title": "23.2. 支持的网络协议",
+                  "path": "@/netbsd-guide/chap-net-intro/23.2.-supported-networking-protocols.md",
+                  "key": "netbsd-guide/chap-net-intro/23.2.-supported-networking-protocols.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-intro/23.2.-supported-networking-protocols.md"
+                  ]
+                },
+                {
+                  "title": "23.3. 支持的介质",
+                  "path": "@/netbsd-guide/chap-net-intro/23.3.-supported-media.md",
+                  "key": "netbsd-guide/chap-net-intro/23.3.-supported-media.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-intro/23.3.-supported-media.md"
+                  ]
+                },
+                {
+                  "title": "23.4. TCP/IP 地址格式",
+                  "path": "@/netbsd-guide/chap-net-intro/23.4.-tcp-ip-address-format.md",
+                  "key": "netbsd-guide/chap-net-intro/23.4.-tcp-ip-address-format.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-intro/23.4.-tcp-ip-address-format.md"
+                  ]
+                },
+                {
+                  "title": "23.5. 子网划分与路由",
+                  "path": "@/netbsd-guide/chap-net-intro/23.5.-subnetting-and-routing.md",
+                  "key": "netbsd-guide/chap-net-intro/23.5.-subnetting-and-routing.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-intro/23.5.-subnetting-and-routing.md"
+                  ]
+                },
+                {
+                  "title": "23.6. 名称服务概念",
+                  "path": "@/netbsd-guide/chap-net-intro/23.6.-name-service-concepts.md",
+                  "key": "netbsd-guide/chap-net-intro/23.6.-name-service-concepts.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-intro/23.6.-name-service-concepts.md"
+                  ]
+                },
+                {
+                  "title": "23.7. IPv6",
+                  "path": "@/netbsd-guide/chap-net-intro/23.7.-ipv6.md",
+                  "key": "netbsd-guide/chap-net-intro/23.7.-ipv6.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-intro/23.7.-ipv6.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 24 章 在 NetBSD 上实践 TCP/IP 配置",
+              "path": "@/netbsd-guide/chap-net-practice/_index.md",
+              "key": "netbsd-guide/chap-net-practice/_index.md",
+              "keys": [
+                "netbsd-guide/chap-net-practice/_index.md",
+                "netbsd-guide/chap-net-practice/24.1.-overview-of-the-network-configuration-files.md",
+                "netbsd-guide/chap-net-practice/24.2.-connecting-to-common-lan-setups.md",
+                "netbsd-guide/chap-net-practice/24.3.-manually-creating-a-small-lan.md",
+                "netbsd-guide/chap-net-practice/24.4.-connecting-to-a-home-office-isp-with-pppoe.md",
+                "netbsd-guide/chap-net-practice/24.5.-setting-up-an-internet-gateway-with-npf.md",
+                "netbsd-guide/chap-net-practice/24.6.-setting-up-a-network-bridge-device.md",
+                "netbsd-guide/chap-net-practice/24.7.-ensuring-interfaces-are-initialized-in-the-correct-order.md",
+                "netbsd-guide/chap-net-practice/24.8.-some-useful-commands.md"
+              ],
+              "children": [
+                {
+                  "title": "24.1. 网络配置文件概览",
+                  "path": "@/netbsd-guide/chap-net-practice/24.1.-overview-of-the-network-configuration-files.md",
+                  "key": "netbsd-guide/chap-net-practice/24.1.-overview-of-the-network-configuration-files.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-practice/24.1.-overview-of-the-network-configuration-files.md"
+                  ]
+                },
+                {
+                  "title": "24.2. 连接到常见局域网环境",
+                  "path": "@/netbsd-guide/chap-net-practice/24.2.-connecting-to-common-lan-setups.md",
+                  "key": "netbsd-guide/chap-net-practice/24.2.-connecting-to-common-lan-setups.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-practice/24.2.-connecting-to-common-lan-setups.md"
+                  ]
+                },
+                {
+                  "title": "24.3. 手动创建小型局域网",
+                  "path": "@/netbsd-guide/chap-net-practice/24.3.-manually-creating-a-small-lan.md",
+                  "key": "netbsd-guide/chap-net-practice/24.3.-manually-creating-a-small-lan.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-practice/24.3.-manually-creating-a-small-lan.md"
+                  ]
+                },
+                {
+                  "title": "24.4. 使用 PPPoE 连接家庭/办公 ISP",
+                  "path": "@/netbsd-guide/chap-net-practice/24.4.-connecting-to-a-home-office-isp-with-pppoe.md",
+                  "key": "netbsd-guide/chap-net-practice/24.4.-connecting-to-a-home-office-isp-with-pppoe.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-practice/24.4.-connecting-to-a-home-office-isp-with-pppoe.md"
+                  ]
+                },
+                {
+                  "title": "24.5. 使用 NPF 设置 Internet 网关",
+                  "path": "@/netbsd-guide/chap-net-practice/24.5.-setting-up-an-internet-gateway-with-npf.md",
+                  "key": "netbsd-guide/chap-net-practice/24.5.-setting-up-an-internet-gateway-with-npf.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-practice/24.5.-setting-up-an-internet-gateway-with-npf.md"
+                  ]
+                },
+                {
+                  "title": "24.6. 设置网络桥接设备",
+                  "path": "@/netbsd-guide/chap-net-practice/24.6.-setting-up-a-network-bridge-device.md",
+                  "key": "netbsd-guide/chap-net-practice/24.6.-setting-up-a-network-bridge-device.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-practice/24.6.-setting-up-a-network-bridge-device.md"
+                  ]
+                },
+                {
+                  "title": "24.7. 确保接口按正确顺序初始化",
+                  "path": "@/netbsd-guide/chap-net-practice/24.7.-ensuring-interfaces-are-initialized-in-the-correct-order.md",
+                  "key": "netbsd-guide/chap-net-practice/24.7.-ensuring-interfaces-are-initialized-in-the-correct-order.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-practice/24.7.-ensuring-interfaces-are-initialized-in-the-correct-order.md"
+                  ]
+                },
+                {
+                  "title": "24.8. 常用命令",
+                  "path": "@/netbsd-guide/chap-net-practice/24.8.-some-useful-commands.md",
+                  "key": "netbsd-guide/chap-net-practice/24.8.-some-useful-commands.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-practice/24.8.-some-useful-commands.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 25 章 Internet 超级服务器 inetd",
+              "path": "@/netbsd-guide/chap-inetd/_index.md",
+              "key": "netbsd-guide/chap-inetd/_index.md",
+              "keys": [
+                "netbsd-guide/chap-inetd/_index.md",
+                "netbsd-guide/chap-inetd/25.1.-overview.md",
+                "netbsd-guide/chap-inetd/25.2.-what-is-inetd.md",
+                "netbsd-guide/chap-inetd/25.3.-configuring-inetd-etc-inetd-conf.md",
+                "netbsd-guide/chap-inetd/25.4.-services-etc-services.md",
+                "netbsd-guide/chap-inetd/25.5.-protocols-etc-protocols.md",
+                "netbsd-guide/chap-inetd/25.6.-remote-procedure-calls-rpc-etc-rpc.md",
+                "netbsd-guide/chap-inetd/25.7.-allowing-and-denying-hosts-etc-hosts-allow-deny.md",
+                "netbsd-guide/chap-inetd/25.8.-adding-a-service.md",
+                "netbsd-guide/chap-inetd/25.9.-when-to-use-or-not-to-use-inetd.md",
+                "netbsd-guide/chap-inetd/25.10.-other-resources.md"
+              ],
+              "children": [
+                {
+                  "title": "25.1. 概述",
+                  "path": "@/netbsd-guide/chap-inetd/25.1.-overview.md",
+                  "key": "netbsd-guide/chap-inetd/25.1.-overview.md",
+                  "keys": [
+                    "netbsd-guide/chap-inetd/25.1.-overview.md"
+                  ]
+                },
+                {
+                  "title": "25.2. 什么是 inetd？",
+                  "path": "@/netbsd-guide/chap-inetd/25.2.-what-is-inetd.md",
+                  "key": "netbsd-guide/chap-inetd/25.2.-what-is-inetd.md",
+                  "keys": [
+                    "netbsd-guide/chap-inetd/25.2.-what-is-inetd.md"
+                  ]
+                },
+                {
+                  "title": "25.3. 配置 inetd - /etc/inetd.conf",
+                  "path": "@/netbsd-guide/chap-inetd/25.3.-configuring-inetd-etc-inetd-conf.md",
+                  "key": "netbsd-guide/chap-inetd/25.3.-configuring-inetd-etc-inetd-conf.md",
+                  "keys": [
+                    "netbsd-guide/chap-inetd/25.3.-configuring-inetd-etc-inetd-conf.md"
+                  ]
+                },
+                {
+                  "title": "25.4. 服务 - /etc/services",
+                  "path": "@/netbsd-guide/chap-inetd/25.4.-services-etc-services.md",
+                  "key": "netbsd-guide/chap-inetd/25.4.-services-etc-services.md",
+                  "keys": [
+                    "netbsd-guide/chap-inetd/25.4.-services-etc-services.md"
+                  ]
+                },
+                {
+                  "title": "25.5. 协议 - /etc/protocols",
+                  "path": "@/netbsd-guide/chap-inetd/25.5.-protocols-etc-protocols.md",
+                  "key": "netbsd-guide/chap-inetd/25.5.-protocols-etc-protocols.md",
+                  "keys": [
+                    "netbsd-guide/chap-inetd/25.5.-protocols-etc-protocols.md"
+                  ]
+                },
+                {
+                  "title": "25.6. 远程过程调用（RPC） - /etc/rpc",
+                  "path": "@/netbsd-guide/chap-inetd/25.6.-remote-procedure-calls-rpc-etc-rpc.md",
+                  "key": "netbsd-guide/chap-inetd/25.6.-remote-procedure-calls-rpc-etc-rpc.md",
+                  "keys": [
+                    "netbsd-guide/chap-inetd/25.6.-remote-procedure-calls-rpc-etc-rpc.md"
+                  ]
+                },
+                {
+                  "title": "25.7. 允许与拒绝主机 - /etc/hosts.{allow,deny}",
+                  "path": "@/netbsd-guide/chap-inetd/25.7.-allowing-and-denying-hosts-etc-hosts-allow-deny.md",
+                  "key": "netbsd-guide/chap-inetd/25.7.-allowing-and-denying-hosts-etc-hosts-allow-deny.md",
+                  "keys": [
+                    "netbsd-guide/chap-inetd/25.7.-allowing-and-denying-hosts-etc-hosts-allow-deny.md"
+                  ]
+                },
+                {
+                  "title": "25.8. 添加服务",
+                  "path": "@/netbsd-guide/chap-inetd/25.8.-adding-a-service.md",
+                  "key": "netbsd-guide/chap-inetd/25.8.-adding-a-service.md",
+                  "keys": [
+                    "netbsd-guide/chap-inetd/25.8.-adding-a-service.md"
+                  ]
+                },
+                {
+                  "title": "25.9. 何时使用或不使用 inetd",
+                  "path": "@/netbsd-guide/chap-inetd/25.9.-when-to-use-or-not-to-use-inetd.md",
+                  "key": "netbsd-guide/chap-inetd/25.9.-when-to-use-or-not-to-use-inetd.md",
+                  "keys": [
+                    "netbsd-guide/chap-inetd/25.9.-when-to-use-or-not-to-use-inetd.md"
+                  ]
+                },
+                {
+                  "title": "25.10. 其他资源",
+                  "path": "@/netbsd-guide/chap-inetd/25.10.-other-resources.md",
+                  "key": "netbsd-guide/chap-inetd/25.10.-other-resources.md",
+                  "keys": [
+                    "netbsd-guide/chap-inetd/25.10.-other-resources.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 26 章 域名系统",
+              "path": "@/netbsd-guide/chap-dns/_index.md",
+              "key": "netbsd-guide/chap-dns/_index.md",
+              "keys": [
+                "netbsd-guide/chap-dns/_index.md",
+                "netbsd-guide/chap-dns/26.1.-dns-background-and-concepts.md",
+                "netbsd-guide/chap-dns/26.2.-the-dns-files.md",
+                "netbsd-guide/chap-dns/26.3.-using-dns.md",
+                "netbsd-guide/chap-dns/26.4.-setting-up-a-caching-only-name-server.md"
+              ],
+              "children": [
+                {
+                  "title": "26.1. DNS 背景与概念",
+                  "path": "@/netbsd-guide/chap-dns/26.1.-dns-background-and-concepts.md",
+                  "key": "netbsd-guide/chap-dns/26.1.-dns-background-and-concepts.md",
+                  "keys": [
+                    "netbsd-guide/chap-dns/26.1.-dns-background-and-concepts.md"
+                  ]
+                },
+                {
+                  "title": "26.2. DNS 文件",
+                  "path": "@/netbsd-guide/chap-dns/26.2.-the-dns-files.md",
+                  "key": "netbsd-guide/chap-dns/26.2.-the-dns-files.md",
+                  "keys": [
+                    "netbsd-guide/chap-dns/26.2.-the-dns-files.md"
+                  ]
+                },
+                {
+                  "title": "26.3. 使用 DNS",
+                  "path": "@/netbsd-guide/chap-dns/26.3.-using-dns.md",
+                  "key": "netbsd-guide/chap-dns/26.3.-using-dns.md",
+                  "keys": [
+                    "netbsd-guide/chap-dns/26.3.-using-dns.md"
+                  ]
+                },
+                {
+                  "title": "26.4. 设置仅缓存名称服务器",
+                  "path": "@/netbsd-guide/chap-dns/26.4.-setting-up-a-caching-only-name-server.md",
+                  "key": "netbsd-guide/chap-dns/26.4.-setting-up-a-caching-only-name-server.md",
+                  "keys": [
+                    "netbsd-guide/chap-dns/26.4.-setting-up-a-caching-only-name-server.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 27 章 邮件与新闻组",
+              "path": "@/netbsd-guide/chap-mail/_index.md",
+              "key": "netbsd-guide/chap-mail/_index.md",
+              "keys": [
+                "netbsd-guide/chap-mail/_index.md",
+                "netbsd-guide/chap-mail/27.1.-postfix.md",
+                "netbsd-guide/chap-mail/27.2.-fetchmail.md",
+                "netbsd-guide/chap-mail/27.3.-reading-and-writing-mail-with-mutt.md",
+                "netbsd-guide/chap-mail/27.4.-strategy-for-receiving-mail.md",
+                "netbsd-guide/chap-mail/27.5.-strategy-for-sending-mail.md",
+                "netbsd-guide/chap-mail/27.6.-advanced-mail-tools.md",
+                "netbsd-guide/chap-mail/27.7.-news-with-tin.md"
+              ],
+              "children": [
+                {
+                  "title": "27.1. postfix",
+                  "path": "@/netbsd-guide/chap-mail/27.1.-postfix.md",
+                  "key": "netbsd-guide/chap-mail/27.1.-postfix.md",
+                  "keys": [
+                    "netbsd-guide/chap-mail/27.1.-postfix.md"
+                  ]
+                },
+                {
+                  "title": "27.2. fetchmail",
+                  "path": "@/netbsd-guide/chap-mail/27.2.-fetchmail.md",
+                  "key": "netbsd-guide/chap-mail/27.2.-fetchmail.md",
+                  "keys": [
+                    "netbsd-guide/chap-mail/27.2.-fetchmail.md"
+                  ]
+                },
+                {
+                  "title": "27.3. 使用 mutt 读写邮件",
+                  "path": "@/netbsd-guide/chap-mail/27.3.-reading-and-writing-mail-with-mutt.md",
+                  "key": "netbsd-guide/chap-mail/27.3.-reading-and-writing-mail-with-mutt.md",
+                  "keys": [
+                    "netbsd-guide/chap-mail/27.3.-reading-and-writing-mail-with-mutt.md"
+                  ]
+                },
+                {
+                  "title": "27.4. 接收邮件的策略",
+                  "path": "@/netbsd-guide/chap-mail/27.4.-strategy-for-receiving-mail.md",
+                  "key": "netbsd-guide/chap-mail/27.4.-strategy-for-receiving-mail.md",
+                  "keys": [
+                    "netbsd-guide/chap-mail/27.4.-strategy-for-receiving-mail.md"
+                  ]
+                },
+                {
+                  "title": "27.5. 发送邮件的策略",
+                  "path": "@/netbsd-guide/chap-mail/27.5.-strategy-for-sending-mail.md",
+                  "key": "netbsd-guide/chap-mail/27.5.-strategy-for-sending-mail.md",
+                  "keys": [
+                    "netbsd-guide/chap-mail/27.5.-strategy-for-sending-mail.md"
+                  ]
+                },
+                {
+                  "title": "27.6. 高级邮件工具",
+                  "path": "@/netbsd-guide/chap-mail/27.6.-advanced-mail-tools.md",
+                  "key": "netbsd-guide/chap-mail/27.6.-advanced-mail-tools.md",
+                  "keys": [
+                    "netbsd-guide/chap-mail/27.6.-advanced-mail-tools.md"
+                  ]
+                },
+                {
+                  "title": "27.7. 使用 tin 阅读新闻组",
+                  "path": "@/netbsd-guide/chap-mail/27.7.-news-with-tin.md",
+                  "key": "netbsd-guide/chap-mail/27.7.-news-with-tin.md",
+                  "keys": [
+                    "netbsd-guide/chap-mail/27.7.-news-with-tin.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 28 章 公共地址冗余协议（CARP）入门",
+              "path": "@/netbsd-guide/chap-carp/_index.md",
+              "key": "netbsd-guide/chap-carp/_index.md",
+              "keys": [
+                "netbsd-guide/chap-carp/_index.md",
+                "netbsd-guide/chap-carp/28.1.-carp-operation.md",
+                "netbsd-guide/chap-carp/28.2.-configuring-carp.md",
+                "netbsd-guide/chap-carp/28.3.-enabling-carp-support.md",
+                "netbsd-guide/chap-carp/28.4.-carp-example.md",
+                "netbsd-guide/chap-carp/28.5.-advanced-carp-configuration.md",
+                "netbsd-guide/chap-carp/28.6.-forcing-failover-of-the-master.md"
+              ],
+              "children": [
+                {
+                  "title": "28.1. CARP 工作原理",
+                  "path": "@/netbsd-guide/chap-carp/28.1.-carp-operation.md",
+                  "key": "netbsd-guide/chap-carp/28.1.-carp-operation.md",
+                  "keys": [
+                    "netbsd-guide/chap-carp/28.1.-carp-operation.md"
+                  ]
+                },
+                {
+                  "title": "28.2. 配置 CARP",
+                  "path": "@/netbsd-guide/chap-carp/28.2.-configuring-carp.md",
+                  "key": "netbsd-guide/chap-carp/28.2.-configuring-carp.md",
+                  "keys": [
+                    "netbsd-guide/chap-carp/28.2.-configuring-carp.md"
+                  ]
+                },
+                {
+                  "title": "28.3. 启用 CARP 支持",
+                  "path": "@/netbsd-guide/chap-carp/28.3.-enabling-carp-support.md",
+                  "key": "netbsd-guide/chap-carp/28.3.-enabling-carp-support.md",
+                  "keys": [
+                    "netbsd-guide/chap-carp/28.3.-enabling-carp-support.md"
+                  ]
+                },
+                {
+                  "title": "28.4. CARP 示例",
+                  "path": "@/netbsd-guide/chap-carp/28.4.-carp-example.md",
+                  "key": "netbsd-guide/chap-carp/28.4.-carp-example.md",
+                  "keys": [
+                    "netbsd-guide/chap-carp/28.4.-carp-example.md"
+                  ]
+                },
+                {
+                  "title": "28.5. 高级 CARP 配置",
+                  "path": "@/netbsd-guide/chap-carp/28.5.-advanced-carp-configuration.md",
+                  "key": "netbsd-guide/chap-carp/28.5.-advanced-carp-configuration.md",
+                  "keys": [
+                    "netbsd-guide/chap-carp/28.5.-advanced-carp-configuration.md"
+                  ]
+                },
+                {
+                  "title": "28.6. 强制主用主机故障转移",
+                  "path": "@/netbsd-guide/chap-carp/28.6.-forcing-failover-of-the-master.md",
+                  "key": "netbsd-guide/chap-carp/28.6.-forcing-failover-of-the-master.md",
+                  "keys": [
+                    "netbsd-guide/chap-carp/28.6.-forcing-failover-of-the-master.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 29 章 网络服务",
+              "path": "@/netbsd-guide/chap-net-services/_index.md",
+              "key": "netbsd-guide/chap-net-services/_index.md",
+              "keys": [
+                "netbsd-guide/chap-net-services/_index.md",
+                "netbsd-guide/chap-net-services/29.1.-the-network-file-system-nfs.md",
+                "netbsd-guide/chap-net-services/29.2.-the-network-time-protocol-ntp.md"
+              ],
+              "children": [
+                {
+                  "title": "29.1. 网络文件系统（NFS）",
+                  "path": "@/netbsd-guide/chap-net-services/29.1.-the-network-file-system-nfs.md",
+                  "key": "netbsd-guide/chap-net-services/29.1.-the-network-file-system-nfs.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-services/29.1.-the-network-file-system-nfs.md"
+                  ]
+                },
+                {
+                  "title": "29.2. 网络时间协议（NTP）",
+                  "path": "@/netbsd-guide/chap-net-services/29.2.-the-network-time-protocol-ntp.md",
+                  "key": "netbsd-guide/chap-net-services/29.2.-the-network-time-protocol-ntp.md",
+                  "keys": [
+                    "netbsd-guide/chap-net-services/29.2.-the-network-time-protocol-ntp.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第五部分：虚拟化与模拟",
+              "path": "@/netbsd-guide/part-virt.md",
+              "key": "netbsd-guide/part-virt.md",
+              "keys": [
+                "netbsd-guide/part-virt.md"
+              ]
+            },
+            {
+              "title": "第 30 章 使用虚拟化：QEMU 与 NVMM",
+              "path": "@/netbsd-guide/chap-virt/_index.md",
+              "key": "netbsd-guide/chap-virt/_index.md",
+              "keys": [
+                "netbsd-guide/chap-virt/_index.md",
+                "netbsd-guide/chap-virt/30.1.-enabling-the-netbsd-virtual-machine-monitor.md",
+                "netbsd-guide/chap-virt/30.2.-using-qemu-with-nvmm.md",
+                "netbsd-guide/chap-virt/30.3.-configuring-bridged-networking-on-a-netbsd-host.md",
+                "netbsd-guide/chap-virt/30.4.-notes-on-using-netbsd-as-a-guest.md"
+              ],
+              "children": [
+                {
+                  "title": "30.1. 启用 NetBSD 虚拟机监控程序",
+                  "path": "@/netbsd-guide/chap-virt/30.1.-enabling-the-netbsd-virtual-machine-monitor.md",
+                  "key": "netbsd-guide/chap-virt/30.1.-enabling-the-netbsd-virtual-machine-monitor.md",
+                  "keys": [
+                    "netbsd-guide/chap-virt/30.1.-enabling-the-netbsd-virtual-machine-monitor.md"
+                  ]
+                },
+                {
+                  "title": "30.2. 配合 NVMM 使用 QEMU",
+                  "path": "@/netbsd-guide/chap-virt/30.2.-using-qemu-with-nvmm.md",
+                  "key": "netbsd-guide/chap-virt/30.2.-using-qemu-with-nvmm.md",
+                  "keys": [
+                    "netbsd-guide/chap-virt/30.2.-using-qemu-with-nvmm.md"
+                  ]
+                },
+                {
+                  "title": "30.3. 在 NetBSD 主机上配置桥接网络",
+                  "path": "@/netbsd-guide/chap-virt/30.3.-configuring-bridged-networking-on-a-netbsd-host.md",
+                  "key": "netbsd-guide/chap-virt/30.3.-configuring-bridged-networking-on-a-netbsd-host.md",
+                  "keys": [
+                    "netbsd-guide/chap-virt/30.3.-configuring-bridged-networking-on-a-netbsd-host.md"
+                  ]
+                },
+                {
+                  "title": "30.4. 将 NetBSD 用作客户机的注意事项",
+                  "path": "@/netbsd-guide/chap-virt/30.4.-notes-on-using-netbsd-as-a-guest.md",
+                  "key": "netbsd-guide/chap-virt/30.4.-notes-on-using-netbsd-as-a-guest.md",
+                  "keys": [
+                    "netbsd-guide/chap-virt/30.4.-notes-on-using-netbsd-as-a-guest.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 31 章 Linux 模拟",
+              "path": "@/netbsd-guide/chap-linux/_index.md",
+              "key": "netbsd-guide/chap-linux/_index.md",
+              "keys": [
+                "netbsd-guide/chap-linux/_index.md",
+                "netbsd-guide/chap-linux/31.1.-emulation-setup.md",
+                "netbsd-guide/chap-linux/31.2.-directory-structure.md",
+                "netbsd-guide/chap-linux/31.3.-using-linux-browser-plugins.md",
+                "netbsd-guide/chap-linux/31.4.-further-reading.md"
+              ],
+              "children": [
+                {
+                  "title": "31.1. 模拟环境设置",
+                  "path": "@/netbsd-guide/chap-linux/31.1.-emulation-setup.md",
+                  "key": "netbsd-guide/chap-linux/31.1.-emulation-setup.md",
+                  "keys": [
+                    "netbsd-guide/chap-linux/31.1.-emulation-setup.md"
+                  ]
+                },
+                {
+                  "title": "31.2. 目录结构",
+                  "path": "@/netbsd-guide/chap-linux/31.2.-directory-structure.md",
+                  "key": "netbsd-guide/chap-linux/31.2.-directory-structure.md",
+                  "keys": [
+                    "netbsd-guide/chap-linux/31.2.-directory-structure.md"
+                  ]
+                },
+                {
+                  "title": "31.3. 使用 Linux 浏览器插件",
+                  "path": "@/netbsd-guide/chap-linux/31.3.-using-linux-browser-plugins.md",
+                  "key": "netbsd-guide/chap-linux/31.3.-using-linux-browser-plugins.md",
+                  "keys": [
+                    "netbsd-guide/chap-linux/31.3.-using-linux-browser-plugins.md"
+                  ]
+                },
+                {
+                  "title": "31.4. 延伸阅读",
+                  "path": "@/netbsd-guide/chap-linux/31.4.-further-reading.md",
+                  "key": "netbsd-guide/chap-linux/31.4.-further-reading.md",
+                  "keys": [
+                    "netbsd-guide/chap-linux/31.4.-further-reading.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第六部分：构建系统",
+              "path": "@/netbsd-guide/part-compile.md",
+              "key": "netbsd-guide/part-compile.md",
+              "keys": [
+                "netbsd-guide/part-compile.md"
+              ]
+            },
+            {
+              "title": "第 32 章 获取源码",
+              "path": "@/netbsd-guide/chap-fetch/_index.md",
+              "key": "netbsd-guide/chap-fetch/_index.md",
+              "keys": [
+                "netbsd-guide/chap-fetch/_index.md",
+                "netbsd-guide/chap-fetch/32.1.-preparing-directories.md",
+                "netbsd-guide/chap-fetch/32.2.-terminology.md",
+                "netbsd-guide/chap-fetch/32.3.-downloading-tarballs.md",
+                "netbsd-guide/chap-fetch/32.4.-fetching-by-cvs.md"
+              ],
+              "children": [
+                {
+                  "title": "32.1. 准备目录",
+                  "path": "@/netbsd-guide/chap-fetch/32.1.-preparing-directories.md",
+                  "key": "netbsd-guide/chap-fetch/32.1.-preparing-directories.md",
+                  "keys": [
+                    "netbsd-guide/chap-fetch/32.1.-preparing-directories.md"
+                  ]
+                },
+                {
+                  "title": "32.2. 术语",
+                  "path": "@/netbsd-guide/chap-fetch/32.2.-terminology.md",
+                  "key": "netbsd-guide/chap-fetch/32.2.-terminology.md",
+                  "keys": [
+                    "netbsd-guide/chap-fetch/32.2.-terminology.md"
+                  ]
+                },
+                {
+                  "title": "32.3. 下载压缩包",
+                  "path": "@/netbsd-guide/chap-fetch/32.3.-downloading-tarballs.md",
+                  "key": "netbsd-guide/chap-fetch/32.3.-downloading-tarballs.md",
+                  "keys": [
+                    "netbsd-guide/chap-fetch/32.3.-downloading-tarballs.md"
+                  ]
+                },
+                {
+                  "title": "32.4. 通过 CVS 获取",
+                  "path": "@/netbsd-guide/chap-fetch/32.4.-fetching-by-cvs.md",
+                  "key": "netbsd-guide/chap-fetch/32.4.-fetching-by-cvs.md",
+                  "keys": [
+                    "netbsd-guide/chap-fetch/32.4.-fetching-by-cvs.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 33 章 使用 build.sh 交叉编译 NetBSD",
+              "path": "@/netbsd-guide/chap-build/_index.md",
+              "key": "netbsd-guide/chap-build/_index.md",
+              "keys": [
+                "netbsd-guide/chap-build/_index.md",
+                "netbsd-guide/chap-build/33.1.-building-the-toolchain.md",
+                "netbsd-guide/chap-build/33.2.-configuring-the-kernel-manually.md",
+                "netbsd-guide/chap-build/33.3.-building-the-kernel-manually.md",
+                "netbsd-guide/chap-build/33.4.-building-the-kernel-with-build-sh.md",
+                "netbsd-guide/chap-build/33.5.-building-the-userland.md",
+                "netbsd-guide/chap-build/33.6.-building-the-x-window-system.md",
+                "netbsd-guide/chap-build/33.7.-changing-build-behaviour.md"
+              ],
+              "children": [
+                {
+                  "title": "33.1. 构建工具链",
+                  "path": "@/netbsd-guide/chap-build/33.1.-building-the-toolchain.md",
+                  "key": "netbsd-guide/chap-build/33.1.-building-the-toolchain.md",
+                  "keys": [
+                    "netbsd-guide/chap-build/33.1.-building-the-toolchain.md"
+                  ]
+                },
+                {
+                  "title": "33.2. 手动配置内核",
+                  "path": "@/netbsd-guide/chap-build/33.2.-configuring-the-kernel-manually.md",
+                  "key": "netbsd-guide/chap-build/33.2.-configuring-the-kernel-manually.md",
+                  "keys": [
+                    "netbsd-guide/chap-build/33.2.-configuring-the-kernel-manually.md"
+                  ]
+                },
+                {
+                  "title": "33.3. 手动构建内核",
+                  "path": "@/netbsd-guide/chap-build/33.3.-building-the-kernel-manually.md",
+                  "key": "netbsd-guide/chap-build/33.3.-building-the-kernel-manually.md",
+                  "keys": [
+                    "netbsd-guide/chap-build/33.3.-building-the-kernel-manually.md"
+                  ]
+                },
+                {
+                  "title": "33.4. 使用 build.sh 构建内核",
+                  "path": "@/netbsd-guide/chap-build/33.4.-building-the-kernel-with-build-sh.md",
+                  "key": "netbsd-guide/chap-build/33.4.-building-the-kernel-with-build-sh.md",
+                  "keys": [
+                    "netbsd-guide/chap-build/33.4.-building-the-kernel-with-build-sh.md"
+                  ]
+                },
+                {
+                  "title": "33.5. 构建用户空间",
+                  "path": "@/netbsd-guide/chap-build/33.5.-building-the-userland.md",
+                  "key": "netbsd-guide/chap-build/33.5.-building-the-userland.md",
+                  "keys": [
+                    "netbsd-guide/chap-build/33.5.-building-the-userland.md"
+                  ]
+                },
+                {
+                  "title": "33.6. 构建 X 窗口系统",
+                  "path": "@/netbsd-guide/chap-build/33.6.-building-the-x-window-system.md",
+                  "key": "netbsd-guide/chap-build/33.6.-building-the-x-window-system.md",
+                  "keys": [
+                    "netbsd-guide/chap-build/33.6.-building-the-x-window-system.md"
+                  ]
+                },
+                {
+                  "title": "33.7. 更改构建行为",
+                  "path": "@/netbsd-guide/chap-build/33.7.-changing-build-behaviour.md",
+                  "key": "netbsd-guide/chap-build/33.7.-changing-build-behaviour.md",
+                  "keys": [
+                    "netbsd-guide/chap-build/33.7.-changing-build-behaviour.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 34 章 编译内核",
+              "path": "@/netbsd-guide/chap-kernel/_index.md",
+              "key": "netbsd-guide/chap-kernel/_index.md",
+              "keys": [
+                "netbsd-guide/chap-kernel/_index.md",
+                "netbsd-guide/chap-kernel/34.1.-requirements-and-procedure.md",
+                "netbsd-guide/chap-kernel/34.2.-installing-the-kernel-sources.md",
+                "netbsd-guide/chap-kernel/34.3.-creating-the-kernel-configuration-file.md",
+                "netbsd-guide/chap-kernel/34.4.-building-the-kernel-manually.md",
+                "netbsd-guide/chap-kernel/34.5.-building-the-kernel-using-build-sh.md",
+                "netbsd-guide/chap-kernel/34.6.-installing-the-new-kernel.md",
+                "netbsd-guide/chap-kernel/34.7.-if-something-went-wrong.md"
+              ],
+              "children": [
+                {
+                  "title": "34.1. 要求与步骤",
+                  "path": "@/netbsd-guide/chap-kernel/34.1.-requirements-and-procedure.md",
+                  "key": "netbsd-guide/chap-kernel/34.1.-requirements-and-procedure.md",
+                  "keys": [
+                    "netbsd-guide/chap-kernel/34.1.-requirements-and-procedure.md"
+                  ]
+                },
+                {
+                  "title": "34.2. 安装内核源码",
+                  "path": "@/netbsd-guide/chap-kernel/34.2.-installing-the-kernel-sources.md",
+                  "key": "netbsd-guide/chap-kernel/34.2.-installing-the-kernel-sources.md",
+                  "keys": [
+                    "netbsd-guide/chap-kernel/34.2.-installing-the-kernel-sources.md"
+                  ]
+                },
+                {
+                  "title": "34.3. 创建内核配置文件",
+                  "path": "@/netbsd-guide/chap-kernel/34.3.-creating-the-kernel-configuration-file.md",
+                  "key": "netbsd-guide/chap-kernel/34.3.-creating-the-kernel-configuration-file.md",
+                  "keys": [
+                    "netbsd-guide/chap-kernel/34.3.-creating-the-kernel-configuration-file.md"
+                  ]
+                },
+                {
+                  "title": "34.4. 手动构建内核",
+                  "path": "@/netbsd-guide/chap-kernel/34.4.-building-the-kernel-manually.md",
+                  "key": "netbsd-guide/chap-kernel/34.4.-building-the-kernel-manually.md",
+                  "keys": [
+                    "netbsd-guide/chap-kernel/34.4.-building-the-kernel-manually.md"
+                  ]
+                },
+                {
+                  "title": "34.5. 使用 build.sh 构建内核",
+                  "path": "@/netbsd-guide/chap-kernel/34.5.-building-the-kernel-using-build-sh.md",
+                  "key": "netbsd-guide/chap-kernel/34.5.-building-the-kernel-using-build-sh.md",
+                  "keys": [
+                    "netbsd-guide/chap-kernel/34.5.-building-the-kernel-using-build-sh.md"
+                  ]
+                },
+                {
+                  "title": "34.6. 安装新内核",
+                  "path": "@/netbsd-guide/chap-kernel/34.6.-installing-the-new-kernel.md",
+                  "key": "netbsd-guide/chap-kernel/34.6.-installing-the-new-kernel.md",
+                  "keys": [
+                    "netbsd-guide/chap-kernel/34.6.-installing-the-new-kernel.md"
+                  ]
+                },
+                {
+                  "title": "34.7. 如果出了问题",
+                  "path": "@/netbsd-guide/chap-kernel/34.7.-if-something-went-wrong.md",
+                  "key": "netbsd-guide/chap-kernel/34.7.-if-something-went-wrong.md",
+                  "keys": [
+                    "netbsd-guide/chap-kernel/34.7.-if-something-went-wrong.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 35 章 从源码更新现有系统",
+              "path": "@/netbsd-guide/chap-updating/_index.md",
+              "key": "netbsd-guide/chap-updating/_index.md",
+              "keys": [
+                "netbsd-guide/chap-updating/_index.md",
+                "netbsd-guide/chap-updating/35.1.-manual-build-and-update-procedure.md",
+                "netbsd-guide/chap-updating/35.2.-using-sysinst.md",
+                "netbsd-guide/chap-updating/35.3.-using-sysbuild-and-sysupgrade.md",
+                "netbsd-guide/chap-updating/35.4.-more-details-about-the-updating-of-configuration-and-startup-files.md"
+              ],
+              "children": [
+                {
+                  "title": "35.1. 手动构建与更新步骤",
+                  "path": "@/netbsd-guide/chap-updating/35.1.-manual-build-and-update-procedure.md",
+                  "key": "netbsd-guide/chap-updating/35.1.-manual-build-and-update-procedure.md",
+                  "keys": [
+                    "netbsd-guide/chap-updating/35.1.-manual-build-and-update-procedure.md"
+                  ]
+                },
+                {
+                  "title": "35.2. 使用 sysinst",
+                  "path": "@/netbsd-guide/chap-updating/35.2.-using-sysinst.md",
+                  "key": "netbsd-guide/chap-updating/35.2.-using-sysinst.md",
+                  "keys": [
+                    "netbsd-guide/chap-updating/35.2.-using-sysinst.md"
+                  ]
+                },
+                {
+                  "title": "35.3. 使用 sysbuild 与 sysupgrade",
+                  "path": "@/netbsd-guide/chap-updating/35.3.-using-sysbuild-and-sysupgrade.md",
+                  "key": "netbsd-guide/chap-updating/35.3.-using-sysbuild-and-sysupgrade.md",
+                  "keys": [
+                    "netbsd-guide/chap-updating/35.3.-using-sysbuild-and-sysupgrade.md"
+                  ]
+                },
+                {
+                  "title": "35.4. 配置文件与启动文件更新细节",
+                  "path": "@/netbsd-guide/chap-updating/35.4.-more-details-about-the-updating-of-configuration-and-startup-files.md",
+                  "key": "netbsd-guide/chap-updating/35.4.-more-details-about-the-updating-of-configuration-and-startup-files.md",
+                  "keys": [
+                    "netbsd-guide/chap-updating/35.4.-more-details-about-the-updating-of-configuration-and-startup-files.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "第 36 章 构建 NetBSD 安装介质",
+              "path": "@/netbsd-guide/chap-inst-media/_index.md",
+              "key": "netbsd-guide/chap-inst-media/_index.md",
+              "keys": [
+                "netbsd-guide/chap-inst-media/_index.md",
+                "netbsd-guide/chap-inst-media/36.1.-creating-standard-installation-images-with-build-sh.md",
+                "netbsd-guide/chap-inst-media/36.2.-creating-custom-live-disk-images.md"
+              ],
+              "children": [
+                {
+                  "title": "36.1. 使用 build.sh 创建标准安装镜像",
+                  "path": "@/netbsd-guide/chap-inst-media/36.1.-creating-standard-installation-images-with-build-sh.md",
+                  "key": "netbsd-guide/chap-inst-media/36.1.-creating-standard-installation-images-with-build-sh.md",
+                  "keys": [
+                    "netbsd-guide/chap-inst-media/36.1.-creating-standard-installation-images-with-build-sh.md"
+                  ]
+                },
+                {
+                  "title": "36.2. 创建自定义 live 磁盘镜像",
+                  "path": "@/netbsd-guide/chap-inst-media/36.2.-creating-custom-live-disk-images.md",
+                  "key": "netbsd-guide/chap-inst-media/36.2.-creating-custom-live-disk-images.md",
+                  "keys": [
+                    "netbsd-guide/chap-inst-media/36.2.-creating-custom-live-disk-images.md"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "附录",
+          "keys": [
+            "netbsd-guide/appendix/_index.md",
+            "netbsd-guide/appendix/A.1.-where-to-get-this-document.md",
+            "netbsd-guide/appendix/A.2.-guide-history.md",
+            "netbsd-guide/ap-contrib/_index.md",
+            "netbsd-guide/ap-contrib/B.1.-sending-contributions.md",
+            "netbsd-guide/ap-contrib/B.2.-xml-docbook-template.md",
+            "netbsd-guide/ap-xml/_index.md",
+            "netbsd-guide/ap-xml/C.1.-what-is-xml-docbook.md",
+            "netbsd-guide/ap-xml/C.2.-installing-the-necessary-tools.md",
+            "netbsd-guide/ap-xml/C.3.-using-the-tools.md",
+            "netbsd-guide/ap-xml/C.4.-links.md",
+            "netbsd-guide/ap-ack/_index.md",
+            "netbsd-guide/ap-ack/D.1.-original-acknowledgements.md",
+            "netbsd-guide/ap-ack/D.2.-current-acknowledgements.md",
+            "netbsd-guide/ap-ack/D.3.-licenses.md",
+            "netbsd-guide/ap-biblio/_index.md"
+          ],
+          "children": [
+            {
+              "title": "附录 A 获取信息",
+              "path": "@/netbsd-guide/appendix/_index.md",
+              "key": "netbsd-guide/appendix/_index.md",
+              "keys": [
+                "netbsd-guide/appendix/_index.md",
+                "netbsd-guide/appendix/A.1.-where-to-get-this-document.md",
+                "netbsd-guide/appendix/A.2.-guide-history.md"
+              ],
+              "children": [
+                {
+                  "title": "A.1. 在哪里获取本文档",
+                  "path": "@/netbsd-guide/appendix/A.1.-where-to-get-this-document.md",
+                  "key": "netbsd-guide/appendix/A.1.-where-to-get-this-document.md",
+                  "keys": [
+                    "netbsd-guide/appendix/A.1.-where-to-get-this-document.md"
+                  ]
+                },
+                {
+                  "title": "A.2. 指南历史",
+                  "path": "@/netbsd-guide/appendix/A.2.-guide-history.md",
+                  "key": "netbsd-guide/appendix/A.2.-guide-history.md",
+                  "keys": [
+                    "netbsd-guide/appendix/A.2.-guide-history.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "附录 B 为 NetBSD 指南做贡献",
+              "path": "@/netbsd-guide/ap-contrib/_index.md",
+              "key": "netbsd-guide/ap-contrib/_index.md",
+              "keys": [
+                "netbsd-guide/ap-contrib/_index.md",
+                "netbsd-guide/ap-contrib/B.1.-sending-contributions.md",
+                "netbsd-guide/ap-contrib/B.2.-xml-docbook-template.md"
+              ],
+              "children": [
+                {
+                  "title": "B.1. 提交贡献",
+                  "path": "@/netbsd-guide/ap-contrib/B.1.-sending-contributions.md",
+                  "key": "netbsd-guide/ap-contrib/B.1.-sending-contributions.md",
+                  "keys": [
+                    "netbsd-guide/ap-contrib/B.1.-sending-contributions.md"
+                  ]
+                },
+                {
+                  "title": "B.2. XML/DocBook 模板",
+                  "path": "@/netbsd-guide/ap-contrib/B.2.-xml-docbook-template.md",
+                  "key": "netbsd-guide/ap-contrib/B.2.-xml-docbook-template.md",
+                  "keys": [
+                    "netbsd-guide/ap-contrib/B.2.-xml-docbook-template.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "附录 C XML/DocBook 入门",
+              "path": "@/netbsd-guide/ap-xml/_index.md",
+              "key": "netbsd-guide/ap-xml/_index.md",
+              "keys": [
+                "netbsd-guide/ap-xml/_index.md",
+                "netbsd-guide/ap-xml/C.1.-what-is-xml-docbook.md",
+                "netbsd-guide/ap-xml/C.2.-installing-the-necessary-tools.md",
+                "netbsd-guide/ap-xml/C.3.-using-the-tools.md",
+                "netbsd-guide/ap-xml/C.4.-links.md"
+              ],
+              "children": [
+                {
+                  "title": "C.1. 什么是 XML/DocBook",
+                  "path": "@/netbsd-guide/ap-xml/C.1.-what-is-xml-docbook.md",
+                  "key": "netbsd-guide/ap-xml/C.1.-what-is-xml-docbook.md",
+                  "keys": [
+                    "netbsd-guide/ap-xml/C.1.-what-is-xml-docbook.md"
+                  ]
+                },
+                {
+                  "title": "C.2. 安装必要工具",
+                  "path": "@/netbsd-guide/ap-xml/C.2.-installing-the-necessary-tools.md",
+                  "key": "netbsd-guide/ap-xml/C.2.-installing-the-necessary-tools.md",
+                  "keys": [
+                    "netbsd-guide/ap-xml/C.2.-installing-the-necessary-tools.md"
+                  ]
+                },
+                {
+                  "title": "C.3. 使用工具",
+                  "path": "@/netbsd-guide/ap-xml/C.3.-using-the-tools.md",
+                  "key": "netbsd-guide/ap-xml/C.3.-using-the-tools.md",
+                  "keys": [
+                    "netbsd-guide/ap-xml/C.3.-using-the-tools.md"
+                  ]
+                },
+                {
+                  "title": "C.4. 链接",
+                  "path": "@/netbsd-guide/ap-xml/C.4.-links.md",
+                  "key": "netbsd-guide/ap-xml/C.4.-links.md",
+                  "keys": [
+                    "netbsd-guide/ap-xml/C.4.-links.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "附录 D 致谢",
+              "path": "@/netbsd-guide/ap-ack/_index.md",
+              "key": "netbsd-guide/ap-ack/_index.md",
+              "keys": [
+                "netbsd-guide/ap-ack/_index.md",
+                "netbsd-guide/ap-ack/D.1.-original-acknowledgements.md",
+                "netbsd-guide/ap-ack/D.2.-current-acknowledgements.md",
+                "netbsd-guide/ap-ack/D.3.-licenses.md"
+              ],
+              "children": [
+                {
+                  "title": "D.1. 原始致谢",
+                  "path": "@/netbsd-guide/ap-ack/D.1.-original-acknowledgements.md",
+                  "key": "netbsd-guide/ap-ack/D.1.-original-acknowledgements.md",
+                  "keys": [
+                    "netbsd-guide/ap-ack/D.1.-original-acknowledgements.md"
+                  ]
+                },
+                {
+                  "title": "D.2. 当前致谢",
+                  "path": "@/netbsd-guide/ap-ack/D.2.-current-acknowledgements.md",
+                  "key": "netbsd-guide/ap-ack/D.2.-current-acknowledgements.md",
+                  "keys": [
+                    "netbsd-guide/ap-ack/D.2.-current-acknowledgements.md"
+                  ]
+                },
+                {
+                  "title": "D.3. 许可",
+                  "path": "@/netbsd-guide/ap-ack/D.3.-licenses.md",
+                  "key": "netbsd-guide/ap-ack/D.3.-licenses.md",
+                  "keys": [
+                    "netbsd-guide/ap-ack/D.3.-licenses.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "附录 E 参考文献",
+              "path": "@/netbsd-guide/ap-biblio/_index.md",
+              "key": "netbsd-guide/ap-biblio/_index.md",
+              "keys": [
+                "netbsd-guide/ap-biblio/_index.md"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
