@@ -15,7 +15,7 @@ FreeBSD 中文社区的多文档聚合站：把分散在不同仓库的中文文
 # .github/workflows/sync_deploy.yml
 jobs:
   deploy:
-    uses: FreeBSD-Ask/zola-vitepress-theme/.github/workflows/deploy-multidoc.yml@51e50fd3a4eeb3229c6ea69874b4b32b78e1b00c # v1.3.0
+    uses: FreeBSD-Ask/zola-vitepress-theme/.github/workflows/deploy-multidoc.yml@aa1edd563196f7f7052b1392cb81793ab777dc27 # v1.3.1
     with:
       base-url: https://doc.bsdcn.org
       site-config: site.toml
@@ -26,13 +26,13 @@ jobs:
 
 1. **同步**：逐个 `git fetch` 子模块，按 `.gitmodules` 的跟踪分支强制检出，只把变动的 gitlink 提交并以 `github-actions[bot]` 推送到 `main`。
 2. **构建**：检出同步后的提交，用主题的 `gitbook2zola build --config` 生成 `demo/`，跑 `zola check --skip-external-links`、`sh build.sh`（含 Pagefind 索引与 `rss.xml`/`feed.xml` 兼容别名），再运行阻断式 `zola-sep-audit`（缺二进制或审计失败即中止），上传站点源码制品。
-3. **发布**：独立作业，把 `demo/` 与重新生成的 `vercel.json`、`vercel-install.sh`、`vercel-build.sh` 强推到 `zola-site`（`vercel.json` 由主题 `scripts/gen-vercel-json.sh` 从 `_headers.pagefind.analytics` 派生，重定向取自 `vercel.redirects.json`，防配置漂移）；主题以子模块 gitlink 记录在部署分支，Vercel 检出时自动初始化。生成的树与部署分支一致时，上次 Vercel 为 `success` 则跳过，为 `failure`/`error` 则重推同树新提交以重试。
+3. **发布**：独立作业，把 `demo/` 与重新生成的 `vercel.json`、`vercel-install.sh`、`vercel-build.sh` 强推到 `zola-site`（`vercel.json` 由主题的 `cargo xtask gen-vercel-json` 从 `_headers.pagefind.analytics` 派生，重定向取自 `vercel.redirects.json`，防配置漂移）；主题以子模块 gitlink 记录在部署分支，Vercel 检出时自动初始化。生成的树与部署分支一致时，上次 Vercel 为 `success` 则跳过，为 `failure`/`error` 则重推同树新提交以重试。
 
 构建与发布阶段都不安装 Node、Bun、Python；Zola、Pagefind 与转换器/审计器（`zola-sep-audit`）默认使用主题仓库校验过 SHA-256 的 Release 资产，资产不可用或 `GITBOOK2ZOLA_FROM_SOURCE=1` 时用 Rust 从主题源码构建。
 
 ### 固定工作流版本
 
-`uses:` 固定到主题仓库 `v1.3.0` 的完整提交 SHA `51e50fd3a4eeb3229c6ea69874b4b32b78e1b00c`，行尾注释记录对应版本（**禁止回选 `v1.1.0`**：它早于 2026-12-30 审计修复，会撤销阻断审计与 CSP/Atom 修复）。原因有两点：
+`uses:` 固定到主题仓库 `v1.3.1` 的完整提交 SHA `aa1edd563196f7f7052b1392cb81793ab777dc27`，行尾注释记录对应版本（**禁止回选 `v1.1.0`**：它早于 2026-12-30 审计修复，会撤销阻断审计与 CSP/Atom 修复）。原因有两点：
 
 - 可复用工作流是外部代码，标签（包括 `v1` 与 `v1.x.y`）在服务端都可以被移动；只有 40 位提交 SHA 与实际执行的工作流文件一一对应，可以避免标签被移动或误指带来的供应链风险。
 - GitHub 代码扫描的 `actions/unpinned-tag` 规则只接受完整提交 SHA，写成 `@v1` 会持续产生告警。
@@ -45,11 +45,11 @@ jobs:
 2. 解析并核对发布标签对应的完整提交 SHA（`gh api` 的 `commits/<ref>` 会把标签解析为提交，对轻量标签与附注标签都适用）：
 
    ```sh
-   gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/v1.3.0 --jq .sha
-   # 51e50fd3a4eeb3229c6ea69874b4b32b78e1b00c
+   gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/v1.3.1 --jq .sha
+   # aa1edd563196f7f7052b1392cb81793ab777dc27
    ```
 
-   把 `v1.3.0` 换成目标版本，确认输出与主题仓库 Tags 页面一致；也可以用 `git ls-remote https://github.com/FreeBSD-Ask/zola-vitepress-theme.git refs/tags/<版本>` 复核。
+   把 `v1.3.1` 换成目标版本，确认输出与主题仓库 Tags 页面一致；也可以用 `git ls-remote https://github.com/FreeBSD-Ask/zola-vitepress-theme.git refs/tags/<版本>` 复核。
 3. 修改 `.github/workflows/sync_deploy.yml` 中 `uses:` 的 40 位 SHA 与行尾 `# vX.Y.Z` 注释，提交并推送。
 4. 在 Actions 手动运行一次“同步文档并重新生成站点”（`workflow_dispatch`）确认构建与发布通过；推送后代码扫描会重新分析，告警随之关闭。
 
